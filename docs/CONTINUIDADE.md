@@ -1,0 +1,2 @@
+# Continuidade — Orquestrador v0.1
+Etapa: estrutura inicial. Modelo: GPT-6.2. Entrega: aplicação estática com cadastro de demandas, projetos, ofertas de modelos, experiências, disponibilidade, tema, backup e PWA. Não há IA de análise, ranking, geração de prompts, kits nem sincronização. Consulte especificação, arquitetura, decisões e pendências. Próxima etapa: testes no navegador e revisão independente; depois v0.2. Não inventar dados nem recriar arquivos perdidos; solicitar ZIP desta versão. Preservar baixo atrito e publicar via GitHub Pages.

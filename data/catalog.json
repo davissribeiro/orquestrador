@@ -1,0 +1,34 @@
+{
+  "asOf": "2026-12-20",
+  "verification": "observações do usuário; capacidades e benchmarks ainda não auditados",
+  "models": [
+    {
+      "name": "GPT-6.2",
+      "platform": "Microsoft Copilot",
+      "plan": "Não informado",
+      "reasoning": "Não informado",
+      "availability": "Disponível"
+    },
+    {
+      "name": "Claude Opus",
+      "platform": "Microsoft Copilot",
+      "plan": "Não informado",
+      "reasoning": "Normal",
+      "availability": "Cota esgotada"
+    },
+    {
+      "name": "Claude Sonnet",
+      "platform": "Microsoft Copilot",
+      "plan": "Não informado",
+      "reasoning": "Não informado",
+      "availability": "Cota esgotada"
+    },
+    {
+      "name": "Gemini Helium",
+      "platform": "Gemini",
+      "plan": "Google AI Plus",
+      "reasoning": "Alto",
+      "availability": "Disponível"
+    }
+  ]
+}

@@ -1,0 +1,4 @@
+# Orquestrador v0.1
+Aplicação local-first, sem API ou servidor. Para publicar: crie o repositório orquestrador no GitHub; para GitHub Free, use repositório público. Extraia este ZIP e envie seu conteúdo à raiz da branch main. Em Settings > Pages selecione Deploy from a branch, main, / (root), Save. Abra https://davissribeiro.github.io/orquestrador/ após a publicação. Não envie backups pessoais ao repositório.
+Teste local: `python -m http.server 8000` na raiz e abra localhost:8000. Não abra index.html diretamente, pois módulos e PWA exigem servidor HTTP/HTTPS.
+Dados são locais e separados por origem/navegador; exporte backup antes de trocar de dispositivo ou limpar dados. A importação substitui o estado após confirmação. O catálogo inicial reflete a disponibilidade relatada em 20/12/2026, ajustável pelo usuário.
