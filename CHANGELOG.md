@@ -15,3 +15,6 @@
 - Gerador local ZIP/DOCX encapsulado e textual; extrator de kits Orquestrador e Dificult.
 - Seleção por pedido e manual; proteção de caminhos e hashes.
 - Filtro de evidências aplicado também aos benchmarks.
+
+## 0.3.1
+- Carregamento automático; seleção por pacote, versão, nomes e pastas; mensagens para ambiguidades e ausências.

@@ -11,3 +11,5 @@
 v0.2: conferir dados antigos; buscar Helium, filtrar evidências, adicionar modelo ao catálogo pessoal; importar backup por arquivo e texto no Android; verificar versão após fechar e reabrir PWA.
 
 v0.3: carregar ZIP completo, selecionar por texto, gerar DOCX, reimportar e gerar ZIP; comparar bytes. Testar kit Dificult, binário em modo textual, caminhos duplicados, filtro de evidência e dados antigos.
+
+v0.3.1: selecionar ZIP com nome de download alterado e pedir orquestrador_v0.1.zip; esperar 21 arquivos. Pedir index.html, js/app.js e js/storage.js; esperar 3. Pedir pasta docs; esperar 6. Testar pacote de versão diferente e lista vazia.
