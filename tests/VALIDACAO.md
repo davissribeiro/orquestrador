@@ -1,2 +1,2 @@
-# Validação v0.2
-Sintaxe JS e JSON válidos. Testes de navegador e Android pendentes. Kit conferido byte a byte durante empacotamento.
+# Validação v0.3
+23 hashes do kit anterior conferidos. Sintaxe JS aprovada. Testes funcionais no navegador pendentes.

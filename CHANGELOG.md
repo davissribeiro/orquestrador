@@ -10,3 +10,8 @@
 - Importação sem filtro MIME e alternativa por texto.
 - Cache atualizado e banco preservado.
 - Kits antecipados no cronograma.
+
+## 0.3
+- Gerador local ZIP/DOCX encapsulado e textual; extrator de kits Orquestrador e Dificult.
+- Seleção por pedido e manual; proteção de caminhos e hashes.
+- Filtro de evidências aplicado também aos benchmarks.

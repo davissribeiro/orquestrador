@@ -1,2 +1,2 @@
-# Continuidade v0.2
-Base: arquivos v0.1 enviados pelo usuário. PWA instalada no Brave PC e Android. Catálogo geral, candidatos, fontes e filtros; modelos pessoais preservados. Backup por arquivo sem filtro ou texto. Pesquisa Gemini aproveitada metodologicamente; scores candidatos não auditados. Próxima versão 0.3: ferramenta de kits. Para retomar, extrair orquestrador_kit/ do DOCX como ZIP e conferir manifesto; não salvar no Word.
+# Continuidade v0.3
+Base recuperada do kit v0.2 enviado pelo usuário, 23 hashes conferidos. v0.2 aprovada pelo usuário; filtro de evidências esclarecido e ajustado para ambos os grupos. v0.3 implementa ferramenta de kits local, sem IA. Próximo: v0.4 analisador e ranking, após testes e auditoria.

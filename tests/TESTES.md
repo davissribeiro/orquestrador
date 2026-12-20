@@ -9,3 +9,5 @@
 8. Verificar que ferramentas futuras estão marcadas como planejamento.
 
 v0.2: conferir dados antigos; buscar Helium, filtrar evidências, adicionar modelo ao catálogo pessoal; importar backup por arquivo e texto no Android; verificar versão após fechar e reabrir PWA.
+
+v0.3: carregar ZIP completo, selecionar por texto, gerar DOCX, reimportar e gerar ZIP; comparar bytes. Testar kit Dificult, binário em modo textual, caminhos duplicados, filtro de evidência e dados antigos.

@@ -16,9 +16,12 @@
 - docs/PENDENCIAS.md
 - index.html
 - js/app.js
+- js/kits.js
 - js/knowledge.js
 - js/storage.js
 - manifest.webmanifest
 - sw.js
 - tests/TESTES.md
 - tests/VALIDACAO.md
+- vendor/JSZIP-LICENSE.md
+- vendor/jszip.min.js

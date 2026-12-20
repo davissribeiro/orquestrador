@@ -5,3 +5,6 @@ Dados são locais e separados por origem/navegador; exporte backup antes de troc
 
 ## Atualização 0.2
 Envie o conteúdo do ZIP de alterações à raiz do mesmo repositório, mantendo pastas. Feche e reabra a PWA após publicação. Não limpe dados do navegador. Catálogo geral não é ranking. Para recuperação, use ZIP completo ou DOCX encapsulado sem salvar no Word.
+
+## 0.3
+Ferramentas: carregue ZIP, kit ou arquivos avulsos/pasta; selecione pelo pedido ou manualmente; gere DOCX ou ZIP. Não salve kit encapsulado no Word. Não envie segredos. Atualize pelo ZIP de alterações.
