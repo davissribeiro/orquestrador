@@ -5,3 +5,5 @@
 - Definir motor de análise sem impor trabalho manual permanente.
 - Verificar formato interno do kit Dificult e compatibilidade com plataformas na v0.8.
 - Sincronização, autenticação e backend somente após necessidade concreta.
+
+v0.2: testar importação Android sem filtro e por texto; auditar candidatos e benchmarks. Kits na v0.3. Testar upload do DOCX encapsulado no Copilot.

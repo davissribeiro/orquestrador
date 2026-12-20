@@ -1,11 +1,13 @@
 # Inventário
 - CHANGELOG.md
+- LISTA_ARQUIVOS.md
 - README.md
 - assets/icon-192.png
 - assets/icon-512.png
 - assets/icon.svg
 - css/app.css
 - data/catalog.json
+- data/knowledge.json
 - docs/ARQUITETURA.md
 - docs/CONTINUIDADE.md
 - docs/CRONOGRAMA.md
@@ -14,9 +16,9 @@
 - docs/PENDENCIAS.md
 - index.html
 - js/app.js
+- js/knowledge.js
 - js/storage.js
 - manifest.webmanifest
 - sw.js
 - tests/TESTES.md
 - tests/VALIDACAO.md
-- LISTA_ARQUIVOS.md

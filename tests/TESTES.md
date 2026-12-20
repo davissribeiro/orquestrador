@@ -7,3 +7,5 @@
 6. Em HTTPS, instalar PWA; após primeiro carregamento completo, testar recarga offline.
 7. Inserir texto com tags HTML e verificar que é mostrado literalmente.
 8. Verificar que ferramentas futuras estão marcadas como planejamento.
+
+v0.2: conferir dados antigos; buscar Helium, filtrar evidências, adicionar modelo ao catálogo pessoal; importar backup por arquivo e texto no Android; verificar versão após fechar e reabrir PWA.
