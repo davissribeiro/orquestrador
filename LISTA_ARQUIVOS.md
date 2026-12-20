@@ -8,6 +8,7 @@
 - css/app.css
 - data/catalog.json
 - data/knowledge.json
+- data/ranking.json
 - docs/ARQUITETURA.md
 - docs/CONTINUIDADE.md
 - docs/CRONOGRAMA.md
@@ -15,6 +16,7 @@
 - docs/ESPECIFICACAO.md
 - docs/PENDENCIAS.md
 - index.html
+- js/analyzer.js
 - js/app.js
 - js/kits.js
 - js/knowledge.js

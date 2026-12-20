@@ -18,3 +18,8 @@
 
 ## 0.3.1
 - Carregamento automático; seleção por pacote, versão, nomes e pastas; mensagens para ambiguidades e ausências.
+
+## 0.4
+- Análise local de demandas por categorias, recursos e complexidade.
+- Comparação por categoria com benchmarks verificados; três escopos.
+- Sem IA semântica, sem pontuações inventadas, sem API.

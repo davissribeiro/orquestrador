@@ -430,10 +430,10 @@
       "reasoning": "max",
       "score": 62,
       "unit": "pontos",
-      "date": "2026-12-20",
-      "source": "Pesquisa Gemini, seção 3.3",
-      "url": "https://artificialanalysis.ai/",
-      "evidence": "NÃO-VERIF"
+      "date": "2026-12-18",
+      "source": "Artificial Analysis",
+      "url": "https://artificialanalysis.ai/articles/artificial-analysis-intelligence-index-v5-1",
+      "evidence": "BENCH-IND"
     },
     {
       "model": "GPT-6.3 Astra",
@@ -442,10 +442,10 @@
       "reasoning": "max",
       "score": 61,
       "unit": "pontos",
-      "date": "2026-12-20",
-      "source": "Pesquisa Gemini, seção 3.3",
-      "url": "https://artificialanalysis.ai/",
-      "evidence": "NÃO-VERIF"
+      "date": "2026-12-18",
+      "source": "Artificial Analysis",
+      "url": "https://artificialanalysis.ai/articles/artificial-analysis-intelligence-index-v5-1",
+      "evidence": "BENCH-IND"
     },
     {
       "model": "Gemini 4 Neon",
@@ -454,10 +454,10 @@
       "reasoning": "xhigh",
       "score": 59,
       "unit": "pontos",
-      "date": "2026-12-20",
-      "source": "Pesquisa Gemini, seção 3.3",
-      "url": "https://artificialanalysis.ai/",
-      "evidence": "NÃO-VERIF"
+      "date": "2026-12-18",
+      "source": "Artificial Analysis",
+      "url": "https://artificialanalysis.ai/articles/artificial-analysis-intelligence-index-v5-1",
+      "evidence": "BENCH-IND"
     },
     {
       "model": "Claude Opus 5.5",
@@ -466,10 +466,10 @@
       "reasoning": "max",
       "score": 55,
       "unit": "pontos",
-      "date": "2026-12-20",
-      "source": "Pesquisa Gemini, seção 3.3",
-      "url": "https://artificialanalysis.ai/",
-      "evidence": "NÃO-VERIF"
+      "date": "2026-12-18",
+      "source": "Artificial Analysis",
+      "url": "https://artificialanalysis.ai/articles/artificial-analysis-intelligence-index-v5-1",
+      "evidence": "BENCH-IND"
     },
     {
       "model": "Gemini 4 Carbon",
@@ -478,10 +478,10 @@
       "reasoning": "high",
       "score": 55,
       "unit": "pontos",
-      "date": "2026-12-20",
-      "source": "Pesquisa Gemini, seção 3.3",
-      "url": "https://artificialanalysis.ai/",
-      "evidence": "NÃO-VERIF"
+      "date": "2026-12-18",
+      "source": "Artificial Analysis",
+      "url": "https://artificialanalysis.ai/articles/artificial-analysis-intelligence-index-v5-1",
+      "evidence": "BENCH-IND"
     },
     {
       "model": "Gemini Helium",
@@ -490,10 +490,10 @@
       "reasoning": "xhigh",
       "score": 55,
       "unit": "pontos",
-      "date": "2026-12-20",
-      "source": "Pesquisa Gemini, seção 3.3",
-      "url": "https://artificialanalysis.ai/",
-      "evidence": "NÃO-VERIF"
+      "date": "2026-12-18",
+      "source": "Artificial Analysis",
+      "url": "https://artificialanalysis.ai/articles/gemini-helium",
+      "evidence": "BENCH-IND"
     },
     {
       "model": "GPT-6.2 Sol",
@@ -502,10 +502,10 @@
       "reasoning": "max",
       "score": 54,
       "unit": "pontos",
-      "date": "2026-12-20",
-      "source": "Pesquisa Gemini, seção 3.3",
-      "url": "https://artificialanalysis.ai/",
-      "evidence": "NÃO-VERIF"
+      "date": "2026-12-18",
+      "source": "Artificial Analysis",
+      "url": "https://artificialanalysis.ai/articles/artificial-analysis-intelligence-index-v5-1",
+      "evidence": "BENCH-IND"
     },
     {
       "model": "Claude Sonnet 5.5",
@@ -514,10 +514,10 @@
       "reasoning": "max",
       "score": 52,
       "unit": "pontos",
-      "date": "2026-12-20",
-      "source": "Pesquisa Gemini, seção 3.3",
-      "url": "https://artificialanalysis.ai/",
-      "evidence": "NÃO-VERIF"
+      "date": "2026-12-18",
+      "source": "Artificial Analysis",
+      "url": "https://artificialanalysis.ai/articles/artificial-analysis-intelligence-index-v5-1",
+      "evidence": "BENCH-IND"
     }
   ],
   "sources": [

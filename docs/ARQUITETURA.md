@@ -4,3 +4,5 @@ HTML/CSS/JS modular, hospedagem GitHub Pages, IndexedDB store state/main, schema
 v0.2: data/knowledge.json separado de data/catalog.json e do IndexedDB pessoal. Mesmo banco e schema 1 para preservar dados. Catálogo geral somente leitura; ofertas pessoais editáveis. Nenhuma capacidade API é copiada automaticamente para chat.
 
 v0.3: JSZip local (licença em vendor), Web Crypto SHA-256, sem servidor. Limites de 100 MB e 2000 arquivos; seleção heurística por nomes, confirmação de segredos; DOCX textual sem garantia binária. Kit encapsulado usa orquestrador_kit/ e manifesto. Dificult usa dificult_kit/; sem manifesto compatível, não afirma verificação SHA-256.
+
+v0.4: analyzer.js e ranking.json. Classificação por sinais em PT-BR; um benchmark por categoria para não misturar escalas. Escrita e arquivos usam proxies explicitados. Sem medições comparáveis, não ranquear. Cotas manuais; ferramentas exigidas exibidas para confirmação (não inferir elegibilidade). Nome de família é apenas referência aproximada, não identidade de snapshot. Dados locais preservados.

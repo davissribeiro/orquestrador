@@ -8,3 +8,6 @@ Envie o conteúdo do ZIP de alterações à raiz do mesmo repositório, mantendo
 
 ## 0.3
 Ferramentas: carregue ZIP, kit ou arquivos avulsos/pasta; selecione pelo pedido ou manualmente; gere DOCX ou ZIP. Não salve kit encapsulado no Word. Não envie segredos. Atualize pelo ZIP de alterações.
+
+## 0.4
+Atualize com ZIP de alterações. Na página inicial, analisar sem salvar ou analisar demanda já registrada. Escolha categoria e escopo. Comparações são referências de benchmarks, não garantia no chat. Não limpe dados locais.
