@@ -11,3 +11,8 @@ Ferramentas: carregue ZIP, kit ou arquivos avulsos/pasta; selecione pelo pedido 
 
 ## 0.4
 Atualize com ZIP de alterações. Na página inicial, analisar sem salvar ou analisar demanda já registrada. Escolha categoria e escopo. Comparações são referências de benchmarks, não garantia no chat. Não limpe dados locais.
+
+## 0.5
+Atualize com o ZIP de alterações, mantendo as pastas, e feche e reabra a PWA (o app agora solicita a verificação de atualização a cada carregamento). Não limpe dados locais: os dados da v0.4 são preservados e o banco continua no schema 1.
+Projetos: use Analisar ou Planejar diretamente no cartão do projeto; demandas registradas também têm Planejar. O planejamento (etapas, dependências, fases em paralelo, modelo recomendado, justificativa e alternativas) fica salvo dentro do projeto e pode ser editado, reordenado, estendido e replanejado quando a disponibilidade dos modelos mudar. Demandas vagas geram perguntas em vez de recomendação. Tudo é calculado localmente, sem API.
+Testes: `node tests/core.test.mjs` (núcleo) e `python tests/browser.test.py` (navegador; ver tests/VALIDACAO.md). Os testes não fazem parte do que o navegador carrega.

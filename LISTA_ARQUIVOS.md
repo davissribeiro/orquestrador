@@ -20,10 +20,15 @@
 - js/app.js
 - js/kits.js
 - js/knowledge.js
+- js/planner-ui.js
+- js/planner.js
+- js/ranking.js
 - js/storage.js
 - manifest.webmanifest
 - sw.js
 - tests/TESTES.md
 - tests/VALIDACAO.md
+- tests/browser.test.py
+- tests/core.test.mjs
 - vendor/JSZIP-LICENSE.md
 - vendor/jszip.min.js
