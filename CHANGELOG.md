@@ -34,3 +34,19 @@
 - Demandas ambíguas (por exemplo "Preciso melhorar meu projeto") geram perguntas de esclarecimento, sem recomendação; "projeto" deixou de classificar como planejamento.
 - Correção: editar um projeto deixou de apagar campos adicionais; backups validam o plano; cache 0.5 com novos módulos; verificação de atualização do service worker a cada carregamento.
 - Filtro Disponíveis agora preservado. Dados de catálogo, conhecimento e benchmarks inalterados.
+
+## 0.5.1
+- Layout fluido em largura total (sem limite de 1150 px), cartões em grade que se adaptam à tela; menu lateral fixo com ícones em SVG e grupos Trabalho, Modelos e Sistema; no celular a navegação vira barra inferior.
+- Formulários recolhidos: só abrem em Nova demanda, Novo projeto, Novo modelo, Nova experiência ou Editar, com foco no primeiro campo e botão Cancelar. Nada aparece aberto ao entrar nas páginas.
+- Início: painel com contadores, demandas e projetos recentes; Planejar como ação principal. O contador de modelos agora conta Disponível e Cota baixa, como o filtro Disponíveis agora.
+- Projetos: filtro por situação com contagem, barra de progresso do planejamento, Planejar (ou Abrir planejamento), Analisar, Editar e Excluir; texto do contexto limitado a três linhas no cartão.
+- Meus modelos: abas Modelos e Experiências; selo colorido de disponibilidade (com texto); sugestões de plataforma, assinatura e raciocínio a partir do que já foi cadastrado; recusa de modelo repetido na mesma plataforma.
+- Catálogo geral: adicionar abre o cadastro em Meus modelos já com o nome, sem salvar antes da confirmação (substitui o prompt e a edição posterior); selo "Nos meus modelos"; evidência com significado ao passar o mouse e nos filtros; benchmarks em tabela; fontes recolhidas; texto "Base 0.2" removido.
+- Planejador: etapas da mesma fase lado a lado (paralelismo visível), barra de progresso, justificativa resumida com detalhes recolhidos.
+- Analisar: resultados em colunas, comparação por escopo como botões segmentados.
+- Ferramentas: passos 1, 2 e 3; removido o cartão "Arquivo de continuidade, previsto para v0.8".
+- Configurações: textos atualizados (o app já está publicado), colar backup recolhido, botões Verificar atualização e Recarregar página.
+- Status como aviso flutuante que some sozinho (mensagens de erro e de nova versão permanecem até serem dispensadas).
+- Service worker: instalação com cache:'reload', rede primeiro com revalidação e cache como reserva offline; cache orquestrador-0.5.1; aviso "Nova versão instalada" quando o app é atualizado. Corrige a versão antiga persistente observada na publicação da v0.5.
+- Novo módulo js/views.js (marcação de Início, Projetos, Modelos e Configurações); js/app.js reescrito em formato legível, com a mesma lógica de dados e de backup.
+- Regras de classificação, ranking, recomendação, planejamento, dados e esquema do IndexedDB inalterados.

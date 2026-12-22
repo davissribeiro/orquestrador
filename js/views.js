@@ -1,0 +1,106 @@
+// Marcação das páginas Início, Projetos, Modelos, Experiências e Configurações (v0.5.1).
+// Funções puras: recebem os dados e o estado de interface e devolvem HTML. Nenhuma regra de negócio aqui.
+// Formulários só existem no HTML quando o usuário abre o painel correspondente (state.creating ou state.editing).
+
+export const availability = ['Disponível', 'Cota baixa', 'Cota esgotada', 'Sem acesso', 'Desconhecida'];
+export const states = ['Planejado', 'Em andamento', 'Concluído', 'Pausado'];
+export const availTone = { 'Disponível': 'ok', 'Cota baixa': 'warn', 'Cota esgotada': 'bad', 'Sem acesso': 'bad', 'Desconhecida': '' };
+const NOW = ['Disponível', 'Cota baixa'];
+
+export function helpers(esc) {
+  const options = (a, v) => a.map(x => `<option ${x === v ? 'selected' : ''}>${esc(x)}</option>`).join('');
+  return {
+    esc, options,
+    input: (n, l, v = '', required = false, list = '') => `<label>${l}<input name="${n}" value="${esc(v)}" ${required ? 'required' : ''} ${list ? `list="${list}"` : ''} maxlength="300" autocomplete="off"></label>`,
+    area: (n, l, v = '', required = false, cls = '') => `<label class="${cls}">${l}<textarea name="${n}" ${required ? 'required' : ''} maxlength="100000">${esc(v)}</textarea></label>`,
+    select: (n, l, a, v) => `<label>${l}<select name="${n}">${options(a, v)}</select></label>`,
+    button: (action, id, label, cls = '') => `<button type="button" ${cls ? `class="${cls}"` : ''} data-action="${action}" data-id="${esc(id)}">${label}</button>`
+  };
+}
+
+export const head = (title, sub, actions = '') => `<div class="page-head"><div><h1>${title}</h1>${sub ? `<p>${sub}</p>` : ''}</div>${actions ? `<div class="row">${actions}</div>` : ''}</div>`;
+const empty = (msg, cta = '') => `<div class="card empty"><p>${msg}</p>${cta}</div>`;
+const planProgress = p => {
+  if (!p.plan) return '';
+  const total = p.plan.steps.length, done = p.plan.steps.filter(s => s.state === 'Concluída').length;
+  return `<p class="meta">Planejamento: ${done} de ${total} etapas concluídas</p><progress max="${total}" value="${done}" aria-label="Progresso do planejamento"></progress>`;
+};
+
+function panelShell(title, formType, body, submitLabel, extra = '', h) {
+  return `<form class="card panel" data-form="${formType}" aria-label="${h.esc(title)}"><div class="panel-head"><h2>${h.esc(title)}</h2></div>${body}<div class="row"><button class="primary">${submitLabel}</button>${extra}<button type="button" data-action="cancel" data-id="">Cancelar</button></div></form>`;
+}
+
+/* ---------- Início ---------- */
+export function homeView(d, s, h) {
+  const { esc, button, area } = h;
+  const recent = [...d.projects].reverse().slice(0, 4);
+  const panel = s.creating === 'demand'
+    ? panelShell('Nova demanda', 'demand', area('text', 'Descreva o que você quer fazer', s.draft || '', true, 'full'), 'Registrar demanda', button('analyze-draft', '', 'Analisar sem registrar'), h)
+    : '';
+  return head('O que vamos fazer hoje?', 'Registre uma demanda, analise-a ou transforme-a em um projeto planejado.', button('open', 'demand', 'Nova demanda', 'primary'))
+    + panel
+    + `<div class="stats"><div class="card stat"><b>${d.demands.length}</b><span>Demandas registradas</span></div><button type="button" class="card stat" data-nav="projects"><b>${d.projects.length}</b><span>Projetos</span></button><button type="button" class="card stat" data-nav="models"><b>${d.models.filter(m => NOW.includes(m.availability)).length}</b><span>Modelos disponíveis agora</span></button></div>`
+    + `<div class="section-title"><h2>Demandas registradas</h2></div>`
+    + (d.demands.length ? `<div class="cards wide">${d.demands.map(x => `<article class="card"><div class="text clamp">${esc(x.text)}</div><div class="row">${button('plan-demand', x.id, 'Planejar', 'primary')}${button('analyze-saved', x.id, 'Analisar')}${button('promote', x.id, 'Criar projeto')}${button('delete-demand', x.id, 'Excluir', 'danger')}</div></article>`).join('')}</div>` : empty('Nenhuma demanda registrada.', button('open', 'demand', 'Registrar a primeira demanda')))
+    + (recent.length ? `<div class="section-title"><h2>Projetos recentes</h2><button type="button" data-nav="projects">Ver todos</button></div><div class="cards">${recent.map(p => `<article class="card"><span class="tag">${esc(p.state)}</span><h2>${esc(p.name)}</h2>${planProgress(p)}<div class="row">${button('plan-project', p.id, p.plan ? 'Abrir planejamento' : 'Planejar', 'primary')}</div></article>`).join('')}</div>` : '');
+}
+
+/* ---------- Projetos ---------- */
+export function projectsView(d, s, h) {
+  const { esc, input, area, select, button } = h;
+  const editingP = d.projects.find(x => x.id === s.editing);
+  const filter = s.projectFilter || '';
+  const list = d.projects.filter(p => !filter || p.state === filter);
+  const count = st => d.projects.filter(p => !st || p.state === st).length;
+  let panel = '';
+  if (editingP || s.creating === 'project') {
+    const x = editingP || {};
+    panel = panelShell(x.id ? 'Editar projeto' : 'Novo projeto', 'project', `<div class="form-grid">${input('name', 'Nome', x.name, true)}${select('state', 'Situação', states, x.state)}${area('description', 'Contexto e objetivo', x.description, false, 'full')}</div>`, x.id ? 'Salvar alterações' : 'Criar projeto', '', h);
+  }
+  const chips = d.projects.length ? `<div class="seg" role="group" aria-label="Filtrar por situação">${['', ...states].map(st => `<button type="button" data-action="filter-projects" data-id="${esc(st)}" aria-pressed="${filter === st}">${st || 'Todos'}<span class="count">${count(st)}</span></button>`).join('')}</div>` : '';
+  return head('Projetos', 'Organize trabalhos sem depender de um chat. Planeje, analise e acompanhe cada projeto.', button('open', 'project', 'Novo projeto', 'primary'))
+    + panel + chips
+    + (list.length ? `<div class="cards" style="margin-top:16px">${list.map(x => `<article class="card"><div class="row"><span class="tag">${esc(x.state)}</span></div><h2>${esc(x.name)}</h2><p class="clamp">${esc(x.description)}</p>${planProgress(x)}<div class="row">${button('plan-project', x.id, x.plan ? 'Abrir planejamento' : 'Planejar', 'primary')}${button('analyze-project', x.id, 'Analisar')}${button('edit', x.id, 'Editar')}${button('delete-project', x.id, 'Excluir', 'danger')}</div></article>`).join('')}</div>`
+      : d.projects.length ? empty('Nenhum projeto com esta situação.') : empty('Você ainda não tem projetos.', button('open', 'project', 'Criar o primeiro projeto')));
+}
+
+/* ---------- Meus modelos e experiências ---------- */
+const uniq = (arr, k) => [...new Set(arr.map(x => (x[k] || '').trim()).filter(Boolean))].sort((a, b) => a.localeCompare(b, 'pt-BR'));
+
+export function modelsView(d, s, h) {
+  const { esc, input, area, select, button, options } = h;
+  const tab = s.modelsTab === 'experiences' ? 'experiences' : 'models';
+  const tabs = `<div class="seg" role="group" aria-label="Seção">${button('tab', 'models', `Modelos<span class="count">${d.models.length}</span>`, tab === 'models' ? 'on' : '')}${button('tab', 'experiences', `Experiências<span class="count">${d.experiences.length}</span>`, tab === 'experiences' ? 'on' : '')}</div>`;
+  const lists = `<datalist id="dl-platform">${uniq(d.models, 'platform').map(v => `<option value="${esc(v)}">`).join('')}</datalist><datalist id="dl-plan">${uniq(d.models, 'plan').map(v => `<option value="${esc(v)}">`).join('')}</datalist><datalist id="dl-reasoning">${uniq(d.models, 'reasoning').map(v => `<option value="${esc(v)}">`).join('')}</datalist>`;
+
+  if (tab === 'experiences') {
+    const panel = s.creating === 'experience'
+      ? panelShell('Nova experiência', 'experience', `<div class="form-grid"><label>Modelo e plataforma<select name="model" required><option value="">Selecione</option>${d.models.map(m => `<option value="${esc(m.id)}">${esc(m.name + ' / ' + m.platform)}</option>`).join('')}</select></label>${input('task', 'Tarefa', '', true)}${select('delivery', 'Entrega efetiva', ['Sim', 'Parcial', 'Não', 'Não avaliada'], 'Não avaliada')}${select('friction', 'Fricção', ['Baixa', 'Média', 'Alta', 'Não avaliada'], 'Não avaliada')}${area('notes', 'Observações', '', false, 'full')}</div>`, 'Registrar experiência', '', h)
+      : '';
+    return head('Meus modelos', 'Registre como cada modelo se saiu em tarefas reais. Entregas efetivas ajudam a desempatar modelos sem benchmark.', button('open', 'experience', 'Nova experiência', 'primary'))
+      + tabs + `<div style="margin-top:16px">` + panel
+      + (d.experiences.length ? `<div class="cards">${d.experiences.map(e => `<article class="card"><h2>${esc(e.task)}</h2><p>${esc(e.model)}</p><p class="meta">Entrega: ${esc(e.delivery)} · Fricção: ${esc(e.friction)}</p>${e.notes ? `<p class="text">${esc(e.notes)}</p>` : ''}<div class="row">${button('delete-experience', e.id, 'Excluir', 'danger')}</div></article>`).join('')}</div>` : empty(d.models.length ? 'Nenhuma experiência registrada.' : 'Cadastre ao menos um modelo antes de registrar experiências.', d.models.length ? button('open', 'experience', 'Registrar a primeira experiência') : button('tab', 'models', 'Ir para modelos')))
+      + `</div>`;
+  }
+
+  const editingM = d.models.find(x => x.id === s.editing);
+  let panel = '';
+  if (editingM || s.creating === 'model') {
+    const x = editingM || s.prefill || {};
+    panel = panelShell(editingM ? 'Editar modelo' : 'Novo modelo', 'model', `<div class="form-grid">${input('name', 'Modelo', x.name, true)}${input('platform', 'Plataforma', x.platform, true, 'dl-platform')}${input('plan', 'Assinatura', x.plan, false, 'dl-plan')}${input('reasoning', 'Raciocínio', x.reasoning, false, 'dl-reasoning')}${select('availability', 'Disponibilidade', availability, x.availability || 'Desconhecida')}</div>${area('tools', 'Ferramentas disponíveis', x.tools)}${area('constraints', 'Limitações', x.constraints)}`, editingM ? 'Salvar alterações' : 'Cadastrar modelo', '', h);
+  }
+  const now = d.models.filter(m => NOW.includes(m.availability)).length;
+  return head('Meus modelos', `Catálogo pessoal: ${d.models.length} modelo(s), ${now} disponível(is) agora. Sem notas de desempenho inventadas; o ranking vem apenas dos benchmarks registrados.`, button('open', 'model', 'Novo modelo', 'primary'))
+    + tabs + `<div style="margin-top:16px">` + lists + panel
+    + (d.models.length ? `<div class="cards">${d.models.map(m => `<article class="card"><div class="row"><span class="tag ${availTone[m.availability] || ''}">${esc(m.availability)}</span></div><h2>${esc(m.name)}</h2><p class="meta">${esc(m.platform)} · ${esc(m.plan || 'Plano não informado')} · ${esc(m.reasoning || 'Raciocínio não informado')}</p><label>Disponibilidade<select data-availability="${esc(m.id)}">${options(availability, m.availability)}</select></label>${m.tools || m.constraints ? `<dl class="facts">${m.tools ? `<dt>Ferramentas</dt><dd>${esc(m.tools)}</dd>` : ''}${m.constraints ? `<dt>Limitações</dt><dd>${esc(m.constraints)}</dd>` : ''}</dl>` : ''}<div class="row">${button('edit', m.id, 'Editar')}${button('delete-model', m.id, 'Excluir', 'danger')}</div></article>`).join('')}</div>` : empty('Nenhum modelo no seu catálogo.', `<div class="row" style="justify-content:center">${button('open', 'model', 'Cadastrar modelo', 'primary')}<button type="button" data-nav="catalog">Escolher no Catálogo geral</button></div>`))
+    + `</div>`;
+}
+
+/* ---------- Configurações ---------- */
+export function settingsView(h) {
+  return head('Configurações', 'Backup dos dados locais, instalação e atualização do aplicativo.')
+    + `<div class="cards wide">`
+    + `<div class="card"><h2>Backup e privacidade</h2><p>Os dados ficam somente neste navegador. Exporte um backup antes de limpar dados do site ou trocar de dispositivo. Não há sincronização nem envio a APIs.</p><div class="row"><button type="button" class="primary" data-action="export">Exportar JSON</button></div><label>Importar backup (substitui os dados atuais)<input type="file" id="backup" accept=".json,application/json"></label><div class="row"><button type="button" data-action="import">Importar arquivo</button></div><details id="paste" style="margin-top:12px"><summary>Colar o conteúdo do backup</summary><label>Conteúdo do backup<textarea id="backup-text"></textarea></label><button type="button" data-action="import-text">Importar texto</button></details></div>`
+    + `<div class="card"><h2>Instalação e uso offline</h2><p>No Edge, Brave ou Chrome, use a opção de instalar aplicativo no menu do navegador. Depois do primeiro carregamento, o app abre sem internet.</p><h3>Atualização</h3><p>Ao abrir, o app busca a versão mais recente quando houver internet. Se a versão exibida na lateral estiver antiga, verifique a atualização e recarregue a página.</p><div class="row"><button type="button" data-action="check-update">Verificar atualização</button><button type="button" data-action="reload">Recarregar página</button></div></div>`
+    + `</div>`;
+}

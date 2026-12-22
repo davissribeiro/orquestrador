@@ -104,7 +104,7 @@ export function recommend(analysis, metrics, models) {
 const ordinal = n => n + '.';
 
 export function mountAnalyzer(view, data, esc, initial = '', hooks = {}) {
-  view.innerHTML = `<h1>Analisar demanda</h1><p>Motor local experimental por palavras-chave e benchmarks. Não é uma IA semântica. Não envia seu texto a terceiros.</p><label>Demanda<textarea id="analysis-text" maxlength="100000">${esc(initial)}</textarea></label><button id="analyze-now" class="primary" type="button">Analisar</button><div id="analysis-result" aria-live="polite"></div>`;
+  view.innerHTML = `<div class="page-head"><div><h1>Analisar demanda</h1><p>Motor local experimental por palavras-chave e benchmarks. Não é uma IA semântica. Não envia seu texto a terceiros.</p></div></div><div class="card analysis-input"><label>Demanda<textarea id="analysis-text" maxlength="100000">${esc(initial)}</textarea></label><div class="row"><button id="analyze-now" class="primary" type="button">Analisar</button></div></div><div id="analysis-result" aria-live="polite"></div>`;
   const q = id => view.querySelector('#' + id);
   let metrics, lastText = '';
 
@@ -130,7 +130,7 @@ export function mountAnalyzer(view, data, esc, initial = '', hooks = {}) {
   function detailsMarkup(a, selected, identified) {
     const opt = id => `<option value="${id}" ${id === selected ? 'selected' : ''}>${esc(labels[id])}</option>`;
     const others = Object.keys(labels).filter(id => !identified.includes(id));
-    return `<details id="analysis-details" class="card"><summary>Análise detalhada por categoria (opcional)</summary><p>A recomendação automática já considera as categorias identificadas. Use esta seção apenas para comparar uma categoria específica.</p><label>Categoria para comparação<select id="analysis-category">${identified.length ? `<optgroup label="Identificadas na demanda">${identified.map(opt).join('')}</optgroup>` : ''}<optgroup label="Outras categorias">${others.map(opt).join('')}</optgroup></select></label><div class="row" id="rank-tabs"><button type="button" data-scope="general">Melhores modelos</button><button type="button" data-scope="personal">Meus modelos</button><button type="button" data-scope="now">Disponíveis agora</button></div><div id="rank-results"></div></details>`;
+    return `<details id="analysis-details" class="card"><summary>Análise detalhada por categoria (opcional)</summary><p>A recomendação automática já considera as categorias identificadas. Use esta seção apenas para comparar uma categoria específica.</p><label>Categoria para comparação<select id="analysis-category">${identified.length ? `<optgroup label="Identificadas na demanda">${identified.map(opt).join('')}</optgroup>` : ''}<optgroup label="Outras categorias">${others.map(opt).join('')}</optgroup></select></label><div class="seg" id="rank-tabs"><button type="button" data-scope="general">Melhores modelos</button><button type="button" data-scope="personal">Meus modelos</button><button type="button" data-scope="now">Disponíveis agora</button></div><div id="rank-results"></div></details>`;
   }
 
   function wireDetails(a) {

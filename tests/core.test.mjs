@@ -221,7 +221,7 @@ test('dados de benchmark e catálogo permanecem idênticos aos da v0.4 (SHA-256)
   eq(h('data/knowledge.json'), 'd9dccf3aa65a1fb4b81b02e9fe226686058c863807e6a787486e5545219df52e');
 });
 test('interface sem emojis (arquivos de código e HTML)', () => {
-  for (const f of ['index.html', 'js/app.js', 'js/analyzer.js', 'js/planner.js', 'js/planner-ui.js', 'js/ranking.js', 'css/app.css'])
+  for (const f of ['index.html', 'js/app.js', 'js/views.js', 'js/knowledge.js', 'js/kits.js', 'js/analyzer.js', 'js/planner.js', 'js/planner-ui.js', 'js/ranking.js', 'css/app.css', 'sw.js'])
     ok(!/[\u{1F300}-\u{1FAFF}\u{2600}-\u{27BF}\u{2B50}\u{2705}\u{274C}]/u.test(readFileSync(join(root, f), 'utf8')), 'emoji em ' + f);
 });
 

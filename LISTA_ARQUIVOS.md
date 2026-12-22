@@ -24,6 +24,7 @@
 - js/planner.js
 - js/ranking.js
 - js/storage.js
+- js/views.js
 - manifest.webmanifest
 - sw.js
 - tests/TESTES.md
