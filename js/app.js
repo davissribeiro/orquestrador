@@ -5,6 +5,7 @@ import {loadMetrics} from './ranking.js';
 import {mountKits} from './kits.js';
 import {getKnowledge,catalogMarkup,filterCatalog} from './knowledge.js';
 import {homeView,projectsView,modelsView,settingsView,helpers,availability,states} from './views.js';
+import {suggestIntake,kinds} from './intake.js';
 import {load,save} from './storage.js';
 
 const $=s=>document.querySelector(s),view=$('#view'),status=$('#status');
@@ -52,23 +53,18 @@ function render(){
   if(page==='home')view.innerHTML=homeView(data,state,H);
   if(page==='projects')view.innerHTML=projectsView(data,state,H);
   if(page==='models')view.innerHTML=modelsView(data,state,H);
-  if(page==='settings')view.innerHTML=settingsView(H);
+  if(page==='settings')view.innerHTML=settingsView(H,data);
   if(focusPanel){focusPanel=false;const panel=view.querySelector('.panel');if(panel){panel.scrollIntoView({block:'nearest'});panel.querySelector('input:not([type=hidden]),textarea,select')?.focus({preventScroll:true})}}
 }
 
-const projectText=p=>[p.name,p.description].filter(Boolean).filter((x,i,a)=>a.indexOf(x)===i).join('\n');
+const projectText=p=>[p.description,p.objective,p.deliverable,p.originalRequest,p.constraints].filter(Boolean).filter((x,i,a)=>a.indexOf(x)===i).join('\n')||p.name;
+function openProjectDraft(text,sourceId){
+  go('projects');creating='project';prefill={originalRequest:text,sourceId,state:'Planejado'};focusPanel=true;render();
+}
 async function planFor(text){
   const r=buildPlan(text);if(!r.ok)return r;
   try{const metrics=await loadMetrics();r.plan.snapshot=snapshotOf(recommendPlan(r.plan,makeContext(data,metrics,r.plan)).recs)}catch{}
   return r;
-}
-async function projectFromText(n,text,demandId){
-  const p={id:uid(),name:text.slice(0,80),description:text,state:'Planejado'};
-  n.projects.push(p);if(demandId)n.demands=n.demands.filter(x=>x.id!==demandId);
-  planProject=p.id;page='planner';
-  const r=await planFor(projectText(p));
-  if(r.ok){p.plan=r.plan;await commit(n,'Projeto criado e planejamento salvo.')}
-  else await commit(n,'Projeto criado. Faltam informações para planejar.');
 }
 function analyzerHooks(){
   return {onPlan:async text=>{
@@ -80,8 +76,7 @@ function analyzerHooks(){
         if(r.ok){p.plan=r.plan;await commit(n,'Planejamento criado e salvo no projeto.')}else render();
         return}
     }
-    if(!confirm('Criar um projeto com esta demanda e planejá-lo?'))return;
-    await projectFromText(n,text);
+    openProjectDraft(text);
   }};
 }
 function plannerContext(){
@@ -97,7 +92,7 @@ function plannerContext(){
 function validBackup(d){
   if(!d||d.schema!==1||!['light','dark'].includes(d.theme))return false;
   const rules={demands:['text'],projects:['name','description','state'],models:fields,experiences:['model','task','delivery','friction','notes']};
-  return Object.entries(rules).every(([k,keys])=>Array.isArray(d[k])&&d[k].length<=10000&&new Set(d[k].map(x=>x?.id)).size===d[k].length&&d[k].every(x=>x&&typeof x.id==='string'&&keys.every(f=>typeof x[f]==='string')&&(k!=='models'||availability.includes(x.availability))&&(k!=='projects'||(states.includes(x.state)&&validPlan(x.plan)))));
+  return Object.entries(rules).every(([k,keys])=>Array.isArray(d[k])&&d[k].length<=10000&&new Set(d[k].map(x=>x?.id)).size===d[k].length&&d[k].every(x=>x&&typeof x.id==='string'&&keys.every(f=>typeof x[f]==='string')&&(k!=='models'||availability.includes(x.availability))&&(k!=='demands'||x.kind===undefined||['task','clarify'].includes(x.kind))&&(k!=='projects'||(states.includes(x.state)&&validPlan(x.plan)&&['originalRequest','objective','deliverable','constraints'].every(key=>x[key]===undefined||typeof x[key]==='string')))));
 }
 
 /* ---------- Eventos ---------- */
@@ -108,16 +103,40 @@ status.addEventListener('click',()=>say(''));
 let toastTimer;
 new MutationObserver(()=>{clearTimeout(toastTimer);const t=status.textContent;if(t&&!/^(Não foi possível|Armazenamento indisponível|Nova versão)/.test(t))toastTimer=setTimeout(()=>{if(status.textContent===t)say('')},7000)}).observe(status,{childList:true,characterData:true,subtree:true});
 
+view.addEventListener('input',e=>{
+  const form=e.target.closest('[data-form="demand"]');if(!form)return;
+  const choice=form.elements.kind.value,s=suggestIntake(form.elements.text.value);
+  form.querySelector('#intake-hint').textContent=choice==='auto'?(s?`${kinds[s.kind]}: ${s.message}`:'Descreva o pedido para ver uma sugestão.'):`Sua escolha: ${kinds[choice]}.`;
+});
 view.addEventListener('submit',e=>{
   e.preventDefault();if(busy)return;
   const f=Object.fromEntries(new FormData(e.target)),n=clone(),type=e.target.dataset.form;
   for(const k in f)f[k]=f[k].trim();
-  if(type==='demand'){if(!f.text)return;n.demands.push({id:uid(),text:f.text});creating=null;draft=''}
+  if(type==='demand'){
+    if(!f.text)return;
+    f.text=e.target.elements.text.value;
+    const suggested=suggestIntake(f.text);
+    const kind=f.kind==='auto'?suggested?.kind:f.kind;
+    if(kind==='project'){
+      const source=n.demands.find(d=>d.id===editing);
+      openProjectDraft(f.text,source?.id);return;
+    }
+    if(kind==='clarify'&&f.kind==='auto'){
+      view.querySelector('[name=text]').focus();say(suggested.message);return;
+    }
+    if(!['task','clarify'].includes(kind))return;
+    const i=n.demands.findIndex(d=>d.id===editing);
+    const item={id:i>=0?n.demands[i].id:uid(),text:f.text,kind};
+    if(i>=0)n.demands[i]=item;else n.demands.push(item);
+    editing=null;creating=null;draft='';
+  }
   if(type==='project'||type==='model'){
     if(!f.name||(type==='model'&&!f.platform))return;
     const a=n[type==='project'?'projects':'models'],i=a.findIndex(x=>x.id===editing);
     if(i<0&&type==='model'&&a.some(x=>x.name===f.name&&x.platform===f.platform)){say('Modelo já cadastrado nesta plataforma.');return}
+    if(type==='project'&&i<0&&prefill?.originalRequest)f.originalRequest=prefill.originalRequest;
     if(i>=0)a[i]={...a[i],...f,id:editing};else a.push({...f,id:uid()});
+    if(type==='project'&&i<0&&prefill?.sourceId)n.demands=n.demands.filter(d=>d.id!==prefill.sourceId);
     editing=null;creating=null;prefill=null;
   }
   if(type==='experience'){
@@ -153,7 +172,7 @@ view.addEventListener('click',async e=>{
     if(r.ok){p.plan=r.plan;await commit(n,'Planejamento criado e salvo no projeto.')}else render();
     return;
   }
-  if(a==='plan-demand'){const d=n.demands.find(x=>x.id===id);if(!d)return;await projectFromText(n,d.text,d.id);return}
+  if(a==='edit-demand'){creating='demand';editing=id;focusPanel=true;render();return}
   if(a==='add-catalog'){
     // Abre o cadastro em Meus modelos com o nome preenchido; nada é salvo até o usuário confirmar.
     try{const k=await getKnowledge(),m=k.models.find(x=>x.id===id);if(!m)return;
@@ -167,10 +186,17 @@ view.addEventListener('click',async e=>{
     return;
   }
   if(a==='reload'){location.reload();return}
+  if(a==='clear-registrations'){
+    const groups=[['demands','Demandas'],['projects','Projetos (com seus planos)'],['models','Modelos pessoais'],['experiences','Experiências']];
+    if(!groups.some(([key])=>n[key].length))return;
+    const summary=groups.map(([key,label])=>`${label}: ${n[key].length}`).join('\n');
+    if(!confirm(`Apagar definitivamente os cadastros deste navegador?\n\n${summary}\n\nPara recuperar os dados, é necessário um backup exportado antes da limpeza. O catálogo geral e o tema não serão alterados.`))return;
+    for(const [key] of groups)n[key]=[];
+    await commit(n,'Cadastros locais apagados.');return;
+  }
   if(a==='promote'){
     const d=n.demands.find(x=>x.id===id);if(!d)return;
-    n.projects.push({id:uid(),name:d.text.slice(0,80),description:d.text,state:'Planejado'});
-    n.demands=n.demands.filter(x=>x.id!==id);page='projects';
+    openProjectDraft(d.text,d.id);return;
   }else if(a.startsWith('delete-')){
     const key={demand:'demands',project:'projects',model:'models',experience:'experiences'}[a.slice(7)];
     if(!key||!confirm('Excluir este registro?'))return;

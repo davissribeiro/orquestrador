@@ -20,3 +20,10 @@ Testes: `node tests/core.test.mjs` (núcleo) e `python tests/browser.test.py` (n
 ## 0.5.1
 Versão de interface e navegação, sobre a v0.5, sem alterar regras de classificação, ranking ou planejamento, nem os dados (catalog.json, knowledge.json e ranking.json idênticos). Atualize com o ZIP de alterações, mantendo as pastas. O primeiro carregamento depois de publicar pode ainda mostrar a versão anterior; recarregue a página uma ou duas vezes (ou use Configurações, Verificar atualização). A partir da 0.5.1 o service worker busca a rede primeiro, então publicações seguintes aparecem no carregamento seguinte com internet.
 Principais mudanças: largura total da tela; menu lateral com ícones (barra inferior no celular); formulários só aparecem ao clicar em Nova demanda, Novo projeto, Novo modelo ou Nova experiência; cartões em grade; filtros e progresso nos projetos; Meus modelos com abas Modelos e Experiências; Catálogo geral com tabela de benchmarks e adição em um passo; aviso de status em toast.
+
+## 0.6-dev.1 (prévia para teste)
+A prévia adiciona Configurações > Limpar cadastros. Feche outras abas do app e exporte um JSON antes da limpeza se quiser recuperar os dados. O botão exige confirmação e apaga demandas, projetos e planos, modelos pessoais e experiências, mantendo o tema e os dados do catálogo e benchmarks. Não limpa dados de outros aplicativos. Para testar sem afetar o perfil principal, extraia o kit e sirva a pasta em outra origem, por exemplo `python -m http.server 8765 --bind 127.0.0.1`, e abra `http://127.0.0.1:8765`.
+Os demais itens da v0.6 e as versões seguintes estão em `docs/CRONOGRAMA.md`.
+
+## 0.6
+Em Início, escolha Novo pedido. A sugestão é local e pode ser corrigida em Tipo de pedido. Ao converter uma demanda, ela só sai da lista depois que o projeto for salvo. Em Configurações, exporte JSON antes da limpeza se quiser reverter. Esta versão não refaz planejador nem ranking. Para atualizar sobre v0.5.1 use o ZIP de alterações. Se o repositório ainda estiver na v0.5, use o ZIP completo. Não apague o banco do navegador.

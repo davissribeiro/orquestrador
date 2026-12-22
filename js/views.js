@@ -1,3 +1,4 @@
+import {kinds,suggestIntake} from './intake.js';
 // Marcação das páginas Início, Projetos, Modelos, Experiências e Configurações (v0.5.1).
 // Funções puras: recebem os dados e o estado de interface e devolvem HTML. Nenhuma regra de negócio aqui.
 // Formulários só existem no HTML quando o usuário abre o painel correspondente (state.creating ou state.editing).
@@ -34,14 +35,18 @@ function panelShell(title, formType, body, submitLabel, extra = '', h) {
 export function homeView(d, s, h) {
   const { esc, button, area } = h;
   const recent = [...d.projects].reverse().slice(0, 4);
+  const previous = d.demands.find(x => x.id === s.editing);
+  const text = previous?.text ?? s.draft ?? '';
+  const choice = previous?.kind ?? 'auto';
+  const hint = suggestIntake(text);
   const panel = s.creating === 'demand'
-    ? panelShell('Nova demanda', 'demand', area('text', 'Descreva o que você quer fazer', s.draft || '', true, 'full'), 'Registrar demanda', button('analyze-draft', '', 'Analisar sem registrar'), h)
+    ? panelShell(previous ? 'Editar demanda' : 'Novo pedido', 'demand', area('text', 'Descreva o que você quer fazer', text, true, 'full') + `<label>Tipo de pedido<select name="kind">${Object.entries(kinds).map(([k,v])=>`<option value="${k}" ${choice===k?'selected':''}>${v}</option>`).join('')}</select></label><p id="intake-hint" role="status">${esc(choice!=='auto'?`Sua escolha: ${kinds[choice]}.`:hint?`${kinds[hint.kind]}: ${hint.message}`:'Descreva o pedido para ver uma sugestão.')}</p><p class="meta">Se ainda não souber o que precisa entregar, escolha “Precisa esclarecer” para guardar o pedido como pendente.</p>`, 'Continuar', button('analyze-draft', '', 'Análise experimental'), h)
     : '';
-  return head('O que vamos fazer hoje?', 'Registre uma demanda, analise-a ou transforme-a em um projeto planejado.', button('open', 'demand', 'Nova demanda', 'primary'))
+  return head('O que vamos fazer hoje?', 'Descreva seu pedido. Você pode registrá-lo como demanda, criar um projeto ou esclarecer o que falta.', button('open', 'demand', 'Novo pedido', 'primary'))
     + panel
     + `<div class="stats"><div class="card stat"><b>${d.demands.length}</b><span>Demandas registradas</span></div><button type="button" class="card stat" data-nav="projects"><b>${d.projects.length}</b><span>Projetos</span></button><button type="button" class="card stat" data-nav="models"><b>${d.models.filter(m => NOW.includes(m.availability)).length}</b><span>Modelos disponíveis agora</span></button></div>`
     + `<div class="section-title"><h2>Demandas registradas</h2></div>`
-    + (d.demands.length ? `<div class="cards wide">${d.demands.map(x => `<article class="card"><div class="text clamp">${esc(x.text)}</div><div class="row">${button('plan-demand', x.id, 'Planejar', 'primary')}${button('analyze-saved', x.id, 'Analisar')}${button('promote', x.id, 'Criar projeto')}${button('delete-demand', x.id, 'Excluir', 'danger')}</div></article>`).join('')}</div>` : empty('Nenhuma demanda registrada.', button('open', 'demand', 'Registrar a primeira demanda')))
+    + (d.demands.length ? `<div class="cards wide">${d.demands.map(x => `<article class="card"><div class="text clamp">${esc(x.text)}</div>${x.kind?`<p class="meta">${esc(kinds[x.kind])}</p>`:''}<div class="row">${button('edit-demand', x.id, 'Editar')}${button('analyze-saved', x.id, 'Análise experimental')}${button('promote', x.id, 'Criar projeto')}${button('delete-demand', x.id, 'Excluir', 'danger')}</div></article>`).join('')}</div>` : empty('Nenhuma demanda registrada.', button('open', 'demand', 'Registrar a primeira demanda')))
     + (recent.length ? `<div class="section-title"><h2>Projetos recentes</h2><button type="button" data-nav="projects">Ver todos</button></div><div class="cards">${recent.map(p => `<article class="card"><span class="tag">${esc(p.state)}</span><h2>${esc(p.name)}</h2>${planProgress(p)}<div class="row">${button('plan-project', p.id, p.plan ? 'Abrir planejamento' : 'Planejar', 'primary')}</div></article>`).join('')}</div>` : '');
 }
 
@@ -54,13 +59,13 @@ export function projectsView(d, s, h) {
   const count = st => d.projects.filter(p => !st || p.state === st).length;
   let panel = '';
   if (editingP || s.creating === 'project') {
-    const x = editingP || {};
-    panel = panelShell(x.id ? 'Editar projeto' : 'Novo projeto', 'project', `<div class="form-grid">${input('name', 'Nome', x.name, true)}${select('state', 'Situação', states, x.state)}${area('description', 'Contexto e objetivo', x.description, false, 'full')}</div>`, x.id ? 'Salvar alterações' : 'Criar projeto', '', h);
+    const x = editingP || s.prefill || {};
+    panel = panelShell(x.id ? 'Editar projeto' : 'Novo projeto', 'project', `<div class="form-grid">${input('name', 'Título', x.name, true)}${select('state', 'Situação', states, x.state || 'Planejado')}${area('description', 'Contexto adicional', x.description, false, 'full')}${input('objective', 'Objetivo', x.objective)}${input('deliverable', 'Entrega esperada', x.deliverable)}${area('constraints', 'Restrições', x.constraints, false, 'full')}${x.originalRequest?`<label class="full">Pedido original<textarea readonly>${esc(x.originalRequest)}</textarea></label>`:''}</div>`, x.id ? 'Salvar alterações' : 'Criar projeto', '', h);
   }
   const chips = d.projects.length ? `<div class="seg" role="group" aria-label="Filtrar por situação">${['', ...states].map(st => `<button type="button" data-action="filter-projects" data-id="${esc(st)}" aria-pressed="${filter === st}">${st || 'Todos'}<span class="count">${count(st)}</span></button>`).join('')}</div>` : '';
   return head('Projetos', 'Organize trabalhos sem depender de um chat. Planeje, analise e acompanhe cada projeto.', button('open', 'project', 'Novo projeto', 'primary'))
     + panel + chips
-    + (list.length ? `<div class="cards" style="margin-top:16px">${list.map(x => `<article class="card"><div class="row"><span class="tag">${esc(x.state)}</span></div><h2>${esc(x.name)}</h2><p class="clamp">${esc(x.description)}</p>${planProgress(x)}<div class="row">${button('plan-project', x.id, x.plan ? 'Abrir planejamento' : 'Planejar', 'primary')}${button('analyze-project', x.id, 'Analisar')}${button('edit', x.id, 'Editar')}${button('delete-project', x.id, 'Excluir', 'danger')}</div></article>`).join('')}</div>`
+    + (list.length ? `<div class="cards" style="margin-top:16px">${list.map(x => `<article class="card"><div class="row"><span class="tag">${esc(x.state)}</span></div><h2>${esc(x.name)}</h2><p class="clamp">${esc(x.objective || (x.description && !x.description.startsWith(x.name) ? x.description : ''))}</p>${x.deliverable?`<p class="meta">Entrega: ${esc(x.deliverable)}</p>`:''}${planProgress(x)}<div class="row">${button('plan-project', x.id, x.plan ? 'Abrir planejamento' : 'Planejar', 'primary')}${button('analyze-project', x.id, 'Analisar')}${button('edit', x.id, 'Editar')}${button('delete-project', x.id, 'Excluir', 'danger')}</div></article>`).join('')}</div>`
       : d.projects.length ? empty('Nenhum projeto com esta situação.') : empty('Você ainda não tem projetos.', button('open', 'project', 'Criar o primeiro projeto')));
 }
 
@@ -97,10 +102,12 @@ export function modelsView(d, s, h) {
 }
 
 /* ---------- Configurações ---------- */
-export function settingsView(h) {
+export function settingsView(h,data) {
+  const hasRecords=['demands','projects','models','experiences'].some(key=>data[key].length);
   return head('Configurações', 'Backup dos dados locais, instalação e atualização do aplicativo.')
     + `<div class="cards wide">`
     + `<div class="card"><h2>Backup e privacidade</h2><p>Os dados ficam somente neste navegador. Exporte um backup antes de limpar dados do site ou trocar de dispositivo. Não há sincronização nem envio a APIs.</p><div class="row"><button type="button" class="primary" data-action="export">Exportar JSON</button></div><label>Importar backup (substitui os dados atuais)<input type="file" id="backup" accept=".json,application/json"></label><div class="row"><button type="button" data-action="import">Importar arquivo</button></div><details id="paste" style="margin-top:12px"><summary>Colar o conteúdo do backup</summary><label>Conteúdo do backup<textarea id="backup-text"></textarea></label><button type="button" data-action="import-text">Importar texto</button></details></div>`
+    + `<div class="card"><h2>Limpar cadastros</h2><p>Apaga as demandas, os projetos e seus planos, os modelos pessoais e as experiências deste navegador. O catálogo geral, os benchmarks e o tema são preservados.</p><p>Feche outras abas abertas do Orquestrador e use “Exportar JSON” acima se quiser poder restaurar os dados.</p><div class="row"><button type="button" class="danger" data-action="clear-registrations" ${hasRecords?'':'disabled'}>Limpar cadastros</button></div>${hasRecords?'':'<p>Não há cadastros para limpar.</p>'}</div>`
     + `<div class="card"><h2>Instalação e uso offline</h2><p>No Edge, Brave ou Chrome, use a opção de instalar aplicativo no menu do navegador. Depois do primeiro carregamento, o app abre sem internet.</p><h3>Atualização</h3><p>Ao abrir, o app busca a versão mais recente quando houver internet. Se a versão exibida na lateral estiver antiga, verifique a atualização e recarregue a página.</p><div class="row"><button type="button" data-action="check-update">Verificar atualização</button><button type="button" data-action="reload">Recarregar página</button></div></div>`
     + `</div>`;
 }

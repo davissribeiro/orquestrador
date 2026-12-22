@@ -1,3 +1,12 @@
+## 0.6
+- Novo pedido com sugestão corrigível e esclarecimento para pedidos vagos.
+- Conversão confirmada no formulário com pedido original separado.
+- Cadastro sem análise automática e botão de limpeza com confirmação.
+
+## 0.6-dev.1
+- Adiciona limpeza confirmada dos cadastros locais, sem alterar tema e catálogo.
+- Reorganiza o cronograma até a v1.0.
+
 # 0.1
 - Estrutura navegável responsiva, tema claro/escuro, armazenamento IndexedDB.
 - Demandas convertíveis em projetos; edição, exclusão e estados de projetos.

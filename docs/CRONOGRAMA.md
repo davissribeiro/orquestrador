@@ -1,12 +1,14 @@
-# Cronograma revisado
-0.1 Estrutura inicial. Concluída.
-0.2 Catálogo e backup. Concluída.
-0.3 Kits DOCX e ZIP. Concluída.
-0.4 Análise e ranking. Concluída, aprovada com ressalvas.
-0.5 Planejador e correções dos testes da v0.4. Entregue e publicada; em teste pelo usuário.
-0.5.1 Reforma visual e de navegação (sem mudança de regras) e correção do service worker. Entregue; aguarda testes no navegador do usuário.
-0.6 Prompts.
-0.7 Gerenciamento.
-0.8 Continuidade.
-0.9 Personalização.
-1.0 Consolidação.
+# Cronograma do Orquestrador
+
+Base: v0.5.1. Mantém PWA local, navegação, backups e dados existentes. A v0.6 está empacotada e validada em Chromium local; aguarda teste em Brave no PC e no Android.
+
+| Versão | Escopo | Critério de aceite |
+|---|---|---|
+| v0.6 | Entrada e cadastro: demanda pontual, projeto ou pedido vago; classificação corrigível; conversão com texto original, título, objetivo e entrega; Limpar cadastros em Configurações. | Aceitar demanda de planilha, projeto de xadrez PGN e pedido vago; salvar e reabrir sem perder informações; limpar e restaurar backup. |
+| v0.7 | Planejamento sem ranking: objetivo, entradas, entrega verificável e dependências por etapa; editar e reordenar; replanejar sem sobrescrever ajustes sem confirmação. | No xadrez, separar leitura do PGN, análise com Stockfish e exibição; impedir dependência circular e preservar edições ao reabrir. |
+| v0.8 | Catálogo geral separado de Meus modelos; identificar variante, plataforma, plano, modo, ferramentas e disponibilidade de cada acesso. | Registrar a mesma variante em acessos diferentes; preservar cadastros anteriores sem inventar variante para modo Automático. |
+| v0.9 | Base de evidências: capacidades documentadas, benchmarks e experiências em registros distintos; medir por tarefa, variante, fonte, data e condições. | Não transferir notas entre variantes; identificar medições não comparáveis e distinguir ausência de medição de nota baixa. |
+| v0.10 | Ferramentas: escolher IA manualmente, gerar prompt por etapa, selecionar entradas e gerar kit de transição ZIP/DOCX. | Usar a saída de uma etapa na próxima sem redigitar contexto nem levar arquivos de outras etapas. |
+| v1.0 | Recomendação por etapa: filtrar requisitos e acesso, comparar evidências aplicáveis, justificar escolha, oferecer alternativas ou abster-se. | Validar o percurso da ideia ao prompt; não confundir única opção elegível com melhor IA; não ranquear quando só uma IA foi medida. |
+
+Antes de promover cada versão: testar no Brave PC e Android, validar dados da versão anterior e exportação/importação de backup. A recomendação existente é experimental até a v1.0. Execução automática via API fica fora deste roteiro.

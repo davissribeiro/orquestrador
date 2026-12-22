@@ -1,4 +1,4 @@
-# Inventário
+# Inventário v0.6
 - CHANGELOG.md
 - LISTA_ARQUIVOS.md
 - README.md
@@ -18,6 +18,7 @@
 - index.html
 - js/analyzer.js
 - js/app.js
+- js/intake.js
 - js/kits.js
 - js/knowledge.js
 - js/planner-ui.js
@@ -31,5 +32,8 @@
 - tests/VALIDACAO.md
 - tests/browser.test.py
 - tests/core.test.mjs
+- tests/intake.test.py
+- tests/reset.test.py
+- tests/upgrade.test.py
 - vendor/JSZIP-LICENSE.md
 - vendor/jszip.min.js

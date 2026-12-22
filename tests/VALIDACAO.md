@@ -8,3 +8,6 @@ Executado e aprovado (Linux, Node 24, Chromium 149 headless via Playwright):
 - Conferência visual por capturas de tela em 1500 px (claro e escuro) e 390 px.
 
 Não executado, depende do navegador do usuário: Brave no PC e no Android, Edge, GitHub Pages em HTTPS, instalação real da PWA, toque em telas físicas, comportamento real do agendamento de atualização do service worker, avaliação subjetiva do visual e testes de acessibilidade com leitor de tela.
+
+## v0.6
+Núcleo: 30/30 aprovados. Em Chromium automatizado, 1200 e 390 px: entrada (pontual, vaga e projeto), correção manual, conversão, plano preservado, backup e limpeza. Teste de atualização na mesma origem: v0.5.1 para v0.6, IndexedDB intacto e nova entrada funcionando offline. Não testado: Brave físico PC/Android, GitHub Pages e instalação real da PWA.
