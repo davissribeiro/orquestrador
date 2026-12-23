@@ -95,9 +95,9 @@ export function schedule(steps) {
   return { ok: !errors.length, errors, order, phase: Object.fromEntries(phase), phases: phases.filter(Boolean), parallel };
 }
 
-export function buildPlan(text, analysis = classify(text)) {
+export function buildPlan(text, analysis = classify(text), customBlueprint = null) {
   if (analysis.needsClarification) return { ok: false, needsClarification: true, analysis };
-  const B = blueprint(analysis), idOf = new Map(B.map(b => [b.k, uid()]));
+  const B = customBlueprint || blueprint(analysis), idOf = new Map(B.map(b => [b.k, uid()]));
   const steps = B.map(b => {
     let deps = b.after.filter(k => idOf.has(k)).map(k => idOf.get(k));
     if (!deps.length && b.k !== 'scope') deps = [idOf.get('scope')];
@@ -106,6 +106,59 @@ export function buildPlan(text, analysis = classify(text)) {
   const t = nowIso();
   const plan = { schema: 1, createdAt: t, updatedAt: t, origin: 'auto', basis: { text: String(text).slice(0, 4000), categories: analysis.strongHits.map(h => h.id), complexity: analysis.complexity }, steps, overrides: { unavailable: [] }, snapshot: null, lastReplan: null };
   return { ok: true, plan, analysis, schedule: schedule(steps) };
+}
+
+/* ---------- Propostas da v0.7: somente trabalho, sem ranking ---------- */
+const outputs={
+  scope:'Escopo aprovado com requisitos e critérios de aceite listados.',
+  research:'Referências e restrições registradas com suas fontes.',
+  design:'Esboço das telas e do fluxo principal para revisão.',
+  arch:'Plano técnico com componentes, interfaces e decisões registradas.',
+  setup:'Ambiente pronto, com instruções para repetir a configuração.',
+  'feat-image':'Rotina de imagem demonstrada com um arquivo de teste.',
+  'feat-video':'Rotina de vídeo demonstrada com um clipe de teste.',
+  'feat-integration':'Integração demonstrada em um cenário de teste controlado.',
+  'feat-data':'Processamento demonstrado com uma amostra de dados.',
+  'feat-core':'Funcionalidade principal demonstrada com exemplos representativos.',
+  'feat-ui':'Interface navegável que cobre o fluxo aprovado.',
+  integrate:'Versão integrada que executa o fluxo do início ao fim.',
+  test:'Registro de testes com resultado e correções pendentes.',
+  release:'Versão publicável com instruções de uso e instalação, quando aplicáveis.',
+  'data-prep':'Base preparada e registro das inconsistências encontradas.',
+  'data-analysis':'Resultados e método que permitem repetir a análise.',
+  'files-inspect':'Inventário dos arquivos com formatos e problemas identificados.',
+  'files-transform':'Arquivos de saída conferidos contra o formato esperado.',
+  'reasoning-solve':'Solução registrada com verificações e casos de teste.',
+  outline:'Sumário comentado com conteúdo previsto para cada seção.',
+  draft:'Rascunho completo para revisão.',
+  format:'Documento formatado no formato combinado.',
+  'design-concept':'Proposta visual revisável, com decisões anotadas.',
+  'plan-detail':'Plano com etapas, responsáveis e dependências registrados.',
+  audit:'Lista de problemas e registro das correções verificadas.',
+  wrap:'Entrega final com critérios de aceite conferidos.'
+};
+export function buildWorkPlan(text){
+  const normalized=String(text??'').normalize('NFD').replace(/\p{M}/gu,'').toLowerCase();
+  const pgn=/\bpgn\b/.test(normalized), engine=/\bstockfish\b/.test(normalized);
+  const analysis=classify(text);
+  let B;
+  if(pgn&&engine){
+    const step=(k,t,d,c,after,inputs,deliverable)=>({k,t,d,c,after,inputs,deliverable});
+    B=[step('scope','Definir critérios da análise de xadrez','Delimitar o fluxo do arquivo até os resultados e definir como verificar a primeira versão.','planning',[],'Pedido do projeto e amostra de PGN, se disponível.',outputs.scope),
+      step('pgn','Importar e interpretar o PGN','Extrair partidas e lances em ordem e tratar entradas inválidas.','files',['scope'],'Arquivo PGN de exemplo e critérios da análise.','Lista de partidas e lances validada com um PGN válido e um inválido.'),
+      step('stockfish','Analisar as partidas com Stockfish','Enviar as posições extraídas ao motor e associar o resultado a cada lance.','integration',['pgn'],'Posições e lances obtidos do PGN; Stockfish no ambiente do projeto.','Avaliações ou linhas do motor associadas aos lances de uma partida de teste.'),
+      step('results','Exibir os resultados na interface','Apresentar partidas, lances e avaliações e permitir navegar pelos resultados.','frontend',['stockfish'],'Partidas e avaliações vinculadas aos lances.','Tela que abre a partida de teste e exibe a avaliação do lance selecionado.'),
+      step('test','Validar o fluxo completo','Conferir a sequência importação, análise e exibição com casos representativos.','planning',['results'],'Página funcional, partida de teste e critérios de aceite.',outputs.test)];
+  }else if(analysis.needsClarification){return {ok:false,needsClarification:true,analysis};}
+  else B=blueprint(analysis);
+  const r=buildPlan(text,{...analysis,needsClarification:false},B);
+  const byId=new Map(r.plan.steps.map((s,i)=>[s.id,B[i]]));
+  const deliver=b=>b.deliverable||outputs[b.k]||'Resultado registrado e conferido contra o objetivo da etapa.';
+  r.plan.steps=r.plan.steps.map((s,i)=>({...s,inputs:B[i].inputs || (s.deps.length?s.deps.map(id=>deliver(byId.get(id))).join(' ').slice(0,2000):'Pedido original, objetivos, restrições e materiais de referência disponíveis.'),deliverable:deliver(B[i])}));
+  return r;
+}
+export function emptyWorkPlan(){
+  const t=nowIso();return {schema:1,createdAt:t,updatedAt:t,origin:'manual',steps:[],overrides:{unavailable:[]},snapshot:null,lastReplan:null};
 }
 
 /* ---------- Edição manual ---------- */
@@ -117,7 +170,7 @@ function sanitize(step) {
   const description = String(step.description ?? '').slice(0, 2000), notes = String(step.notes ?? '').slice(0, 2000);
   if (!planCategories.includes(step.category)) return { error: 'Categoria inválida.' };
   if (!STATES.includes(step.state)) return { error: 'Situação inválida.' };
-  return { step: { ...step, title, description, notes, deps: [...new Set(step.deps || [])], modelId: String(step.modelId || '') } };
+  return { step: { ...step, title, description, notes, inputs: String(step.inputs ?? '').slice(0,2000), deliverable: String(step.deliverable ?? '').slice(0,2000), deps: [...new Set(step.deps || [])], modelId: String(step.modelId || '') } };
 }
 
 function commitSteps(plan, steps) {
@@ -270,7 +323,7 @@ export function validPlan(p) {
   if (!p || typeof p !== 'object' || p.schema !== 1 || !Array.isArray(p.steps) || p.steps.length > PLAN_LIMIT) return false;
   const ids = new Set(p.steps.map(s => s?.id));
   if (ids.size !== p.steps.length) return false;
-  const ok = p.steps.every(s => s && typeof s.id === 'string' && typeof s.title === 'string' && s.title && typeof s.category === 'string' && STATES.includes(s.state) && Array.isArray(s.deps) && s.deps.every(d => typeof d === 'string' && ids.has(d) && d !== s.id) && ['description', 'notes', 'modelId'].every(f => s[f] === undefined || typeof s[f] === 'string'));
+  const ok = p.steps.every(s => s && typeof s.id === 'string' && typeof s.title === 'string' && s.title && typeof s.category === 'string' && STATES.includes(s.state) && Array.isArray(s.deps) && s.deps.every(d => typeof d === 'string' && ids.has(d) && d !== s.id) && ['description', 'notes', 'modelId', 'inputs', 'deliverable'].every(f => s[f] === undefined || typeof s[f] === 'string'));
   if (!ok) return false;
   if (p.overrides !== undefined && !(p.overrides && Array.isArray(p.overrides.unavailable) && p.overrides.unavailable.every(x => typeof x === 'string'))) return false;
   if (p.snapshot !== undefined && p.snapshot !== null && (typeof p.snapshot !== 'object' || Array.isArray(p.snapshot))) return false;

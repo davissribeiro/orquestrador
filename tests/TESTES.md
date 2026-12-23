@@ -31,3 +31,6 @@ intake.test.py verifica os cartões de projetos recentes e seus atalhos no Iníc
 
 ## v0.6.3
 intake.test.py verifica as duas etapas e as confirmações de descarte. upgrade.test.py usa a v0.6.2 como base.
+
+## v0.7
+Execute node tests/workplan.test.mjs além de node tests/core.test.mjs. Para Playwright, sirva a pasta e rode python tests/planner.test.py URL. Intake e reset validam regressões; upgrade.test.py usa as raízes da v0.6.3 e v0.7.

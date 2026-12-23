@@ -1,3 +1,8 @@
+## 0.7
+- Planejamento sem ranking: objetivo, entradas, entrega verificável, situação, anotações e dependências por etapa.
+- Fases paralelas e ordem editável dentro da fase; dependências inválidas bloqueadas.
+- Replanejamento com prévia e confirmação antes de substituir. Planos existentes não são regenerados na atualização.
+
 ## 0.6.3
 - Cadastro em duas etapas: descrição, depois sugestão e seleção. Pedido pontual ou pendente é salvo em Demandas; projeto abre a ficha.
 - Confirmação antes de descartar alterações. Ficha reordenada, sem botão Novo projeto na página Projetos.

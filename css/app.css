@@ -149,3 +149,15 @@ button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-vis
   #status{right:12px;left:12px;max-width:none;bottom:110px}
 }
 @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+
+/* v0.7: contents of a planning stage */
+.plan-fields{margin:12px 0;overflow-wrap:anywhere}
+.plan-fields dt{font-weight:600;margin-top:7px}
+.plan-fields dd{margin:2px 0;white-space:pre-wrap}
+.plan-dep{display:block;margin:6px 0;overflow-wrap:anywhere}
+.plan-dep input[type=checkbox]{width:auto}
+[data-pl-error]:empty{display:none}
+[data-pl-error]{color:var(--bad)}
+[data-pl-editor],[data-pl-preview]{margin-top:14px}
+
+[data-pl-editor] fieldset{min-inline-size:0}

@@ -1,4 +1,4 @@
-# Inventário v0.6.3
+# Inventário v0.7
 - CHANGELOG.md
 - LISTA_ARQUIVOS.md
 - README.md
@@ -33,7 +33,9 @@
 - tests/browser.test.py
 - tests/core.test.mjs
 - tests/intake.test.py
+- tests/planner.test.py
 - tests/reset.test.py
 - tests/upgrade.test.py
+- tests/workplan.test.mjs
 - vendor/JSZIP-LICENSE.md
 - vendor/jszip.min.js

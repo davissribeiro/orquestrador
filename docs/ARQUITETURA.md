@@ -14,3 +14,6 @@ v0.5.1: interface em js/views.js (funções puras que devolvem HTML para Início
 
 ## Entrada v0.6
 js/intake.js sugere o fluxo de cadastro sem dependência do analisador. Demandas podem ter kind opcional. Projetos podem ter originalRequest, objective, deliverable e constraints, sem alteração no schema 1 e sem regravar planos existentes.
+
+## Planejamento v0.7
+O módulo planner.js preserva as rotinas legadas e acrescenta buildWorkPlan, que usa regras locais e reutiliza schedule e o schema 1. O caso PGN com Stockfish tem um roteiro específico; outros projetos usam modelos de etapas por sinais de tarefa. planner-ui.js não consulta benchmarks. A prévia vive em memória e só grava no IndexedDB ao ser aprovada.

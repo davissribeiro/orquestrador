@@ -36,3 +36,6 @@ Use o ZIP de alterações sobre v0.6.1. Projetos recentes volta ao Início, com 
 
 ## 0.6.3
 Use o ZIP de alterações sobre v0.6.2. No Início, Novo pedido abre só o campo de descrição. No primeiro Continuar aparece a sugestão; no segundo confirme para salvar em Demandas ou abrir a ficha em Projetos. Pedidos pendentes podem ser gravados com Usar sugestão. Voltar preserva o texto; sair de um cadastro com dados não salvos exige confirmação.
+
+## 0.7
+Em Projetos, clique em Planejar para gerar a primeira divisão local; Abrir planejamento mantém o plano salvo. Use Editar etapa para ajustar objetivo, entradas, entrega e dependências e use Subir/Descer para ordenar etapas da mesma fase. Para mudar de fase, altere dependências. Propor replanejamento só exibe uma prévia; Substituir plano exige confirmação e não transfere progresso nem anotações. Se quiser manter ambos, exporte um backup em Configurações antes. Sobre v0.6.3, atualize com o ZIP de alterações.

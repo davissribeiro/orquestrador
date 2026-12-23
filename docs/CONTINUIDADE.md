@@ -18,3 +18,6 @@ A seção Projetos recentes volta ao Início, sem alterar os registros existente
 
 ## 0.6.3
 Base: kit v0.6.2 com hashes conferidos. Fluxo de entrada em duas etapas concluído, com guardas de descarte e análise em Laboratório. Schema e dados preservados. A próxima versão do cronograma é v0.7, depois do aceite do usuário.
+
+## 0.7
+Parte da v0.6.3 verificada. Planejamento usa buildWorkPlan e não solicita métricas de ranking; Laboratório segue separado. Novos campos inputs e deliverable são opcionais para compatibilidade com schema 1. Um plano antigo não é regravado na abertura; os campos ausentes aparecem como A definir. Replanejamento gera prévia e exige confirmação. Próximo bloco: v0.8, catálogo pessoal e distinção dos acessos.

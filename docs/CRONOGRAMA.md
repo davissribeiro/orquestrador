@@ -18,3 +18,5 @@ Patch v0.6.1: ajusta a navegação de Demandas, a volta para trocar o tipo e a h
 Patch v0.6.2: restaura Projetos recentes no Início.
 
 Patch v0.6.3: finaliza os ajustes de entrada e cadastro solicitados para v0.6. Próxima: v0.7, divisão em etapas.
+
+A v0.6 foi aceita após v0.6.3. A v0.7 foi implementada e aguarda aceite no Brave. O próximo bloco é a v0.8.

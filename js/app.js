@@ -1,7 +1,6 @@
 import {mountAnalyzer} from './analyzer.js';
 import {mountPlanner} from './planner-ui.js';
-import {buildPlan,validPlan,makeContext,recommendPlan,snapshotOf} from './planner.js';
-import {loadMetrics} from './ranking.js';
+import {buildWorkPlan,validPlan} from './planner.js';
 import {mountKits} from './kits.js';
 import {getKnowledge,catalogMarkup,filterCatalog} from './knowledge.js';
 import {homeView,demandsView,projectsView,modelsView,settingsView,helpers,availability,states} from './views.js';
@@ -37,6 +36,7 @@ const formValues=form=>Object.fromEntries(new FormData(form));
 const panelForm=()=>view.querySelector('form.panel');
 function clearForm(){editing=null;creating=null;prefill=null;draft='';formBaseline='';focusPanel=false}
 function hasUnsaved(){
+  if(page==='planner')return !!view.querySelector('[data-pl-dirty="true"]');
   const form=panelForm();if(!form)return false;
   if(JSON.stringify(formValues(form))!==formBaseline)return true;
   if(form.dataset.form==='project'&&prefill?.returnTo)return true;
@@ -81,11 +81,7 @@ function openProjectDraft(text,sourceId,kind='project'){
   const projectFields=draft?.projectFields||{};
   go('projects');creating='project';prefill={state:'Planejado',...projectFields,originalRequest:text,sourceId,returnTo,kind};focusPanel=true;render();
 }
-async function planFor(text){
-  const r=buildPlan(text);if(!r.ok)return r;
-  try{const metrics=await loadMetrics();r.plan.snapshot=snapshotOf(recommendPlan(r.plan,makeContext(data,metrics,r.plan)).recs)}catch{}
-  return r;
-}
+const planFor=buildWorkPlan;
 function analyzerHooks(){
   if(!analyzerProject)return {};
   return {onPlan:async text=>{
@@ -93,7 +89,7 @@ function analyzerHooks(){
     if(analyzerProject&&text===analyzerSeedText){
       const p=n.projects.find(x=>x.id===analyzerProject);
       if(p){planProject=p.id;page='planner';if(p.plan){render();return}
-        const r=await planFor(projectText(p));
+        const r=planFor(projectText(p));
         if(r.ok){p.plan=r.plan;await commit(n,'Planejamento criado e salvo no projeto.')}else render();
         return}
     }
@@ -101,12 +97,9 @@ function analyzerHooks(){
   }};
 }
 function plannerContext(){
-  return {data,esc,projectId:planProject,setStatus:say,
+  return {data,esc,projectId:planProject,projectText,setStatus:say,
     savePlan:(id,plan,msg)=>{const n=clone(),p=n.projects.find(x=>x.id===id);if(!p)return;p.plan=plan;return commit(n,msg)},
-    back:()=>go('projects'),
-    analyze:text=>{analyzerProject=planProject;analyzerSeed=text;analyzerSeedText=text;page='analyzer';render()},
-    generate:async id=>{const n=clone(),p=n.projects.find(x=>x.id===id);if(!p)return;const r=await planFor(projectText(p));if(r.ok){p.plan=r.plan;await commit(n,'Planejamento criado e salvo no projeto.')}else say('Faltam informações para planejar.')},
-    complement:async(id,extra)=>{const n=clone(),p=n.projects.find(x=>x.id===id);if(!p)return;p.description=(p.description+'\n'+extra).trim().slice(0,100000);const r=await planFor(projectText(p));if(r.ok){p.plan=r.plan;await commit(n,'Informações salvas e planejamento criado.')}else await commit(n,'Informações salvas. Ainda faltam detalhes para planejar.')}
+    back:()=>{if(canLeave())go('projects')}
   };
 }
 
@@ -127,6 +120,7 @@ new MutationObserver(()=>{clearTimeout(toastTimer);const t=status.textContent;if
 view.addEventListener('submit',e=>{
   e.preventDefault();if(busy)return;
   const f=Object.fromEntries(new FormData(e.target)),n=clone(),type=e.target.dataset.form;
+  if(!["demand","project","model","experience"].includes(type))return;
   for(const k in f)f[k]=f[k].trim();
   if(type==='demand'){
     const source=n.demands.find(d=>d.id===editing);
@@ -211,7 +205,7 @@ view.addEventListener('click',async e=>{
   if(a==='plan-project'){
     const p=n.projects.find(x=>x.id===id);if(!p)return;clearForm();planProject=id;page='planner';
     if(p.plan){render();return}
-    const r=await planFor(projectText(p));
+    const r=planFor(projectText(p));
     if(r.ok){p.plan=r.plan;await commit(n,'Planejamento criado e salvo no projeto.')}else render();
     return;
   }

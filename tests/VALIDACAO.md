@@ -20,3 +20,6 @@ Núcleo: 30/30 aprovados. Em Chromium automatizado, 1200 e 390 px: entrada (pont
 
 ## v0.6.3
 Núcleo 30/30. Chromium 1200, 390 e 320 px: duas etapas, revisão gramatical, pedidos vagos/incompletos salvos com Usar sugestão, ordem dos campos, retorno com rascunho, confirmação antes de editar outro projeto, trocar aba, filtrar ou cancelar; backup preservado. Limpeza em 1200 e 390 px. Atualização de v0.6.2 mantém IndexedDB e planos; entrada funciona offline. Não testado em Brave ou GitHub Pages.
+
+## v0.7
+30/30 testes do núcleo, mais workplan.test.mjs (PGN e Stockfish, dependências, edição, fases, legado e escopo insuficiente). Chromium em 1200, 390 e 320 px: planejador sem ranking, bloqueio de ciclo, edição, ordem na fase, descarte, confirmação e persistência, além de regressão de entrada e backup. Limpeza em 1200 e 390 px. Atualização de v0.6.3 na mesma origem preservou o plano original e a entrada abriu offline. Não testado em Brave ou GitHub Pages.
