@@ -12,6 +12,7 @@ export function suggestIntake(text){
   const task=/\b(consolidar|consolide|corrigir|corrija|resumir|resuma|traduzir|traduza|revisar|revise|comparar|compare|calcular|calcule|extrair|converta|converter|formatar|format(e|ar)|classificar|analisar|analise|reescreva|reescrever|remover|adicionar|adicione|listar|organizar|gerar|atualizar)\b/.test(s);
   const vague=/^(por favor )?(oi|ola|ajuda|me ajude|pode me ajudar|preciso de ajuda|quero ajuda|((eu )?(preciso|quero) )?(melhorar|ajustar|revisar|corrigir) (o |a |meu |minha |um |uma )?(projeto|app|aplicativo|site|pagina|planilha|texto|documento))\s*[.!?]*\s*$/.test(s.trim());
   if(vague)return {kind:'clarify',message:'O que você quer mudar e qual resultado espera receber?'};
+  if(/\b(de|do|da|para|com|que|e)\s*[.!?]*\s*$/.test(s))return {kind:'clarify',message:'O pedido parece incompleto. Qual é a finalidade ou a entrega esperada?'};
   if(build||multi)return {kind:'project',message:'O pedido descreve a criação de um produto ou um trabalho dividido em etapas.'};
   if(document&&proofreading)return {kind:'task',message:'O pedido é revisar um material existente e devolver a versão corrigida. O número de páginas não muda o tipo de pedido.'};
   if(pageCount&&!task)return {kind:'clarify',message:'O que a IA deve fazer com esse material: revisar, resumir ou entregar outra coisa?'};

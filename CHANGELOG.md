@@ -1,3 +1,8 @@
+## 0.6.3
+- Cadastro em duas etapas: descrição, depois sugestão e seleção. Pedido pontual ou pendente é salvo em Demandas; projeto abre a ficha.
+- Confirmação antes de descartar alterações. Ficha reordenada, sem botão Novo projeto na página Projetos.
+- Análise experimental em Laboratório; classificação e ranking experimentais não foram retrabalhados.
+
 ## 0.6.2
 - Restaura os quatro projetos mais recentes no Início, abaixo de Demandas registradas. Mantém um só botão Novo pedido.
 

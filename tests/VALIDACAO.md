@@ -17,3 +17,6 @@ Núcleo: 30/30 aprovados. Em Chromium automatizado, 1200 e 390 px: entrada (pont
 
 ## v0.6.2
 30/30 testes do núcleo. Chromium em 1200, 390 e 320 px: demandas e projetos recentes coexistem; Ver todos abre Projetos e Abrir planejamento carrega o plano existente. Atualização de v0.6.1 preservou dados e entrada offline. Brave e GitHub Pages não testados.
+
+## v0.6.3
+Núcleo 30/30. Chromium 1200, 390 e 320 px: duas etapas, revisão gramatical, pedidos vagos/incompletos salvos com Usar sugestão, ordem dos campos, retorno com rascunho, confirmação antes de editar outro projeto, trocar aba, filtrar ou cancelar; backup preservado. Limpeza em 1200 e 390 px. Atualização de v0.6.2 mantém IndexedDB e planos; entrada funciona offline. Não testado em Brave ou GitHub Pages.

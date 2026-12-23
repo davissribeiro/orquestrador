@@ -15,3 +15,6 @@ Base autenticada pelo manifesto da v0.6. Corrige a entrada e reorganiza a navega
 
 ## 0.6.2
 A seção Projetos recentes volta ao Início, sem alterar os registros existentes. Base: v0.6.1. Próxima versão do cronograma: v0.7.
+
+## 0.6.3
+Base: kit v0.6.2 com hashes conferidos. Fluxo de entrada em duas etapas concluído, com guardas de descarte e análise em Laboratório. Schema e dados preservados. A próxima versão do cronograma é v0.7, depois do aceite do usuário.

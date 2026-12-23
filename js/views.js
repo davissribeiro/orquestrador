@@ -37,30 +37,31 @@ function demandPanel(d,s,h){
   if(s.creating!=='demand')return '';
   const previous=d.demands.find(x=>x.id===s.editing);
   const text=s.draft?.text ?? previous?.text ?? '';
-  const choice=s.draft?.kind ?? previous?.kind ?? 'auto';
   const title=previous?'Editar demanda':'Novo pedido';
-  return panelShell(title,'demand',area('text','Descreva o que você quer fazer',text,true,'full')
-    + `<label>Tipo de pedido<select name="kind">${Object.entries(kinds).map(([k,v])=>`<option value="${k}" ${choice===k?'selected':''}>${v}</option>`).join('')}</select></label><p id="intake-hint" role="status">${esc(choice==='auto'?'Descreva o pedido e clique em Sugerir tipo ou Continuar.':`Sua escolha: ${kinds[choice]}.`)}</p><p class="meta">Se ainda não souber o que precisa entregar, escolha “Precisa esclarecer” para guardar o pedido como pendente.</p>`,
-    'Continuar',button('suggest-intake','','Sugerir tipo')+button('analyze-draft','','Análise experimental'),h);
+  if(!s.draft?.suggestion)return panelShell(title,'demand',area('text','Descreva o que você quer fazer',text,true,'full'),'Continuar','',h);
+  const {suggestion,kind:choice}=s.draft;
+  const pending=(choice==='auto'?suggestion.kind:choice)==='clarify';
+  return panelShell(title,'demand',`<label class="full">Descreva o que você quer fazer<textarea readonly>${esc(text)}</textarea></label><section aria-label="Classificação do pedido"><p id="intake-hint"><strong>Sugestão: ${esc(kinds[suggestion.kind])}</strong>. ${esc(suggestion.message)}</p><label>Tipo de pedido<select name="kind">${Object.entries(kinds).map(([k,v])=>`<option value="${k}" ${choice===k?'selected':''}>${v}</option>`).join('')}</select></label><p class="meta" id="intake-pending" role="status" ${pending?'':'hidden'}>Ao continuar, o pedido será salvo em Demandas como pendente de esclarecimento.</p></section>`,
+    'Continuar',button('intake-back','','Voltar'),h);
 }
-function demandCards(items,h){
+function demandCards(items,h,allowProject=false){
   const {esc,button}=h;
   if(!items.length)return empty('Nenhuma demanda registrada.');
   return `<div class="cards">${[...items].reverse().map(x=>{
     const text=x.text.trim();
     const title=text.length>80?text.slice(0,77).trimEnd()+'…':text;
-    return `<article class="card"><span class="tag">${esc(kinds[x.kind]||'Demanda registrada')}</span><h2>${esc(title)}</h2>${title!==text?`<details><summary>Ver pedido completo</summary><p class="text">${esc(x.text)}</p></details>`:''}<div class="row">${button('edit-demand',x.id,'Editar')}${button('promote',x.id,'Criar projeto')}${button('analyze-saved',x.id,'Análise experimental')}${button('delete-demand',x.id,'Excluir','danger')}</div></article>`;
+    return `<article class="card"><span class="tag">${esc(kinds[x.kind]||'Demanda registrada')}</span><h2>${esc(title)}</h2>${title!==text?`<details><summary>Ver pedido completo</summary><p class="text">${esc(x.text)}</p></details>`:''}<div class="row">${button('edit-demand',x.id,'Editar')}${allowProject?button('promote',x.id,'Criar projeto'):''}${button('analyze-saved',x.id,'Análise experimental')}${button('delete-demand',x.id,'Excluir','danger')}</div></article>`;
   }).join('')}</div>`;
 }
 export function homeView(d,s,h){
   const {esc,button}=h;
   const recent=[...d.projects].reverse().slice(0,4);
   return head('O que vamos fazer hoje?','Descreva seu pedido e escolha como cadastrar.',h.button('open','demand','Novo pedido','primary'))+demandPanel(d,s,h)
-    + '<div class="section-title"><h2>Demandas registradas</h2></div>'+demandCards(d.demands,h)
+    + '<div class="section-title"><h2>Demandas registradas</h2></div>'+demandCards(d.demands,h,true)
     + (recent.length ? `<div class="section-title"><h2>Projetos recentes</h2><button type="button" data-nav="projects">Ver todos</button></div><div class="cards">${recent.map(p => `<article class="card"><span class="tag">${esc(p.state)}</span><h2>${esc(p.name)}</h2>${planProgress(p)}<div class="row">${button('plan-project', p.id, p.plan ? 'Abrir planejamento' : 'Planejar', 'primary')}</div></article>`).join('')}</div>` : '');
 }
 export function demandsView(d,s,h){
-  return head('Demandas','Consulte, edite ou converta seus pedidos registrados.')+demandPanel(d,s,h)+demandCards(d.demands,h);
+  return head('Demandas','Consulte e edite seus pedidos registrados.')+demandPanel(d,s,h)+demandCards(d.demands,h);
 }
 
 /* ---------- Projetos ---------- */
@@ -73,13 +74,13 @@ export function projectsView(d, s, h) {
   let panel = '';
   if (editingP || s.creating === 'project') {
     const x = editingP || s.prefill || {};
-    panel = panelShell(x.id ? 'Editar projeto' : 'Novo projeto', 'project', `<div class="form-grid">${input('name', 'Título', x.name, true)}${select('state', 'Situação', states, x.state || 'Planejado')}${area('description', 'Contexto adicional', x.description, false, 'full')}${input('objective', 'Objetivo', x.objective)}${input('deliverable', 'Entrega esperada', x.deliverable)}${area('constraints', 'Restrições', x.constraints, false, 'full')}${x.originalRequest?`<label class="full">Pedido original<textarea readonly>${esc(x.originalRequest)}</textarea></label>`:''}</div>`, x.id ? 'Salvar alterações' : 'Criar projeto', s.prefill?.returnTo ? button('change-kind','','Voltar e mudar tipo') : '', h);
+    panel = panelShell(x.id ? 'Editar projeto' : 'Novo projeto', 'project', `<div class="form-grid">${input('name', 'Título', x.name, true)}${select('state', 'Situação', states, x.state || 'Planejado')}${x.originalRequest?`<label class="full">Pedido original<textarea readonly>${esc(x.originalRequest)}</textarea></label>`:''}${input('objective', 'Objetivos', x.objective)}${input('deliverable', 'Entrega esperada', x.deliverable)}${area('description', 'Contexto adicional (se necessário)', x.description, false, 'full')}${area('constraints', 'Restrições', x.constraints, false, 'full')}</div>`, x.id ? 'Salvar alterações' : 'Criar projeto', s.prefill?.returnTo ? button('change-kind','','Voltar e mudar tipo') : '', h);
   }
   const chips = d.projects.length ? `<div class="seg" role="group" aria-label="Filtrar por situação">${['', ...states].map(st => `<button type="button" data-action="filter-projects" data-id="${esc(st)}" aria-pressed="${filter === st}">${st || 'Todos'}<span class="count">${count(st)}</span></button>`).join('')}</div>` : '';
-  return head('Projetos', 'Organize trabalhos sem depender de um chat. Planeje, analise e acompanhe cada projeto.', button('open', 'project', 'Novo projeto', 'primary'))
+  return head('Projetos', 'Organize trabalhos sem depender de um chat. Planeje, analise e acompanhe cada projeto.')
     + panel + chips
     + (list.length ? `<div class="cards" style="margin-top:16px">${list.map(x => `<article class="card"><div class="row"><span class="tag">${esc(x.state)}</span></div><h2>${esc(x.name)}</h2><p class="clamp">${esc(x.objective || (x.description && !x.description.startsWith(x.name) ? x.description : ''))}</p>${x.deliverable?`<p class="meta">Entrega: ${esc(x.deliverable)}</p>`:''}${planProgress(x)}<div class="row">${button('plan-project', x.id, x.plan ? 'Abrir planejamento' : 'Planejar', 'primary')}${button('analyze-project', x.id, 'Analisar')}${button('edit', x.id, 'Editar')}${button('delete-project', x.id, 'Excluir', 'danger')}</div></article>`).join('')}</div>`
-      : d.projects.length ? empty('Nenhum projeto com esta situação.') : empty('Você ainda não tem projetos.', button('open', 'project', 'Criar o primeiro projeto')));
+      : d.projects.length ? empty('Nenhum projeto com esta situação.') : empty('Você ainda não tem projetos. Para criar um, use Novo pedido no Início.'));
 }
 
 /* ---------- Meus modelos e experiências ---------- */

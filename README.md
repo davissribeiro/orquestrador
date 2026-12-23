@@ -33,3 +33,6 @@ Use o ZIP de alterações se estiver na v0.6. O Início tem um único botão Nov
 
 ## 0.6.2
 Use o ZIP de alterações sobre v0.6.1. Projetos recentes volta ao Início, com Ver todos e Abrir planejamento.
+
+## 0.6.3
+Use o ZIP de alterações sobre v0.6.2. No Início, Novo pedido abre só o campo de descrição. No primeiro Continuar aparece a sugestão; no segundo confirme para salvar em Demandas ou abrir a ficha em Projetos. Pedidos pendentes podem ser gravados com Usar sugestão. Voltar preserva o texto; sair de um cadastro com dados não salvos exige confirmação.

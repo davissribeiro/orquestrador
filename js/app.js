@@ -18,6 +18,7 @@ const TITLES={home:'Início',analyzer:'Analisar',demands:'Demandas',projects:'Pr
 let data,page='home',busy=false;
 // Estado de interface: formulários só aparecem quando abertos (creating) ou em edição (editing).
 let editing=null,creating=null,draft='',prefill=null,modelsTab='models',projectFilter='',focusPanel=false;
+let formBaseline='';
 let planProject=null,analyzerSeed='',analyzerProject=null,analyzerSeedText='';
 
 const defaults=()=>({schema:1,theme:'light',demands:[],projects:[],models:[],experiences:[]});
@@ -26,14 +27,29 @@ const say=m=>{status.textContent=m};
 
 async function commit(next,msg,opts={}){
   if(busy)return;busy=true;
-  try{await save(next);data=next;applyTheme();if(!opts.noRender)render();say(msg)}
+  try{await save(next);data=next;opts.onSaved?.();applyTheme();if(!opts.noRender)render();say(msg)}
   catch(e){say('Não foi possível salvar: '+e.message)}
   finally{busy=false}
 }
 function applyTheme(){document.documentElement.dataset.theme=data.theme}
 
+const formValues=form=>Object.fromEntries(new FormData(form));
+const panelForm=()=>view.querySelector('form.panel');
+function clearForm(){editing=null;creating=null;prefill=null;draft='';formBaseline='';focusPanel=false}
+function hasUnsaved(){
+  const form=panelForm();if(!form)return false;
+  if(JSON.stringify(formValues(form))!==formBaseline)return true;
+  if(form.dataset.form==='project'&&prefill?.returnTo)return true;
+  if(form.dataset.form==='demand'&&draft){
+    const old=data.demands.find(x=>x.id===editing);
+    return !!draft.projectFields||draft.text!==(old?.text??'')||(draft.kind??'auto')!==(old?.kind??'auto');
+  }
+  return false;
+}
+function canLeave(){return !busy&&(!hasUnsaved()||confirm('Há dados não salvos. Descartar e sair do cadastro?'))}
+window.addEventListener('beforeunload',e=>{if(hasUnsaved()){e.preventDefault();e.returnValue=''}});
 function go(p){
-  page=p;editing=null;creating=null;prefill=null;draft='';planProject=null;analyzerProject=null;analyzerSeed='';say('');
+  page=p;clearForm();planProject=null;analyzerProject=null;analyzerSeed='';say('');
   render();window.scrollTo(0,0);
 }
 
@@ -55,6 +71,7 @@ function render(){
   if(page==='projects')view.innerHTML=projectsView(data,state,H);
   if(page==='models')view.innerHTML=modelsView(data,state,H);
   if(page==='settings')view.innerHTML=settingsView(H,data);
+  const form=panelForm();formBaseline=form?JSON.stringify(formValues(form)):'';
   if(focusPanel){focusPanel=false;const panel=view.querySelector('.panel');if(panel){panel.scrollIntoView({block:'nearest'});panel.querySelector('input:not([type=hidden]),textarea,select')?.focus({preventScroll:true})}}
 }
 
@@ -64,18 +81,13 @@ function openProjectDraft(text,sourceId,kind='project'){
   const projectFields=draft?.projectFields||{};
   go('projects');creating='project';prefill={state:'Planejado',...projectFields,originalRequest:text,sourceId,returnTo,kind};focusPanel=true;render();
 }
-function showIntake(form, classify=false){
-  const choice=form.elements.kind.value;
-  const text=form.elements.text.value;
-  const result=classify?suggestIntake(text):null;
-  form.querySelector('#intake-hint').textContent=choice!=='auto'?`Sua escolha: ${kinds[choice]}.`:result?`${kinds[result.kind]}: ${result.message}`:'Descreva o pedido e clique em Sugerir tipo ou Continuar.';
-}
 async function planFor(text){
   const r=buildPlan(text);if(!r.ok)return r;
   try{const metrics=await loadMetrics();r.plan.snapshot=snapshotOf(recommendPlan(r.plan,makeContext(data,metrics,r.plan)).recs)}catch{}
   return r;
 }
 function analyzerHooks(){
+  if(!analyzerProject)return {};
   return {onPlan:async text=>{
     if(busy)return;const n=clone();
     if(analyzerProject&&text===analyzerSeedText){
@@ -85,7 +97,7 @@ function analyzerHooks(){
         if(r.ok){p.plan=r.plan;await commit(n,'Planejamento criado e salvo no projeto.')}else render();
         return}
     }
-    openProjectDraft(text);
+    say('Para criar outro projeto, use Novo pedido no Início.');
   }};
 }
 function plannerContext(){
@@ -105,38 +117,41 @@ function validBackup(d){
 }
 
 /* ---------- Eventos ---------- */
-$('#nav').addEventListener('click',e=>{const b=e.target.closest('[data-page]');if(b)go(b.dataset.page)});
+$('#nav').addEventListener('click',e=>{const b=e.target.closest('[data-page]');if(b&&canLeave())go(b.dataset.page)});
 $('#theme').onclick=()=>{const n=clone();n.theme=n.theme==='dark'?'light':'dark';commit(n,'Tema atualizado.',{noRender:true})};
 status.addEventListener('click',()=>say(''));
 // O aviso some sozinho, exceto mensagens que exigem atenção.
 let toastTimer;
 new MutationObserver(()=>{clearTimeout(toastTimer);const t=status.textContent;if(t&&!/^(Não foi possível|Armazenamento indisponível|Nova versão)/.test(t))toastTimer=setTimeout(()=>{if(status.textContent===t)say('')},7000)}).observe(status,{childList:true,characterData:true,subtree:true});
 
-view.addEventListener('input',e=>{
-  const form=e.target.closest('[data-form="demand"]');if(!form)return;
-  showIntake(form);
-});
 view.addEventListener('submit',e=>{
   e.preventDefault();if(busy)return;
   const f=Object.fromEntries(new FormData(e.target)),n=clone(),type=e.target.dataset.form;
   for(const k in f)f[k]=f[k].trim();
   if(type==='demand'){
-    if(!f.text)return;
-    f.text=e.target.elements.text.value;
-    const suggested=suggestIntake(f.text);
-    const kind=f.kind==='auto'?suggested?.kind:f.kind;
-    if(kind==='project'){
-      const source=n.demands.find(d=>d.id===editing);
-      openProjectDraft(f.text,source?.id,f.kind);return;
+    const source=n.demands.find(d=>d.id===editing);
+    if(!draft?.suggestion){
+      if(!f.text)return;
+      const text=e.target.elements.text.value;
+      const suggestion=suggestIntake(text)??{kind:'clarify',message:'Qual é a entrega esperada?'};
+      const kind=draft?.kind??source?.kind??'auto';
+      draft={...draft,text,kind,suggestion};render();view.querySelector('[name=kind]')?.focus();return;
     }
-    if(kind==='clarify'&&f.kind==='auto'){
-      showIntake(e.target,true);view.querySelector('[name=text]').focus();return;
+    const {text,suggestion}=draft;
+    const kind=f.kind==='auto'?suggestion.kind:f.kind;
+    if(kind==='project'){
+      if(page!=='home'){
+        const review={...draft,kind:f.kind},id=source?.id;
+        go('home');draft=review;editing=id??null;creating='demand';render();
+        say('Confirme o tipo no Início para abrir o cadastro de projeto.');view.querySelector('[name=kind]')?.focus();return;
+      }
+      openProjectDraft(text,source?.id,f.kind);return;
     }
     if(!['task','clarify'].includes(kind))return;
     const i=n.demands.findIndex(d=>d.id===editing);
-    const item={id:i>=0?n.demands[i].id:uid(),text:f.text,kind};
+    const item={id:source?.id??uid(),text,kind};
     if(i>=0)n.demands[i]=item;else n.demands.push(item);
-    editing=null;creating=null;draft='';
+    return commit(n,kind==='clarify'?'Demanda salva para esclarecer.':'Demanda cadastrada.',{onSaved:()=>{page='demands';clearForm();window.scrollTo(0,0)}});
   }
   if(type==='project'||type==='model'){
     if(!f.name||(type==='model'&&!f.platform))return;
@@ -145,7 +160,11 @@ view.addEventListener('submit',e=>{
     if(type==='project'&&i<0&&prefill?.originalRequest)f.originalRequest=prefill.originalRequest;
     if(i>=0)a[i]={...a[i],...f,id:editing};else a.push({...f,id:uid()});
     if(type==='project'&&i<0&&prefill?.sourceId)n.demands=n.demands.filter(d=>d.id!==prefill.sourceId);
-    editing=null;creating=null;prefill=null;
+    if(type==='project'){
+      if(i<0&&!prefill?.returnTo)return;
+      return commit(n,'Registro salvo.',{onSaved:clearForm});
+    }
+    clearForm();
   }
   if(type==='experience'){
     const m=n.models.find(x=>x.id===f.model);if(!m||!f.task)return;
@@ -155,33 +174,42 @@ view.addEventListener('submit',e=>{
 });
 view.addEventListener('input',e=>{if(e.target.id==='catalog-search')filterCatalog(view)});
 view.addEventListener('change',e=>{
+  if(e.target.name==='kind'&&draft?.suggestion){
+    const kind=e.target.value;
+    view.querySelector('#intake-pending').hidden=(kind==='auto'?draft.suggestion.kind:kind)!=='clarify';
+    return;
+  }
   if(e.target.id==='catalog-filter'){filterCatalog(view);return}
   const id=e.target.dataset.availability;
   if(id){const n=clone(),m=n.models.find(x=>x.id===id);if(m){m.availability=e.target.value;commit(n,'Disponibilidade atualizada.')}}
 });
 view.addEventListener('click',async e=>{
-  const nav=e.target.closest('[data-nav]');if(nav){go(nav.dataset.nav);return}
+  const nav=e.target.closest('[data-nav]');if(nav){if(canLeave())go(nav.dataset.nav);return}
   const b=e.target.closest('[data-action]');if(!b||busy)return;
   const a=b.dataset.action,id=b.dataset.id;let n=clone();
-  if(a==='open'){creating=id;editing=null;prefill=null;draft='';focusPanel=true;if(id==='experience')modelsTab='experiences';if(id==='model')modelsTab='models';render();return}
-  if(a==='suggest-intake'){showIntake(b.closest('form'),true);return}
+  const replacesForm=['open','cancel','tab','filter-projects','edit','edit-demand','analyze-saved','analyze-project','plan-project','promote'];
+  if(replacesForm.includes(a)&&!canLeave())return;
+  if(a==='open'){if(id==='demand'&&page!=='home')return;creating=id;editing=null;prefill=null;draft='';focusPanel=true;if(id==='experience')modelsTab='experiences';if(id==='model')modelsTab='models';render();return}
+  if(a==='intake-back'&&draft?.suggestion){
+    draft={...draft,kind:b.closest('form').elements.kind.value,suggestion:null};focusPanel=true;render();return;
+  }
   if(a==='change-kind'&&prefill?.returnTo){
     const {originalRequest:text,sourceId,returnTo,kind}=prefill;
     const projectFields=Object.fromEntries(new FormData(b.closest('form')));
-    go(returnTo);creating='demand';editing=sourceId||null;draft={text,kind,projectFields};focusPanel=true;render();
+    go(returnTo);creating='demand';editing=sourceId||null;draft={text,kind,projectFields,suggestion:suggestIntake(text)??{kind:'clarify',message:'Qual é a entrega esperada?'}};render();
     view.querySelector('[name=kind]')?.focus();return;
   }
-  if(a==='cancel'){creating=null;editing=null;prefill=null;draft='';render();return}
+  if(a==='cancel'){clearForm();render();return}
   if(a==='tab'){modelsTab=id;creating=null;editing=null;render();return}
-  if(a==='filter-projects'){projectFilter=id;render();return}
-  if(a==='edit'){editing=id;creating=null;focusPanel=true;render();return}
-  if(a==='analyze-draft'||a==='analyze-saved'){
-    const text=a==='analyze-draft'?view.querySelector('textarea[name=text]').value:n.demands.find(d=>d.id===id)?.text||'';
+  if(a==='filter-projects'){clearForm();projectFilter=id;render();return}
+  if(a==='edit'){clearForm();editing=id;focusPanel=true;render();return}
+  if(a==='analyze-saved'){
+    const text=n.demands.find(d=>d.id===id)?.text||'';clearForm();
     analyzerProject=null;analyzerSeed=text;page='analyzer';render();return;
   }
-  if(a==='analyze-project'){const p=n.projects.find(x=>x.id===id);if(!p)return;const text=projectText(p);analyzerProject=id;analyzerSeed=text;analyzerSeedText=text;page='analyzer';render();return}
+  if(a==='analyze-project'){const p=n.projects.find(x=>x.id===id);if(!p)return;const text=projectText(p);clearForm();analyzerProject=id;analyzerSeed=text;analyzerSeedText=text;page='analyzer';render();return}
   if(a==='plan-project'){
-    const p=n.projects.find(x=>x.id===id);if(!p)return;planProject=id;page='planner';
+    const p=n.projects.find(x=>x.id===id);if(!p)return;clearForm();planProject=id;page='planner';
     if(p.plan){render();return}
     const r=await planFor(projectText(p));
     if(r.ok){p.plan=r.plan;await commit(n,'Planejamento criado e salvo no projeto.')}else render();
@@ -209,12 +237,13 @@ view.addEventListener('click',async e=>{
     for(const [key] of groups)n[key]=[];
     await commit(n,'Cadastros locais apagados.');return;
   }
-  if(a==='promote'){
-    const d=n.demands.find(x=>x.id===id);if(!d)return;
+  if(a==='promote'&&page==='home'){
+    clearForm();const d=n.demands.find(x=>x.id===id);if(!d)return;
     openProjectDraft(d.text,d.id);return;
   }else if(a.startsWith('delete-')){
     const key={demand:'demands',project:'projects',model:'models',experience:'experiences'}[a.slice(7)];
-    if(!key||!confirm('Excluir este registro?'))return;
+    if(!key||!canLeave()||!confirm('Excluir este registro?'))return;
+    clearForm();
     n[key]=n[key].filter(x=>x.id!==id);if(editing===id)editing=null;
   }else if(a==='export'){
     const url=URL.createObjectURL(new Blob([JSON.stringify(data,null,2)],{type:'application/json'})),link=document.createElement('a');

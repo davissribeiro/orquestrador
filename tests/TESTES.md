@@ -28,3 +28,6 @@ Além dos testes da v0.6, intake.test.py cobre os três exemplos dos prints e o 
 
 ## v0.6.2
 intake.test.py verifica os cartões de projetos recentes e seus atalhos no Início. upgrade.test.py usa a v0.6.1 como base.
+
+## v0.6.3
+intake.test.py verifica as duas etapas e as confirmações de descarte. upgrade.test.py usa a v0.6.2 como base.

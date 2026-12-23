@@ -16,3 +16,5 @@ Antes de promover cada versão: testar no Brave PC e Android, validar dados da v
 Patch v0.6.1: ajusta a navegação de Demandas, a volta para trocar o tipo e a heurística de revisão. Não substitui a v0.7.
 
 Patch v0.6.2: restaura Projetos recentes no Início.
+
+Patch v0.6.3: finaliza os ajustes de entrada e cadastro solicitados para v0.6. Próxima: v0.7, divisão em etapas.

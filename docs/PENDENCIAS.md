@@ -18,3 +18,9 @@ v0.5.1, ressalvas funcionais registradas pelo usuário após publicar a v0.5 (ne
 
 ## Após v0.6
 Brave PC e Android: instalar ou atualizar, testar planilha, xadrez, pedido vago e limpeza com backup; exportar antes de limpar. Para v0.7 em diante, seguir CRONOGRAMA.md, que substitui prioridades antigas.
+
+## Após v0.6.1
+Confirmar o novo fluxo em Brave no PC e no Android. A sugestão segue heurística e corrigível; o ranking experimental não mudou.
+
+## Após v0.6.3
+Teste de aceite no Brave PC/Android. Depois, seguir para v0.7. Alterações na análise experimental foram limitadas à navegação e à retirada do atalho de criação fora do Início.
