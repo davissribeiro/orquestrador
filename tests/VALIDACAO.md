@@ -11,3 +11,6 @@ Não executado, depende do navegador do usuário: Brave no PC e no Android, Edge
 
 ## v0.6
 Núcleo: 30/30 aprovados. Em Chromium automatizado, 1200 e 390 px: entrada (pontual, vaga e projeto), correção manual, conversão, plano preservado, backup e limpeza. Teste de atualização na mesma origem: v0.5.1 para v0.6, IndexedDB intacto e nova entrada funcionando offline. Não testado: Brave físico PC/Android, GitHub Pages e instalação real da PWA.
+
+## v0.6.1
+30/30 no núcleo. Chromium em 1200, 390 e 320 px: dois pedidos de revisão do Word de 20 páginas viram demanda pontual; texto incompleto indica esclarecimento; navegação, volta e preservação do rascunho, conversão, backup e plano preservado. Limpeza validada em 1200 e 390 px. Atualização de v0.6 para v0.6.1 na mesma origem e entrada offline validadas. Brave e GitHub Pages não testados.

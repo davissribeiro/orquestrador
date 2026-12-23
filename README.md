@@ -27,3 +27,6 @@ Os demais itens da v0.6 e as versões seguintes estão em `docs/CRONOGRAMA.md`.
 
 ## 0.6
 Em Início, escolha Novo pedido. A sugestão é local e pode ser corrigida em Tipo de pedido. Ao converter uma demanda, ela só sai da lista depois que o projeto for salvo. Em Configurações, exporte JSON antes da limpeza se quiser reverter. Esta versão não refaz planejador nem ranking. Para atualizar sobre v0.5.1 use o ZIP de alterações. Se o repositório ainda estiver na v0.5, use o ZIP completo. Não apague o banco do navegador.
+
+## 0.6.1
+Use o ZIP de alterações se estiver na v0.6. O Início tem um único botão Novo pedido; a aba Demandas lista os mesmos registros. A sugestão roda ao clicar em Sugerir tipo ou em Continuar com Usar sugestão. Voltar e mudar tipo preserva o pedido e a ficha neste fluxo.

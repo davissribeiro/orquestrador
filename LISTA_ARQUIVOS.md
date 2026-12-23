@@ -1,4 +1,4 @@
-# Inventário v0.6
+# Inventário v0.6.1
 - CHANGELOG.md
 - LISTA_ARQUIVOS.md
 - README.md

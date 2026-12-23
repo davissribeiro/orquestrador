@@ -1,0 +1,184 @@
+{
+  "schema": 1,
+  "theme": "dark",
+  "demands": [
+    {
+      "id": "cf3bd1d1-c5bb-41c7-b4b9-08098a0707e1",
+      "text": "Quero fazer uma página / aplicativo q vai analisar partidas de xadrez a partir do arquivo pgn gerado pelo chess.com. Acho que podemos usar o stockfish como base para a analise."
+    }
+  ],
+  "projects": [
+    {
+      "id": "5059476a-4de3-44fd-b314-02bacea89196",
+      "name": "Quero fazer uma página / aplicativo q vai analisar partidas de xadrez a partir d",
+      "description": "Quero fazer uma página / aplicativo q vai analisar partidas de xadrez a partir do arquivo pgn gerado pelo chess.com. Acho que podemos usar o stockfish como base para a analise.",
+      "state": "Planejado",
+      "plan": {
+        "schema": 1,
+        "createdAt": "2026-12-21T18:00:23.289Z",
+        "updatedAt": "2026-12-21T18:02:19.026Z",
+        "origin": "auto",
+        "basis": {
+          "text": "Quero fazer uma página / aplicativo q vai analisar partidas de xadrez a partir d\nQuero fazer uma página / aplicativo q vai analisar partidas de xadrez a partir do arquivo pgn gerado pelo chess.com. Acho que podemos usar o stockfish como base para a analise.",
+          "categories": [
+            "backend",
+            "files"
+          ],
+          "complexity": "Intermediária"
+        },
+        "steps": [
+          {
+            "id": "58ac1272-4ba2-4510-b4a7-a409288d928b",
+            "title": "Definir escopo, requisitos e critérios de aceite",
+            "description": "Transformar a demanda em objetivos verificáveis, entradas, saídas e restrições, e registrar o que fica fora do escopo.",
+            "category": "planning",
+            "deps": [],
+            "state": "Pendente",
+            "notes": "",
+            "modelId": "",
+            "origin": "auto",
+            "edited": false
+          },
+          {
+            "id": "5bebe7ed-3e75-404f-9230-20ff78393642",
+            "title": "Definir arquitetura e plano técnico",
+            "description": "Escolher tecnologias, dividir o sistema em módulos e registrar decisões e riscos técnicos.",
+            "category": "planning",
+            "deps": [
+              "58ac1272-4ba2-4510-b4a7-a409288d928b"
+            ],
+            "state": "Pendente",
+            "notes": "",
+            "modelId": "",
+            "origin": "auto",
+            "edited": false
+          },
+          {
+            "id": "4e698711-b393-4398-9757-fc3ea2d3f0a1",
+            "title": "Preparar o projeto e o ambiente de desenvolvimento",
+            "description": "Criar a estrutura do projeto, configurar build, repositório e rotinas de teste.",
+            "category": "backend",
+            "deps": [
+              "5bebe7ed-3e75-404f-9230-20ff78393642"
+            ],
+            "state": "Pendente",
+            "notes": "",
+            "modelId": "",
+            "origin": "auto",
+            "edited": false
+          },
+          {
+            "id": "f5916920-b195-4e67-a41a-c59f423166cb",
+            "title": "Implementar a funcionalidade principal",
+            "description": "Construir o núcleo funcional descrito no escopo.",
+            "category": "backend",
+            "deps": [
+              "4e698711-b393-4398-9757-fc3ea2d3f0a1"
+            ],
+            "state": "Pendente",
+            "notes": "",
+            "modelId": "",
+            "origin": "auto",
+            "edited": false
+          },
+          {
+            "id": "e4b0546a-3afa-4dd3-971c-d5d873a951d1",
+            "title": "Testar, depurar e validar em ambiente real",
+            "description": "Executar testes das funcionalidades e dos casos de borda e corrigir falhas encontradas.",
+            "category": "audit",
+            "deps": [
+              "f5916920-b195-4e67-a41a-c59f423166cb"
+            ],
+            "state": "Pendente",
+            "notes": "",
+            "modelId": "",
+            "origin": "auto",
+            "edited": false
+          },
+          {
+            "id": "71229e44-b2fb-403a-9e98-a32aa1b2bbfb",
+            "title": "Documentar e preparar a entrega",
+            "description": "Registrar instruções de uso, limitações conhecidas e o pacote final de entrega.",
+            "category": "documents",
+            "deps": [
+              "e4b0546a-3afa-4dd3-971c-d5d873a951d1"
+            ],
+            "state": "Pendente",
+            "notes": "",
+            "modelId": "",
+            "origin": "auto",
+            "edited": false
+          }
+        ],
+        "overrides": {
+          "unavailable": []
+        },
+        "snapshot": {
+          "58ac1272-4ba2-4510-b4a7-a409288d928b": null,
+          "5bebe7ed-3e75-404f-9230-20ff78393642": null,
+          "4e698711-b393-4398-9757-fc3ea2d3f0a1": null,
+          "f5916920-b195-4e67-a41a-c59f423166cb": null,
+          "e4b0546a-3afa-4dd3-971c-d5d873a951d1": null,
+          "71229e44-b2fb-403a-9e98-a32aa1b2bbfb": null
+        },
+        "lastReplan": {
+          "at": "2026-12-21T18:02:19.026Z",
+          "changes": []
+        }
+      }
+    }
+  ],
+  "models": [
+    {
+      "id": "9b0fccde-2816-4605-9a28-fba74cfd447a",
+      "name": "Gemini Helium",
+      "platform": "Site Gemini",
+      "plan": "Google Plus",
+      "reasoning": "Alto",
+      "availability": "Disponível",
+      "tools": "",
+      "constraints": ""
+    },
+    {
+      "id": "e5992fb1-4173-46c3-9bb0-2cb69cf366ea",
+      "name": "GPT-6.2 Sol",
+      "platform": "Copilot",
+      "plan": "Institucional",
+      "reasoning": "Sem seleção",
+      "availability": "Disponível",
+      "tools": "",
+      "constraints": "No copilot não permite selecionar o raciocínio dos modelos."
+    },
+    {
+      "id": "e29b3491-df1a-4b43-82b1-ec1fa34e374c",
+      "name": "Claude Sonnet 5.5",
+      "platform": "Copilot",
+      "plan": "Institucional",
+      "reasoning": "Sem seleção",
+      "availability": "Disponível",
+      "tools": "",
+      "constraints": "No copilot não permite selecionar o raciocínio dos modelos."
+    },
+    {
+      "id": "48e49b89-3631-4966-86b9-ab127d464c05",
+      "name": "Claude Opus 5.5",
+      "platform": "Copilot",
+      "plan": "Institucional",
+      "reasoning": "Sem seleção",
+      "availability": "Disponível",
+      "tools": "",
+      "constraints": "No copilot não permite selecionar o raciocínio dos modelos."
+    },
+    {
+      "name": "GPT-6.2",
+      "platform": "Copilot",
+      "plan": "Institucional",
+      "reasoning": "Sem seleção",
+      "availability": "Disponível",
+      "tools": "",
+      "constraints": "No copilot não permite selecionar o raciocínio dos modelos.",
+      "id": "bc8e4bf2-4f1a-489f-ab9f-b6ff070b1bbf"
+    }
+  ],
+  "experiences": []
+}

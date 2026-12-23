@@ -1,3 +1,8 @@
+## 0.6.1
+- Início com um único Novo pedido e lista de demandas; aba Demandas acima de Projetos.
+- Voltar e mudar tipo mantém o pedido e a ficha em rascunho.
+- Sugestão sob demanda; revisão gramatical é pontual e número de páginas não indica projeto.
+
 ## 0.6
 - Novo pedido com sugestão corrigível e esclarecimento para pedidos vagos.
 - Conversão confirmada no formulário com pedido original separado.

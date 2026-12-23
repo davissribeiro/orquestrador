@@ -139,13 +139,13 @@ button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-vis
   body{display:block}
   aside{position:fixed;left:0;right:0;bottom:0;top:auto;height:auto;z-index:40;padding:0;flex-direction:row;border-top:1px solid var(--line);overflow:visible}
   .brand,.nav-label,.side-foot{display:none}
-  nav{flex-direction:row;margin:0;gap:0;width:100%}
+  nav{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));margin:0;gap:0;width:100%}
   nav button{flex:1 1 0;min-width:0;flex-direction:column;gap:2px;justify-content:center;align-items:center;text-align:center;font-size:10.5px;padding:8px 2px;border-radius:0}
   nav .long{display:none}
   nav .short{display:inline}
-  main{padding:16px 14px 92px}
+  main{padding:16px 14px 126px}
   .topbar{padding:10px 14px}
   .topbar .tagline{display:none}
-  #status{right:12px;left:12px;max-width:none;bottom:74px}
+  #status{right:12px;left:12px;max-width:none;bottom:110px}
 }
 @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}

@@ -4,7 +4,7 @@ import {buildPlan,validPlan,makeContext,recommendPlan,snapshotOf} from './planne
 import {loadMetrics} from './ranking.js';
 import {mountKits} from './kits.js';
 import {getKnowledge,catalogMarkup,filterCatalog} from './knowledge.js';
-import {homeView,projectsView,modelsView,settingsView,helpers,availability,states} from './views.js';
+import {homeView,demandsView,projectsView,modelsView,settingsView,helpers,availability,states} from './views.js';
 import {suggestIntake,kinds} from './intake.js';
 import {load,save} from './storage.js';
 
@@ -13,7 +13,7 @@ const uid=()=>crypto.randomUUID();
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const H=helpers(esc);
 const fields=['name','platform','plan','reasoning','availability','tools','constraints'];
-const TITLES={home:'Início',analyzer:'Analisar',projects:'Projetos',planner:'Planejamento',models:'Meus modelos',catalog:'Catálogo geral',tools:'Ferramentas',settings:'Configurações'};
+const TITLES={home:'Início',analyzer:'Analisar',demands:'Demandas',projects:'Projetos',planner:'Planejamento',models:'Meus modelos',catalog:'Catálogo geral',tools:'Ferramentas',settings:'Configurações'};
 
 let data,page='home',busy=false;
 // Estado de interface: formulários só aparecem quando abertos (creating) ou em edição (editing).
@@ -51,6 +51,7 @@ function render(){
   if(page==='analyzer'){const seed=analyzerSeed;analyzerSeed='';mountAnalyzer(view,data,esc,seed,analyzerHooks());return}
   if(page==='tools'){mountKits(view);return}
   if(page==='home')view.innerHTML=homeView(data,state,H);
+  if(page==='demands')view.innerHTML=demandsView(data,state,H);
   if(page==='projects')view.innerHTML=projectsView(data,state,H);
   if(page==='models')view.innerHTML=modelsView(data,state,H);
   if(page==='settings')view.innerHTML=settingsView(H,data);
@@ -58,8 +59,16 @@ function render(){
 }
 
 const projectText=p=>[p.description,p.objective,p.deliverable,p.originalRequest,p.constraints].filter(Boolean).filter((x,i,a)=>a.indexOf(x)===i).join('\n')||p.name;
-function openProjectDraft(text,sourceId){
-  go('projects');creating='project';prefill={originalRequest:text,sourceId,state:'Planejado'};focusPanel=true;render();
+function openProjectDraft(text,sourceId,kind='project'){
+  const returnTo=page==='demands'?'demands':'home';
+  const projectFields=draft?.projectFields||{};
+  go('projects');creating='project';prefill={state:'Planejado',...projectFields,originalRequest:text,sourceId,returnTo,kind};focusPanel=true;render();
+}
+function showIntake(form, classify=false){
+  const choice=form.elements.kind.value;
+  const text=form.elements.text.value;
+  const result=classify?suggestIntake(text):null;
+  form.querySelector('#intake-hint').textContent=choice!=='auto'?`Sua escolha: ${kinds[choice]}.`:result?`${kinds[result.kind]}: ${result.message}`:'Descreva o pedido e clique em Sugerir tipo ou Continuar.';
 }
 async function planFor(text){
   const r=buildPlan(text);if(!r.ok)return r;
@@ -105,8 +114,7 @@ new MutationObserver(()=>{clearTimeout(toastTimer);const t=status.textContent;if
 
 view.addEventListener('input',e=>{
   const form=e.target.closest('[data-form="demand"]');if(!form)return;
-  const choice=form.elements.kind.value,s=suggestIntake(form.elements.text.value);
-  form.querySelector('#intake-hint').textContent=choice==='auto'?(s?`${kinds[s.kind]}: ${s.message}`:'Descreva o pedido para ver uma sugestão.'):`Sua escolha: ${kinds[choice]}.`;
+  showIntake(form);
 });
 view.addEventListener('submit',e=>{
   e.preventDefault();if(busy)return;
@@ -119,10 +127,10 @@ view.addEventListener('submit',e=>{
     const kind=f.kind==='auto'?suggested?.kind:f.kind;
     if(kind==='project'){
       const source=n.demands.find(d=>d.id===editing);
-      openProjectDraft(f.text,source?.id);return;
+      openProjectDraft(f.text,source?.id,f.kind);return;
     }
     if(kind==='clarify'&&f.kind==='auto'){
-      view.querySelector('[name=text]').focus();say(suggested.message);return;
+      showIntake(e.target,true);view.querySelector('[name=text]').focus();return;
     }
     if(!['task','clarify'].includes(kind))return;
     const i=n.demands.findIndex(d=>d.id===editing);
@@ -155,8 +163,15 @@ view.addEventListener('click',async e=>{
   const nav=e.target.closest('[data-nav]');if(nav){go(nav.dataset.nav);return}
   const b=e.target.closest('[data-action]');if(!b||busy)return;
   const a=b.dataset.action,id=b.dataset.id;let n=clone();
-  if(a==='open'){creating=id;editing=null;prefill=null;focusPanel=true;if(id==='experience')modelsTab='experiences';if(id==='model')modelsTab='models';render();return}
-  if(a==='cancel'){creating=null;editing=null;prefill=null;render();return}
+  if(a==='open'){creating=id;editing=null;prefill=null;draft='';focusPanel=true;if(id==='experience')modelsTab='experiences';if(id==='model')modelsTab='models';render();return}
+  if(a==='suggest-intake'){showIntake(b.closest('form'),true);return}
+  if(a==='change-kind'&&prefill?.returnTo){
+    const {originalRequest:text,sourceId,returnTo,kind}=prefill;
+    const projectFields=Object.fromEntries(new FormData(b.closest('form')));
+    go(returnTo);creating='demand';editing=sourceId||null;draft={text,kind,projectFields};focusPanel=true;render();
+    view.querySelector('[name=kind]')?.focus();return;
+  }
+  if(a==='cancel'){creating=null;editing=null;prefill=null;draft='';render();return}
   if(a==='tab'){modelsTab=id;creating=null;editing=null;render();return}
   if(a==='filter-projects'){projectFilter=id;render();return}
   if(a==='edit'){editing=id;creating=null;focusPanel=true;render();return}
@@ -172,7 +187,7 @@ view.addEventListener('click',async e=>{
     if(r.ok){p.plan=r.plan;await commit(n,'Planejamento criado e salvo no projeto.')}else render();
     return;
   }
-  if(a==='edit-demand'){creating='demand';editing=id;focusPanel=true;render();return}
+  if(a==='edit-demand'){creating='demand';editing=id;draft='';focusPanel=true;render();return}
   if(a==='add-catalog'){
     // Abre o cadastro em Meus modelos com o nome preenchido; nada é salvo até o usuário confirmar.
     try{const k=await getKnowledge(),m=k.models.find(x=>x.id===id);if(!m)return;

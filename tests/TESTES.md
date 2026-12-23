@@ -22,3 +22,6 @@ v0.5.1: (1) Entrar em Início, Projetos, Meus modelos (Modelos e Experiências) 
 
 ## v0.6
 Execute intake.test.py e reset.test.py com a URL servida localmente; upgrade.test.py recebe a pasta original v0.5.1 e a pasta atual. O browser.test.py legado é da v0.5.1. Use CHROMIUM_PATH para apontar para o executável Chromium se necessário.
+
+## v0.6.1
+Além dos testes da v0.6, intake.test.py cobre os três exemplos dos prints e o retorno à escolha de tipo. upgrade.test.py recebe a pasta da v0.6 como base.
