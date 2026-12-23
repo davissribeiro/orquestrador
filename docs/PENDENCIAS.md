@@ -31,3 +31,10 @@ Teste de aceite no Brave PC/Android. Depois, seguir para v0.7. Alterações na a
 
 ## Após v0.7
 Testar no Brave do PC e Android e em GitHub Pages. Ajustar etapas sugeridas para casos reais não reconhecidos pelas regras locais. Não antecipar catálogo v0.8, evidências ou recomendação por etapa.
+
+## Após v0.9
+- Conferir no Brave a tela de Catálogo geral e a tabela de medições no celular.
+- Capacidades, ferramentas e limitações de 27 variantes seguem sem fonte primária; preencher só com fonte registrada.
+- SWE-bench e HELM estão documentados, mas sem medição das variantes do catálogo.
+- Adicionar ao catálogo variantes que os placares já listam e o catálogo não tem, como Claude Opus 5.6.
+- Antes da v1.0, migrar o ranking experimental para evidence.json e retirar a duplicação com ranking.json.

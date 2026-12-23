@@ -35,3 +35,6 @@ Núcleo 30/30. Chromium 1200, 390 e 320 px: duas etapas, revisão gramatical, pe
 
 ## v0.7
 30/30 testes do núcleo, mais workplan.test.mjs (PGN e Stockfish, dependências, edição, fases, legado e escopo insuficiente). Chromium em 1200, 390 e 320 px: planejador sem ranking, bloqueio de ciclo, edição, ordem na fase, descarte, confirmação e persistência, além de regressão de entrada e backup. Limpeza em 1200 e 390 px. Atualização de v0.6.3 na mesma origem preservou o plano original e a entrada abriu offline. Não testado em Brave ou GitHub Pages.
+
+## Validação da v0.9
+Núcleo 30/30 e planejador, mais evidence.test.mjs (rastreio, variantes exatas, ausência, comparabilidade). Chromium a 1200, 390 e 320 px: catálogo, fontes, medições, filtro, comparação e persistência offline; regressões de acesso, entrada, planejador e limpeza. A atualização da v0.8.1 preservou o banco e o plano. Brave e GitHub Pages não testados.

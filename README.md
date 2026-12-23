@@ -51,3 +51,6 @@ Use o ZIP de alterações sobre v0.6.2. No Início, Novo pedido abre só o campo
 
 ## 0.7
 Em Projetos, clique em Planejar para gerar a primeira divisão local; Abrir planejamento mantém o plano salvo. Use Editar etapa para ajustar objetivo, entradas, entrega e dependências e use Subir/Descer para ordenar etapas da mesma fase. Para mudar de fase, altere dependências. Propor replanejamento só exibe uma prévia; Substituir plano exige confirmação e não transfere progresso nem anotações. Se quiser manter ambos, exporte um backup em Configurações antes. Sobre v0.6.3, atualize com o ZIP de alterações.
+
+## 0.9
+Use o ZIP de atualização sobre a v0.8.1. Em Catálogo geral há Fontes auditadas, Medições registradas e Comparar duas variantes. Sem medição não é nota baixa. A experiência de uso continua em Meus modelos e não se mistura às medições. Para regenerar o arquivo de evidências, execute python tests/build_evidence.py a partir da raiz.

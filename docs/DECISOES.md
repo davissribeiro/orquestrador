@@ -11,3 +11,6 @@ v0.5.1: (1) Reforma visual sem mudar regras: as ressalvas funcionais da v0.5 fic
 
 ## v0.6
 Cadastro não dispara ranking. Decisão final do tipo de pedido é do usuário. Preservar dados anteriores, exceto quando a limpeza local for explicitamente confirmada.
+
+## v0.9
+A identidade da variante é o nome exato normalizado. Ausência de medição e nota baixa são estados diferentes. Benchmark com versão diferente é outro registro. Origem declarada nas linhas: terceiro independente.

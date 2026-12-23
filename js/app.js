@@ -3,6 +3,7 @@ import {mountPlanner} from './planner-ui.js';
 import {buildWorkPlan,validPlan} from './planner.js';
 import {mountKits} from './kits.js';
 import {getKnowledge,catalogMarkup,filterCatalog} from './knowledge.js';
+import {getEvidence,updateCompare} from './evidence.js';
 import {homeView,demandsView,projectsView,modelsView,settingsView,helpers,availability,states,accessModes,accessSummary} from './views.js';
 import {suggestIntake,kinds} from './intake.js';
 import {load,save} from './storage.js';
@@ -62,7 +63,7 @@ function render(){
   const state={editing,creating,draft,prefill,modelsTab,projectFilter};
   if(page==='catalog'){
     view.innerHTML='<p>Carregando catálogo...</p>';
-    getKnowledge().then(k=>{if(page==='catalog')view.innerHTML=catalogMarkup(k,esc,new Set(data.models.map(m=>m.name)))}).catch(e=>{if(page==='catalog')view.textContent=e.message});
+    Promise.all([getKnowledge(),getEvidence().catch(()=>null)]).then(([k,evidence])=>{if(page==='catalog')view.innerHTML=catalogMarkup(k,esc,new Set(data.models.map(m=>m.name)),evidence)}).catch(e=>{if(page==='catalog')view.textContent=e.message});
     return;
   }
   if(page==='planner'){mountPlanner(view,plannerContext());return}
@@ -200,7 +201,8 @@ view.addEventListener('change',e=>{
     view.querySelector('#intake-pending').hidden=(kind==='auto'?draft.suggestion.kind:kind)!=='clarify';
     return;
   }
-  if(e.target.id==='catalog-filter'){filterCatalog(view);return}
+  if(e.target.id==='catalog-filter'||e.target.id==='bench-filter'){filterCatalog(view);return}
+  if(e.target.closest('[data-compare]')){updateCompare(view,esc);return}
   const id=e.target.dataset.availability;
   if(id){const n=clone(),m=n.models.find(x=>x.id===id);if(m){m.availability=e.target.value;commit(n,'Disponibilidade atualizada.')}}
 });

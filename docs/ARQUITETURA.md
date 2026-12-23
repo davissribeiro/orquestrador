@@ -17,3 +17,6 @@ js/intake.js sugere o fluxo de cadastro sem dependência do analisador. Demandas
 
 ## Planejamento v0.7
 O módulo planner.js preserva as rotinas legadas e acrescenta buildWorkPlan, que usa regras locais e reutiliza schedule e o schema 1. O caso PGN com Stockfish tem um roteiro específico; outros projetos usam modelos de etapas por sinais de tarefa. planner-ui.js não consulta benchmarks. A prévia vive em memória e só grava no IndexedDB ao ser aprovada.
+
+## Evidências v0.9
+js/evidence.js carrega data/evidence.json e oferece medições por variante exata, cobertura e comparação. Registros: sources, benchmarks (com versão e fonte), measurements (variante, esforço, nota, data, URL, origem) e capabilities. Experiências de uso permanecem no IndexedDB do usuário.

@@ -34,3 +34,6 @@ intake.test.py verifica as duas etapas e as confirmações de descarte. upgrade.
 
 ## v0.7
 Execute node tests/workplan.test.mjs além de node tests/core.test.mjs. Para Playwright, sirva a pasta e rode python tests/planner.test.py URL. Intake e reset validam regressões; upgrade.test.py usa as raízes da v0.6.3 e v0.7.
+
+## v0.9
+Execute node tests/evidence.test.mjs e python tests/evidence-ui.test.py URL. build_evidence.py recria data/evidence.json.

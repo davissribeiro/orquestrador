@@ -33,3 +33,6 @@ Base: kit v0.6.2 com hashes conferidos. Fluxo de entrada em duas etapas concluí
 
 ## 0.7
 Parte da v0.6.3 verificada. Planejamento usa buildWorkPlan e não solicita métricas de ranking; Laboratório segue separado. Novos campos inputs e deliverable são opcionais para compatibilidade com schema 1. Um plano antigo não é regravado na abertura; os campos ausentes aparecem como A definir. Replanejamento gera prévia e exige confirmação. Próximo bloco: v0.8, catálogo pessoal e distinção dos acessos.
+
+## Base atual: v0.9
+O arquivo data/evidence.json é gerado por tests/build_evidence.py a partir de knowledge.json, ranking.json e das linhas do LiveBench 2.0 coletadas em 23/12/2026. O ranking experimental ainda lê ranking.json; a recomendação por etapa passará a usar a base de evidências na v1.0. Próxima: v0.10, prompts por etapa e kits.

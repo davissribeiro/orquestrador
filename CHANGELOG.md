@@ -1,3 +1,9 @@
+## 0.9
+- Base de evidências (data/evidence.json): capacidades documentadas, medições e fontes auditadas em registros separados.
+- Catálogo geral exibe as 201 medições já existentes (antes só 8 do índice da Artificial Analysis apareciam), com versão, esforço, data, fonte e origem.
+- Comparação de duas variantes que bloqueia versões e esforços diferentes e trata ausência de medição como ausência.
+- LiveBench 2.0 adicionado para as variantes do catálogo com nome exato na tabela. Ranking e planejador não mudaram.
+
 ## 0.8.1
 - Atalho para o Catálogo geral no topo de Meus modelos, mesmo com acessos cadastrados.
 - Apelido obrigatório e distinto em novos acessos à mesma variante. Os cadastros anteriores não são alterados.

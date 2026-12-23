@@ -1,4 +1,4 @@
-# Inventário do Orquestrador v0.8.1
+# Inventário do Orquestrador v0.9
 
 - `CHANGELOG.md`
 - `LISTA_ARQUIVOS.md`
@@ -8,6 +8,7 @@
 - `assets/icon.svg`
 - `css/app.css`
 - `data/catalog.json`
+- `data/evidence.json`
 - `data/knowledge.json`
 - `data/ranking.json`
 - `docs/ARQUITETURA.md`
@@ -15,10 +16,12 @@
 - `docs/CRONOGRAMA.md`
 - `docs/DECISOES.md`
 - `docs/ESPECIFICACAO.md`
+- `docs/FONTES.md`
 - `docs/PENDENCIAS.md`
 - `index.html`
 - `js/analyzer.js`
 - `js/app.js`
+- `js/evidence.js`
 - `js/intake.js`
 - `js/kits.js`
 - `js/knowledge.js`
@@ -33,7 +36,10 @@
 - `tests/VALIDACAO.md`
 - `tests/access.test.py`
 - `tests/browser.test.py`
+- `tests/build_evidence.py`
 - `tests/core.test.mjs`
+- `tests/evidence-ui.test.py`
+- `tests/evidence.test.mjs`
 - `tests/intake.test.py`
 - `tests/planner.test.py`
 - `tests/reset.test.py`
