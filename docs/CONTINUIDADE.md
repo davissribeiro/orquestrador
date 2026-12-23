@@ -1,3 +1,6 @@
+## Base atual: v0.7.2
+Últimos ajustes de planejamento: ações visíveis nos dois modos e fases recolhidas nos dois planos do comparador. Próxima etapa após validação: v0.8, catálogo geral separado dos acessos do usuário.
+
 ## Base atual: v0.7.1
 Preserve o IndexedDB e os planos existentes. O comparador classifica adições e ausências por campo, e anotações por parágrafo, sem análise semântica. A recomendação por etapa segue prevista para v1.0, com acessos da v0.8 e evidências da v0.9. Use o kit ou ZIP completo como base.
 

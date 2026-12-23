@@ -181,3 +181,10 @@ button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-vis
 [data-pl-preview-error]{color:var(--bad)}
 [data-pl-preview-error]:empty{display:none}
 @media(max-width:940px){.plan-compare{grid-template-columns:minmax(0,1fr)}.plan-compare > section + section{border-inline-start:0;border-top:1px solid var(--line);padding-inline-start:0;padding-top:12px}}
+
+.plan-compare-head{justify-content:space-between;align-items:center;margin-bottom:10px}
+.plan-compare-head h3{margin:0}
+.plan-compare-phase{margin:8px 0;border:1px solid var(--line);border-radius:10px}
+.plan-compare-phase>summary{cursor:pointer;padding:10px 12px}
+.plan-compare-phase>summary ul{margin:5px 0 0;padding-inline-start:20px}
+.plan-compare-phase>[data-pl-phase-body]{padding:0 10px}

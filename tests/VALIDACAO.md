@@ -1,3 +1,6 @@
+## Validação da v0.7.2
+Chromium a 1200, 390 e 320 px: ações visíveis nos dois modos, fases fechadas por padrão, expansão individual e por coluna, título e nota preservados ao recolher. Atualização da v0.7.1 preservou banco e plano. Brave e GitHub Pages não testados.
+
 ## Validação da v0.7.1
 Chromium: 1200, 390 e 320 px; expansão individual e geral, grade adaptável, edição, ciclo, situação, replanejamento sem gravação prematura, cópia de anotações e confirmação. A atualização no mesmo endereço a partir da v0.7 preservou o banco e o plano; entrada funciona offline. GitHub Pages e Brave não testados.
 

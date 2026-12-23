@@ -1,3 +1,6 @@
+## Atualização 0.7.2
+Use o ZIP de atualização sobre a v0.7.1. Clique em uma fase do comparador para ver suas etapas ou use Expandir tudo na coluna desejada. Recolher não descarta edições.
+
 ## Atualização 0.7.1
 A partir da v0.7, envie somente o ZIP de atualização, mantendo as pastas. No planejamento, use Visão completa para um cartão ou Visão completa em todos. Em Propor replanejamento, edite a proposta e confira as diferenças antes de confirmar.
 

@@ -1,3 +1,7 @@
+## 0.7.2
+- Ações de etapa disponíveis nas duas visões.
+- Fases recolhidas no comparador, com expansão independente por coluna.
+
 ## 0.7.1
 - Cartões simplificados por padrão, com expansão individual ou global e largura adaptada à fase.
 - Comparação editável lado a lado, com marcações de texto ausente ou novo e transferência de anotações.

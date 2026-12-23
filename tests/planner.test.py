@@ -25,7 +25,11 @@ with sync_playwright() as p:
         expect(page.get_by_text('Modelo recomendado',exact=True)).to_have_count(0)
         pgn=cards.filter(has=page.get_by_role('heading',name='Importar e interpretar o PGN',exact=True))
         expect(pgn.locator('[data-pl-detail]')).to_be_hidden()
+        for action in ('Editar etapa','Subir','Descer','Excluir etapa'):
+            expect(pgn.get_by_role('button',name=action,exact=True)).to_be_visible()
         click('Visão completa',pgn);expect(pgn.locator('[data-pl-detail]')).to_be_visible()
+        for action in ('Editar etapa','Subir','Descer','Excluir etapa'):
+            expect(pgn.get_by_role('button',name=action,exact=True)).to_be_visible()
         click('Visão completa em todos');assert cards.locator('[data-pl-detail]:visible').count()==5
         click('Visão simplificada em todos');assert cards.locator('[data-pl-detail]:visible').count()==0
         grid=page.locator('.plan-phase-grid').first
@@ -51,6 +55,13 @@ with sync_playwright() as p:
         expect(pgn.locator('select')).to_have_value('Concluída')
         snapshot=db()['projects'][0]['plan'];assert any(s['state']=='Concluída' for s in snapshot['steps'])
         click('Propor replanejamento');expect(page.get_by_role('heading',name='Proposta de replanejamento')).to_be_visible();assert db()['projects'][0]['plan']==snapshot
+        left=page.locator('[data-pl-column=current]');right=page.locator('[data-pl-column=draft]')
+        opened='[data-pl-compare-phase][open]'
+        expect(page.locator(opened)).to_have_count(0)
+        expect(right.locator('summary li').first).to_be_visible()
+        click('Expandir tudo',left);assert left.locator(opened).count()>1;expect(right.locator(opened)).to_have_count(0)
+        click('Recolher tudo',left);expect(left.locator(opened)).to_have_count(0)
+        right.locator('[data-pl-compare-phase] summary').first.click();expect(right.locator(opened)).to_have_count(1)
         current=page.locator('[data-pl-current]').filter(has_text='Anotação preservada do clube')
         draft=page.locator('[data-pl-proposed]').first
         expect(current.locator('[data-pl-text=notes]')).to_have_class('plan-removed')
@@ -58,6 +69,11 @@ with sync_playwright() as p:
         expect(current.locator('[data-pl-text=notes]')).not_to_have_class('plan-removed')
         draft.locator('[data-pl-value=title]').fill('Preparar dados do clube')
         expect(draft.locator('[data-pl-field=title]')).to_have_class('plan-added')
+        click('Expandir tudo',right);assert right.locator(opened).count()>1
+        click('Recolher tudo',right);expect(right.locator(opened)).to_have_count(0)
+        expect(right.locator('summary li').first).to_have_text('Preparar dados do clube')
+        right.locator('[data-pl-compare-phase] summary').first.click()
+        expect(draft.locator('[data-pl-value=notes]')).to_have_value('Anotação preservada do clube')
         assert db()['projects'][0]['plan']==snapshot
         page.once('dialog',lambda d:d.dismiss());nav('models');expect(draft.locator('[data-pl-value=title]')).to_have_value('Preparar dados do clube')
         page.once('dialog',lambda d:d.dismiss());click('Substituir plano');assert db()['projects'][0]['plan']==snapshot
@@ -66,7 +82,7 @@ with sync_playwright() as p:
         page.once('dialog',lambda d:d.dismiss());nav('models');expect(form.locator('[name=inputs]')).to_have_value('Rascunho não salvo')
         page.once('dialog',lambda d:d.accept());click('Cancelar edição');page.reload();nav('projects');click('Abrir planejamento')
         click('Visão completa',pgn);expect(pgn.get_by_text('Amostra clube.pgn',exact=True)).to_be_visible();assert db()['projects'][0]['plan']==snapshot
-        click('Propor replanejamento');draft.locator('[data-pl-value=notes]').fill('Anotação preservada do clube');page.once('dialog',lambda d:d.accept());click('Substituir plano')
+        click('Propor replanejamento');right.locator('[data-pl-compare-phase] summary').first.click();draft.locator('[data-pl-value=notes]').fill('Anotação preservada do clube');page.once('dialog',lambda d:d.accept());click('Substituir plano')
         expect(cards).to_have_count(5);assert db()['projects'][0]['plan']!=snapshot
         assert any(s.get('notes')=='Anotação preservada do clube' for s in db()['projects'][0]['plan']['steps'])
         assert not errors,errors
