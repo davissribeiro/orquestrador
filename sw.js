@@ -1,4 +1,4 @@
-const CACHE='orquestrador-0.8';
+const CACHE='orquestrador-0.8.1';
 const FILES=['./','./index.html','./css/app.css','./js/app.js','./js/intake.js','./js/views.js','./js/storage.js','./data/catalog.json','./data/knowledge.json','./js/knowledge.js','./js/kits.js','./js/analyzer.js','./js/ranking.js','./js/planner.js','./js/planner-ui.js','./data/ranking.json','./vendor/jszip.min.js','./manifest.webmanifest','./assets/icon.svg','./assets/icon-192.png','./assets/icon-512.png'];
 // Instalação: baixa tudo da rede, ignorando o cache HTTP (o GitHub Pages guarda arquivos por cerca de 10 minutos).
 self.addEventListener('install',e=>e.waitUntil(caches.open(CACHE).then(c=>c.addAll(FILES.map(f=>new Request(f,{cache:'reload'})))).then(()=>self.skipWaiting())));

@@ -1,3 +1,6 @@
+## Validação da v0.8.1
+Chromium a 1200, 390 e 320 px: atalho funciona com lista vazia e preenchida; segundo acesso exige apelido, rejeita repetição com outra caixa e espaços, e aceita apelido distinto. Os dados persistem offline. Atualização da v0.8 preservou banco, acessos e plano. Brave e GitHub Pages não testados.
+
 ## Validação da v0.8
 Chromium a 1200, 390 e 320 px: catálogo separado, dois acessos à mesma variante com planos, ferramentas e disponibilidade diferentes; Automático sem variante; persistência offline. Atualização da v0.7.2 preservou banco, acessos antigos e plano. Brave e GitHub Pages não testados.
 

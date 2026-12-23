@@ -1,3 +1,6 @@
+## Atualização 0.8.1
+Use o ZIP de atualização sobre a v0.8. Em Meus modelos, Escolher no Catálogo geral fica à esquerda de Novo acesso. A partir do segundo acesso à mesma variante, indique um apelido diferente.
+
 ## Atualização 0.8
 Use o ZIP de atualização sobre a v0.7.2. Em Meus modelos, clique em Novo acesso ou comece pelo Catálogo geral. Cada acesso tem seus próprios campos e pode ter um apelido. Instalações novas começam sem acessos pessoais.
 

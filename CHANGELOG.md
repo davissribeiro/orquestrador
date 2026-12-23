@@ -1,3 +1,7 @@
+## 0.8.1
+- Atalho para o Catálogo geral no topo de Meus modelos, mesmo com acessos cadastrados.
+- Apelido obrigatório e distinto em novos acessos à mesma variante. Os cadastros anteriores não são alterados.
+
 ## 0.8
 - Acessos pessoais separados do catálogo de referência.
 - Vários acessos à mesma variante, com modo, plano, ferramentas e disponibilidade próprios.

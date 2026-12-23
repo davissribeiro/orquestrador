@@ -1,4 +1,4 @@
-# Inventário do Orquestrador v0.8
+# Inventário do Orquestrador v0.8.1
 
 - `CHANGELOG.md`
 - `LISTA_ARQUIVOS.md`

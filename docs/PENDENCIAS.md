@@ -1,3 +1,7 @@
+## Para a v0.9: auditoria do catálogo e dos benchmarks
+- Conferir raciocínio, ferramentas e limitações por variante e plataforma. Na revisão do usuário, só Gemini Helium tinha dados nesses campos; os demais apareciam como A confirmar. Não presumir capacidades para preencher lacunas.
+- Revisar a cobertura por variante. O usuário observou que a tabela tinha só alguns modelos e uma única métrica, Artificial Analysis Intelligence Index 5.1, apesar de cinco fontes listadas. Identificar o que cada fonte documenta, quais medições são comparáveis e o que não foi medido.
+
 # Pendências
 - Testar no Edge/Chrome e celular: CRUD, recarga, backup, instalação, offline.
 - Revisão independente Opus e refinamento Sonnet quando disponíveis.

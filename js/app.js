@@ -11,6 +11,7 @@ const $=s=>document.querySelector(s),view=$('#view'),status=$('#status');
 const uid=()=>crypto.randomUUID();
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const H=helpers(esc);
+const normalizeAccessName = v => (v??'').normalize('NFC').trim().replace(/\s+/g,' ').toLocaleLowerCase('pt-BR');
 const accessKey=m=>JSON.stringify(['name','platform','plan','accessMode','reasoning','accessLabel','tools','constraints'].map(k=>(m[k]||(k==='accessMode'?accessModes[0]:'')).trim().replace(/\s+/g,' ').toLowerCase()));
 const fields=['name','platform','plan','reasoning','availability','tools','constraints'];
 const TITLES={home:'Início',analyzer:'Analisar',demands:'Demandas',projects:'Projetos',planner:'Planejamento',models:'Meus modelos',catalog:'Catálogo geral',tools:'Ferramentas',settings:'Configurações'};
@@ -72,6 +73,7 @@ function render(){
   if(page==='projects')view.innerHTML=projectsView(data,state,H);
   if(page==='models')view.innerHTML=modelsView(data,state,H);
   if(page==='settings')view.innerHTML=settingsView(H,data);
+  syncAccessLabel();
   const form=panelForm();formBaseline=form?JSON.stringify(formValues(form)):'';
   if(focusPanel){focusPanel=false;const panel=view.querySelector('.panel');if(panel){panel.scrollIntoView({block:'nearest'});panel.querySelector('input:not([type=hidden]),textarea,select')?.focus({preventScroll:true})}}
 }
@@ -153,6 +155,11 @@ view.addEventListener('submit',e=>{
     if(type==='model'&&(!f.platform||!accessModes.includes(f.accessMode)||!availability.includes(f.availability)))return;
     if(type==='model'&&!f.name&&f.accessMode!=='Automático'){say('Informe o modelo ou selecione Automático se a plataforma não indicar a variante.');e.target.querySelector('[name=name]')?.focus();return;}
     const a=n[type==='project'?'projects':'models'],i=a.findIndex(x=>x.id===editing);
+    if(type==='model'){
+      const rule=accessLabelRule(f.name,editing);
+      if(rule.required&&!f.accessLabel){say('Informe um apelido diferente para este acesso.');e.target.elements.accessLabel.focus();return;}
+      if(f.accessLabel&&!rule.unchanged(f.accessLabel)&&rule.peers.some(x=>normalizeAccessName(x.accessLabel)===normalizeAccessName(f.accessLabel))){say('Esse apelido já é usado para esta variante. Escolha outro.');e.target.elements.accessLabel.focus();return;}
+    }
     if(type==='model'&&a.some((x,j)=>j!==i&&accessKey(x)===accessKey(f))){say('Este acesso já existe. Atualize a disponibilidade no cartão ou use um apelido para distinguir outra conta.');return}
     if(type==='project'&&i<0&&prefill?.originalRequest)f.originalRequest=prefill.originalRequest;
     if(i>=0)a[i]={...a[i],...f,id:editing};else a.push({...f,id:uid()});
@@ -169,7 +176,24 @@ view.addEventListener('submit',e=>{
   }
   commit(n,'Registro salvo.');
 });
-view.addEventListener('input',e=>{if(e.target.id==='catalog-search')filterCatalog(view)});
+function accessLabelRule(name,id){
+  const variant=normalizeAccessName(name), index=data.models.findIndex(x=>x.id===id), previous=data.models[index];
+  const same=!!previous&&normalizeAccessName(previous.name)===variant;
+  const peers=variant?data.models.filter(x=>x.id!==id&&normalizeAccessName(x.name)===variant):[];
+  // Existing empty nicknames stay valid when editing the same variant.
+  const required=peers.length>0&&(!same||(!!normalizeAccessName(previous.accessLabel)&&data.models.slice(0,index).some(x=>normalizeAccessName(x.name)===variant)));
+  return {peers,required,unchanged: label=>same&&normalizeAccessName(previous.accessLabel)===normalizeAccessName(label)};
+}
+function syncAccessLabel(){
+  const form=view.querySelector('[data-form=model]');if(!form)return;
+  const field=form.elements.accessLabel, hint=form.querySelector('#access-label-hint');
+  const {required}=accessLabelRule(form.elements.name.value,editing);
+  field.required=required;
+  field.setAttribute('aria-describedby',hint.id);
+  const text=required?'Você já tem esta variante. Informe um apelido diferente para este acesso.':'O apelido é obrigatório a partir do segundo acesso à mesma variante.';
+  if(hint.textContent!==text)hint.textContent=text;
+}
+view.addEventListener('input',e=>{if(e.target.id==='catalog-search')filterCatalog(view);if(e.target.name==='name'&&e.target.form?.dataset.form==='model')syncAccessLabel();});
 view.addEventListener('change',e=>{
   if(e.target.name==='kind'&&draft?.suggestion){
     const kind=e.target.value;
