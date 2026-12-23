@@ -81,6 +81,14 @@ def run(browser, width):
     nav('projects'); card.locator('[data-action="edit"]').click();page.locator('[name="objective"]').fill('Objetivo revisado')
     page.locator('[data-form="project"] button.primary').click();expect(page.locator('#status')).to_have_text('Registro salvo.')
     assert before['projects'][0]['plan']==state()['projects'][0]['plan']
+    nav('home');expect(page.get_by_role('heading',name='Demandas registradas')).to_be_visible()
+    expect(page.get_by_role('heading',name='Projetos recentes')).to_be_visible()
+    expect(page.get_by_role('button',name='Novo pedido')).to_have_count(1)
+    expect(page.get_by_text('Registrar a primeira demanda')).to_have_count(0)
+    page.locator('article').filter(has_text='Analisador PGN').get_by_role('button',name='Abrir planejamento').click()
+    expect(page.locator('.step').first).to_be_visible()
+    nav('home');page.get_by_role('button',name='Ver todos').click()
+    expect(page.get_by_role('heading',name='Projetos',exact=True)).to_be_visible()
     # Round-trip the new fields and existing plan via the real backup controls.
     nav('settings'); before=state()
     with page.expect_download() as info: page.locator('[data-action="export"]').click()

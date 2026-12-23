@@ -53,8 +53,11 @@ function demandCards(items,h){
   }).join('')}</div>`;
 }
 export function homeView(d,s,h){
+  const {esc,button}=h;
+  const recent=[...d.projects].reverse().slice(0,4);
   return head('O que vamos fazer hoje?','Descreva seu pedido e escolha como cadastrar.',h.button('open','demand','Novo pedido','primary'))+demandPanel(d,s,h)
-    + '<div class="section-title"><h2>Demandas registradas</h2></div>'+demandCards(d.demands,h);
+    + '<div class="section-title"><h2>Demandas registradas</h2></div>'+demandCards(d.demands,h)
+    + (recent.length ? `<div class="section-title"><h2>Projetos recentes</h2><button type="button" data-nav="projects">Ver todos</button></div><div class="cards">${recent.map(p => `<article class="card"><span class="tag">${esc(p.state)}</span><h2>${esc(p.name)}</h2>${planProgress(p)}<div class="row">${button('plan-project', p.id, p.plan ? 'Abrir planejamento' : 'Planejar', 'primary')}</div></article>`).join('')}</div>` : '');
 }
 export function demandsView(d,s,h){
   return head('Demandas','Consulte, edite ou converta seus pedidos registrados.')+demandPanel(d,s,h)+demandCards(d.demands,h);

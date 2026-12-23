@@ -30,3 +30,6 @@ Em Início, escolha Novo pedido. A sugestão é local e pode ser corrigida em Ti
 
 ## 0.6.1
 Use o ZIP de alterações se estiver na v0.6. O Início tem um único botão Novo pedido; a aba Demandas lista os mesmos registros. A sugestão roda ao clicar em Sugerir tipo ou em Continuar com Usar sugestão. Voltar e mudar tipo preserva o pedido e a ficha neste fluxo.
+
+## 0.6.2
+Use o ZIP de alterações sobre v0.6.1. Projetos recentes volta ao Início, com Ver todos e Abrir planejamento.

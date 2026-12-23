@@ -9,3 +9,9 @@ Reforma visual e de navegação sobre a v0.5, mais correção do service worker.
 
 ## 0.6
 Entrada e cadastro concluídos a partir da prévia 0.6-dev.1. Mantidos schema 1, dados existentes e análise experimental. Os arquivos de produção devem ser atualizados com o ZIP de alterações sobre a v0.5.1; se a instalação estiver numa versão anterior, use o ZIP completo. Próxima: v0.7, etapas editáveis sem ranking.
+
+## 0.6.1
+Base autenticada pelo manifesto da v0.6. Corrige a entrada e reorganiza a navegação sem mudar planejamento, ranking ou schema. Use cronograma existente para v0.7.
+
+## 0.6.2
+A seção Projetos recentes volta ao Início, sem alterar os registros existentes. Base: v0.6.1. Próxima versão do cronograma: v0.7.

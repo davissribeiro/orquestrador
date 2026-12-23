@@ -12,3 +12,7 @@ Base: v0.5.1. Mantém PWA local, navegação, backups e dados existentes. A v0.6
 | v1.0 | Recomendação por etapa: filtrar requisitos e acesso, comparar evidências aplicáveis, justificar escolha, oferecer alternativas ou abster-se. | Validar o percurso da ideia ao prompt; não confundir única opção elegível com melhor IA; não ranquear quando só uma IA foi medida. |
 
 Antes de promover cada versão: testar no Brave PC e Android, validar dados da versão anterior e exportação/importação de backup. A recomendação existente é experimental até a v1.0. Execução automática via API fica fora deste roteiro.
+
+Patch v0.6.1: ajusta a navegação de Demandas, a volta para trocar o tipo e a heurística de revisão. Não substitui a v0.7.
+
+Patch v0.6.2: restaura Projetos recentes no Início.

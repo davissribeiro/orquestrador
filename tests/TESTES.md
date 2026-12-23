@@ -25,3 +25,6 @@ Execute intake.test.py e reset.test.py com a URL servida localmente; upgrade.tes
 
 ## v0.6.1
 Além dos testes da v0.6, intake.test.py cobre os três exemplos dos prints e o retorno à escolha de tipo. upgrade.test.py recebe a pasta da v0.6 como base.
+
+## v0.6.2
+intake.test.py verifica os cartões de projetos recentes e seus atalhos no Início. upgrade.test.py usa a v0.6.1 como base.

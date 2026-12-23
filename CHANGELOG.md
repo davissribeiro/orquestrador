@@ -1,3 +1,6 @@
+## 0.6.2
+- Restaura os quatro projetos mais recentes no Início, abaixo de Demandas registradas. Mantém um só botão Novo pedido.
+
 ## 0.6.1
 - Início com um único Novo pedido e lista de demandas; aba Demandas acima de Projetos.
 - Voltar e mudar tipo mantém o pedido e a ficha em rascunho.

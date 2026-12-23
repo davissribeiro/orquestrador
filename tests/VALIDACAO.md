@@ -14,3 +14,6 @@ Núcleo: 30/30 aprovados. Em Chromium automatizado, 1200 e 390 px: entrada (pont
 
 ## v0.6.1
 30/30 no núcleo. Chromium em 1200, 390 e 320 px: dois pedidos de revisão do Word de 20 páginas viram demanda pontual; texto incompleto indica esclarecimento; navegação, volta e preservação do rascunho, conversão, backup e plano preservado. Limpeza validada em 1200 e 390 px. Atualização de v0.6 para v0.6.1 na mesma origem e entrada offline validadas. Brave e GitHub Pages não testados.
+
+## v0.6.2
+30/30 testes do núcleo. Chromium em 1200, 390 e 320 px: demandas e projetos recentes coexistem; Ver todos abre Projetos e Abrir planejamento carrega o plano existente. Atualização de v0.6.1 preservou dados e entrada offline. Brave e GitHub Pages não testados.
