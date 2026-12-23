@@ -1,3 +1,8 @@
+## 0.8
+- Acessos pessoais separados do catálogo de referência.
+- Vários acessos à mesma variante, com modo, plano, ferramentas e disponibilidade próprios.
+- Automático sem variante informada. Preserva os registros existentes e aceita backups antigos.
+
 ## 0.7.2
 - Ações de etapa disponíveis nas duas visões.
 - Fases recolhidas no comparador, com expansão independente por coluna.

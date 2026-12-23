@@ -1,3 +1,6 @@
+## Base atual: v0.8
+O estado local continua no esquema 1; os campos accessMode e accessLabel são opcionais em backups antigos. A variante usa o campo name preexistente; no Automático ela pode ficar vazia. Catálogo de referência e benchmarks permanecem inalterados. A próxima versão é v0.9, base de evidências.
+
 ## Base atual: v0.7.2
 Últimos ajustes de planejamento: ações visíveis nos dois modos e fases recolhidas nos dois planos do comparador. Próxima etapa após validação: v0.8, catálogo geral separado dos acessos do usuário.
 

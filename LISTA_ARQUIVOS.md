@@ -1,4 +1,4 @@
-# Inventário do Orquestrador v0.7.2
+# Inventário do Orquestrador v0.8
 
 - `CHANGELOG.md`
 - `LISTA_ARQUIVOS.md`
@@ -31,6 +31,7 @@
 - `sw.js`
 - `tests/TESTES.md`
 - `tests/VALIDACAO.md`
+- `tests/access.test.py`
 - `tests/browser.test.py`
 - `tests/core.test.mjs`
 - `tests/intake.test.py`

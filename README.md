@@ -1,3 +1,6 @@
+## Atualização 0.8
+Use o ZIP de atualização sobre a v0.7.2. Em Meus modelos, clique em Novo acesso ou comece pelo Catálogo geral. Cada acesso tem seus próprios campos e pode ter um apelido. Instalações novas começam sem acessos pessoais.
+
 ## Atualização 0.7.2
 Use o ZIP de atualização sobre a v0.7.1. Clique em uma fase do comparador para ver suas etapas ou use Expandir tudo na coluna desejada. Recolher não descarta edições.
 

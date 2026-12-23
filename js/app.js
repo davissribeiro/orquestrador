@@ -3,7 +3,7 @@ import {mountPlanner} from './planner-ui.js';
 import {buildWorkPlan,validPlan} from './planner.js';
 import {mountKits} from './kits.js';
 import {getKnowledge,catalogMarkup,filterCatalog} from './knowledge.js';
-import {homeView,demandsView,projectsView,modelsView,settingsView,helpers,availability,states} from './views.js';
+import {homeView,demandsView,projectsView,modelsView,settingsView,helpers,availability,states,accessModes,accessSummary} from './views.js';
 import {suggestIntake,kinds} from './intake.js';
 import {load,save} from './storage.js';
 
@@ -11,6 +11,7 @@ const $=s=>document.querySelector(s),view=$('#view'),status=$('#status');
 const uid=()=>crypto.randomUUID();
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const H=helpers(esc);
+const accessKey=m=>JSON.stringify(['name','platform','plan','accessMode','reasoning','accessLabel','tools','constraints'].map(k=>(m[k]||(k==='accessMode'?accessModes[0]:'')).trim().replace(/\s+/g,' ').toLowerCase()));
 const fields=['name','platform','plan','reasoning','availability','tools','constraints'];
 const TITLES={home:'Início',analyzer:'Analisar',demands:'Demandas',projects:'Projetos',planner:'Planejamento',models:'Meus modelos',catalog:'Catálogo geral',tools:'Ferramentas',settings:'Configurações'};
 
@@ -106,7 +107,7 @@ function plannerContext(){
 function validBackup(d){
   if(!d||d.schema!==1||!['light','dark'].includes(d.theme))return false;
   const rules={demands:['text'],projects:['name','description','state'],models:fields,experiences:['model','task','delivery','friction','notes']};
-  return Object.entries(rules).every(([k,keys])=>Array.isArray(d[k])&&d[k].length<=10000&&new Set(d[k].map(x=>x?.id)).size===d[k].length&&d[k].every(x=>x&&typeof x.id==='string'&&keys.every(f=>typeof x[f]==='string')&&(k!=='models'||availability.includes(x.availability))&&(k!=='demands'||x.kind===undefined||['task','clarify'].includes(x.kind))&&(k!=='projects'||(states.includes(x.state)&&validPlan(x.plan)&&['originalRequest','objective','deliverable','constraints'].every(key=>x[key]===undefined||typeof x[key]==='string')))));
+  return Object.entries(rules).every(([k,keys])=>Array.isArray(d[k])&&d[k].length<=10000&&new Set(d[k].map(x=>x?.id)).size===d[k].length&&d[k].every(x=>x&&typeof x.id==='string'&&keys.every(f=>typeof x[f]==='string')&&(k!=='models'||(availability.includes(x.availability)&&(x.accessMode===undefined||accessModes.includes(x.accessMode))&&(x.accessLabel===undefined||typeof x.accessLabel==='string')) )&&(k!=='demands'||x.kind===undefined||['task','clarify'].includes(x.kind))&&(k!=='projects'||(states.includes(x.state)&&validPlan(x.plan)&&['originalRequest','objective','deliverable','constraints'].every(key=>x[key]===undefined||typeof x[key]==='string')))));
 }
 
 /* ---------- Eventos ---------- */
@@ -148,9 +149,11 @@ view.addEventListener('submit',e=>{
     return commit(n,kind==='clarify'?'Demanda salva para esclarecer.':'Demanda cadastrada.',{onSaved:()=>{page='demands';clearForm();window.scrollTo(0,0)}});
   }
   if(type==='project'||type==='model'){
-    if(!f.name||(type==='model'&&!f.platform))return;
+    if(type==='project'&&!f.name)return;
+    if(type==='model'&&(!f.platform||!accessModes.includes(f.accessMode)||!availability.includes(f.availability)))return;
+    if(type==='model'&&!f.name&&f.accessMode!=='Automático'){say('Informe o modelo ou selecione Automático se a plataforma não indicar a variante.');e.target.querySelector('[name=name]')?.focus();return;}
     const a=n[type==='project'?'projects':'models'],i=a.findIndex(x=>x.id===editing);
-    if(i<0&&type==='model'&&a.some(x=>x.name===f.name&&x.platform===f.platform)){say('Modelo já cadastrado nesta plataforma.');return}
+    if(type==='model'&&a.some((x,j)=>j!==i&&accessKey(x)===accessKey(f))){say('Este acesso já existe. Atualize a disponibilidade no cartão ou use um apelido para distinguir outra conta.');return}
     if(type==='project'&&i<0&&prefill?.originalRequest)f.originalRequest=prefill.originalRequest;
     if(i>=0)a[i]={...a[i],...f,id:editing};else a.push({...f,id:uid()});
     if(type==='project'&&i<0&&prefill?.sourceId)n.demands=n.demands.filter(d=>d.id!==prefill.sourceId);
@@ -162,7 +165,7 @@ view.addEventListener('submit',e=>{
   }
   if(type==='experience'){
     const m=n.models.find(x=>x.id===f.model);if(!m||!f.task)return;
-    n.experiences.push({...f,model:m.name+' / '+m.platform+' / '+m.plan+' / '+m.reasoning,id:uid()});creating=null;
+    n.experiences.push({...f,model:accessSummary(m),id:uid()});creating=null;
   }
   commit(n,'Registro salvo.');
 });
@@ -213,7 +216,7 @@ view.addEventListener('click',async e=>{
   if(a==='add-catalog'){
     // Abre o cadastro em Meus modelos com o nome preenchido; nada é salvo até o usuário confirmar.
     try{const k=await getKnowledge(),m=k.models.find(x=>x.id===id);if(!m)return;
-      page='models';modelsTab='models';creating='model';editing=null;prefill={name:m.name};focusPanel=true;say('');render();
+      page='models';modelsTab='models';creating='model';editing=null;prefill={name:m.name,accessMode:'Modelo selecionado'};focusPanel=true;say('');render();
     }catch(err){say(err.message)}
     return;
   }
@@ -261,7 +264,6 @@ view.addEventListener('click',async e=>{
     data=await load();
     if(!data){
       data=defaults();
-      try{const r=await fetch('./data/catalog.json');if(r.ok){const c=await r.json();data.models=c.models.map(m=>({...m,id:uid(),tools:'',constraints:''}))}}catch{}
       await save(data);
     }
     applyTheme();render();

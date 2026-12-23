@@ -1,3 +1,6 @@
+## Validação da v0.8
+Chromium a 1200, 390 e 320 px: catálogo separado, dois acessos à mesma variante com planos, ferramentas e disponibilidade diferentes; Automático sem variante; persistência offline. Atualização da v0.7.2 preservou banco, acessos antigos e plano. Brave e GitHub Pages não testados.
+
 ## Validação da v0.7.2
 Chromium a 1200, 390 e 320 px: ações visíveis nos dois modos, fases fechadas por padrão, expansão individual e por coluna, título e nota preservados ao recolher. Atualização da v0.7.1 preservou banco e plano. Brave e GitHub Pages não testados.
 
