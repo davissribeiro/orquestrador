@@ -1,3 +1,6 @@
+## Base atual: v0.7.1
+Preserve o IndexedDB e os planos existentes. O comparador classifica adições e ausências por campo, e anotações por parágrafo, sem análise semântica. A recomendação por etapa segue prevista para v1.0, com acessos da v0.8 e evidências da v0.9. Use o kit ou ZIP completo como base.
+
 # Continuidade v0.5
 Base: kit v0.4 (28 arquivos, hashes SHA-256 conferidos). A v0.5 parte exclusivamente dela. Entregue: planejador de projetos (js/planner.js e js/planner-ui.js), rankings padronizados (js/ranking.js), classificação ampliada e pedido de esclarecimentos (js/analyzer.js), botões Analisar e Planejar nos projetos e demandas (js/app.js), plano salvo em project.plan sem mudar o schema 1 do IndexedDB. Correções dos testes da v0.4: ordenação e numeração nas três abas com empates preservados, categoria automática, demanda das figurinhas, demanda ambígua; filtro Disponíveis agora preservado.
 Planejamento histórico substituído por docs/CRONOGRAMA.md. Cada versão parte dos moldes do kit da versão anterior, e o lote entrega três arquivos: ZIP de alterações, ZIP completo e kit DOCX. Se kit ou ZIPs de trabalho não existirem mais no ambiente, avisar e pedir que o usuário reenvie, sem recriar do zero.

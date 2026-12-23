@@ -1,3 +1,8 @@
+## 0.7.1
+- Cartões simplificados por padrão, com expansão individual ou global e largura adaptada à fase.
+- Comparação editável lado a lado, com marcações de texto ausente ou novo e transferência de anotações.
+- O plano salvo só é substituído após confirmação. O Laboratório não mudou.
+
 ## 0.7
 - Planejamento sem ranking: objetivo, entradas, entrega verificável, situação, anotações e dependências por etapa.
 - Fases paralelas e ordem editável dentro da fase; dependências inválidas bloqueadas.

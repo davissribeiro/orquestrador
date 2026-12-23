@@ -161,3 +161,23 @@ button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-vis
 [data-pl-editor],[data-pl-preview]{margin-top:14px}
 
 [data-pl-editor] fieldset{min-inline-size:0}
+
+/* v0.7.1: responsive stages and a two-column proposal comparison. */
+.cards.plan-phase-grid{grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));align-items:start}
+.plan-phase-grid .step,.plan-compare > section,.plan-compare-step{min-width:0;overflow-wrap:anywhere}
+.plan-dep-summary{margin:6px 0 12px}
+[data-pl-detail]{margin-top:12px;padding-top:10px;border-top:1px solid var(--line)}
+.plan-compare{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;margin:16px 0}
+.plan-compare > section + section{border-inline-start:1px solid var(--line);padding-inline-start:16px}
+.plan-compare-step{margin:10px 0}
+.plan-compare-step h4{margin:0 0 6px}
+.plan-note-copy{margin:10px 0}
+.plan-added,.plan-removed{padding:5px 8px;border-radius:6px}
+.plan-added{background:color-mix(in srgb,var(--ok) 12%,var(--card));border-inline-start:3px solid var(--ok)}
+.plan-removed{background:color-mix(in srgb,var(--bad) 12%,var(--card));border-inline-start:3px solid var(--bad)}
+[data-pl-mark]{display:block;font-weight:600}
+.plan-added [data-pl-mark]{color:var(--ok)}
+.plan-removed [data-pl-mark]{color:var(--bad)}
+[data-pl-preview-error]{color:var(--bad)}
+[data-pl-preview-error]:empty{display:none}
+@media(max-width:940px){.plan-compare{grid-template-columns:minmax(0,1fr)}.plan-compare > section + section{border-inline-start:0;border-top:1px solid var(--line);padding-inline-start:0;padding-top:12px}}

@@ -1,3 +1,6 @@
+## Validação da v0.7.1
+Chromium: 1200, 390 e 320 px; expansão individual e geral, grade adaptável, edição, ciclo, situação, replanejamento sem gravação prematura, cópia de anotações e confirmação. A atualização no mesmo endereço a partir da v0.7 preservou o banco e o plano; entrada funciona offline. GitHub Pages e Brave não testados.
+
 # Validação v0.5.1
 Base: kit v0.5 recebido do usuário, com os 33 hashes SHA-256 conferidos antes de qualquer alteração. data/ranking.json, data/catalog.json e data/knowledge.json permanecem idênticos aos da v0.5 (hashes verificados em teste).
 

@@ -1,4 +1,4 @@
-"""Verify v0.6.3 to v0.7 on the same origin and reopen offline."""
+"""Verify v0.7 to v0.7.1 on the same origin and reopen offline."""
 import http.server
 import os
 from pathlib import Path
@@ -32,8 +32,8 @@ with http.server.ThreadingHTTPServer(('127.0.0.1',0),Handler) as server, sync_pl
     page.evaluate('navigator.serviceWorker.ready.then(()=>true)')
     roots.pop(0)
     page.evaluate('navigator.serviceWorker.getRegistration().then(r=>r.update()).then(()=>true)')
-    page.wait_for_function("caches.keys().then(x=>x.includes('orquestrador-0.7')&&!x.includes('orquestrador-0.6.3'))")
-    page.reload(); expect(page.locator('aside')).to_contain_text('Versão 0.7')
+    page.wait_for_function("caches.keys().then(x=>x.includes('orquestrador-0.7.1')&&!x.includes('orquestrador-0.7'))")
+    page.reload(); expect(page.locator('aside')).to_contain_text('Versão 0.7.1')
     assert read()==before
     nav('projects');page.locator('[data-action="plan-project"]').click();expect(page.locator('.step').first).to_be_visible()
     assert read()==before
@@ -43,6 +43,6 @@ with http.server.ThreadingHTTPServer(('127.0.0.1',0),Handler) as server, sync_pl
     page.get_by_role('button',name='Continuar').click()
     expect(page.locator('#intake-hint')).to_contain_text('Demanda pontual')
     assert read()==before
-    print('OK: atualização real da v0.6.3, banco e plano intactos, nova entrada funciona offline')
+    print('OK: atualização real da v0.7, banco e plano intactos, nova entrada funciona offline')
     browser.close()
     server.shutdown()

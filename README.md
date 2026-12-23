@@ -1,3 +1,6 @@
+## Atualização 0.7.1
+A partir da v0.7, envie somente o ZIP de atualização, mantendo as pastas. No planejamento, use Visão completa para um cartão ou Visão completa em todos. Em Propor replanejamento, edite a proposta e confira as diferenças antes de confirmar.
+
 # Orquestrador v0.1
 Aplicação local-first, sem API ou servidor. Para publicar: crie o repositório orquestrador no GitHub; para GitHub Free, use repositório público. Extraia este ZIP e envie seu conteúdo à raiz da branch main. Em Settings > Pages selecione Deploy from a branch, main, / (root), Save. Abra https://davissribeiro.github.io/orquestrador/ após a publicação. Não envie backups pessoais ao repositório.
 Teste local: `python -m http.server 8000` na raiz e abra localhost:8000. Não abra index.html diretamente, pois módulos e PWA exigem servidor HTTP/HTTPS.
