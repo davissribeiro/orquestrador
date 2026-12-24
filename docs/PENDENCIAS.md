@@ -49,3 +49,9 @@ Testar no Brave do PC e Android e em GitHub Pages. Ajustar etapas sugeridas para
 - Decidir se o HELM sai das fontes (manutenção desde 01/06/2026).
 - Revisão de texto segue sem benchmark público para as variantes do catálogo.
 - Testar no Brave (PC e Android) o catálogo com 58 cartões e a tabela de 375 linhas.
+
+## Após v0.9.3
+- Apresentação: o cartão do catálogo com a ficha completa chega a mais de 2.000 px de altura (Claude Sonnet 5.5), e os preços saem como 'Entrada: 2.0' sem a moeda ao lado. Agrupar por seção e formatar os preços.
+- A coluna 'Terminal-Bench 4.0' da Amazon está gravada com o id 'terminal-bench-2-1'; conferir o nome.
+- Android Bench e AA-LCR: só 4 notas; o restante depende de outra leitura das páginas.
+- 7 itens de ficha técnica ficam em `pesquisa/quarentena.json` por fonte secundária (Amazon Ergo, Kimi K3.1 Pro e GPT-6.2 Sol).

@@ -6,7 +6,10 @@ from pathlib import Path
 root = Path(__file__).resolve().parent.parent; R = root/'pesquisa'
 J = lambda f: json.loads((R/f).read_text(encoding='utf-8'))
 ev = json.loads((root/'data/evidence.json').read_text(encoding='utf-8')); kn = json.loads((root/'data/knowledge.json').read_text(encoding='utf-8'))
-if ev.get('revision') == 2: raise SystemExit('Base j\u00e1 atualizada (revision 2).')
+if ev.get('revision') == 3: raise SystemExit('Base j\u00e1 atualizada (revision 3).')
+# The v0.9.2 base already carries the measurements. They stay; the sources below only add to them or replace a row with the same key.
+ev['taskTypes'] = []
+kn['models'] = kn['models'][:28]  # first 28 are the original catalog; the 30 new entries are rebuilt from B_modelos_novos.json
 AUDIT = '2026-12-24'
 strip = lambda s: ''.join(c for c in unicodedata.normalize('NFD', s) if not unicodedata.combining(c))
 slug = lambda s: re.sub(r'[^a-z0-9]+', '-', strip(s).lower()).strip('-')
@@ -14,23 +17,17 @@ vkey = lambda s: re.sub(r'[\s_\-]+', '', strip(str(s)).lower())
 def norm(s):
     s = re.sub(r'\([^)]*\)', '', s); s = re.sub(r'\bv?\d+(\.\d+)+\b|\bv\d+\b', '', s, flags=re.I)
     return re.sub(r'[^a-z0-9]+', '', strip(s).lower())
+import sys
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from fichas_lib import render, clean_leaf
 PROC = re.compile(r'(?i)snippet|truncad|nesta (consulta|rodada|verifica)|reverific|n\u00e3o p\u00f4de ser|mantido pendente')
 MARK = re.compile(r'(?i)secund[a\u00e1]ri|datacamp|openrouter|relato de usu|aipricing|agregador|ai\.vi\.ki|testmuai|typingmind|opper ai|morphllm|litellm')
 dropped = 0
 def clean(t):
     global dropped
-    t = (t or '').strip()
-    if not t or t.lower().startswith('n\u00e3o encontrad'): return ''
-    parts = re.split(r'(?<=[.;])\s+(?=[A-Z\u00c1\u00c9\u00cd\u00d3\u00da\u00c2\u00ca\u00d4\u00c3\u00d5(])', t)
-    keep = []
-    for p in parts:
-        if MARK.search(p): continue
-        if PROC.search(p):
-            p = re.sub(r'\s*\([^()]*(?:snippet|truncad|reverific|mantido pendente|nesta (?:consulta|rodada|verifica)|n\u00e3o p\u00f4de ser)[^()]*\)', '', p, flags=re.I).strip()
-            if PROC.search(p) or not p: continue
-        keep.append(p)
-    dropped += len(parts)-len(keep)
-    return ' '.join(keep)
+    k, g = clean_leaf(t or '')
+    if g and not k: dropped += 1
+    return k
 def flat(v):
     if v is None: return ''
     if isinstance(v, (str, int, float)): return str(v)
@@ -40,24 +37,33 @@ names = [m['name'] for m in kn['models']]; ckey = {vkey(n): n for n in names}
 ALIASC = {vkey(x['nomeNaFonte']): x['nomeNoCatalogo'] for x in J('C_equivalencias.json')['equivalenciasDeNome'] if x['mesmoModelo'] == 'sim'}
 canon = lambda n: ckey.get(vkey(n)) or ckey.get(vkey(ALIASC.get(vkey(n), ''))) 
 # ---- 1. capabilities ----
-recs = {}
-for f in ('A_capacidades_1_v3.json', 'A_capacidades_2_v4.json', 'A_capacidades_3_v4.json', 'A_capacidades_4_v3.json'):
-    for r in J(f)['capacidades']: recs[r['variante']] = r
+recs, gaps = {}, {}
 LBL = {'nuvensEApis': 'Nuvens e APIs', 'appClaude': 'App Claude', 'superficie': 'Superf\u00edcie', 'planos': 'Planos', 'restricaoGeografica': 'Restri\u00e7\u00e3o geogr\u00e1fica'}
+for f in ('A_capacidades_1_v3.json', 'A_capacidades_2_v4.json', 'A_capacidades_3_v4.json', 'A_capacidades_4_v3.json'):
+    for r in J(f)['capacidades']:
+        rr = dict(r)
+        for k in ('raciocinio', 'ferramentas', 'limitacoes'):
+            t, g = render(r.get(k) or ''); rr[k] = t; gaps.setdefault(r['variante'], {})[k] = g
+        rr['disponibilidade'] = [{**a, 'plano': render(a.get('plano') or '')[0]} for a in (r.get('disponibilidade') or [])]
+        recs[r['variante']] = rr
 rec3 = J('A_capacidades_3_v3_recuperado.json')
+def lim(r): return {k: r[k] for k in ('contextoMaxTokens', 'saidaMaxTokens', 'corteConhecimento', 'modalidadesEntrada', 'modalidadesSaida', 'precosOficiais', 'limitacoes') if r.get(k) is not None}
 for r in rec3['registros']:
-    src = (r.get('fontes') or [{}])[0]
-    recs[r['variante']] = {'variante': r['variante'], 'provedor': r.get('empresa', ''), 'raciocinio': flat(r.get('raciocinio')), 'ferramentas': flat(r.get('ferramentas')),
-      'limitacoes': flat({k: r[k] for k in ('contextoMaxTokens', 'saidaMaxTokens', 'corteConhecimento', 'modalidadesEntrada', 'modalidadesSaida', 'precosOficiais', 'limitacoes') if r.get(k) is not None}),
-      'disponibilidade': [{'plataforma': LBL.get(k, k), 'plano': clean(flat(v)[:500]), 'fonte': '', 'url': ''} for k, v in r.get('disponibilidade', {}).items()],
-      'fonte': src.get('titulo', ''), 'url': src.get('url', ''), 'dataDaFonte': rec3['meta'].get('dataConsulta', AUDIT)}
+    src = (r.get('fontes') or [{}])[0]; v = r['variante']; g = {}
+    out = {}
+    for k, val in (('raciocinio', r.get('raciocinio')), ('ferramentas', r.get('ferramentas')), ('limitacoes', lim(r))): out[k], g[k] = render(val)
+    gaps[v] = g
+    recs[v] = {'variante': v, 'provedor': r.get('empresa', ''), 'raciocinio': out['raciocinio'], 'ferramentas': out['ferramentas'], 'limitacoes': out['limitacoes'],
+      'disponibilidade': [{'plataforma': LBL.get(k, k), 'plano': render(val)[0], 'fonte': '', 'url': ''} for k, val in r.get('disponibilidade', {}).items()],
+      'fonte': src.get('titulo', ''), 'url': src.get('url', ''), 'dataDaFonte': rec3['meta'].get('dataConsulta', AUDIT), 'lacunasDeclaradas': r.get('divergenciasOuLacunas') or []}
 OFFICIAL = re.compile(r'(anthropic\.com|claude\.com|openai\.com|google|deepmind|aws\.amazon|aboutamazon|grok\.com|x\.ai|kimi\.|moonshot|minimax|z\.ai|mistral\.ai|meta\.ai|github\.(com|blog)|microsoft\.com|alibabacloud|deepseek|huggingface\.co/(?!papers)|developers\.cloudflare|docs\.aws)', re.I)
 extras, quarantine = {}, []
 for f in ('R4_lacunas_claude.json', 'R4_lacunas_fichas.json'):
     for x in J(f)['lacunas']:
         v = canon(x['variante'])
-        if not v or not x['valorEncontrado'] or MARK.search(x['valorEncontrado'] + x['fonte']) or not OFFICIAL.search(x['url'] or ''): quarantine.append(x); continue
-        extras.setdefault(v, []).append({'campo': x['campo'], 'valor': x['valorEncontrado'], 'fonte': x['fonte'], 'url': x['url'], 'data': x['dataDaFonte'] or AUDIT})
+        divergence = 'conflito' in x['valorEncontrado'].lower() and 'ai.azure.com' in (x['url'] or '')
+        if not v or not x['valorEncontrado'] or (not divergence and (MARK.search(x['valorEncontrado'] + x['fonte'] + (x['url'] or '')) or not OFFICIAL.search(x['url'] or ''))): quarantine.append(x); continue
+        extras.setdefault(v, []).append({'diverg\u00eancia': divergence, 'campo': x['campo'], 'valor': x['valorEncontrado'], 'fonte': x['fonte'], 'url': x['url'], 'data': x['dataDaFonte'] or AUDIT})
 seen = {m['nome']: m for m in J('B_modelos_novos.json')['modelosNovos']}
 caps = {}
 for c in ev['capabilities']: caps[c['variant']] = c
@@ -70,6 +76,9 @@ for n in names:
     c['status'] = 'documentado' if filled == 3 else 'parcial' if filled else 'n\u00e3o verificado'
     if extras.get(n): c['extras'] = extras[n]
     c.setdefault('notes', '')
+    if n in gaps:
+        c['gaps'] = {k: v for k, v in gaps[n].items() if v}
+    if r and r.get('lacunasDeclaradas'): c['declaredGaps'] = r['lacunasDeclaradas']
 # ---- 2. new models (existence confirmed on official pages only) ----
 SKIP = re.compile(r'(?i)video|seedance|nvfp4')
 added = []
@@ -129,6 +138,9 @@ def ingest(row, fallback_url=''):
     if not v or row.get('nota') in (None, ''): nrej['outros'] += 1; return
     unit = (row.get('unidade') or '').strip(); url = row.get('url') or fallback_url
     prov = (row.get('origem') or '').lower().startswith('relatado'); bn = row['benchmark']
+    # On the Amazon table only AutomationBench-AA carries the dagger: the page's own legend says it comes from an independently run public leaderboard.
+    # Every other row says 'Sem \u2020 (execu\u00e7\u00e3o pr\u00f3pria da Amazon)', so the character alone is not a signal.
+    if prov and 'ergo' in row['variante'].lower() and norm(bn) == 'automationbenchaa': prov = False
     if 'posi\u00e7\u00e3o' in unit: nrej['posicao'] += 1; return
     cfg = (row.get('configuracao') or '') + ' ' + (row.get('notaDeRodape') or '') + ' ' + (row.get('observacao') or '')
     if not prov and re.search(r'anterior', cfg + (row.get('versao') or '')) and '5.1' in cfg + (row.get('versao') or '') or (not prov and norm(bn).startswith('artificialanalysisintelligenceindex') and '5.1' not in (row.get('versao') or '')): nrej['versao'] += 1; return
@@ -178,6 +190,28 @@ for x in J('F_tipos_de_tarefa.json')['benchmarksPorTipoDeTarefa']:
         if m and canon(m.group(1)):
             b = getbench('MCP-Atlas', 'https://labs.scale.com/leaderboard/mcp_atlas', False, {'unidade': '%', 'versao': 'dez/2025'}); b['scale'] = 'Taxa de aprova\u00e7\u00e3o em %'
             meas[(vkey(canon(m.group(1))), b['id'], 'n\u00e3o informado')] = {'id': '', 'variant': canon(m.group(1)), 'benchmarkId': b['id'], 'reasoning': 'n\u00e3o informado', 'score': float(m.group(2)), 'unit': '%', 'date': 'sem data exibida', 'sourceUrl': 'https://labs.scale.com/leaderboard/mcp_atlas', 'independence': 'Terceiro independente', 'conditions': 'Intervalo de confian\u00e7a no placar: ' + s[s.index('\u00b1'):].rstrip(')')}
+# ---- 4b. merge duplicates of the same benchmark that arrived under two names or two origins ----
+MERGE = {'decision-index': 'artificial-analysis-decision-index',
+         'code-quality-rubric-relatado-pelo-provedor': 'fmr-bench-code-quality-relatado-pelo-provedor',
+         'ultra-long-horizon-relatado-pelo-provedor': 'fmr-bench-ultra-long-horizon-relatado-pelo-provedor'}
+def richer(a, b):
+    """Of two rows for the same fact keep the one with a printed unit, a dated source and a specific URL."""
+    score = lambda m: (m['unit'] not in ('', 'unidade n\u00e3o impressa'), m['date'] != 'sem data exibida', m['sourceUrl'].rstrip('/').count('/') > 3, len(m.get('conditions', '')))
+    return a if score(a) >= score(b) else b
+merged = {}
+for k, m in list(meas.items()):
+    bid = MERGE.get(m['benchmarkId'], m['benchmarkId']); m = {**m, 'benchmarkId': bid}
+    key = (vkey(m['variant']), bid, m['reasoning'])
+    merged[key] = richer(merged[key], m) if key in merged else m
+# A row with an unknown reasoning effort and the same score as a row with a known effort is the same measurement seen without its label.
+for k in [k for k in list(merged) if k[2] == 'n\u00e3o informado']:
+    vk, bid, _ = k
+    if any(o[0] == vk and o[1] == bid and o[2] != 'n\u00e3o informado' and abs(merged[o]['score'] - merged[k]['score']) < 1e-9 for o in merged): del merged[k]
+meas = merged
+# The Amazon AutomationBench-AA row marked with a dagger is independent; the provider copy of the same number is the same fact, not a second one.
+for k in [k for k, m in meas.items() if m['benchmarkId'] == 'automationbench-aa-relatado-pelo-provedor' and m['variant'] == 'Amazon Ergo']:
+    if (k[0], 'automationbench-aa', k[2]) in meas: del meas[k]
+for old_id in MERGE: benchs.pop(old_id, None)
 # ---- 5. finish ----
 (R/'quarentena.json').write_text(json.dumps(quarantine, ensure_ascii=False, indent=1) + '\n', encoding='utf-8')
 ev['measurements'] = []
@@ -188,7 +222,7 @@ for m in ev['measurements']:
     if m['reasoning'] != 'n\u00e3o informado': rs.setdefault(vkey(m['variant']), set()).add(m['reasoning'])
 for n, c in caps.items(): c['measuredReasoning'] = sorted(rs.get(vkey(n), []))
 ev['capabilities'] = [caps[n] for n in [m['name'] for m in kn['models']]]
-ev['asOf'] = AUDIT; ev['revision'] = 2
+ev['asOf'] = AUDIT; ev['revision'] = 3
 (root/'data/evidence.json').write_text(json.dumps(ev, ensure_ascii=False, indent=1) + '\n', encoding='utf-8'); (root/'data/knowledge.json').write_text(json.dumps(kn, ensure_ascii=False, indent=1) + '\n', encoding='utf-8')
 from collections import Counter
 print('medi\u00e7\u00f5es:', len(ev['measurements']), '| benchmarks:', len(ev['benchmarks']), '| fontes:', len(SRC), '| modelos:', len(kn['models']), '(+%d)' % len(added), '| tipos de tarefa:', len(tasks))

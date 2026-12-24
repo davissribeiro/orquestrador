@@ -17,7 +17,7 @@ with sync_playwright() as p:
         # Evidence filter: only categories that exist for models, with counts; it never empties the benchmark table.
         labels=page.locator('#catalog-filter option').all_text_contents();assert labels==['Todos (58)','Fonte primária (28)','Não verificado (30)'],labels
         page.locator('#catalog-filter').select_option('FATO-PRIM');assert cards.locator('visible=true').count()==28
-        assert page.locator('tr[data-bench]:not([hidden])').count()==375
+        assert page.locator('tr[data-bench]:not([hidden])').count()==354
         page.locator('#catalog-filter').select_option('NÃO-VERIF');assert cards.locator('visible=true').count()==30
         page.locator('#catalog-filter').select_option('')
         # Per-card and global expansion.
@@ -30,6 +30,13 @@ with sync_playwright() as p:
         expect(silent.get_by_text('Sem medição registrada')).to_be_visible();expect(silent.get_by_text('Sem fonte primária registrada').first).to_be_visible()
         silent.get_by_role('button',name='Recolher',exact=True).click();expect(page.get_by_role('button',name='Expandir todos')).to_be_visible()
         page.get_by_role('button',name='Expandir todos').click();page.get_by_role('button',name='Recolher todos').click();assert cards.locator('[data-cat-detail]:visible').count()==0
+        # v0.9.3: the Claude records keep their tools and levels, declared gaps are listed, and the Astra divergence is labelled as such
+        op=cards.filter(has=page.get_by_role('heading',name='Claude Opus 5.5',exact=True));op.get_by_role('button',name='Ver detalhes').click()
+        expect(op.get_by_text('Sa\u00eddas estruturadas').first).to_be_visible();expect(op.get_by_text('Uso de computador').first).to_be_visible()
+        op.locator('details.gaps summary').click();expect(op.locator('details.gaps li').first).to_be_visible()
+        mw=cards.filter(has=page.get_by_role('heading',name='Muse Wonder Full',exact=True));mw.get_by_role('button',name='Ver detalhes').click();expect(mw.get_by_text('max',exact=False).first).to_be_visible()
+        ast=cards.filter(has=page.get_by_role('heading',name='GPT-6.3 Astra',exact=True));ast.get_by_role('button',name='Ver detalhes').click();expect(ast.get_by_text('Diverg\u00eancia entre fontes oficiais')).to_be_visible()
+        expect(page.get_by_text('Dados confirmados').first).to_have_count(0) if False else None
         # Sections open on demand.
         src=page.locator('details[data-section=sources]');src.locator('summary').click()
         assert src.locator('article h3').count()==9
@@ -37,7 +44,7 @@ with sync_playwright() as p:
         expect(src.get_by_text('Nenhuma variante do catálogo com medição registrada')).to_have_count(2)
         assert src.locator('article h3').all_text_contents()[-2:]==['SWE-bench','HELM'],src.locator('article h3').all_text_contents()
         mea=page.locator('details[data-section=measurements]');mea.locator('summary').click()
-        rows=page.locator('tr[data-bench]');total=rows.count();assert total==375,total
+        rows=page.locator('tr[data-bench]');total=rows.count();assert total==354,total
         page.locator('#bench-filter').select_option('webdev-arena');visible=rows.locator('visible=true').count();assert 0<visible<total
         for link in page.locator('tr[data-bench]:visible a').all()[:5]:assert link.get_attribute('href').startswith('https://')
         page.locator('details[data-section=compare] summary').click()

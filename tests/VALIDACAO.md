@@ -44,3 +44,6 @@ Núcleo 30/30, planejador e evidências. Chromium a 1200, 390 e 320 px: cartões
 
 ## Validação da v0.9.2
 Núcleo 30/30 (hash do knowledge.json atualizado), planejador e evidências (nenhuma ficha cita fonte secundária; 26 completas, 2 parciais). Chromium a 1200, 390 e 320 px: catálogo com 58 cartões, filtro 28 fonte primária e 30 não verificados, 375 linhas, comparação e regressões de acesso, entrada, planejador e limpeza. A atualização da v0.9.1 preservou banco e plano. Brave e GitHub Pages não testados.
+
+## Validação da v0.9.3
+Núcleo 30/30, planejador, evidências (354 medições, 86 benchmarks, 27 fichas completas) e `fichas.test.py` (10 grupos). Chromium a 1200, 390 e 320 px: catálogo, cartões do Opus (saídas estruturadas e uso de computador), Muse Wonder Full (nível max) e GPT-6.3 Astra (divergência), comparador e regressões de acesso, entrada, planejador e limpeza. Atualização da v0.9.2 preservou banco e plano. Brave e GitHub Pages não testados.

@@ -198,3 +198,7 @@ button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-vis
 .section-card>summary{cursor:pointer;font-weight:600;font-size:18px}
 .section-card[open]>summary{margin-bottom:10px}
 @media(max-width:900px){.toolbar:has(.toolbar-action){grid-template-columns:1fr}}
+
+.gaps{margin-top:10px}
+.gaps summary{cursor:pointer;font-size:14px;color:var(--muted)}
+.gaps ul{margin:6px 0 0;padding-inline-start:20px;font-size:14px;overflow-wrap:anywhere}

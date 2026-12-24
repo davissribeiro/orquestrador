@@ -15,7 +15,7 @@ assert(ev.measurements.every(m=>catalog.has(variantKey(m.variant))),'medição d
 for(const m of ranking.metrics){const hit=measurementsFor(ev,m.model).find(x=>x.score===m.score&&x.date===m.date&&x.sourceUrl===m.source&&x.reasoning===m.reasoning);assert(hit,m.model+' '+m.benchmark)}
 // Capabilities are separate: only the primary-source record carries reasoning, tools and limits.
 for(const c of ev.capabilities){if(c.status==='não verificado')assert(!c.reasoning&&!c.tools&&!c.constraints);else assert(c.source&&c.url&&(c.reasoning||c.tools||c.constraints))}
-assert.equal(ev.capabilities.filter(c=>c.status==='documentado').length,26);assert.equal(ev.capabilities.find(c=>c.variant==='Gemini Titanium').status,'parcial');
+assert.equal(ev.capabilities.filter(c=>c.status==='documentado').length,27);assert.equal(ev.capabilities.find(c=>c.variant==='Gemini Titanium').status,'parcial');
 assert(ev.capabilities.every(c=>!/secund[aá]ri|datacamp|openrouter/i.test([c.reasoning,c.tools,c.constraints].join(' '))),'fonte secundária na ficha');
 // No inheritance between variants or families.
 assert.equal(measurementsFor(ev,'GPT-6.2').length,0);

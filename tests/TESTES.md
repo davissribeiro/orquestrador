@@ -43,3 +43,6 @@ evidence-ui.test.py cobre o catálogo compacto e o filtro. upgrade.test.py usa a
 
 ## v0.9.2
 build_evidence_092.py aplica a pesquisa sobre a base da v0.9.1. Os testes de evidências e de interface passam a esperar os novos totais.
+
+## v0.9.3
+`python tests/fichas.test.py` não precisa de navegador. `tests/build_evidence_092.py` agora lê `tests/fichas_lib.py`.

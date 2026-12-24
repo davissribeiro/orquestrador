@@ -60,3 +60,6 @@ Use o ZIP de atualização sobre a v0.9. Em Catálogo geral, use Ver detalhes em
 
 ## 0.9.2
 Use o ZIP de atualização sobre a v0.9.1. Em Catálogo geral, Ver detalhes mostra a ficha e onde o modelo está disponível. A seção Benchmarks por tipo de trabalho mostra quais benchmarks medem cada tipo de tarefa. Os JSON da pesquisa estão em pesquisa/ e o relatório em docs/PESQUISA_2026-12-24.md.
+
+## 0.9.3
+Use o ZIP de atualização sobre a v0.9.2. As fichas do catálogo ficam completas, e Ver detalhes mostra O que ainda não foi confirmado. Para refazer os dados, rode `python tests/build_evidence_092.py` a partir da raiz sobre a base da v0.9.2; o script não roda duas vezes sobre a mesma base. Os testes do limpador estão em `tests/fichas.test.py`.

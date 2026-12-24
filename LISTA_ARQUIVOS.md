@@ -1,7 +1,6 @@
-# Inventário do Orquestrador v0.9.2
+# Inventário do Orquestrador v0.9.3
 
 - `CHANGELOG.md`
-- `LISTA_ARQUIVOS.md`
 - `README.md`
 - `assets/icon-192.png`
 - `assets/icon-512.png`
@@ -65,6 +64,8 @@
 - `tests/core.test.mjs`
 - `tests/evidence-ui.test.py`
 - `tests/evidence.test.mjs`
+- `tests/fichas.test.py`
+- `tests/fichas_lib.py`
 - `tests/intake.test.py`
 - `tests/planner.test.py`
 - `tests/reset.test.py`
@@ -72,3 +73,4 @@
 - `tests/workplan.test.mjs`
 - `vendor/JSZIP-LICENSE.md`
 - `vendor/jszip.min.js`
+- `LISTA_ARQUIVOS.md`

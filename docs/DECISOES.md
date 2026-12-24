@@ -23,3 +23,6 @@ Notas de benchmarks diferentes não são convertidas nem correlacionadas. O cami
 
 ## v0.9.2
 Benchmarks relatados pelo provedor têm ids próprios e não se comparam com medições independentes. Fichas com apenas parte dos campos ficam como parcial. Modelos que só aparecem em placares entram sem ficha até haver página oficial.
+
+## v0.9.3
+Uma frase que mistura um fato e uma nota de processo mantém o fato. Um rótulo sem valor ('X: listado na v2') vira lacuna, não dado. Uma nota de uma mesma medição com esforço desconhecido é a mesma medição que a de esforço conhecido e não conta duas vezes. Na tabela da Amazon, o símbolo † só vale na linha do AutomationBench-AA; a nota de rodapé das outras linhas diz 'sem †'.

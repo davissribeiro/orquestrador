@@ -40,14 +40,6 @@
   "dataDaFonte": "2026-09-14"
  },
  {
-  "variante": "GPT-6.3 Astra",
-  "campo": "saída de imagem vs. texto",
-  "valorEncontrado": "Conflito nas páginas da Microsoft: o Catálogo do Microsoft Foundry (ai.azure.com/catalog/models/gpt-6.3-astra) lista Output type: text (Input: text, image, audio), alinhado à OpenAI; já o post de anúncio no Azure AI Foundry Blog (15/12/2026) cita 'Text and image output' ao descrever o carryover da linha Astra",
-  "fonte": "Microsoft Foundry Model Catalog vs. Azure AI Foundry Blog",
-  "url": "https://ai.azure.com/catalog/models/gpt-6.3-astra",
-  "dataDaFonte": "2026-12-15"
- },
- {
   "variante": "GPT-6.2 Sol",
   "campo": "inclusão no ChatGPT Business",
   "valorEncontrado": "Sim, incluído no rollout iniciado em 23/11/2026 para Plus, Pro, Business e Enterprise",

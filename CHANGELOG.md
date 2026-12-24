@@ -1,3 +1,10 @@
+## 0.9.3
+- Corrige a perda de dados das fichas na v0.9.2: o filtro agora trabalha por campo e por frase, e remove só a cláusula de processo (por exemplo, 'não exibido no snippet'), sem apagar o fato que a frase afirma.
+- Claude Opus, Sonnet e Haiku 5.5 e Muse Wonder Full recuperam ferramentas, níveis de esforço e limites. Texto das 28 fichas: 64404 → 68861 caracteres.
+- Valores herdados de v1 ou v2 e não reconfirmados ficam marcados como 'não reconfirmado nesta rodada'. Cada ficha lista o que ainda não foi confirmado (20 de 28 têm lacunas declaradas).
+- Remove 21 medições duplicadas (mesma nota sob dois nomes, duas origens ou sem o esforço de raciocínio). Medições: 375 → 354; benchmarks: 89 → 86. Nenhuma nota foi alterada.
+- A divergência do GPT-6.3 Astra (saída de imagem) aparece rotulada como divergência entre fontes oficiais, não como fato.
+
 ## 0.9.2
 - Pesquisa de 24/12/2026 incorporada: 375 medições (eram 201), 89 benchmarks e 9 fontes.
 - Catálogo com 58 modelos: 28 pesquisados (26 fichas completas e 2 parciais, com fonte oficial) e 30 novos apenas com a existência confirmada.

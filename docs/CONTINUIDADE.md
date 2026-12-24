@@ -42,3 +42,6 @@ Ajuste de interface e correção do filtro sobre a v0.9; os dados em data/ não 
 
 ## Base atual: v0.9.2
 data/evidence.json (revision 2) e data/knowledge.json v0.3 vêm da pesquisa de 24/12/2026 via tests/build_evidence_092.py, aplicado sobre a base da v0.9.1. O ranking experimental ainda lê ranking.json. Próxima: v0.10 (prompts por etapa e kits). A recomendação da v1.0 vai usar evidence.json e taskTypes.
+
+## Base atual: v0.9.3
+O limpador de fichas fica em `tests/fichas_lib.py` e é usado por `tests/build_evidence_092.py`. Cada campo aninhado vira texto com rótulo em português; frases mistas perdem só a cláusula de processo; valores herdados de v1/v2 recebem o aviso. Os arquivos da pesquisa estão em `pesquisa/`. Próxima: v0.10 (prompts por etapa e kits).
