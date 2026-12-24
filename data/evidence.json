@@ -36,7 +36,7 @@
    "id": "swebench",
    "name": "SWE-bench",
    "url": "https://www.swebench.com/",
-   "documents": "Tarefas reais de issues do GitHub; o resultado é a porcentagem resolvida, com variantes Full, Lite, Verified, Multilingual, Multimodal e Bash Only. Última submissão exibida: 26/02/2026; nenhuma variante do catálogo aparece nas linhas consultadas. Última submissão exibida: 26/02/2026; nenhuma variante do catálogo aparece nas linhas consultadas.",
+   "documents": "Tarefas reais de issues do GitHub; o resultado é a porcentagem resolvida, com variantes Full, Lite, Verified, Multilingual, Multimodal e Bash Only. Última submissão exibida: 26/02/2026; nenhuma variante do catálogo aparece nas linhas consultadas. Última submissão exibida: 26/02/2026; nenhuma variante do catálogo aparece nas linhas consultadas. Última submissão exibida: 26/02/2026; nenhuma variante do catálogo aparece nas linhas consultadas.",
    "scoring": "Os testes do projeto passam ou não; não há crédito parcial.",
    "comparability": "A nota depende do agente e do ambiente, não só do modelo. Compare dentro da mesma variante e do mesmo ambiente.",
    "evidenceUrl": "https://www.swebench.com/",
@@ -1065,6 +1065,18 @@
    "scale": "",
    "url": "https://dev.meta.ai/models/muse-wonder",
    "group": "terminal-bench-4-0-aa-relatado-pelo-provedor"
+  },
+  {
+   "id": "terminal-bench-4-0-relatado-pelo-provedor",
+   "name": "Terminal-Bench 4.0 (relatado pelo provedor)",
+   "sourceId": "provedor",
+   "task": "",
+   "category": "provedor",
+   "unit": "",
+   "version": "4.0",
+   "scale": "",
+   "url": "https://aboutamazon.com/amazon-ergo",
+   "group": "terminal-bench-4-0-relatado-pelo-provedor"
   },
   {
    "id": "terminal-bench-science-0-1-relatado-pelo-provedor",
@@ -5042,18 +5054,6 @@
   },
   {
    "id": "m0327",
-   "variant": "Amazon Ergo",
-   "benchmarkId": "terminal-bench-2-1-relatado-pelo-provedor",
-   "reasoning": "não informado",
-   "score": 46.2,
-   "unit": "%",
-   "date": "2026-12-01",
-   "sourceUrl": "https://www.aboutamazon.com/amazon-ergo",
-   "independence": "Relatado pelo provedor",
-   "conditions": "pass@1 No cartão-resumo aparece 46.2% (#1 U.S. open-weights). Na tabela principal aparece pass@1, 46.2 (sem símbolo %). Sem † (execução própria da Amazon)."
-  },
-  {
-   "id": "m0328",
    "variant": "Gemini 3.5 Flash-Lite",
    "benchmarkId": "terminal-bench-2-1-relatado-pelo-provedor",
    "reasoning": "não informado",
@@ -5065,7 +5065,7 @@
    "conditions": "Model card oficial Google DeepMind; agente/harness Terminus-2; esforço de raciocínio não especificado no resumo"
   },
   {
-   "id": "m0329",
+   "id": "m0328",
    "variant": "Muse Wonder",
    "benchmarkId": "terminal-bench-4-0-aa-relatado-pelo-provedor",
    "reasoning": "max",
@@ -5077,7 +5077,7 @@
    "conditions": "Tabela oficial na página do modelo da Meta; sem data publicada na página (consultado em 2026-12-23)"
   },
   {
-   "id": "m0330",
+   "id": "m0329",
    "variant": "Muse Wonder Full",
    "benchmarkId": "terminal-bench-4-0-aa-relatado-pelo-provedor",
    "reasoning": "max",
@@ -5087,6 +5087,18 @@
    "sourceUrl": "https://dev.meta.ai/models/muse-wonder",
    "independence": "Relatado pelo provedor",
    "conditions": "Tabela oficial na página do modelo da Meta; sem data publicada na página (consultado em 2026-12-23)"
+  },
+  {
+   "id": "m0330",
+   "variant": "Amazon Ergo",
+   "benchmarkId": "terminal-bench-4-0-relatado-pelo-provedor",
+   "reasoning": "não informado",
+   "score": 46.2,
+   "unit": "%",
+   "date": "2026-12-01",
+   "sourceUrl": "https://www.aboutamazon.com/amazon-ergo",
+   "independence": "Relatado pelo provedor",
+   "conditions": "pass@1 No cartão-resumo aparece 46.2% (#1 U.S. open-weights). Na tabela principal aparece pass@1, 46.2 (sem símbolo %). Sem † (execução própria da Amazon)."
   },
   {
    "id": "m0331",
@@ -6102,7 +6114,7 @@
    "status": "documentado",
    "reasoning": "Tipo: adaptive (sempre ativo; não pode ser desativado). Desativar o raciocínio: thinking.type='disabled' e budget_tokens manual retornam erro HTTP 400. Parâmetro de esforço: output_config.effort. Níveis de esforço: low, medium, high, xhigh, max. Esforço padrão: medium. Exibição padrão: omitted (notas entre tool calls vêm em blocos thinking; usar display='summarized' para resumos). Raciocínio preservado: Blocos de raciocínio vinculados ao modelo e à conversa (prefix check). Modo rápido: Suportado com speed='fast' (até 2,5x tokens de saída/s, sem ganho de TTFT). No Microsoft Foundry usa implantação claude-opus-5-5-fast sem o campo speed. Compartilha limite de taxa de fast mode com Opus 5.6 nas plataformas com ambos. Disponível na Claude API, Google Cloud (Anthropic managed, desde 2026-10-22) e Microsoft Foundry.",
    "tools": "Busca na web: Família existe na API (web_search_20250305, web_search_20260209 com filtragem dinâmica para Claude 4.6+, web_search_20260318). Leitura de páginas: Família existe na API (web_fetch_20250910, web_fetch_20260209, web_fetch_20260309, web_fetch_20260318). Execução de código: Família existe na API (code_execution_20250825, code_execution_20260120, code_execution_20260521). Uso de computador: Suportado via computer_toolset_20260801 (estável, sem beta header). computer_20251124 retorna erro 400 na Claude API ('does not support tool types: computer_20251124'), mas também funciona no Amazon Bedrock. Uso de navegador: Suportado (browser_toolset_20260801). Conector MCP: Conector MCP existe na API (mcp_toolset; headers mcp-client-2025-11-20, mcp-client-2026-09-15, mcp-client-2026-11-21 beta). Busca de ferramentas: Família existe na API (tool_search_tool_regex_20251119, tool_search_tool_bm25_20251119). Saídas estruturadas: Suportado (claude-opus-5-5 exemplificado na doc; coberto por 'Structured outputs on Claude 5.5 and earlier'; usa output_config.format; stop reason schema_enforcement_failed aplica-se apenas a modelos posteriores ao 5.5). Outros recursos: Define tools in a message (beta). Compact on demand (beta). Mid-conversation system messages (role='system'). Dreams (research preview). Uso forçado de ferramenta: Não suportado (tool_choice 'any' ou 'tool' retorna erro HTTP 400).",
-   "constraints": "Contexto máximo: 1000000. Saída máxima / Padrão: 128000. Saída máxima / Batch API (beta): 300000. Saída máxima / Header do beta: output-300k-2026-03-24. Corte de conhecimento / Confiável: 2026-06. Corte de conhecimento / Treinamento: 2026-06. Entradas: text, images. Saídas: text. Preços / Moeda: USD por 1M tokens. Preços / Entrada: 4.0. Preços / Saída: 20.0. Preços / Escrita de cache (5 min): 5.0. Preços / Escrita de cache (1 h): 8.0. Preços / Leitura de cache: 0.2. Preços / Mínimo de tokens em cache: 512. Preços / Desconto Batch API: 50% na entrada e saída. Preços / Modo rápido, entrada: 8.0. Preços / Modo rápido, saída: 40.0. Preços / Nota do modo rápido: Multiplicador sobre toda a janela de contexto; multiplicadores de cache e residência de dados incidem sobre o preço do fast mode. Não exige retenção de dados de 30 dias (indicado pela Anthropic como alternativa ao Opus 5.6 para organizações que não atendem a esse requisito). Priority Tier não suportado (diferente do Opus 4.8). Classificadores de salvaguarda incluem cyber, bio, cryptanalysis, frontier_llm e reasoning_extraction. Modelos de fallback permitidos: claude-opus-5 e claude-opus-4-8. Salvaguarda cryptanalysis não é suspensa pelo Cyber Verification Program; biologia conta com Life Sciences Verification Program. Thinking usa mais tokens por turno que o Opus 5 no mesmo nível (principalmente xhigh e max); em exemplo oficial, max consumiu ~5x–10x os tokens de saída de xhigh.",
+   "constraints": "Contexto máximo: 1.000.000 tokens. Saída máxima / Padrão: 128.000 tokens. Saída máxima / Batch API (beta): 300.000 tokens. Saída máxima / Header do beta: output-300k-2026-03-24. Corte de conhecimento / Confiável: 2026-06. Corte de conhecimento / Treinamento: 2026-06. Entradas: text, images. Saídas: text. Preços / Moeda: USD por 1M tokens. Preços / Entrada: US$ 4,00 por 1 milhão de tokens. Preços / Saída: US$ 20,00 por 1 milhão de tokens. Preços / Escrita de cache (5 min): US$ 5,00 por 1 milhão de tokens. Preços / Escrita de cache (1 h): US$ 8,00 por 1 milhão de tokens. Preços / Leitura de cache: US$ 0,20 por 1 milhão de tokens. Preços / Mínimo de tokens em cache: 512. Preços / Desconto Batch API: 50% na entrada e saída. Preços / Modo rápido, entrada: US$ 8,00 por 1 milhão de tokens. Preços / Modo rápido, saída: US$ 40,00 por 1 milhão de tokens. Preços / Nota do modo rápido: Multiplicador sobre toda a janela de contexto; multiplicadores de cache e residência de dados incidem sobre o preço do fast mode. Não exige retenção de dados de 30 dias (indicado pela Anthropic como alternativa ao Opus 5.6 para organizações que não atendem a esse requisito). Priority Tier não suportado (diferente do Opus 4.8). Classificadores de salvaguarda incluem cyber, bio, cryptanalysis, frontier_llm e reasoning_extraction. Modelos de fallback permitidos: claude-opus-5 e claude-opus-4-8. Salvaguarda cryptanalysis não é suspensa pelo Cyber Verification Program; biologia conta com Life Sciences Verification Program. Thinking usa mais tokens por turno que o Opus 5 no mesmo nível (principalmente xhigh e max); em exemplo oficial, max consumiu ~5x–10x os tokens de saída de xhigh.",
    "measuredReasoning": [
     "max"
    ],
@@ -6160,7 +6172,7 @@
    "status": "documentado",
    "reasoning": "Tipo: adaptive (ativo por padrão). Valores de thinking aceitos: adaptive, between_tools. Entre ferramentas: Desativa raciocínio inicial em todas as plataformas que oferecem Sonnet 5.5; aceito em effort low, medium e high; retorna HTTP 400 em xhigh e max. Desativar o raciocínio: thinking.type='disabled' retorna erro HTTP 400. Parâmetro de esforço: output_config.effort. Níveis de esforço: low, medium, high, xhigh, max. Esforço padrão na API: high. Exibição padrão: omitted (notas entre tool calls vêm em blocos thinking; sob between_tools retorna resumo das atualizações de progresso). Raciocínio preservado: Vinculado ao modelo, conta (ou vinculada) e conversa (prefix check). Lê blocos de raciocínio do Haiku 4.5, mas não lê blocos do Opus 5.5 ou Opus 5.",
    "tools": "Busca na web: Família existe na API (web_search_20250305, 20260209, 20260318; filtragem dinâmica em Claude 4.6+). Leitura de páginas: Família existe na API (web_fetch_20250910, 20260209, 20260309, 20260318). Execução de código: Família existe na API (code_execution_20250825, 20260120, 20260521). Uso de computador: Suportado via toolset; computer_20251124 NÃO é suportado na Claude API ('claude-sonnet-5-5' does not support tool types: computer_20251124). Conector MCP: Conector mcp_toolset existe na API; referência de Managed Agents lista claude-sonnet-5-5 junto a mcp_toolset. Busca de ferramentas: Família existe na API (tool_search_tool_regex_20251119, tool_search_tool_bm25_20251119). Claude Cookbook usa MODEL='claude-sonnet-5-5' no exemplo de tool search com embeddings. Saídas estruturadas: Suportado ('Structured outputs on Claude 5.5 and earlier'); usar output_config.format (output_format sem beta header structured-outputs-2025-11-13 retorna 400). Outros recursos: Advisor tool (beta, lista reduzida de advisors; conselho criptografado em advisor_redacted_result). Per-message effort (beta). Mid-conversation system messages. Mid-conversation tool changes (beta). Compact on demand (beta). Dreams (research preview). Uso forçado de ferramenta: Não suportado (tool_choice 'any' ou 'tool' retorna erro HTTP 400, inclusive no endpoint de contagem de tokens).",
-   "constraints": "Contexto máximo / API: 1000000. Contexto máximo / Planos pagos do Claude: 1M tokens (500K se chat e Cowork estiverem combinados na conta). Saída máxima / Padrão: 128000. Saída máxima / Batch API (beta): 300000. Saída máxima / Header do beta: output-300k-2026-03-24. Corte de conhecimento / Confiável: 2026-06. Corte de conhecimento / Treinamento: 2026-06. Entradas: text, images. Saídas: text. Preços / Moeda: USD por 1M tokens. Preços / Entrada: 2.0. Preços / Saída: 10.0. Preços / Escrita de cache (5 min): 2.5. Preços / Escrita de cache (1 h): 4.0. Preços / Leitura de cache: 0.1. Preços / Mínimo de tokens em cache: 512. Preços / Desconto Batch API: 50% na entrada e saída. temperature, top_p e top_k retornam HTTP 400. Assistant prefill retorna HTTP 400. Tokenizer produz ~30% mais tokens que Sonnet 4.6, Sonnet 4.5 e Haiku 4.5. Tier de imagem de alta resolução: até 2.576 px na borda longa e até 4.784 tokens visuais (imagem 2000x1500 custa ~2,5x mais tokens que em Sonnet 4.6/4.5/Haiku 4.5). Fast mode NÃO suportado (não consta na lista de modelos compatíveis em fast-mode docs). Compatível com Zero Data Retention (ZDR); não exige retenção de 30 dias. Classificadores de salvaguarda: cyber, bio, frontier_llm, reasoning_extraction e general_harms. fallbacks='default' reenvia recusas cyber e frontier_llm para Claude Sonnet 5 (biologia bloqueia sem fallback; troca automática ativa por padrão no app/Desktop/Mobile e opt-in na API).",
+   "constraints": "Contexto máximo / API: 1.000.000 tokens. Contexto máximo / Planos pagos do Claude: 1M tokens (500K se chat e Cowork estiverem combinados na conta). Saída máxima / Padrão: 128.000 tokens. Saída máxima / Batch API (beta): 300.000 tokens. Saída máxima / Header do beta: output-300k-2026-03-24. Corte de conhecimento / Confiável: 2026-06. Corte de conhecimento / Treinamento: 2026-06. Entradas: text, images. Saídas: text. Preços / Moeda: USD por 1M tokens. Preços / Entrada: US$ 2,00 por 1 milhão de tokens. Preços / Saída: US$ 10,00 por 1 milhão de tokens. Preços / Escrita de cache (5 min): US$ 2,50 por 1 milhão de tokens. Preços / Escrita de cache (1 h): US$ 4,00 por 1 milhão de tokens. Preços / Leitura de cache: US$ 0,10 por 1 milhão de tokens. Preços / Mínimo de tokens em cache: 512. Preços / Desconto Batch API: 50% na entrada e saída. temperature, top_p e top_k retornam HTTP 400. Assistant prefill retorna HTTP 400. Tokenizer produz ~30% mais tokens que Sonnet 4.6, Sonnet 4.5 e Haiku 4.5. Tier de imagem de alta resolução: até 2.576 px na borda longa e até 4.784 tokens visuais (imagem 2000x1500 custa ~2,5x mais tokens que em Sonnet 4.6/4.5/Haiku 4.5). Fast mode NÃO suportado (não consta na lista de modelos compatíveis em fast-mode docs). Compatível com Zero Data Retention (ZDR); não exige retenção de 30 dias. Classificadores de salvaguarda: cyber, bio, frontier_llm, reasoning_extraction e general_harms. fallbacks='default' reenvia recusas cyber e frontier_llm para Claude Sonnet 5 (biologia bloqueia sem fallback; troca automática ativa por padrão no app/Desktop/Mobile e opt-in na API).",
    "measuredReasoning": [
     "max",
     "xhigh"
@@ -6228,7 +6240,7 @@
    "status": "documentado",
    "reasoning": "Tipo: adaptive (ativo por padrão; primeiro Haiku com controle de esforço). Desativar o raciocínio: thinking: {'type': 'disabled'} aceito com effort 'high' ou inferior; retorna HTTP 400 em 'xhigh' e 'max'. Orçamento de tokens: Retorna erro HTTP 400. Parâmetro de esforço: output_config.effort. Níveis de esforço: low, medium, high, xhigh, max. Esforço padrão: medium. Exibição padrão: omitted (blocos thinking vazios por padrão; usar display='summarized' para resumo). Raciocínio preservado: Funciona apenas na conta que gerou ou conta vinculada; exige histórico append-only (falha de prefix check pode ou não gerar 400).",
    "tools": "Busca na web: Família existe na API; guia oficial de prompting do Haiku 5.5 orienta enviar a data atual junto à ferramenta de busca. Leitura de páginas: Família existe na API. Execução de código: Guia de migração instrui migrar code_execution_20250522 para code_execution_20250825 ou posterior ao sair do Haiku 3.5. Uso de computador: Suportado (página oficial destaca uso para automação de navegador/desktop; no Amazon Bedrock aceita computer_20251124 com header computer-use-2025-11-24). Uso de navegador: Suportado (browser_toolset_20260801; Haiku 4.5 não suporta). Conector MCP: Conector mcp_toolset existe na API. Managed Agents lista claude-haiku-5-5 junto a mcp_toolset. Busca de ferramentas: Família existe na API. Saídas estruturadas: Suportado (citado diretamente em 'Structured outputs on Claude 5.5 and earlier' e no guia de prompting do Haiku 5.5). Outros recursos: text_editor_20250728 (indicado no guia de migração). Advisor tool (executor Haiku aceito com advisor Opus/Fable; mantém todos os turnos por padrão). Uso forçado de ferramenta: SUPORTADO (tool_choice 'any' ou 'tool' funciona no Haiku 5.5, diferente de Opus 5.5 e Sonnet 5.5).",
-   "constraints": "Contexto máximo / API: 1000000. Contexto máximo / Planos pagos do Claude: 1M tokens (chat) / 500K tokens listado em outra seção da tabela de planos pagos (Cowork/Code). Saída máxima / Padrão: 128000. Saída máxima / Batch API (beta): 300000. Saída máxima / Header do beta: output-300k-2026-03-24. Corte de conhecimento / Confiável: 2026-06. Entradas: text, images. Saídas: text. Preços / Moeda: USD por 1M tokens. Preços / Até 100 mil tokens de entrada / Entrada: 0.1. Preços / Até 100 mil tokens de entrada / Saída: 0.5. Preços / Até 100 mil tokens de entrada / Escrita de cache (1 h): 0.2. Preços / Até 100 mil tokens de entrada / Leitura de cache: 0.01. Preços / Acima de 100 mil tokens de entrada / Entrada: 0.5. Preços / Acima de 100 mil tokens de entrada / Saída: 2.5. Preços / Acima de 100 mil tokens de entrada / Escrita de cache (1 h): 1.0. Preços / Acima de 100 mil tokens de entrada / Leitura de cache: 0.05. Preços / Mínimo de tokens em cache: 512. Preços / Desconto Batch API: 50% na entrada e saída. Omitir temperature, top_p e top_k. Assistant prefill retorna HTTP 400, mesmo com thinking desativado. Tokenizer produz ~30% mais tokens que Haiku 4.5; imagem 2000x1500 custa ~2,5x mais tokens visuais que Haiku 4.5. Fast mode NÃO suportado (mais lento que Opus em Fast Mode, segundo nota oficial do anúncio). Não exige retenção de dados de 30 dias. Classificadores incluem cyber e frontier_llm. SEM fallback server-side e SEM crédito de fallback (fallbacks='default' mantém recusa; passar lista retorna 400; apenas retry client-side). Em xhigh em chats multi-turno pode encerrar turno sem texto visível (resposta inteira no thinking); com thinking desativado ou low pode vazar texto de raciocínio ou pular chamada de ferramenta com saída JSON.",
+   "constraints": "Contexto máximo / API: 1.000.000 tokens. Contexto máximo / Planos pagos do Claude: 1M tokens (chat) / 500K tokens listado em outra seção da tabela de planos pagos (Cowork/Code). Saída máxima / Padrão: 128.000 tokens. Saída máxima / Batch API (beta): 300.000 tokens. Saída máxima / Header do beta: output-300k-2026-03-24. Corte de conhecimento / Confiável: 2026-06. Entradas: text, images. Saídas: text. Preços / Moeda: USD por 1M tokens. Preços / Até 100 mil tokens de entrada / Entrada: US$ 0,10 por 1 milhão de tokens. Preços / Até 100 mil tokens de entrada / Saída: US$ 0,50 por 1 milhão de tokens. Preços / Até 100 mil tokens de entrada / Escrita de cache (1 h): US$ 0,20 por 1 milhão de tokens. Preços / Até 100 mil tokens de entrada / Leitura de cache: US$ 0,01 por 1 milhão de tokens. Preços / Acima de 100 mil tokens de entrada / Entrada: US$ 0,50 por 1 milhão de tokens. Preços / Acima de 100 mil tokens de entrada / Saída: US$ 2,50 por 1 milhão de tokens. Preços / Acima de 100 mil tokens de entrada / Escrita de cache (1 h): US$ 1,00 por 1 milhão de tokens. Preços / Acima de 100 mil tokens de entrada / Leitura de cache: US$ 0,05 por 1 milhão de tokens. Preços / Mínimo de tokens em cache: 512. Preços / Desconto Batch API: 50% na entrada e saída. Omitir temperature, top_p e top_k. Assistant prefill retorna HTTP 400, mesmo com thinking desativado. Tokenizer produz ~30% mais tokens que Haiku 4.5; imagem 2000x1500 custa ~2,5x mais tokens visuais que Haiku 4.5. Fast mode NÃO suportado (mais lento que Opus em Fast Mode, segundo nota oficial do anúncio). Não exige retenção de dados de 30 dias. Classificadores incluem cyber e frontier_llm. SEM fallback server-side e SEM crédito de fallback (fallbacks='default' mantém recusa; passar lista retorna 400; apenas retry client-side). Em xhigh em chats multi-turno pode encerrar turno sem texto visível (resposta inteira no thinking); com thinking desativado ou low pode vazar texto de raciocínio ou pular chamada de ferramenta com saída JSON.",
    "measuredReasoning": [],
    "source": "Claude Haiku 5.5 - Claude Platform Docs",
    "url": "https://platform.claude.com/docs/en/models/haiku-5-5/overview",
@@ -6292,7 +6304,7 @@
    "status": "documentado",
    "reasoning": "Níveis confirmados: max (confirmado explicitamente em dev.meta.ai/docs/reasoning: 'In Muse Code, Muse Wonder Full also supports max').",
    "tools": "Muse Code: Execução multi-agente de longo prazo no terminal (planejamento, delegação a subagentes, chamadas paralelas de ferramentas, computer use em navegador/desktop/apps móveis).",
-   "constraints": "Contexto máximo: 1000000. Entradas: text; image; video; charts/documents (segundo blog de lançamento; suporte a áudio depende de confirmação na superfície). Saídas: text. Preços / Assinatura do Muse Code / Power Usage: US$ 50,00/mês (20x limite do Everyday Usage, acesso antecipado, maiores uploads). Preços / Assinatura do Muse Code / Maximum Usage: US$ 200,00/mês (80x limite do Everyday Usage, resets de 5h e semanais). Preços / Modos: Standard mode, Contributor mode. Sem API pública (disponível somente em assinatura Power Usage ou Maximum Usage no Muse Code). Indisponível na Coreia do Sul.",
+   "constraints": "Contexto máximo: 1.000.000 tokens. Entradas: text; image; video; charts/documents (segundo blog de lançamento; suporte a áudio depende de confirmação na superfície). Saídas: text. Preços / Assinatura do Muse Code / Power Usage: US$ 50,00/mês (20x limite do Everyday Usage, acesso antecipado, maiores uploads). Preços / Assinatura do Muse Code / Maximum Usage: US$ 200,00/mês (80x limite do Everyday Usage, resets de 5h e semanais). Preços / Modos: Standard mode, Contributor mode. Sem API pública (disponível somente em assinatura Power Usage ou Maximum Usage no Muse Code). Indisponível na Coreia do Sul.",
    "measuredReasoning": [
     "max",
     "xhigh"
@@ -7306,7 +7318,12 @@
    "whatItMeasures": "Versão: v1.1. O que mede: trabalho de conhecimento agêntico avaliado em três frentes: Rubric (aprovação binária), Analytical Quality (comparação par a par) e Presentation (comparação par a par). Escala: Elo combinado (agrega qualidade analítica, apresentação e taxa de aprovação na rubrica convertida via confrontos sintéticos; Elo e IC 95% truncados em 0).",
    "scale": "Elo (valores independentes observados no D_medicoes_v3: 659 a 1.729 Elo)",
    "methodologyUrl": "https://artificialanalysis.ai/",
-   "boardUrl": "https://artificialanalysis.ai/"
+   "boardUrl": "https://artificialanalysis.ai/",
+   "category": "Documentos, arquivos e trabalho de conhecimento",
+   "benchmarkIds": [
+    "aa-briefcase-v1-1",
+    "aa-briefcase-v1-1-relatado-pelo-provedor"
+   ]
   },
   {
    "task": "Conhecimento factual e alucinação",
@@ -7316,7 +7333,11 @@
    "whatItMeasures": "Versão: v1.1 (removeu perguntas saturadas em relação à v1). O que mede: recordação factual e alucinação em domínios economicamente relevantes (premia acertos, penaliza alucinações, sem penalidade por recusa). Escala: Net Score de -100 a 100 (além de Accuracy % e Hallucination Rate %).",
    "scale": "",
    "methodologyUrl": "https://artificialanalysis.ai/",
-   "boardUrl": "https://artificialanalysis.ai/"
+   "boardUrl": "https://artificialanalysis.ai/",
+   "category": "Raciocínio, conhecimento e ciência",
+   "benchmarkIds": [
+    "aa-omniscience-v1-1"
+   ]
   },
   {
    "task": "Executar tarefas como agente",
@@ -7326,7 +7347,11 @@
    "whatItMeasures": "Ranking baseado em sessões de usuários reais realizando tarefas no Arena (397 milhões+ de sessões totais). A página inicial exibe o Agent Arena Index junto com custo mediano por tarefa (últimos 60 dias), tempo por tarefa e fronteira de Pareto. Metodologia estatística completa e lista integral de modelos ficam na subpágina Methodology/Agent.",
    "scale": "Índice numérico (valores observados entre 1.107 e 1.449)",
    "methodologyUrl": "https://arena.ai/leaderboard",
-   "boardUrl": "https://arena.ai/leaderboard"
+   "boardUrl": "https://arena.ai/leaderboard",
+   "category": "Agentes, ferramentas e automação",
+   "benchmarkIds": [
+    "agent-arena"
+   ]
   },
   {
    "task": "Capacidade geral composta",
@@ -7336,7 +7361,12 @@
    "whatItMeasures": "Índice composto que incorpora exatamente 9 avaliações listadas na página inicial: AA-Briefcase v1.1, AutomationBench-AA v1.5, Terminal-Bench 4.1, FrontierCode-AA 2.0, AA-Omniscience v1.1, GDP.pdf v1.1, HLE-Diamond, FrontierPhysics e Terminal-Bench-Science 0.1. A página inicial também reporta tempo por tarefa (min), custo ponderado por tarefa (USD, segmentado por Answer, Reasoning, Cache Write, Cache Hit e Input) e tokens de saída por tarefa.",
    "scale": "Índice numérico inteiro (valores observados no gráfico da página inicial: 13 a 65)",
    "methodologyUrl": "https://artificialanalysis.ai/",
-   "boardUrl": "https://artificialanalysis.ai/"
+   "boardUrl": "https://artificialanalysis.ai/",
+   "category": "Capacidade geral e alinhamento",
+   "benchmarkIds": [
+    "artificial-analysis-intelligence-index-5-1",
+    "artificial-analysis-intelligence-index-relatado-pela-mistral-relatado-pelo-provedor"
+   ]
   },
   {
    "task": "Programação em tarefas reais",
@@ -7346,7 +7376,11 @@
    "whatItMeasures": "Subíndice relacionado do Arena descrito na página inicial como 'Which agents are best at real coding work?'. Detalhamento de metodologia, tarefas e versão não exibidos na página inicial.",
    "scale": "Índice numérico (valores observados entre 1.136 e 1.489)",
    "methodologyUrl": "https://arena.ai/leaderboard",
-   "boardUrl": "https://arena.ai/leaderboard"
+   "boardUrl": "https://arena.ai/leaderboard",
+   "category": "Programação e engenharia de software",
+   "benchmarkIds": [
+    "coding-index"
+   ]
   },
   {
    "task": "Alterações de código em repositórios abertos",
@@ -7356,7 +7390,12 @@
    "whatItMeasures": "Versão: 2.0 (benchmark da Cognition executado independentemente pela Artificial Analysis). O que mede: 132 tarefas em repositórios open-source reais, avaliando se a alteração feita pelo agente é boa o bastante para um mantenedor aceitar o merge (falhas em checagem bloqueante ou busca da solução zeram a tentativa). Escala: média de 3 tentativas por tarefa (unidade percentual não explicitada no trecho retornado; escala numérica não publicada no snippet).",
    "scale": "",
    "methodologyUrl": "https://artificialanalysis.ai/",
-   "boardUrl": "https://artificialanalysis.ai/"
+   "boardUrl": "https://artificialanalysis.ai/",
+   "category": "Programação e engenharia de software",
+   "benchmarkIds": [
+    "frontiercode-aa-2-0",
+    "frontiercode-aa-2-0-relatado-pelo-provedor"
+   ]
   },
   {
    "task": "Raciocínio e conhecimento de nível avançado",
@@ -7366,7 +7405,11 @@
    "whatItMeasures": "Versão: HLE-Diamond (conjunto refinado de 1.000 questões de Humanity's Last Exam). O que mede: dividido igualmente em 500 questões de raciocínio e 500 de conhecimento (272 incluem imagem). Escala: % de questões corretas em pass@1 (0% a 100%).",
    "scale": "",
    "methodologyUrl": "https://artificialanalysis.ai/",
-   "boardUrl": "https://artificialanalysis.ai/"
+   "boardUrl": "https://artificialanalysis.ai/",
+   "category": "Raciocínio, conhecimento e ciência",
+   "benchmarkIds": [
+    "hle-diamond"
+   ]
   },
   {
    "task": "Tarefas longas com ferramentas",
@@ -7376,7 +7419,11 @@
    "whatItMeasures": "Suíte Agentic (referida como 'Long Agentic' na fórmula do Overall) do LiveBench 2.0, que avalia modelos em tarefas reais de longo horizonte ('decks, research reports, bug fixes, apps that run for hours'), uma execução por suíte, livre de contaminação segundo a fonte. A lista exata de tarefas, ferramentas e rubricas da suíte não é exibida na página inicial.",
    "scale": "Nota numérica com 1 casa decimal (faixa observada nos 37 modelos: 11,0 a 82,9; peso ×2 no Overall; fórmula de custo indica relação percentual via '(Σ cost ÷ Σ tasks ÷ score) × 100')",
    "methodologyUrl": "https://livebench.ai/",
-   "boardUrl": "https://livebench.ai/"
+   "boardUrl": "https://livebench.ai/",
+   "category": "Agentes, ferramentas e automação",
+   "benchmarkIds": [
+    "livebench-2-0-agentic"
+   ]
   },
   {
    "task": "Uso de navegador",
@@ -7386,7 +7433,11 @@
    "whatItMeasures": "Suíte Browser Use do LiveBench 2.0 (uma execução por suíte). A descrição detalhada das tarefas de navegação, ambiente e rubricas não é exibida na página inicial.",
    "scale": "Nota numérica com 1 casa decimal (faixa observada nos 37 modelos: 0,0 a 97,4; peso ×1 no Overall)",
    "methodologyUrl": "https://livebench.ai/",
-   "boardUrl": "https://livebench.ai/"
+   "boardUrl": "https://livebench.ai/",
+   "category": "Agentes, ferramentas e automação",
+   "benchmarkIds": [
+    "livebench-2-0-browser-use"
+   ]
   },
   {
    "task": "Programação",
@@ -7396,7 +7447,11 @@
    "whatItMeasures": "Suíte Coding do LiveBench 2.0 (a página inicial cita correção de bugs e criação de aplicações de longo horizonte; uma execução por suíte). A lista exata de tarefas, linguagens e critérios de correção não é exibida na página inicial.",
    "scale": "Nota numérica com 1 casa decimal (faixa observada nos 37 modelos: 16,7 a 88,6; peso ×1,5 no Overall)",
    "methodologyUrl": "https://livebench.ai/",
-   "boardUrl": "https://livebench.ai/"
+   "boardUrl": "https://livebench.ai/",
+   "category": "Programação e engenharia de software",
+   "benchmarkIds": [
+    "livebench-2-0-coding"
+   ]
   },
   {
    "task": "Análise de dados",
@@ -7406,7 +7461,11 @@
    "whatItMeasures": "Suíte Data Analysis do LiveBench 2.0 (uma execução por suíte). A descrição detalhada das tarefas, formatos de entrada e rubricas não é exibida na página inicial.",
    "scale": "Nota numérica com 1 casa decimal (faixa observada nos 37 modelos: 53,1 a 86,5; peso ×1 no Overall)",
    "methodologyUrl": "https://livebench.ai/",
-   "boardUrl": "https://livebench.ai/"
+   "boardUrl": "https://livebench.ai/",
+   "category": "Dados e pesquisa",
+   "benchmarkIds": [
+    "livebench-2-0-data-analysis"
+   ]
   },
   {
    "task": "Criação de design e interfaces",
@@ -7416,7 +7475,11 @@
    "whatItMeasures": "Suíte Design do LiveBench 2.0 (a página inicial menciona 'decks' entre os trabalhos reais; uma execução por suíte). Os critérios detalhados e tipos de saída avaliados não são exibidos na página inicial.",
    "scale": "Nota numérica com 1 casa decimal (faixa observada nos 37 modelos: 55,8 a 86,5; peso ×1,5 no Overall)",
    "methodologyUrl": "https://livebench.ai/",
-   "boardUrl": "https://livebench.ai/"
+   "boardUrl": "https://livebench.ai/",
+   "category": "Interfaces, design e web",
+   "benchmarkIds": [
+    "livebench-2-0-design"
+   ]
   },
   {
    "task": "Capacidade agentic geral",
@@ -7426,7 +7489,11 @@
    "whatItMeasures": "Pontuação composta (Overall) do LiveBench 2.0: média ponderada das suítes que possuem nota, com pesos explícitos Long Agentic ×2, Design ×1,5, Coding ×1,5 e demais suítes (Browser Use, Data Analysis, Research, Reasoning) ×1. Acompanha 'Cost per successful task' = (Σ cost ÷ Σ tasks ÷ score) × 100.",
    "scale": "Nota numérica com 1 casa decimal (faixa observada nos 37 modelos: 39,3 a 87,4; média ponderada das 7 suítes)",
    "methodologyUrl": "https://livebench.ai/",
-   "boardUrl": "https://livebench.ai/"
+   "boardUrl": "https://livebench.ai/",
+   "category": "Capacidade geral e alinhamento",
+   "benchmarkIds": [
+    "livebench-2-0-geral"
+   ]
   },
   {
    "task": "Raciocínio",
@@ -7436,7 +7503,11 @@
    "whatItMeasures": "Suíte Reasoning do LiveBench 2.0 (uma execução por suíte). As categorias exatas de raciocínio e métodos de correção não são exibidos na página inicial.",
    "scale": "Nota numérica com 1 casa decimal (faixa observada nos 37 modelos: 71,7 a 92,2; peso ×1 no Overall)",
    "methodologyUrl": "https://livebench.ai/",
-   "boardUrl": "https://livebench.ai/"
+   "boardUrl": "https://livebench.ai/",
+   "category": "Raciocínio, conhecimento e ciência",
+   "benchmarkIds": [
+    "livebench-2-0-reasoning"
+   ]
   },
   {
    "task": "Pesquisa",
@@ -7446,7 +7517,11 @@
    "whatItMeasures": "Suíte Research do LiveBench 2.0 (a página inicial menciona 'research reports' entre os trabalhos reais; uma execução por suíte). O escopo exato e rubricas de avaliação não são exibidos na página inicial.",
    "scale": "Nota numérica com 1 casa decimal (faixa observada nos 37 modelos: 48,5 a 94,5; peso ×1 no Overall)",
    "methodologyUrl": "https://livebench.ai/",
-   "boardUrl": "https://livebench.ai/"
+   "boardUrl": "https://livebench.ai/",
+   "category": "Dados e pesquisa",
+   "benchmarkIds": [
+    "livebench-2-0-research"
+   ]
   },
   {
    "task": "Reproduzir um design de referência",
@@ -7456,7 +7531,11 @@
    "whatItMeasures": "Não encontrado com esse nome exato na página inicial do Arena Leaderboard em 23/12/2026. No menu de placares do rodapé aparece 'Image-to-WebDev', mas não há evidência na página inicial para confirmar se é o mesmo benchmark ou outro.",
    "scale": "",
    "methodologyUrl": "https://arena.ai/leaderboard",
-   "boardUrl": "https://arena.ai/leaderboard"
+   "boardUrl": "https://arena.ai/leaderboard",
+   "category": "Interfaces, design e web",
+   "benchmarkIds": [
+    "reference-based-design"
+   ]
   },
   {
    "task": "Criar interfaces web a partir de um pedido",
@@ -7466,7 +7545,11 @@
    "whatItMeasures": "Versão: não especificada (atualizado até 23/12/2026). O que mede: votação cega par a par em aplicações web construídas por modelos, dividida em subcategorias (Brand & Marketing, Reference-Based Design, Data & Analytics, Consumer Product, Gaming, Simulations, Content Creation Tools). Escala: rating Arena (escala não publicada nos snippets retornados).",
    "scale": "Índice numérico (valores observados no D_medicoes_v3 para Code Arena | WebDev: 1.640 a 1.722)",
    "methodologyUrl": "https://arena.ai/leaderboard",
-   "boardUrl": "https://arena.ai/leaderboard"
+   "boardUrl": "https://arena.ai/leaderboard",
+   "category": "Interfaces, design e web",
+   "benchmarkIds": [
+    "webdev-arena"
+   ]
   },
   {
    "task": "Trabalho de conhecimento e documentos",
@@ -7476,7 +7559,11 @@
    "whatItMeasures": "Subíndice relacionado do Arena descrito na página inicial como 'Which model is the best at knowledge work?'. Metodologia, tarefas exatas e versão não são exibidas na página inicial.",
    "scale": "Índice numérico (Top 3 exibido: 1.365 a 1.444)",
    "methodologyUrl": "https://arena.ai/leaderboard",
-   "boardUrl": "https://arena.ai/leaderboard"
+   "boardUrl": "https://arena.ai/leaderboard",
+   "category": "Documentos, arquivos e trabalho de conhecimento",
+   "benchmarkIds": [
+    "work-index"
+   ]
   },
   {
    "task": "Automação e fluxos de trabalho (componente do Intelligence Index v5.1)",
@@ -7486,7 +7573,12 @@
    "whatItMeasures": "Versão: v1.5. O que mede: conjunto privado de 100 tarefas de automação de workflows SaaS em seis domínios de negócio (Finance, HR, Marketing, Operations, Sales, Support), usando ambientes simulados (Gmail, Google Sheets, Salesforce, Slack, Xero, QuickBooks) com verificação de estado final e violações de guardrails. Escala: % (0% a 100%; líder citado como 91,8%; também reporta Objectives Completed % e média de violações por tarefa).",
    "scale": "",
    "methodologyUrl": "https://artificialanalysis.ai/",
-   "boardUrl": "https://artificialanalysis.ai/"
+   "boardUrl": "https://artificialanalysis.ai/",
+   "category": "Agentes, ferramentas e automação",
+   "benchmarkIds": [
+    "automationbench-aa",
+    "automationbench-aa-relatado-pelo-provedor"
+   ]
   },
   {
    "task": "Tarefas em terminal / linha de comando (componente do Intelligence Index v5.1)",
@@ -7496,7 +7588,13 @@
    "whatItMeasures": "Versão: 4.1 (mesmas 66 tarefas do Terminal-Bench 4.0 com verificadores atualizados, executadas com harness mini-swe-agent). O que mede: trabalho complexo em terminal cobrindo software, ML, ciência, operações, segurança, hardware e mídia; passa apenas se todos os testes da tarefa passarem. Escala: % pass@1 médio sobre 3 repetições por tarefa (0% a 100%).",
    "scale": "",
    "methodologyUrl": "https://artificialanalysis.ai/",
-   "boardUrl": "https://artificialanalysis.ai/"
+   "boardUrl": "https://artificialanalysis.ai/",
+   "category": "Programação e engenharia de software",
+   "benchmarkIds": [
+    "terminal-bench",
+    "terminal-bench-2-1-relatado-pelo-provedor",
+    "terminal-bench-4-0-relatado-pelo-provedor"
+   ]
   },
   {
    "task": "Física avançada (componente do Intelligence Index v5.1)",
@@ -7506,7 +7604,9 @@
    "whatItMeasures": "Versão: não especificada (benchmark da BenchFlow incluído no Intelligence Index v5.1 em 18/12/2026). O que mede: 54 tarefas privadas escritas por físicos em 9 domínios, onde agentes revisam literatura, executam simulações/análises e submetem um manuscrito. Escala: % (0% a 100%; líder GPT-6.3 Astra max com 35,2%).",
    "scale": "",
    "methodologyUrl": "https://artificialanalysis.ai/",
-   "boardUrl": "https://artificialanalysis.ai/"
+   "boardUrl": "https://artificialanalysis.ai/",
+   "category": "Raciocínio, conhecimento e ciência",
+   "benchmarkIds": []
   },
   {
    "task": "Tarefas científicas em terminal (componente do Intelligence Index v5.1)",
@@ -7516,7 +7616,11 @@
    "whatItMeasures": "Versão: 0.1. O que mede: 70 tarefas de workflows de pesquisa científica (ciências da vida, físicas, da terra, matemática e engenharia) concluídas em terminal com harness mini-swe-agent e validadas por testes próprios. Escala: % pass@1 médio sobre 3 repetições por tarefa (0% a 100%).",
    "scale": "",
    "methodologyUrl": "https://artificialanalysis.ai/",
-   "boardUrl": "https://artificialanalysis.ai/"
+   "boardUrl": "https://artificialanalysis.ai/",
+   "category": "Raciocínio, conhecimento e ciência",
+   "benchmarkIds": [
+    "terminal-bench-science-0-1-relatado-pelo-provedor"
+   ]
   },
   {
    "task": "Agentes de programação",
@@ -7526,7 +7630,9 @@
    "whatItMeasures": "Índice listado no changelog e navegação da Artificial Analysis (menção de 21/12/2026: 'SubQ Savant 1.5 scores 51 on the Coding Agent Index'). Metodologia, versão e placar completo não constam na página inicial.",
    "scale": "Índice numérico (referência observada: SubQ Savant 1.5 = 51)",
    "methodologyUrl": "https://artificialanalysis.ai/",
-   "boardUrl": "https://artificialanalysis.ai/"
+   "boardUrl": "https://artificialanalysis.ai/",
+   "category": "Programação e engenharia de software",
+   "benchmarkIds": []
   },
   {
    "task": "Alinhamento e honestidade de agentes",
@@ -7536,7 +7642,9 @@
    "whatItMeasures": "Subíndice relacionado do Arena descrito como 'Which agent best aligns with your intent and reports honestly?'. A página inicial exibe apenas Top 3 por laboratório (OpenAI 85,4; Moonshot 77,6; Anthropic 76,8), sem pontuação por variante.",
    "scale": "Índice numérico (Top 3 agregado por laboratório: 76,8 a 85,4)",
    "methodologyUrl": "https://arena.ai/leaderboard",
-   "boardUrl": "https://arena.ai/leaderboard"
+   "boardUrl": "https://arena.ai/leaderboard",
+   "category": "Agentes, ferramentas e automação",
+   "benchmarkIds": []
   },
   {
    "task": "Correção de issues em repositórios de software (bash-only)",
@@ -7546,37 +7654,9 @@
    "whatItMeasures": "Subconjunto filtrado manualmente de 500 instâncias de resolução de problemas em código. Na aba padrão 'Bash Only' é executado com mini-SWE-agent. Outras abas oficiais disponíveis no site: Multimodal, Multilingual, Lite e Full.",
    "scale": "% Resolved (0 a 100%; valores exibidos na tabela Verified: 33,60 a 79,20), acompanhado de Avg. $",
    "methodologyUrl": "https://www.swebench.com/",
-   "boardUrl": "https://www.swebench.com/"
-  },
-  {
-   "task": "Geração de imagem (sem benchmark no app)",
-   "benchmark": "Arena Text-to-Image / Image Edit (Single e Multi)",
-   "version": "",
-   "benchmarkId": "",
-   "whatItMeasures": "Placares listados na navegação e rodapé do Arena para geração de imagem a partir de texto e edição de imagem (única ou múltipla). A página inicial não exibe metodologia, escala ou variantes medidas.",
-   "scale": "",
-   "methodologyUrl": "https://arena.ai/leaderboard",
-   "boardUrl": "https://arena.ai/leaderboard"
-  },
-  {
-   "task": "Geração de imagem (sem benchmark no app)",
-   "benchmark": "HELM HEIM",
-   "version": "",
-   "benchmarkId": "",
-   "whatItMeasures": "Avaliação holística de modelos text-to-image ('Holistic evaluation of text-to-image models'). Versão, escala e modelos avaliados não constam na página inicial do HELM.",
-   "scale": "",
-   "methodologyUrl": "https://crfm.stanford.edu/helm/",
-   "boardUrl": "https://crfm.stanford.edu/helm/"
-  },
-  {
-   "task": "Geração de vídeo (sem benchmark no app)",
-   "benchmark": "Arena Text-to-Video / Image-to-Video / Video Edit",
-   "version": "",
-   "benchmarkId": "",
-   "whatItMeasures": "Placares listados no Arena para geração de vídeo (texto-para-vídeo e imagem-para-vídeo) e edição de vídeo. No destaque 'New Release Rankings' aparecem Muse Video 2 (#1) e Dreamina Seedance 2.6 (#2 em 720p), nenhum deles no catálogo de 28 variantes da Parte A.",
-   "scale": "",
-   "methodologyUrl": "https://arena.ai/leaderboard",
-   "boardUrl": "https://arena.ai/leaderboard"
+   "boardUrl": "https://www.swebench.com/",
+   "category": "Programação e engenharia de software",
+   "benchmarkIds": []
   },
   {
    "task": "Manipulação de arquivos - PDF (cobertura parcial no app via AA-Briefcase v1.1 e Work Index)",
@@ -7586,7 +7666,11 @@
    "whatItMeasures": "Versão: v1.1 (benchmark da Surge AI avaliado independentemente pela Artificial Analysis). O que mede: 100 tarefas de trabalho profissional sobre documentos PDF longos em 10 domínios (4.592 páginas-fonte e 1.275 critérios atômicos avaliados por voto majoritário de 5 sessões de juízes). Escala: % (All-pass % e Task-macro Criterion Pass Rate %).",
    "scale": "",
    "methodologyUrl": "https://artificialanalysis.ai/",
-   "boardUrl": "https://artificialanalysis.ai/"
+   "boardUrl": "https://artificialanalysis.ai/",
+   "category": "Documentos, arquivos e trabalho de conhecimento",
+   "benchmarkIds": [
+    "gdp-pdf-relatado-pelo-provedor"
+   ]
   },
   {
    "task": "Manipulação de arquivos - documentos e tabelas (cobertura parcial no app)",
@@ -7596,7 +7680,9 @@
    "whatItMeasures": "Placar listado no rodapé e em 'New Release Rankings' do Arena (destaque menciona 'Mistral 5 Nano' em #53 · max, fora do catálogo de 28 variantes). Metodologia, formatos de arquivo (Word/Excel/PDF) e escala não constam na página inicial.",
    "scale": "",
    "methodologyUrl": "https://arena.ai/leaderboard",
-   "boardUrl": "https://arena.ai/leaderboard"
+   "boardUrl": "https://arena.ai/leaderboard",
+   "category": "Documentos, arquivos e trabalho de conhecimento",
+   "benchmarkIds": []
   },
   {
    "task": "Manipulação de arquivos - tabelas e documentos financeiros (cobertura parcial no app)",
@@ -7606,27 +7692,9 @@
    "whatItMeasures": "ToRR avalia raciocínio e robustez em tabelas ('table reasoning and robustness'); Finance avalia tarefas com documentos financeiros reais ('real financial documents'). Nenhum benchmark específico para Word (.docx) ou Excel (.xlsx) foi confirmado nas 5 páginas iniciais consultadas.",
    "scale": "",
    "methodologyUrl": "https://crfm.stanford.edu/helm/",
-   "boardUrl": "https://crfm.stanford.edu/helm/"
-  },
-  {
-   "task": "Documentos longos (sem benchmark no app)",
-   "benchmark": "HELM Long Context",
-   "version": "",
-   "benchmarkId": "",
-   "whatItMeasures": "Avaliação de capacidades de contexto longo em LLMs ('A benchmark of LLM long context capabilities'). Versão, tamanho de janela testado, escala e variantes medidas não são exibidos na página inicial.",
-   "scale": "",
-   "methodologyUrl": "https://crfm.stanford.edu/helm/",
-   "boardUrl": "https://crfm.stanford.edu/helm/"
-  },
-  {
-   "task": "Revisão de texto (sem benchmark dedicado no app)",
-   "benchmark": "Arena Text / Chat Index (parcial)",
-   "version": "",
-   "benchmarkId": "",
-   "whatItMeasures": "Categoria geral de texto e chat do Arena (caso de uso associado 'Write & Edit Text'). Não é um benchmark dedicado exclusivamente à revisão de texto; o destaque 'New Release Rankings' cita GPT-6.3 Astra como #1 em 'Text · Max'. Metodologia e escala não constam na página inicial.",
-   "scale": "Índice numérico (valores observados no D_medicoes_v3 para Text Arena: 1.496 a 1.523)",
-   "methodologyUrl": "https://arena.ai/leaderboard",
-   "boardUrl": "https://arena.ai/leaderboard"
+   "boardUrl": "https://crfm.stanford.edu/helm/",
+   "category": "Documentos, arquivos e trabalho de conhecimento",
+   "benchmarkIds": []
   },
   {
    "task": "Documentos longos (contexto longo; adição v2 via D_medicoes_v3)",
@@ -7636,7 +7704,11 @@
    "whatItMeasures": "Benchmark da Artificial Analysis presente nas páginas de modelo associado a raciocínio/recuperação em contexto longo (LCR). Metodologia detalhada, lista de tarefas e tamanho de janela ainda não confirmados na subpágina oficial do benchmark.",
    "scale": "% (valor independente observado no D_medicoes_v3: 76,0%)",
    "methodologyUrl": "https://artificialanalysis.ai/models/gemini-3-5-flash-lite",
-   "boardUrl": "https://artificialanalysis.ai/models/gemini-3-5-flash-lite"
+   "boardUrl": "https://artificialanalysis.ai/models/gemini-3-5-flash-lite",
+   "category": "Documentos longos e memória",
+   "benchmarkIds": [
+    "aa-lcr-v1-1"
+   ]
   },
   {
    "task": "Criação de interfaces web 3D (subcategoria Arena; adição v2 via D_medicoes_v3)",
@@ -7646,7 +7718,11 @@
    "whatItMeasures": "Subcategoria 3D do Code Arena | WebDev no Arena. Separada do WebDev geral nesta v2 para não misturar escalas e rankings. Metodologia detalhada, versão e rubricas ainda não acessadas.",
    "scale": "Índice numérico (valores observados no D_medicoes_v3: 1.702 a 1.708)",
    "methodologyUrl": "https://arena.ai/leaderboard/code/webdev/3d/models/mistral-5-flash-max-gc9f",
-   "boardUrl": "https://arena.ai/leaderboard/code/webdev/3d/models/mistral-5-flash-max-gc9f"
+   "boardUrl": "https://arena.ai/leaderboard/code/webdev/3d/models/mistral-5-flash-max-gc9f",
+   "category": "Interfaces, design e web",
+   "benchmarkIds": [
+    "code-arena-webdev-3d"
+   ]
   },
   {
    "task": "Tomada de decisão / classificação sem raciocínio estendido (adição v2 via D_medicoes_v3)",
@@ -7656,7 +7732,11 @@
    "whatItMeasures": "Índice da Artificial Analysis para modelos de decisão ('Decision Models', sem tokens de saída/thinking). Metodologia detalhada, lista de tarefas e versão não constam nos snippets do D_medicoes_v3.",
    "scale": "Índice numérico (valor observado no D_medicoes_v3: 79; mediana exibida: 70 EN / 69 PT)",
    "methodologyUrl": "https://artificialanalysis.ai/decision-models/gemini-decision-2",
-   "boardUrl": "https://artificialanalysis.ai/decision-models/gemini-decision-2"
+   "boardUrl": "https://artificialanalysis.ai/decision-models/gemini-decision-2",
+   "category": "Raciocínio, conhecimento e ciência",
+   "benchmarkIds": [
+    "decision-index"
+   ]
   },
   {
    "task": "Segurança de código e vulnerabilidades CWE (adição v2 via D_medicoes_v3)",
@@ -7666,7 +7746,11 @@
    "whatItMeasures": "Benchmark independente Collinear AI / Artificial Analysis com 250 tarefas avaliadas em pass@4 para detecção/tratamento de vulnerabilidades de software (CWE). Metodologia completa ainda não acessada.",
    "scale": "% (valor independente observado no D_medicoes_v3: 77,1%)",
    "methodologyUrl": "https://cwe-bench.com",
-   "boardUrl": "https://cwe-bench.com"
+   "boardUrl": "https://cwe-bench.com",
+   "category": "Programação e engenharia de software",
+   "benchmarkIds": [
+    "cwe-bench-v2"
+   ]
   },
   {
    "task": "Uso de ferramentas / atendimento em domínio bancário (adição v2 via D_medicoes_v3)",
@@ -7676,7 +7760,11 @@
    "whatItMeasures": "Benchmark reportado pela Artificial Analysis em artigo de análise (snippet do D_medicoes_v3 não detalha metodologia, tarefas ou versão da suíte).",
    "scale": "% (valor independente observado no D_medicoes_v3: 45%)",
    "methodologyUrl": "https://artificialanalysis.ai/articles/gemini-3-8-flash",
-   "boardUrl": "https://artificialanalysis.ai/articles/gemini-3-8-flash"
+   "boardUrl": "https://artificialanalysis.ai/articles/gemini-3-8-flash",
+   "category": "Agentes, ferramentas e automação",
+   "benchmarkIds": [
+    "banking"
+   ]
   },
   {
    "task": "Engenharia de software / correção de issues (apenas relato de provedor no D_v3)",
@@ -7686,7 +7774,11 @@
    "whatItMeasures": "Subconjunto público SWE-Bench Pro (suíte distinta de SWE-bench Verified). Metodologia oficial não aberta nesta coleta.",
    "scale": "% (valor relatado pelo provedor no D_medicoes_v3: 54,2%)",
    "methodologyUrl": "https://deepmind.google/models/model-cards/gemini-3-5-flash-lite/",
-   "boardUrl": "https://deepmind.google/models/model-cards/gemini-3-5-flash-lite/"
+   "boardUrl": "https://deepmind.google/models/model-cards/gemini-3-5-flash-lite/",
+   "category": "Programação e engenharia de software",
+   "benchmarkIds": [
+    "swe-bench-pro-public-relatado-pelo-provedor"
+   ]
   },
   {
    "task": "Uso de computador / interface gráfica (apenas relato de provedor no D_v3)",
@@ -7696,7 +7788,11 @@
    "whatItMeasures": "Benchmark de operação de computador/GUI com duas métricas distintas publicadas na tabela da Meta: partial e binary. Metodologia oficial não aberta nesta coleta.",
    "scale": "Pontos (%) em métricas separadas (relatos de provedor no D_v3: partial 72,6–78,4; binary 34,3–39,4)",
    "methodologyUrl": "https://dev.meta.ai/models/muse-wonder",
-   "boardUrl": "https://dev.meta.ai/models/muse-wonder"
+   "boardUrl": "https://dev.meta.ai/models/muse-wonder",
+   "category": "Interfaces, design e web",
+   "benchmarkIds": [
+    "osworld-v2-1-partial-relatado-pelo-provedor"
+   ]
   },
   {
    "task": "Compreensão de vídeo longo (distinto de geração de vídeo; apenas relato de provedor no D_v3)",
@@ -7706,7 +7802,11 @@
    "whatItMeasures": "Benchmark de compreensão de vídeo longo citado em post oficial do Google (não cobre geração de vídeo). Metodologia e versão não abertas nesta coleta.",
    "scale": "% (valor relatado pelo provedor no D_medicoes_v3: 91,7%)",
    "methodologyUrl": "https://blog.google/intl/pt-br/gemini-4-argon/",
-   "boardUrl": "https://blog.google/intl/pt-br/gemini-4-argon/"
+   "boardUrl": "https://blog.google/intl/pt-br/gemini-4-argon/",
+   "category": "Documentos longos e memória",
+   "benchmarkIds": [
+    "lvbench-relatado-pelo-provedor"
+   ]
   },
   {
    "task": "Memória / retenção em longo horizonte (apenas relato de provedor no D_v3)",
@@ -7716,7 +7816,11 @@
    "whatItMeasures": "Avaliação de memória citada na tabela oficial de modelos da Meta. Metodologia, tarefas e versão não abertas nesta coleta.",
    "scale": "Pontos (valores relatados pelo provedor no D_medicoes_v3: 85,5 a 85,6)",
    "methodologyUrl": "https://dev.meta.ai/models/muse-wonder",
-   "boardUrl": "https://dev.meta.ai/models/muse-wonder"
+   "boardUrl": "https://dev.meta.ai/models/muse-wonder",
+   "category": "Documentos longos e memória",
+   "benchmarkIds": [
+    "memorybench-relatado-pelo-provedor"
+   ]
   },
   {
    "task": "Agentes financeiros (apenas relato de provedor no D_v3)",
@@ -7726,7 +7830,11 @@
    "whatItMeasures": "Avaliação de agentes em tarefas financeiras citada na tabela oficial da Meta. Metodologia oficial não aberta nesta coleta.",
    "scale": "Pontos (valores relatados pelo provedor no D_medicoes_v3: 56,6 a 59,1)",
    "methodologyUrl": "https://dev.meta.ai/models/muse-wonder",
-   "boardUrl": "https://dev.meta.ai/models/muse-wonder"
+   "boardUrl": "https://dev.meta.ai/models/muse-wonder",
+   "category": "Agentes, ferramentas e automação",
+   "benchmarkIds": [
+    "vals-finance-agent-v2-relatado-pelo-provedor"
+   ]
   },
   {
    "task": "Trabalho jurídico / análise legal (apenas relato de provedor no D_v3)",
@@ -7736,7 +7844,11 @@
    "whatItMeasures": "Avaliação jurídica citada na tabela oficial da Meta (sufixo -AA indica vínculo com Artificial Analysis, mas subpágina oficial não foi aberta nesta coleta).",
    "scale": "Pontos (valores relatados pelo provedor no D_medicoes_v3: 10,0 a 13,1)",
    "methodologyUrl": "https://dev.meta.ai/models/muse-wonder",
-   "boardUrl": "https://dev.meta.ai/models/muse-wonder"
+   "boardUrl": "https://dev.meta.ai/models/muse-wonder",
+   "category": "Documentos, arquivos e trabalho de conhecimento",
+   "benchmarkIds": [
+    "harvey-lab-aa-relatado-pelo-provedor"
+   ]
   },
   {
    "task": "geração de vídeo",
@@ -7746,7 +7858,9 @@
    "whatItMeasures": "Avaliação automatizada via MLLMs da qualidade estética, consistência temporal, efeitos de movimento, cor, classe de objeto, cena, ação e consistência vídeo-texto.",
    "scale": "não publicada no snippet",
    "methodologyUrl": "Repositório oficial Video-Bench (GitHub)",
-   "boardUrl": "https://github.com/Video-Bench/Video-Bench"
+   "boardUrl": "https://github.com/Video-Bench/Video-Bench",
+   "category": "Imagem e vídeo",
+   "benchmarkIds": []
   },
   {
    "task": "integração com ferramentas e serviços (inclusive MCP)",
@@ -7756,7 +7870,11 @@
    "whatItMeasures": "1.000 tarefas (500 no subconjunto público) em 36 servidores MCP reais em Docker com 220 ferramentas (exige 3 a 6 chamadas por tarefa, com ferramentas distratoras). Aprova se cobertura média das alegações >= 75%.",
    "scale": "Pass Rate % (0% a 100%, com IC)",
    "methodologyUrl": "Scale Labs — MCP-Atlas Leaderboard",
-   "boardUrl": "https://labs.scale.com/leaderboard/mcp_atlas"
+   "boardUrl": "https://labs.scale.com/leaderboard/mcp_atlas",
+   "category": "Agentes, ferramentas e automação",
+   "benchmarkIds": [
+    "mcp-atlas"
+   ]
   },
   {
    "task": "integração com ferramentas e serviços (inclusive MCP)",
@@ -7766,7 +7884,9 @@
    "whatItMeasures": "Chamadas de função gerais (não usa servidores MCP).",
    "scale": "pontuação percentual (0 a 100)",
    "methodologyUrl": "UC Berkeley Gorilla — BFCL V4",
-   "boardUrl": "https://gorilla.cs.berkeley.edu/leaderboard.html"
+   "boardUrl": "https://gorilla.cs.berkeley.edu/leaderboard.html",
+   "category": "Agentes, ferramentas e automação",
+   "benchmarkIds": []
   },
   {
    "task": "manipulação de Word, Excel e PDF",
@@ -7776,7 +7896,9 @@
    "whatItMeasures": "912 instruções reais de fóruns de Excel e 2.729 casos de teste (find, extract, sum, modify, calculate etc.) com avaliação estilo online judge em múltiplos arquivos.",
    "scale": "não publicada no snippet",
    "methodologyUrl": "RUCKBReasoning — SpreadsheetBench (GitHub)",
-   "boardUrl": "https://github.com/RUCKBReasoning/SpreadsheetBench"
+   "boardUrl": "https://github.com/RUCKBReasoning/SpreadsheetBench",
+   "category": "Documentos, arquivos e trabalho de conhecimento",
+   "benchmarkIds": []
   },
   {
    "task": "manipulação de Word, Excel e PDF",
@@ -7786,7 +7908,9 @@
    "whatItMeasures": "Agentes de linguagem executando tarefas multiaplicativo em Word, Excel, PDF e Shell.",
    "scale": "não publicada no snippet",
    "methodologyUrl": "arXiv — OfficeBench",
-   "boardUrl": "https://arxiv.org/html/2407.19056v1"
+   "boardUrl": "https://arxiv.org/html/2407.19056v1",
+   "category": "Documentos, arquivos e trabalho de conhecimento",
+   "benchmarkIds": []
   },
   {
    "task": "manipulação de Word, Excel e PDF",
@@ -7796,7 +7920,9 @@
    "whatItMeasures": "Compreensão de arquivos nativos Word (.docx), Excel (.xlsx) e PowerPoint (.pptx) em duas trilhas: File Fidelity e Domain Q&A (12 indústrias; no paper avaliou Claude 4.7 Opus, GPT-5.5 Thinking e Gemini 3.1 Pro).",
    "scale": "% de asserções atômicas aprovadas por voto majoritário de 3 juízes",
    "methodologyUrl": "arXiv — Office Comprehension Benchmark",
-   "boardUrl": "https://arxiv.org/html/2607.01245v1"
+   "boardUrl": "https://arxiv.org/html/2607.01245v1",
+   "category": "Documentos, arquivos e trabalho de conhecimento",
+   "benchmarkIds": []
   },
   {
    "task": "Revisão e correção de texto",
@@ -7806,7 +7932,9 @@
    "whatItMeasures": "Correção mínima de erros gramaticais e ortográficos (GEC), avaliada em conjunto de teste com ERRANT e fluência Scribendi",
    "scale": "F0.5 (ex.: 78.32 citado no artigo; unidade não impressa)",
    "methodologyUrl": "https://arxiv.org/html/2609.10810v1",
-   "boardUrl": ""
+   "boardUrl": "",
+   "category": "Revisão e escrita de texto",
+   "benchmarkIds": []
   },
   {
    "task": "Revisão e correção de texto",
@@ -7816,7 +7944,9 @@
    "whatItMeasures": "Comparação entre revisão humana e por LLMs em redações L2 via índices lexicais e sintáticos (sem placar público contínuo)",
    "scale": "Índices lexicais e sintáticos (unidade não impressa)",
    "methodologyUrl": "https://arxiv.org/html/2506.09021v1",
-   "boardUrl": ""
+   "boardUrl": "",
+   "category": "Revisão e escrita de texto",
+   "benchmarkIds": []
   },
   {
    "task": "Revisão e correção de texto",
@@ -7826,7 +7956,9 @@
    "whatItMeasures": "Escrita generativa em 1.000 consultas (6 domínios e 100 subdomínios) com critérios por instância (mais amplo que revisão/correção)",
    "scale": "1 a 10 por critério, reescalado de 10 a 100 no placar",
    "methodologyUrl": "https://arxiv.org/html/2503.05244v4",
-   "boardUrl": "https://huggingface.co/spaces/WritingBench/WritingBench"
+   "boardUrl": "https://huggingface.co/spaces/WritingBench/WritingBench",
+   "category": "Revisão e escrita de texto",
+   "benchmarkIds": []
   },
   {
    "task": "Documentos longos",
@@ -7836,7 +7968,9 @@
    "whatItMeasures": "Tamanho efetivo de contexto real de modelos de linguagem em múltiplos comprimentos de 4K a 128K tokens (inclui faixa acima de 100k em 128K)",
    "scale": "0 a 100 (unidade não impressa)",
    "methodologyUrl": "https://github.com/NVIDIA/RULER",
-   "boardUrl": "https://github.com/NVIDIA/RULER"
+   "boardUrl": "https://github.com/NVIDIA/RULER",
+   "category": "Documentos longos e memória",
+   "benchmarkIds": []
   },
   {
    "task": "Documentos longos",
@@ -7846,7 +7980,9 @@
    "whatItMeasures": "Compreensão e raciocínio em contextos longos de 8k a 2M palavras (maioria abaixo de 128k)",
    "scale": "unidade não impressa",
    "methodologyUrl": "https://github.com/THUDM/LongBench",
-   "boardUrl": "https://github.com/THUDM/LongBench"
+   "boardUrl": "https://github.com/THUDM/LongBench",
+   "category": "Documentos longos e memória",
+   "benchmarkIds": []
   },
   {
    "task": "Criação de aplicativos para celular",
@@ -7856,7 +7992,11 @@
    "whatItMeasures": "Tarefas reais de desenvolvimento Android via agentes: criação de apps, conversão de Flutter/React Native, novos recursos e migrações",
    "scale": "Pass rate (%), CI range (%), Completion rate (%), Avg latency (h), Avg cost ($)",
    "methodologyUrl": "https://github.com/android-bench/android-bench",
-   "boardUrl": "https://developer.android.com/bench"
+   "boardUrl": "https://developer.android.com/bench",
+   "category": "Aplicativos para celular",
+   "benchmarkIds": [
+    "android-bench-2-0-taxa-de-aprovacao"
+   ]
   },
   {
    "task": "Criação de aplicativos para celular",
@@ -7866,7 +8006,9 @@
    "whatItMeasures": "Geração de projetos completos de apps móveis multi-tela a partir de capturas de tela (29 apps, 309 telas, 701 testes de navegação) em 5 eixos: build, navegação, fidelidade visual, manutenibilidade e eficiência",
    "scale": "5 eixos (unidade não impressa no trecho)",
    "methodologyUrl": "https://arxiv.org/html/2607.28645v1",
-   "boardUrl": "https://github.com/anoa12159-hue/mobileforge_eval"
+   "boardUrl": "https://github.com/anoa12159-hue/mobileforge_eval",
+   "category": "Aplicativos para celular",
+   "benchmarkIds": []
   },
   {
    "task": "Geração de imagem",
@@ -7876,7 +8018,9 @@
    "whatItMeasures": "Qualidade relativa de geração de imagem texto-para-imagem por voto humano em comparação pareada",
    "scale": "Elo",
    "methodologyUrl": "https://artificialanalysis.ai/image/models",
-   "boardUrl": "https://artificialanalysis.ai/image/leaderboard/text-to-image"
+   "boardUrl": "https://artificialanalysis.ai/image/leaderboard/text-to-image",
+   "category": "Imagem e vídeo",
+   "benchmarkIds": []
   },
   {
    "task": "Geração de imagem",
@@ -7886,8 +8030,23 @@
    "whatItMeasures": "Qualidade de geração de imagem texto-para-imagem por preferência humana em Arena AI",
    "scale": "Elo (unidade não impressa)",
    "methodologyUrl": "https://arena.ai/leaderboard/image/text-to-image",
-   "boardUrl": "https://arena.ai/leaderboard/image/text-to-image"
+   "boardUrl": "https://arena.ai/leaderboard/image/text-to-image",
+   "category": "Imagem e vídeo",
+   "benchmarkIds": []
   }
  ],
- "revision": 3
+ "revision": 4,
+ "taskCategories": [
+  "Programação e engenharia de software",
+  "Interfaces, design e web",
+  "Agentes, ferramentas e automação",
+  "Documentos, arquivos e trabalho de conhecimento",
+  "Documentos longos e memória",
+  "Revisão e escrita de texto",
+  "Raciocínio, conhecimento e ciência",
+  "Dados e pesquisa",
+  "Aplicativos para celular",
+  "Imagem e vídeo",
+  "Capacidade geral e alinhamento"
+ ]
 }

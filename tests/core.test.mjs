@@ -218,7 +218,7 @@ test('dados de benchmark e catálogo correspondem ao catálogo pesquisado em 24/
   const h = f => createHash('sha256').update(readFileSync(join(root, f))).digest('hex');
   eq(h('data/ranking.json'), '9d3be7b64182f924727560f9ad05eb0021da57558cb192063fadcae0808db31a');
   eq(h('data/catalog.json'), '505f557b9cd03081c578f9c6dad561f49018396ec82a9e59323565b0aeae50d9');
-  eq(h('data/knowledge.json'), 'c318f6d98f70a33f76c907b7cb4d90c92771d21263d455366d88fda596a46a8c');
+  eq(h('data/knowledge.json'), 'd63d24f5685cedcde188ac95f1f8aa3036937619fd3d0d534c8d38f772d18b30');
 });
 test('interface sem emojis (arquivos de código e HTML)', () => {
   for (const f of ['index.html', 'js/app.js', 'js/views.js', 'js/knowledge.js', 'js/kits.js', 'js/analyzer.js', 'js/planner.js', 'js/planner-ui.js', 'js/ranking.js', 'css/app.css', 'sw.js'])

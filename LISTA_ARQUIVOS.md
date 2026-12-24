@@ -1,6 +1,7 @@
-# Inventário do Orquestrador v0.9.3
+# Inventário do Orquestrador v0.9.4
 
 - `CHANGELOG.md`
+- `LISTA_ARQUIVOS.md`
 - `README.md`
 - `assets/icon-192.png`
 - `assets/icon-512.png`
@@ -22,6 +23,7 @@
 - `index.html`
 - `js/analyzer.js`
 - `js/app.js`
+- `js/catalog-order.js`
 - `js/evidence.js`
 - `js/intake.js`
 - `js/kits.js`
@@ -73,4 +75,3 @@
 - `tests/workplan.test.mjs`
 - `vendor/JSZIP-LICENSE.md`
 - `vendor/jszip.min.js`
-- `LISTA_ARQUIVOS.md`

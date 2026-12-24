@@ -6,9 +6,10 @@ from pathlib import Path
 root = Path(__file__).resolve().parent.parent; R = root/'pesquisa'
 J = lambda f: json.loads((R/f).read_text(encoding='utf-8'))
 ev = json.loads((root/'data/evidence.json').read_text(encoding='utf-8')); kn = json.loads((root/'data/knowledge.json').read_text(encoding='utf-8'))
-if ev.get('revision') == 3: raise SystemExit('Base j\u00e1 atualizada (revision 3).')
+if ev.get('revision') == 4: raise SystemExit('Base j\u00e1 atualizada (revision 4).')
 # The v0.9.2 base already carries the measurements. They stay; the sources below only add to them or replace a row with the same key.
 ev['taskTypes'] = []
+ev['measurements'] = [m for m in ev['measurements'] if not (m['variant'] == 'Amazon Ergo' and m['benchmarkId'] == 'terminal-bench-2-1-relatado-pelo-provedor')]
 kn['models'] = kn['models'][:28]  # first 28 are the original catalog; the 30 new entries are rebuilt from B_modelos_novos.json
 AUDIT = '2026-12-24'
 strip = lambda s: ''.join(c for c in unicodedata.normalize('NFD', s) if not unicodedata.combining(c))
@@ -126,7 +127,8 @@ def getbench(name, url, prov, row, task=''):
             t = key[len('livebench'):]; t = LBL8.get(t) and 'livebench' + norm(LBL8[t]) or key
             key = t if t != key else key
         key = ALIASB.get(key, key) if ALIASB.get(key, key) is not None else 'livebenchcusto'
-    b = bynorm.get(key) if not prov else next((x for x in benchs.values() if x['sourceId'] == 'provedor' and norm(x['name']) == norm(nm)), None)
+    ver = lambda n: (re.search(r'\bv?(\d+(?:\.\d+)+)\b', n) or [None, None])[1]
+    b = bynorm.get(key) if not prov else next((x for x in benchs.values() if x['sourceId'] == 'provedor' and norm(x['name']) == norm(nm) and (not ver(x['name']) or not ver(nm) or ver(x['name']) == ver(nm))), None)
     if b: return b
     if name.lower().startswith('livebench 2.0') and 'cost' in name.lower(): nm = 'LiveBench 2.0 \u00b7 Custo por tarefa conclu\u00edda'
     vs = row.get('versao') or ''; mv = re.search(r'v?\d+(\.\d+)+', vs)
@@ -152,7 +154,10 @@ def ingest(row, fallback_url=''):
     d = row.get('dataDaMedicao') or ''; d = d if re.match(r'^\d{4}-\d{2}(-\d{2})?$', d) else 'sem data exibida'
     meas[(vkey(v), b['id'], rs)] = {'id': '', 'variant': v, 'benchmarkId': b['id'], 'reasoning': rs, 'score': float(row['nota']), 'unit': unit or b.get('unit', ''), 'date': d, 'sourceUrl': url,
         'independence': 'Relatado pelo provedor' if prov else 'Terceiro independente', 'conditions': re.sub(r'\s+', ' ', cfg).strip()[:500]}
-for r in J('D_medicoes_v3.json')['medicoes']: ingest(r)
+# The newer research opened the Amazon table and read 'Terminal-Bench 4.0'; the older reading called the same 46.2 '2.1'. The newer, dated reading wins.
+for r in J('D_medicoes_v3.json')['medicoes']:
+    if r['variante'] == 'Amazon Ergo' and 'terminal-bench' in r['benchmark'].lower() and '2.1' in (r['benchmark'] + ' ' + str(r.get('versao') or '')): continue
+    ingest(r)
 for r in J('D_medicoes_v4_correcoes.json')['medicoes']:
     if r['referenciaDaLinha'].startswith('Muse Wonder |') and 'Code Arena' in r['benchmark']: continue
     sub = re.findall(r'([A-Z][A-Za-z&\- ]+?) (\d{4}) #', r.get('configuracao', '')) if 'Data & Analytics' in r['benchmark'] else []
@@ -208,21 +213,41 @@ for k in [k for k in list(merged) if k[2] == 'n\u00e3o informado']:
     vk, bid, _ = k
     if any(o[0] == vk and o[1] == bid and o[2] != 'n\u00e3o informado' and abs(merged[o]['score'] - merged[k]['score']) < 1e-9 for o in merged): del merged[k]
 meas = merged
+# The Amazon table prints 'Terminal-Bench 4.0'. An older reading filed the same 46.2 under 2.1; keep only the printed version.
+for k in [k for k, v in meas.items() if k[1] == 'terminal-bench-2-1-relatado-pelo-provedor' and v['variant'] == 'Amazon Ergo']:
+    if any(o[1] == 'terminal-bench-4-0-relatado-pelo-provedor' and meas[o]['variant'] == 'Amazon Ergo' and meas[o]['score'] == meas[k]['score'] for o in meas): del meas[k]
 # The Amazon AutomationBench-AA row marked with a dagger is independent; the provider copy of the same number is the same fact, not a second one.
 for k in [k for k, m in meas.items() if m['benchmarkId'] == 'automationbench-aa-relatado-pelo-provedor' and m['variant'] == 'Amazon Ergo']:
     if (k[0], 'automationbench-aa', k[2]) in meas: del meas[k]
 for old_id in MERGE: benchs.pop(old_id, None)
+# ---- 4c. task categories and links from each task type to the benchmark ids that measure it ----
+CATS = ['Programa\u00e7\u00e3o e engenharia de software', 'Interfaces, design e web', 'Agentes, ferramentas e automa\u00e7\u00e3o', 'Documentos, arquivos e trabalho de conhecimento', 'Documentos longos e mem\u00f3ria', 'Revis\u00e3o e escrita de texto', 'Racioc\u00ednio, conhecimento e ci\u00eancia', 'Dados e pesquisa', 'Aplicativos para celular', 'Imagem e v\u00eddeo', 'Capacidade geral e alinhamento']
+RULES = [(r'celular|android|mobile', 8), (r'memoria|contexto longo|documentos longos|video longo|longo horizonte', 4), (r'revisao|escrita|correcao de texto', 5), (r'imagem|geracao de video|video generation', 9),
+         (r'interface|design|webdev|web 3d|frontend', 1), (r'fisica|cientific', 6), (r'codigo|programacao|software|repositor|issues|swe|terminal|cwe', 0),
+         (r'mcp|ferrament|agente|automacao|navegador|computador|fluxos|planej|atendimento', 2), (r'documento|arquivo|word|excel|pdf|conhecimento e documentos|juridic|financeir|planilha|trabalho de conhecimento', 3),
+         (r'dados|pesquisa', 7), (r'raciocinio|conhecimento|factual|decisao|classificacao', 6), (r'geral|composta|alinhamento|honestidade', 10)]
+def finish_tasks(tasks):
+    out = []
+    for t in tasks:
+        if 'sem benchmark' in t['task'].lower() or re.match(r'(?i)(nenhum|sem benchmark|n/a)', t['benchmark']): continue
+        text = strip(t['task'] + ' ' + t['benchmark']).lower(); i = next((c for r, c in RULES if re.search(r, text)), 10)
+        key = norm(t['benchmark'])
+        ids = [b['id'] for b in benchs.values() if len(key) >= 4 and (norm(b['name']) == key or (norm(b['name']).startswith(key) and '\u00b7' in b['name']))]
+        out.append({**t, 'category': CATS[i], 'benchmarkIds': sorted(set(ids + ([t['benchmarkId']] if t.get('benchmarkId') else [])))})
+    ev['taskCategories'] = CATS
+    return out
 # ---- 5. finish ----
 (R/'quarentena.json').write_text(json.dumps(quarantine, ensure_ascii=False, indent=1) + '\n', encoding='utf-8')
 ev['measurements'] = []
 for i, (k, m) in enumerate(sorted(meas.items(), key=lambda kv: (kv[1]['benchmarkId'], kv[1]['variant'], kv[1]['reasoning'])), 1): m['id'] = f'm{i:04d}'; ev['measurements'].append(m)
-ev['benchmarks'] = sorted(benchs.values(), key=lambda b: b['id']); ev['taskTypes'] = tasks
+_used = {m['benchmarkId'] for m in ev['measurements']}; benchs = {k: v for k, v in benchs.items() if k in _used}
+ev['benchmarks'] = sorted(benchs.values(), key=lambda b: b['id']); ev['taskTypes'] = finish_tasks(tasks)
 rs = {}
 for m in ev['measurements']:
     if m['reasoning'] != 'n\u00e3o informado': rs.setdefault(vkey(m['variant']), set()).add(m['reasoning'])
 for n, c in caps.items(): c['measuredReasoning'] = sorted(rs.get(vkey(n), []))
 ev['capabilities'] = [caps[n] for n in [m['name'] for m in kn['models']]]
-ev['asOf'] = AUDIT; ev['revision'] = 3
+ev['asOf'] = AUDIT; ev['revision'] = 4
 (root/'data/evidence.json').write_text(json.dumps(ev, ensure_ascii=False, indent=1) + '\n', encoding='utf-8'); (root/'data/knowledge.json').write_text(json.dumps(kn, ensure_ascii=False, indent=1) + '\n', encoding='utf-8')
 from collections import Counter
 print('medi\u00e7\u00f5es:', len(ev['measurements']), '| benchmarks:', len(ev['benchmarks']), '| fontes:', len(SRC), '| modelos:', len(kn['models']), '(+%d)' % len(added), '| tipos de tarefa:', len(tasks))

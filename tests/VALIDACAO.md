@@ -47,3 +47,6 @@ Núcleo 30/30 (hash do knowledge.json atualizado), planejador e evidências (nen
 
 ## Validação da v0.9.3
 Núcleo 30/30, planejador, evidências (354 medições, 86 benchmarks, 27 fichas completas) e `fichas.test.py` (10 grupos). Chromium a 1200, 390 e 320 px: catálogo, cartões do Opus (saídas estruturadas e uso de computador), Muse Wonder Full (nível max) e GPT-6.3 Astra (divergência), comparador e regressões de acesso, entrada, planejador e limpeza. Atualização da v0.9.2 preservou banco e plano. Brave e GitHub Pages não testados.
+
+## Validação da v0.9.4
+Núcleo 30/30, planejador, evidências (354 medições, 87 benchmarks) e `fichas.test.py`. Chromium a 1200, 390 e 320 px: grupos por empresa, ordem Fable, Opus 5.5, Opus 5.6, Sonnet e Haiku na Anthropic, cartão expandido ocupando a largura do grupo, preços em US$, até 12 grupos de tipo de trabalho e Android Bench com 3 variantes, mais as regressões de acesso, entrada, planejador e limpeza. A atualização da v0.9.3 preservou banco e plano. Brave e GitHub Pages não testados.

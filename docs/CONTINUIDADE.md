@@ -45,3 +45,6 @@ data/evidence.json (revision 2) e data/knowledge.json v0.3 vêm da pesquisa de 2
 
 ## Base atual: v0.9.3
 O limpador de fichas fica em `tests/fichas_lib.py` e é usado por `tests/build_evidence_092.py`. Cada campo aninhado vira texto com rótulo em português; frases mistas perdem só a cláusula de processo; valores herdados de v1/v2 recebem o aviso. Os arquivos da pesquisa estão em `pesquisa/`. Próxima: v0.10 (prompts por etapa e kits).
+
+## Base atual: v0.9.4 (fecha a v0.9)
+A ordem do catálogo está em `js/catalog-order.js` e não inventa ranking. As categorias de tipo de trabalho e as ligações com os benchmarks são geradas por `tests/build_evidence_092.py` (campos `category` e `benchmarkIds`). Próxima: v0.10, prompts por etapa e kits. A recomendação por etapa continua na v1.0.

@@ -1,3 +1,10 @@
+## 0.9.4
+- Catálogo agrupado por empresa. Dentro de cada empresa a ordem é família (Opus acima de Sonnet, acima de Haiku; Pro acima de Flash e Mini), depois a nota geral do LiveBench 2.0 e depois a versão. Quem não tem nota fica no fim do grupo. Os nomes de empresa foram unificados (Mistral e Mistral AI, Moonshot, Alibaba).
+- Ver detalhes abre o cartão em largura total da linha, com a ficha em colunas (raciocínio, ferramentas, limites e preços, onde está disponível). Os outros cartões sobem ou descem.
+- Preços e limites legíveis: 'US$ 2,00 por 1 milhão de tokens' e '1.000.000 tokens'.
+- Benchmarks por tipo de trabalho: de 50 para 11 grupos, ligados aos benchmarks pelo id. Android Bench (3 variantes) e GDP.pdf (3) deixam de aparecer com 0.
+- Terminal-Bench: a nota 46,2 do Amazon Ergo vale só como 'Terminal-Bench 4.0', a versão impressa na tabela da Amazon. A cópia 'Terminal-Bench 2.1' foi removida. Medições: 354; benchmarks: 87.
+
 ## 0.9.3
 - Corrige a perda de dados das fichas na v0.9.2: o filtro agora trabalha por campo e por frase, e remove só a cláusula de processo (por exemplo, 'não exibido no snippet'), sem apagar o fato que a frase afirma.
 - Claude Opus, Sonnet e Haiku 5.5 e Muse Wonder Full recuperam ferramentas, níveis de esforço e limites. Texto das 28 fichas: 64404 → 68861 caracteres.

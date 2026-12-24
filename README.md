@@ -63,3 +63,6 @@ Use o ZIP de atualização sobre a v0.9.1. Em Catálogo geral, Ver detalhes most
 
 ## 0.9.3
 Use o ZIP de atualização sobre a v0.9.2. As fichas do catálogo ficam completas, e Ver detalhes mostra O que ainda não foi confirmado. Para refazer os dados, rode `python tests/build_evidence_092.py` a partir da raiz sobre a base da v0.9.2; o script não roda duas vezes sobre a mesma base. Os testes do limpador estão em `tests/fichas.test.py`.
+
+## 0.9.4
+Use o ZIP de atualização sobre a v0.9.3. O Catálogo geral está agrupado por empresa; clique no nome da empresa para recolher o grupo.

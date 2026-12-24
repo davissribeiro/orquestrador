@@ -20,6 +20,15 @@ with sync_playwright() as p:
         assert page.locator('tr[data-bench]:not([hidden])').count()==354
         page.locator('#catalog-filter').select_option('NÃO-VERIF');assert cards.locator('visible=true').count()==30
         page.locator('#catalog-filter').select_option('')
+        # v0.9.4: grouped by company, ordered inside each group, expanded card spans the whole group
+        names=[x.split(' (')[0] for x in page.locator('details[data-group] > summary h2').all_text_contents()];assert len(names)==len(set(names)) and 'Anthropic' in names and 'Google' in names and 'Mistral' not in names,names
+        order=page.locator('details[data-group]').nth(names.index('Anthropic')).locator('[data-catalog] h2').all_text_contents()
+        pos=lambda n:order.index(n);assert pos('Claude Fable 5.2')<pos('Claude Opus 5.5')<pos('Claude Opus 5.6')<pos('Claude Sonnet 5.5')<pos('Claude Haiku 5.5'),order
+        wide=cards.filter(has=page.get_by_role('heading',name='Claude Sonnet 5.5',exact=True));wide.get_by_role('button',name='Ver detalhes').click()
+        grid=wide.locator('xpath=..');assert abs(wide.bounding_box()['width']-grid.bounding_box()['width'])<3 and 'expanded' in wide.get_attribute('class')
+        expect(wide.get_by_text('US$').first).to_be_visible();wide.get_by_role('button',name='Recolher',exact=True).click()
+        page.locator('details[data-section=tasks] summary').click();assert page.locator('details[data-section=tasks] h3').count()<=12
+        expect(page.locator('details[data-section=tasks] li').filter(has_text='Android Bench').first).to_contain_text('3 variantes')
         # Per-card and global expansion.
         helium=cards.filter(has=page.get_by_role('heading',name='Gemini Helium',exact=True))
         helium.get_by_role('button',name='Ver detalhes').click();expect(helium.get_by_text('xhigh').first).to_be_visible()

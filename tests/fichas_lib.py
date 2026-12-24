@@ -95,11 +95,22 @@ LABELS = {
 def _label(path):
     out = [LABELS.get(x, x) for x in path if not isinstance(x, int)]
     return ' / '.join(x for x in out if x)
+PRICE_KEYS = {'entrada', 'saida', 'cacheRead', 'cacheWrite5m', 'cacheWrite1h', 'fastModeEntrada', 'fastModeSaida'}
+def _format_number(path, text):
+    """Prices and token limits arrive as bare numbers ('2.0', '128000'); write them the way a person reads them."""
+    names = [p for p in path if not isinstance(p, int)]
+    if not names or not re.fullmatch(r'\d+(\.\d+)?', text.strip()): return text
+    if names[0] == 'precosOficiais' and names[-1] in PRICE_KEYS:
+        return 'US$ ' + f'{float(text):.2f}'.replace('.', ',') + ' por 1 milh\u00e3o de tokens'
+    if names[0] in ('contextoMaxTokens', 'saidaMaxTokens') or names[-1] in ('api', 'padrao', 'batchApiBeta'):
+        n = int(float(text)); return f'{n:,}'.replace(',', '.') + ' tokens' if n >= 1000 else text
+    return text
 def render(value):
     """Flatten a nested value into readable text. Items of the same list are joined with commas, other leaves become 'label: value'.
     Process notes are dropped; the dropped gap text is returned separately."""
     groups, order, gaps = {}, [], []
     for path, text in leaves(value):
+        text = _format_number(path, text)
         k, g = clean_leaf(text)
         lab = _label(path)
         if k:
