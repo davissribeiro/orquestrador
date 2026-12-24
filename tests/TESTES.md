@@ -37,3 +37,6 @@ Execute node tests/workplan.test.mjs além de node tests/core.test.mjs. Para Pla
 
 ## v0.9
 Execute node tests/evidence.test.mjs e python tests/evidence-ui.test.py URL. build_evidence.py recria data/evidence.json.
+
+## v0.9.1
+evidence-ui.test.py cobre o catálogo compacto e o filtro. upgrade.test.py usa a v0.9 como base.

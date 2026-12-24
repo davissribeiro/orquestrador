@@ -14,3 +14,9 @@ Cadastro não dispara ranking. Decisão final do tipo de pedido é do usuário. 
 
 ## v0.9
 A identidade da variante é o nome exato normalizado. Ausência de medição e nota baixa são estados diferentes. Benchmark com versão diferente é outro registro. Origem declarada nas linhas: terceiro independente.
+
+## v0.9.1
+O filtro de evidência do catálogo atua só nos cartões dos modelos; benchmarks têm filtro próprio. Rótulos legíveis substituem os códigos na tela.
+
+## Desenho previsto para a recomendação da v1.0
+Notas de benchmarks diferentes não são convertidas nem correlacionadas. O caminho previsto: (1) cada etapa recebe um tipo de tarefa; (2) uma tabela, com base na metodologia publicada de cada fonte, liga o tipo de tarefa aos benchmarks que são evidência para ele; (3) dentro de cada benchmark, só se ordenam modelos medidos na mesma versão e no mesmo esforço de raciocínio; (4) a indicação exige pelo menos dois candidatos medidos e mostra a concordância ou a divergência entre benchmarks, sem nota única; (5) filtros de acesso e de ferramentas vêm antes, e a experiência do usuário desempata e nunca substitui a medição; (6) sem evidência suficiente, o app diz isso.

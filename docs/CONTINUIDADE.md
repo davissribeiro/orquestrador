@@ -36,3 +36,6 @@ Parte da v0.6.3 verificada. Planejamento usa buildWorkPlan e não solicita métr
 
 ## Base atual: v0.9
 O arquivo data/evidence.json é gerado por tests/build_evidence.py a partir de knowledge.json, ranking.json e das linhas do LiveBench 2.0 coletadas em 23/12/2026. O ranking experimental ainda lê ranking.json; a recomendação por etapa passará a usar a base de evidências na v1.0. Próxima: v0.10, prompts por etapa e kits.
+
+## Base atual: v0.9.1
+Ajuste de interface e correção do filtro sobre a v0.9; os dados em data/ não mudaram. O próximo passo de dados é a pesquisa descrita em docs/PROMPT_PESQUISA_HELIUM.md: o resultado deve chegar no esquema JSON do prompt para ser incorporado a evidence.json e ao catálogo. Depois, v0.10.

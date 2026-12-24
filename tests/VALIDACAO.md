@@ -38,3 +38,6 @@ Núcleo 30/30. Chromium 1200, 390 e 320 px: duas etapas, revisão gramatical, pe
 
 ## Validação da v0.9
 Núcleo 30/30 e planejador, mais evidence.test.mjs (rastreio, variantes exatas, ausência, comparabilidade). Chromium a 1200, 390 e 320 px: catálogo, fontes, medições, filtro, comparação e persistência offline; regressões de acesso, entrada, planejador e limpeza. A atualização da v0.8.1 preservou o banco e o plano. Brave e GitHub Pages não testados.
+
+## Validação da v0.9.1
+Núcleo 30/30, planejador e evidências. Chromium a 1200, 390 e 320 px: cartões compactos, expansão individual e geral, filtro (1 fonte primária, 27 não verificados, tabela com 201 linhas intacta), seções recolhidas, comparação, regressões de acesso, entrada, planejador e limpeza. A atualização da v0.9 preservou banco e plano. Brave e GitHub Pages não testados.

@@ -1,3 +1,10 @@
+## 0.9.1
+- Catálogo geral compacto: cada cartão mostra nome, empresa, plataforma, plano e o botão de cadastro; Ver detalhes abre os dados, e Expandir todos fica ao lado do filtro.
+- Fontes auditadas, Medições registradas e Comparar duas variantes começam recolhidas.
+- Filtro de evidência corrigido: agora se chama Dados do modelo, mostra só as categorias que existem com a contagem e não esvazia mais a tabela de medições.
+- Fontes sem medição de variantes do catálogo vão para o fim da lista, com etiqueta.
+- docs/PROMPT_PESQUISA_HELIUM.md: prompt de pesquisa para as lacunas de dados.
+
 ## 0.9
 - Base de evidências (data/evidence.json): capacidades documentadas, medições e fontes auditadas em registros separados.
 - Catálogo geral exibe as 201 medições já existentes (antes só 8 do índice da Artificial Analysis apareciam), com versão, esforço, data, fonte e origem.

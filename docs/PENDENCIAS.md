@@ -38,3 +38,8 @@ Testar no Brave do PC e Android e em GitHub Pages. Ajustar etapas sugeridas para
 - SWE-bench e HELM estão documentados, mas sem medição das variantes do catálogo.
 - Adicionar ao catálogo variantes que os placares já listam e o catálogo não tem, como Claude Opus 5.6.
 - Antes da v1.0, migrar o ranking experimental para evidence.json e retirar a duplicação com ranking.json.
+
+## Após v0.9.1
+- Aguardando a pesquisa do prompt docs/PROMPT_PESQUISA_HELIUM.md: fichas das 28 variantes, modelos que faltam no catálogo, equivalências de nome, medições das 9 variantes sem nota, conferência do LiveBench 2.0 e benchmarks por tipo de tarefa.
+- Incorporar o resultado a data/knowledge.json e data/evidence.json mantendo origem, versão e data. Atualizar tests/build_evidence.py.
+- Decidir se HELM continua como fonte se não houver medições de variantes do catálogo.

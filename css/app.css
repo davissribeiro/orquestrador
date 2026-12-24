@@ -188,3 +188,13 @@ button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-vis
 .plan-compare-phase>summary{cursor:pointer;padding:10px 12px}
 .plan-compare-phase>summary ul{margin:5px 0 0;padding-inline-start:20px}
 .plan-compare-phase>[data-pl-phase-body]{padding:0 10px}
+
+/* v0.9.1: compact catalog cards and collapsed sections */
+.toolbar:has(.toolbar-action){grid-template-columns:minmax(220px,2fr) minmax(180px,1fr) auto;align-items:end}
+.toolbar-action button{white-space:nowrap}
+[data-cat-detail]{margin-top:12px;padding-top:10px;border-top:1px solid var(--line)}
+[data-cat-detail] .meta,[data-cat-detail] dd{overflow-wrap:anywhere}
+.section-card{margin-top:16px}
+.section-card>summary{cursor:pointer;font-weight:600;font-size:18px}
+.section-card[open]>summary{margin-bottom:10px}
+@media(max-width:900px){.toolbar:has(.toolbar-action){grid-template-columns:1fr}}

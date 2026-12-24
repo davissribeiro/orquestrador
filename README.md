@@ -54,3 +54,6 @@ Em Projetos, clique em Planejar para gerar a primeira divisão local; Abrir plan
 
 ## 0.9
 Use o ZIP de atualização sobre a v0.8.1. Em Catálogo geral há Fontes auditadas, Medições registradas e Comparar duas variantes. Sem medição não é nota baixa. A experiência de uso continua em Meus modelos e não se mistura às medições. Para regenerar o arquivo de evidências, execute python tests/build_evidence.py a partir da raiz.
+
+## 0.9.1
+Use o ZIP de atualização sobre a v0.9. Em Catálogo geral, use Ver detalhes em um cartão ou Expandir todos. O filtro Dados do modelo separa Fonte primária de Não verificado. As três seções de baixo abrem ao clicar no título. O prompt para pesquisar as lacunas está em docs/PROMPT_PESQUISA_HELIUM.md.

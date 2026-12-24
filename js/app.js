@@ -2,7 +2,7 @@ import {mountAnalyzer} from './analyzer.js';
 import {mountPlanner} from './planner-ui.js';
 import {buildWorkPlan,validPlan} from './planner.js';
 import {mountKits} from './kits.js';
-import {getKnowledge,catalogMarkup,filterCatalog} from './knowledge.js';
+import {getKnowledge,catalogMarkup,filterCatalog,toggleCatalog} from './knowledge.js';
 import {getEvidence,updateCompare} from './evidence.js';
 import {homeView,demandsView,projectsView,modelsView,settingsView,helpers,availability,states,accessModes,accessSummary} from './views.js';
 import {suggestIntake,kinds} from './intake.js';
@@ -206,6 +206,7 @@ view.addEventListener('change',e=>{
   const id=e.target.dataset.availability;
   if(id){const n=clone(),m=n.models.find(x=>x.id===id);if(m){m.availability=e.target.value;commit(n,'Disponibilidade atualizada.')}}
 });
+view.addEventListener('click',e=>{const t=e.target.closest('[data-cat-toggle]');if(t)toggleCatalog(view,t)});
 view.addEventListener('click',async e=>{
   const nav=e.target.closest('[data-nav]');if(nav){if(canLeave())go(nav.dataset.nav);return}
   const b=e.target.closest('[data-action]');if(!b||busy)return;

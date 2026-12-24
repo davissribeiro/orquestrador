@@ -1,4 +1,4 @@
-# Inventário do Orquestrador v0.9
+# Inventário do Orquestrador v0.9.1
 
 - `CHANGELOG.md`
 - `LISTA_ARQUIVOS.md`
@@ -18,6 +18,7 @@
 - `docs/ESPECIFICACAO.md`
 - `docs/FONTES.md`
 - `docs/PENDENCIAS.md`
+- `docs/PROMPT_PESQUISA_HELIUM.md`
 - `index.html`
 - `js/analyzer.js`
 - `js/app.js`
