@@ -1,0 +1,101 @@
+{
+ "consultadoEm": "2026-12-24",
+ "capacidades": [
+  {
+   "variante": "Muse Wonder",
+   "provedor": "Meta",
+   "classificacao": "FATO-PRIM",
+   "raciocinio": "Na Meta Model API aceita reasoning effort de 'minimal' até 'max', com padrão 'max'. A documentação recomenda começar em 'high' para código agêntico e reservar 'xhigh' e 'max' para os problemas mais difíceis (como bugs de concorrência ou grandes migrações). Definir 'max' em muse-wonder-1.0 NÃO seleciona Muse Wonder Full (disponível apenas por assinatura no Muse Code). No Google Cloud (endpoint global), reasoning.effort aceita 'minimal', 'low', 'medium', 'high' e 'xhigh'; 'max' NÃO está disponível, 'none' NÃO é suportado, o preço é o mesmo em todos os níveis, e resumos de raciocínio NÃO são retornados (apenas conteúdo criptografado para replay em vários turnos). Nota: o erro HTTP 400 para 'none' e detalhes de reasoning.summary ('auto', 'concise', 'detailed') na Meta Model API constavam em A3_base_restante.json, mas não apareceram nos trechos retornados nesta verificação.",
+   "ferramentas": "Meta Model API (endpoints Responses, Chat Completions e Messages): a documentação referencia integração com Codex/Claude Code e guia de computer use. A página oficial do modelo descreve planejamento de tarefas longas, delegação a subagentes, chamadas paralelas de ferramentas, recuperação de erros, computer use (navegador, desktop e apps móveis), Active Memory e Active Focus. No Google Cloud: API Responses (preview), API Chat Completions (preview), predições em lote (preview), chamadas de função paralelas (preview; tool_choice aceita apenas 'auto', não aceita 'none', 'required' ou função nomeada), resposta estruturada (preview) e raciocínio (preview); store: true NÃO é suportado; amostragem recomendada: temperature 1.0, top_p 1.0 e top_k desativado.",
+   "limitacoes": "Model ID: muse-wonder-1.0 (Google Cloud: meta/muse-wonder-1.0, passando model='muse-wonder-1.0' no endpoint /locations/global/publishers/meta/v1/responses). Janela de contexto: 1.048.576 tokens. Saída máxima: não encontrado nos trechos oficiais abertos nesta verificação (v3Parcial em A3_base_restante.json cita 524.288, divergindo de v1/v2, sem confirmação no snippet retornado de dev.meta.ai/docs/muse-wonder). Entradas na Meta Model API: texto, imagem, vídeo, áudio e PDF; saída: texto. No Google Cloud: entradas APENAS texto e imagem (áudio, vídeo e PDF NÃO são suportados), com raciocínio visual/espacial limitado especialmente em 3D, e não indicado para menores de 18 anos. Corte de conhecimento: não encontrado nos trechos oficiais retornados. Preço Meta Model API (pay-as-you-go, Standard mode apenas, USD por 1M tokens, sem prêmio de contexto longo): US$ 4,00 entrada / US$ 0,20 entrada em cache / US$ 20,00 saída. Web search grounding: US$ 2,50 por 1.000 buscas (além dos tokens). Code execution (code_interpreter): sem cobrança pela execução até 15/01/2027 às 23:59 UTC (piloto; tokens cobrados normalmente). Rate limits na Meta Model API (por equipe, independentes por modelo): 3.000 RPM e 4.000.000 TPM. Restrição regional: indisponível na Coreia do Sul (Model API e Muse Code). No Google Cloud Marketplace (global), trecho visível confirma Input Cache Read Tokens a US$ 0,20/1M (linhas de entrada e saída vieram truncadas).",
+   "disponibilidade": [
+    {
+     "plataforma": "Meta Model API",
+     "plano": "Pay-as-you-go, Standard mode apenas (ID: muse-wonder-1.0; indisponível na Coreia do Sul)",
+     "fonte": "Meta Model API Docs — Muse Wonder e Pricing and rate limits",
+     "url": "https://dev.meta.ai/docs/muse-wonder"
+    },
+    {
+     "plataforma": "Muse Code",
+     "plano": "Pay-as-you-go (Standard mode) e todos os planos de assinatura (Standard mode e Contributor mode; Contributor mode vem ativado por padrão nas assinaturas e permite uso do conteúdo para treino; indisponível na Coreia do Sul). Nota: Muse Wonder Full é exclusivo dos planos Power Usage e Maximum Usage.",
+     "fonte": "Meta Model API Docs — Muse Wonder e Pricing and rate limits",
+     "url": "https://dev.meta.ai/docs/pricing-rate-limits"
+    },
+    {
+     "plataforma": "Microsoft Foundry",
+     "plano": "Public Preview (anunciado em 18/12/2026; trecho retornado não trouxe os detalhes de tabela ou preço)",
+     "fonte": "Microsoft Foundry Blog",
+     "url": "https://techcommunity.microsoft.com/blog/azure-ai-foundry-blog/announcing-availability-of-muse-models-from-meta-in-microsoft-foundry/4582214"
+    },
+    {
+     "plataforma": "Google Cloud",
+     "plano": "Preview / pré-lançamento (lançado em 09/11/2026; pagamento por uso padrão e cota fixa em preview; endpoint global meta/muse-wonder-1.0)",
+     "fonte": "Google Cloud Documentation — Muse Wonder 1.0",
+     "url": "https://docs.cloud.google.com/gemini/platform/models/partner-models/meta/muse-wonder-1-0?hl=pt-br"
+    }
+   ],
+   "fonte": "Meta Model API Docs, Meta AI, Microsoft Foundry Blog e Google Cloud Documentation",
+   "url": "https://dev.meta.ai/docs/muse-wonder",
+   "dataDaFonte": "2026-12-18",
+   "observacao": "Resolução de status: o post do Microsoft Foundry de 18/12/2026 abre literalmente anunciando 'public preview availability', e o Google Cloud classifica o modelo como 'Pré-lançamento / Visualizar' (lançado em 09/11/2026). Portanto vale status Preview / Public Preview; a menção a 'generally available' reportada em A3_base_restante.json não apareceu no trecho retornado nesta rodada. Rate limits oficiais confirmados (3.000 RPM e 4.000.000 TPM). OpenRouter, citado em A3_base_restante.json, não apareceu nos trechos retornados nesta verificação."
+  },
+  {
+   "variante": "Muse Ember 1.1",
+   "provedor": "Meta",
+   "classificacao": "FATO-PRIM",
+   "raciocinio": "Classificado pela Meta como modelo de raciocínio cobrado por token. Na Cloudflare consta parâmetro opcional reasoning_effort (valores aceitos dependentes do modelo). A faixa 'minimal' até 'max' com padrão 'max' registrada em A3_base_restante.json não apareceu no trecho truncado de dev.meta.ai retornado nesta verificação.",
+   "ferramentas": "Projetado para execução de alto volume e subtarefas de subagentes (pareado com Muse Wonder ou Muse Spark para raciocínio mais profundo), processamento de documentos e respostas em chat. Ferramentas da Meta Model API aplicáveis aos modelos de raciocínio (incluindo Muse Ember): web_search (search grounding) e code_interpreter (execução de código). Na Cloudflare: exemplos com Responses API e Chat Completions, extração estruturada em JSON e web search grounding.",
+   "limitacoes": "Model ID: muse-ember-1.1 (na Cloudflare e OpenRouter: meta/muse-ember-1.1). Lançamento registrado na OpenRouter em 08/12/2026. Janela de contexto: 1.048.576 tokens. Saída máxima: não encontrado nos trechos oficiais retornados nesta verificação (v1 e v2 de A3_base_restante.json citam 524.288 tokens, mas não reapareceu no snippet de dev.meta.ai). Entradas (OpenRouter): texto, imagem, vídeo, arquivos como PDFs e áudio; saída: texto. Corte de conhecimento: não encontrado nos trechos oficiais retornados. Preço Meta Model API (Standard mode apenas, USD por 1M tokens, tarifa única sem acréscimo de contexto longo, diferentemente de muse-ember-1.0 acima de 200K): US$ 0,07 entrada / US$ 0,002 entrada em cache / US$ 0,35 saída. Web search grounding: US$ 2,50 por 1.000 buscas (além dos tokens). Code execution (code_interpreter): sem cobrança pela execução até 15/01/2027 às 23:59 UTC (piloto; tokens cobrados normalmente). Rate limits na Meta Model API (por equipe, independentes por modelo): 3.000 RPM e 4.000.000 TPM. Cloudflare oferece Zero Data Retention. Na OpenRouter, a variante gratuita meta/muse-ember-1.1:free está sujeita a limites de taxa e indisponível no roteamento intrarregional da UE.",
+   "disponibilidade": [
+    {
+     "plataforma": "Meta Model API",
+     "plano": "Pay-as-you-go, Standard mode apenas (ID: muse-ember-1.1)",
+     "fonte": "Meta Model API Docs — Pricing and rate limits",
+     "url": "https://dev.meta.ai/docs/pricing-rate-limits"
+    },
+    {
+     "plataforma": "Cloudflare Workers AI / AI Gateway",
+     "plano": "ID meta/muse-ember-1.1 (third-party, Zero Data Retention, US$ 0,07 entrada / US$ 0,002 cache / US$ 0,35 saída)",
+     "fonte": "Cloudflare Developer Docs — Muse Ember 1.1",
+     "url": "https://developers.cloudflare.com/ai/models/meta/muse-ember-1.1/"
+    },
+    {
+     "plataforma": "OpenRouter",
+     "plano": "Pago (meta/muse-ember-1.1: US$ 0,07 / US$ 0,35 por 1M) e gratuito (meta/muse-ember-1.1:free, com limites de taxa e sem roteamento intrarregional na UE); lista inferência via Meta, Google Vertex e Azure",
+     "fonte": "OpenRouter — Muse Ember 1.1",
+     "url": "https://openrouter.ai/meta/muse-ember-1.1"
+    }
+   ],
+   "fonte": "Meta Model API Docs, Cloudflare Developer Docs e OpenRouter",
+   "url": "https://dev.meta.ai/docs/pricing-rate-limits",
+   "dataDaFonte": "2026-12-08",
+   "observacao": "Rate limits oficiais confirmados (3.000 RPM e 4.000.000 TPM) e data de lançamento 08/12/2026 confirmada na OpenRouter. A divergência de A3_base_restante.json sobre disponibilidade no Muse Code (v1 não confirmava; v2 listava todos os planos) e a listagem no Microsoft Foundry não apareceram nos trechos retornados nesta verificação, permanecendo pendentes."
+  },
+  {
+   "variante": "DeepSeek V4.1 Flash 1214",
+   "provedor": "DeepSeek",
+   "classificacao": "FATO-PRIM",
+   "raciocinio": "Suporta modos non-thinking e thinking (padrão) na API oficial. O repositório oficial no Hugging Face traz implementação de referência (encoding.py) com suporte a thinking mode, numeric reasoning effort, mensagens de sistema no meio da conversa e conteúdo de imagem intercalado. O mapeamento detalhado de reasoning_effort ('minimal' para 'low', 'medium'/'xhigh' para 'high', 'max' elevando max_tokens) e regras de temperatura citados em A3_base_restante.json não apareceram nos trechos retornados nesta verificação.",
+   "ferramentas": "API oficial compatível com formato OpenAI (https://api.deepseek.com) e formato Anthropic (https://api.deepseek.com/anthropic). Suporta tool calling (incluindo chamadas paralelas para reduzir rodadas de espera) e visão nativa. Toolkit oficial deepseek-recipe (Rust com bindings Python) suporta Messages, Chat Completions e Responses API. Ferramentas pagas separadamente na plataforma DeepSeek: Search API (texto) US$ 0,75/1.000 requisições bem-sucedidas, Fetch API US$ 0,75/1.000 requisições bem-sucedidas, File parsing/OCR API US$ 0,225/1.000 páginas, TTS US$ 0,45 (promoção 50% US$ 0,225) por 10.000 caracteres e ASR US$ 0,116 (promoção 50% US$ 0,058) por hora de áudio.",
+   "limitacoes": "Model ID na API oficial: deepseek-flash (servido por DeepSeek-V4.1-Flash-1214 desde 14/12/2026). Janela de contexto: 1M tokens (model card no Hugging Face). Saída máxima: o model card recomenda max_tokens >= 256K, temperature 1.0 e top_p 1.0 (o teto exato de 384K citado em A3_base_restante.json não apareceu nos snippets desta rodada). Concorrência máxima na API oficial: 2.500. Horário de pico: 01:00–04:00 e 06:00–10:00 UTC, de segunda a sexta (exceto feriados públicos chineses); demais horários, fins de semana e feriados são off-peak. Preço confirmado na tabela oficial: saída no pico US$ 1,20 por 1M tokens; comunicado oficial de 10/09/2026 (news260910) estabelece tarifas off-peak como 50% das tarifas de pico (os valores literais de cache hit, cache miss e saída off-peak ficaram truncados no snippet de pricing nesta verificação; v2 em A3_base_restante.json registra US$ 0,006/US$ 0,30/US$ 1,20 pico e US$ 0,003/US$ 0,15/US$ 0,60 off-peak). Corte de conhecimento e limite de tamanho de arquivo/anexo: não encontrados nos trechos oficiais retornados. Pesos abertos sob licença MIT no Hugging Face.",
+   "disponibilidade": [
+    {
+     "plataforma": "DeepSeek API oficial",
+     "plano": "API paga via model ID deepseek-flash (em produção desde 14/12/2026, tarifas peak e off-peak)",
+     "fonte": "DeepSeek API Docs — Models & Pricing e Change Log",
+     "url": "https://api-docs.deepseek.com/quick_start/pricing/"
+    },
+    {
+     "plataforma": "Hugging Face (pesos abertos)",
+     "plano": "Download gratuito sob licença MIT (deepseek-ai/DeepSeek-V4.1-Flash-1214)",
+     "fonte": "Hugging Face Model Card",
+     "url": "https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1214"
+    }
+   ],
+   "fonte": "DeepSeek API Docs e Hugging Face",
+   "url": "https://api-docs.deepseek.com/quick_start/pricing/",
+   "dataDaFonte": "2026-12-14",
+   "observacao": "Divergência de A3_base_restante.json sobre tamanho total de parâmetros: o anúncio oficial de 10/09/2026 (DeepSeek-V4.1-Flash original) descreve MoE assimétrica de 552B (8B ativos na entrada / 16B na saída, KV cache 1/4 HBM / 1/8 SSD), enquanto v2 atribui 763B ao snapshot 1214 — não confirmado no trecho do model card do Hugging Face retornado nesta rodada. Informações de ModelScope, DeepSeek Harness, Codex, Cua Driver e MCP dsh_cua não apareceram nos trechos retornados desta verificação."
+  }
+ ]
+}

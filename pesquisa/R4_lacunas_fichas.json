@@ -1,0 +1,133 @@
+{
+ "consultadoEm": "2026-12-24",
+ "lacunas": [
+  {
+   "variante": "Gemini Titanium",
+   "campo": "acesso / ID / especificações técnicas",
+   "valorEncontrado": "Proprietário, acesso restrito (Fairwind Program / Beacon); o Google não publicou model ID, janela de contexto, saída máxima, modalidades, corte de conhecimento nem nomes dos níveis de raciocínio (apenas informa avaliação no nível mais alto)",
+   "fonte": "Resumo de ficha técnica baseado em documentação oficial (University 365)",
+   "url": "https://www.university-365.com/post/gemini-titanium-google-s-gated-cyber-model-leads-the-security-benchmarks-and-only-approved-partner",
+   "dataDaFonte": "2026-12-18"
+  },
+  {
+   "variante": "Amazon Ergo",
+   "campo": "cache write (Amazon Bedrock, 30 min)",
+   "valorEncontrado": "Global cross-region: $1.25 / 1M tokens; US cross-region: $1.375 / 1M tokens (mesmo valor em Standard, Flex e Batch)",
+   "fonte": "ManageEngine (verificado com a tabela de preços do Amazon Bedrock)",
+   "url": "https://www.manageengine.com/cloudspend/articles/amazon-ergo-pricing.html",
+   "dataDaFonte": "2026-12-17"
+  },
+  {
+   "variante": "Amazon Ergo",
+   "campo": "preço cross-Region dos EUA (Amazon Bedrock)",
+   "valorEncontrado": "US cross-region (us.amazon.ergo-1.0): $1.10 input, $3.30 output, $0.033 cache read, 1.00 / $3.00 / $0.03 / $1.25)",
+   "fonte": "Respan / ManageEngine (referenciando tabela oficial Bedrock)",
+   "url": "https://www.respan.ai/articles/what-is-amazon-ergo",
+   "dataDaFonte": "2026-12-04"
+  },
+  {
+   "variante": "Amazon Ergo",
+   "campo": "regiões e perfis do Bedrock",
+   "valorEncontrado": "Somente perfis cross-region: global.amazon.ergo-1.0 (qualquer região comercial) e us.amazon.ergo-1.0 (roteado para us-east-2); ID base amazon.ergo-1.0 não pode ser chamado diretamente e não há inferência single-region",
+   "fonte": "Respan / AWS Bedrock Prompt Caching Docs",
+   "url": "https://docs.aws.amazon.com/bedrock/latest/userguide/prompt-caching.html",
+   "dataDaFonte": "2026-12-04"
+  },
+  {
+   "variante": "Amazon Ergo",
+   "campo": "esforço de raciocínio",
+   "valorEncontrado": "O modelo sempre raciocina antes de responder; reasoning_effort pode ser ajustado mas não desligado (none retorna erro 400); a documentação citada não trouxe a lista completa do nível mínimo ao máximo no trecho retornado",
+   "fonte": "Sharkly / Respan (guia Bedrock)",
+   "url": "https://sharkly.ai/blog/amazon-ergo-claude-code-cursor-codex/",
+   "dataDaFonte": "2026-12-02"
+  },
+  {
+   "variante": "Kimi K3.1 Pro",
+   "campo": "timeout em segundos",
+   "valorEncontrado": "900 segundos (15 minutos): retorna erro 504 em chamadas não-streaming sem resposta; recomenda-se usar stream: true",
+   "fonte": "MorphLLM (documentação API Moonshot/Kimi)",
+   "url": "https://www.morphllm.com/kimi-api",
+   "dataDaFonte": "2026-09-14"
+  },
+  {
+   "variante": "Kimi K3.1 Pro",
+   "campo": "rate limits por nível de recarga (RPM / TPD)",
+   "valorEncontrado": "Tier 0: 1 concorrente, 3 RPM, cap 1.5M TPD; Tier 1 ($10): 100 RPM (remove cap diário TPD); Tier 2 (100): 200 RPM; Tier 4 ($1,000): 200 RPM; Tier 5: 300 RPM, 5.000.000 TPM, TPD ilimitado",
+   "fonte": "Kimi Help Center / MorphLLM (página oficial de recarga e rate limits Moonshot)",
+   "url": "https://www.kimi.com/en/help/kimi-api/api-rate-limits",
+   "dataDaFonte": "2026-09-14"
+  },
+  {
+   "variante": "GPT-6.3 Astra",
+   "campo": "saída de imagem vs. texto",
+   "valorEncontrado": "Conflito nas páginas da Microsoft: o Catálogo do Microsoft Foundry (ai.azure.com/catalog/models/gpt-6.3-astra) lista Output type: text (Input: text, image, audio), alinhado à OpenAI; já o post de anúncio no Azure AI Foundry Blog (15/12/2026) cita 'Text and image output' ao descrever o carryover da linha Astra",
+   "fonte": "Microsoft Foundry Model Catalog vs. Azure AI Foundry Blog",
+   "url": "https://ai.azure.com/catalog/models/gpt-6.3-astra",
+   "dataDaFonte": "2026-12-15"
+  },
+  {
+   "variante": "GPT-6.2 Sol",
+   "campo": "inclusão no ChatGPT Business",
+   "valorEncontrado": "Sim, incluído no rollout iniciado em 23/11/2026 para Plus, Pro, Business e Enterprise",
+   "fonte": "Gradually AI (referenciando rollout oficial OpenAI)",
+   "url": "https://www.gradually.ai/en/ai-models/gpt-6.2-sol/",
+   "dataDaFonte": "2026-12-04"
+  },
+  {
+   "variante": "GPT-6.2 Sol",
+   "campo": "entrada máxima de tokens (separada da janela total de 1.050.000)",
+   "valorEncontrado": "922.000 tokens de entrada (com saída máxima de 128.000 tokens)",
+   "fonte": "Gradually AI / DataStudios / ToolColumn",
+   "url": "https://www.gradually.ai/en/ai-models/gpt-6.2-sol/",
+   "dataDaFonte": "2026-12-04"
+  },
+  {
+   "variante": "Grok 4.7",
+   "campo": "suporte a Remote MCP",
+   "valorEncontrado": "Suportado (inclusive em chamadas Batch API; invocação de ferramentas Remote MCP não tem cobrança separada de ferramenta segundo a página de preços)",
+   "fonte": "SpaceXSI / Grok API Docs",
+   "url": "https://docs.grok.com/developers/advanced-api-usage/batch-api",
+   "dataDaFonte": "2026-12-16"
+  },
+  {
+   "variante": "Gemini 3.8 Flash",
+   "campo": "preços Batch e Flex (até 31/12/2026 e a partir de 01/01/2027)",
+   "valorEncontrado": "50% do padrão: input $0.375 (até 31/12/2026) / $0.75 (a partir de 01/01/2027); output $1.875 / $3.75; cache read $0.0375 / $0.075 por 1M tokens; armazenamento de cache $0.50 / $1.00 por 1M tokens/hora",
+   "fonte": "Google AI Studio - Gemini 3.8 Flash Docs",
+   "url": "https://aistudio.google.com/docs/models/gemini-3.8-flash",
+   "dataDaFonte": "2026-12-24"
+  },
+  {
+   "variante": "Gemini 3.8 Flash",
+   "campo": "preços Priority (até 31/12/2026 e a partir de 01/01/2027)",
+   "valorEncontrado": "180% do padrão: input $1.35 (até 31/12/2026) / $2.70 (a partir de 01/01/2027); output $6.75 / $13.50; cache read $0.135 / $0.27 por 1M tokens; armazenamento de cache $0.50 / $1.00 por 1M tokens/hora",
+   "fonte": "Google AI Studio - Gemini 3.8 Flash Docs",
+   "url": "https://aistudio.google.com/docs/models/gemini-3.8-flash",
+   "dataDaFonte": "2026-12-24"
+  },
+  {
+   "variante": "Muse Ember 1.1",
+   "campo": "modalidades de entrada",
+   "valorEncontrado": "Texto, imagens, áudio e vídeo (nativamente multimodal)",
+   "fonte": "Meta AI - Muse Ember 1.1",
+   "url": "https://dev.meta.ai/models/muse-ember",
+   "dataDaFonte": "2026-12-07"
+  },
+  {
+   "variante": "Muse Ember 1.1",
+   "campo": "data de lançamento",
+   "valorEncontrado": "7 de dezembro de 2026 (post de pesquisa em research.meta.ai publicado em 8 de dezembro de 2026)",
+   "fonte": "Meta AI Blog - Build with Muse Ember 1.1",
+   "url": "https://dev.meta.ai/resources/blog/build-with-muse-ember-1-1",
+   "dataDaFonte": "2026-12-07"
+  },
+  {
+   "variante": "Muse Ember 1.1",
+   "campo": "disponibilidade no Muse Code",
+   "valorEncontrado": "Sim, disponível no Muse Code e na Meta Model API (anunciado em 07/12/2026)",
+   "fonte": "Meta AI Blog - Build with Muse Ember 1.1",
+   "url": "https://dev.meta.ai/resources/blog/build-with-muse-ember-1-1",
+   "dataDaFonte": "2026-12-07"
+  }
+ ]
+}

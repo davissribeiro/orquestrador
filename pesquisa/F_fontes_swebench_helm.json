@@ -1,0 +1,21 @@
+{
+ "consultadoEm": "2026-12-24",
+ "fontes": [
+  {
+   "fonte": "SWE-bench",
+   "ultimaAtualizacaoExibida": "2026-02-26",
+   "status": "Ativo com submissões mais recentes até 2026-02-26 (aba Verified)",
+   "variantesDoCatalogoComLinha": [],
+   "url": "https://www.swebench.com/",
+   "observacao": "Conflito de datas resolvido: a aba Verified (mini-SWE-agent, bash-only, v2.0.0) exibe várias submissões datadas de 2026-02-17, uma de 2026-02-19 (72,80) e a mais recente em 2026-02-26 (Gemini 3 Pro high: 69,60, US$ 0,96 — que não faz parte das 28 variantes da Parte A). Os trechos retornados não listaram todas as linhas das abas Multimodal, Multilingual, Lite e Full; nenhuma das 28 variantes do catálogo foi confirmada nos snippets."
+  },
+  {
+   "fonte": "HELM",
+   "ultimaAtualizacaoExibida": "2026-06-01",
+   "status": "Modo de manutenção desde 01/06/2026",
+   "variantesDoCatalogoComLinha": [],
+   "url": "https://crfm-helm.readthedocs.io/",
+   "observacao": "A documentação oficial declara literalmente: 'HELM entered maintenance mode on June 1, 2026.' Em buscas em crfm.stanford.edu/helm apareceram MedHELM v4.0.0 (2026-01-19) e Arabic Enterprise (modelos anteriores como Claude 4.6 Sonnet, GPT-5.1, DeepSeek v4 Pro, GPT-5.4 mini de 2026-03-17). Nenhuma linha de variante do catálogo foi confirmada nos placares HEIM, Long Context, ToRR, Finance ou Instruct nos snippets retornados."
+  }
+ ]
+}

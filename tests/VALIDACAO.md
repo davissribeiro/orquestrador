@@ -41,3 +41,6 @@ Núcleo 30/30 e planejador, mais evidence.test.mjs (rastreio, variantes exatas, 
 
 ## Validação da v0.9.1
 Núcleo 30/30, planejador e evidências. Chromium a 1200, 390 e 320 px: cartões compactos, expansão individual e geral, filtro (1 fonte primária, 27 não verificados, tabela com 201 linhas intacta), seções recolhidas, comparação, regressões de acesso, entrada, planejador e limpeza. A atualização da v0.9 preservou banco e plano. Brave e GitHub Pages não testados.
+
+## Validação da v0.9.2
+Núcleo 30/30 (hash do knowledge.json atualizado), planejador e evidências (nenhuma ficha cita fonte secundária; 26 completas, 2 parciais). Chromium a 1200, 390 e 320 px: catálogo com 58 cartões, filtro 28 fonte primária e 30 não verificados, 375 linhas, comparação e regressões de acesso, entrada, planejador e limpeza. A atualização da v0.9.1 preservou banco e plano. Brave e GitHub Pages não testados.

@@ -1,0 +1,307 @@
+{
+  "consultadoEm": "2026-12-24",
+  "capacidades": [
+    {
+      "variante": "Gemini 3.8 Flash",
+      "provedor": "Google",
+      "classificacao": "FATO-PRIM",
+      "raciocinio": "Model ID: gemini-3.8-flash (estágio Stable/GA). Thinking suportado na API com 3 níveis: LOW, MEDIUM (padrão) e HIGH. Restrição: thinking_level='MINIMAL' não está disponível e retorna erro de validação na API. Em níveis maiores pode consumir mais tokens; tokens de pensamento são cobrados como tokens de saída.",
+      "ferramentas": "Recursos suportados (Google Cloud / Google AI Studio): System instructions, Structured output, Context caching (implícito em memória, implícito durável e explícito), File search, RAG Engine, Tuning (supervised fine-tuning, continuous tuning, tuning checkpoints) e Agentic video understanding. Ferramentas suportadas: Grounding (Google Search, Google Maps, Parallel Web Search, Exa Web Search, Web Grounding for Enterprise), Code execution, Function calling, URL context, Computer use e Tool search (preview). APIs suportadas: GenerateContent API, Interactions API, Count Tokens API e Chat Completions API. Não suportados: Audio generation, Image generation, Decisions API (preview) e Gemini Live API. Opções de consumo: Provisioned Throughput, Batch API/inference, Standard PayGo with Usage Tiers, Flex PayGo/inference, Priority PayGo/inference e Deferred tier. Defaults (Google Cloud): temperature 1.0, topP 0.95, topK 64, frequencyPenalty 0, presencePenalty 0. Segurança: Data residency, CMEK, VPC-SC e AXT. Regiões: global, us, eu, northamerica-northeast1 e asia-northeast1.",
+      "limitacoes": "Estágio: GA/Stable (lançamento em 2026-09-02; aposentadoria no Gemini Platform em 2027-09-02 ou posterior, podendo seguir acessível na Gemini API após essa data). Entradas: Texto, Imagem, Áudio, Vídeo e PDF. Saída: Texto. Janela de contexto: orçamentos separados de 1.048.576 tokens de entrada e 65.536 tokens de saída. Corte de conhecimento: março de 2026 (Google DeepMind Model Card). thinking_level='MINIMAL' gera erro de validação. Audio generation, Image generation, Decisions API (preview), Gemini Live API e Fixed quota não suportados. OCR para PDFs escaneados não é usado por padrão. Limites por arquivo/prompt (Google Cloud): até 3.000 imagens e PDFs combinados (até 6.500 incluindo texto puro); PDF até 3.000 páginas; vídeo ~45 min (com áudio) ou ~1 h (sem áudio), máx. 10 vídeos; áudio ~8,4 h ou até 1M tokens, máx. 1.000 arquivos. Tamanho de entrada: GenerateContent API 500 MiB comprimido; Interactions API 256 MiB comprimido (síncrono/streaming) ou 9,75 MiB descomprimido (deferred); até 100 URIs gs:// distintas. Limites inline por parte: 256 MB (GenerateContent API); upload local no console 7 MiB inline (até 50 MiB staged); Google Drive no console 7 MB (10 MB total); URL pública HTTP/HTTPS 15 MiB; Cloud Storage até 2 GiB menos 500 KiB. Preços API (USD por 1M tokens, Google AI Studio) — Free Tier: entrada US$ 0,00, saída (incl. thinking) US$ 0,00, context caching US$ 0,00, Grounding Search/Maps não disponíveis (dados usados para aprimorar produtos: Sim). Paid Tier Standard: entrada US$ 0,75 até 2026-12-31 (US$ 1,50 a partir de 2027-01-01); saída incl. thinking US$ 3,75 até 2026-12-31 (US$ 7,50 a partir de 2027-01-01); context caching US$ 0,075 até 2026-12-31 (US$ 0,15 a partir de 2027-01-01) + armazenamento US$ 0,50/1M tokens/h até 2026-12-31 (US$ 1,00/1M tokens/h a partir de 2027-01-01); Grounding Google Search: 5.000 req/mês grátis (compartilhadas entre Gemini 3+), depois US$ 14/1.000 (limite diário 1.500 req/dia); Grounding Google Maps: 5.000 req/mês grátis (compartilhadas), depois US$ 14/1.000 queries (dados usados para aprimorar produtos: Não). Preços completos rotulados das linhas Batch, Flex e Priority não vieram íntegros no snippet consultado (pendentes de conferência direta). Regressão reportada no Model Card em segurança multilíngue (+5,4 pp vs Gemini 3.7 Flash; menor é melhor).",
+      "disponibilidade": [
+        {
+          "plataforma": "Google AI Studio / Gemini API",
+          "plano": "Free Tier (US$ 0,00; dados usados para aprimorar produtos) e Paid Tier Standard (US$ 0,75/US$ 3,75 até 2026-12-31; US$ 1,50/US$ 7,50 a partir de 2027-01-01)",
+          "fonte": "Google AI Studio — Gemini 3.8 Flash",
+          "url": "https://aistudio.google.com/docs/models/gemini-3.8-flash"
+        },
+        {
+          "plataforma": "Google Cloud / Gemini platform",
+          "plano": "GA — Provisioned Throughput, Batch inference, Standard/Flex/Priority PayGo, Deferred tier (global, us, eu, northamerica-northeast1, asia-northeast1)",
+          "fonte": "Google Cloud Documentation — Gemini 3.8 Flash",
+          "url": "https://docs.cloud.google.com/gemini/platform/models/gemini/3-8-flash"
+        },
+        {
+          "plataforma": "Gemini app, AI Mode (Google Search), Google Antigravity e produtos Google",
+          "plano": "Consumidores: Google AI Pro e Google AI Ultra (confirmado no blog oficial). Acesso nos planos Free e Google AI Plus no app não confirmado em documentação oficial acessada.",
+          "fonte": "Google Blog — Introducing Gemini 3.8 Flash and 3.8 Flash Cyber / DeepMind Model Card",
+          "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/3-8-flash-and-3-8-flash-cyber/"
+        },
+        {
+          "plataforma": "GitHub Copilot",
+          "plano": "GA para Copilot Pro, Pro+, Max, Business e Enterprise (VS Code, Visual Studio, Copilot CLI, cloud agent, app, JetBrains IDEs, Xcode, Eclipse; usage-based billing com preço introdutório do provedor até 2026-12-31)",
+          "fonte": "GitHub Changelog — Gemini 3.8 Flash is now available in GitHub Copilot",
+          "url": "https://blog.github.com/changelog/2026-09-03-gemini-3-8-flash-is-now-available-in-github-copilot/"
+        }
+      ],
+      "fonte": "Google AI Studio / Google Cloud Docs / Google DeepMind Model Card / Google Blog / GitHub Changelog",
+      "url": "https://aistudio.google.com/docs/models/gemini-3.8-flash",
+      "dataDaFonte": "2026-09-02",
+      "observacao": "Atualizado em 2026-12-24 via busca web sobre a base de A_capacidades_2_v3.json: adicionados preços oficiais Free/Paid Standard do AI Studio (com virada de tarifa em 2027-01-01), tipo de entrada PDF, suporte a File search, corte de conhecimento (março de 2026 via DeepMind Model Card), disponibilidade para consumidores (Google AI Pro e Ultra) e GitHub Copilot. Pendentes de verificação direta na página completa: tabelas rotuladas de preços de Batch/Flex/Priority (snippets vieram sem cabeçalhos das linhas), status oficial dos planos Free e Google AI Plus no app Gemini e rate limits exatos da API."
+    },
+    {
+      "variante": "gemini-decision-2",
+      "provedor": "Google",
+      "classificacao": "FATO-PRIM",
+      "raciocinio": "Model ID: gemini-decision-2. Thinking não suportado. Modelo multimodal especializado para a Decisions API que avalia perguntas tipadas em uma única passagem de prefill com 0 tokens de saída.",
+      "ferramentas": "Recursos suportados: Calibrated decisions (Decisions API v1beta). Tipos de pergunta: noul (identificador literal confirmado na documentação e nos SDKs: damaged.noul em Python e type === 'noul' em JavaScript — sim/não com probabilidade calibrada de 0 a 1 e score de confiança); choice (seleção única entre 2 e 255 opções, retornando opção principal, probabilidades por opção e confiança); score (avaliação por rubrica ordenada de 2 a 255 níveis, retornando score esperado ponderado por probabilidade, probabilidades por nível e confiança sensível à dispersão / spread-aware). Endpoint: POST https://generativelanguage.googleapis.com/v1beta/decisions (SDK google-genai, api_version='v1beta'). Integrações de terceiros citadas no anúncio oficial: OpenRouter, LangChain, Vercel, LiteLLM, Pydantic AI, Pipecat, LiveKit e OpenCode. Não suportados: Audio generation, Batch API, Caching, Code execution, Computer use, File search, Flex inference, Function calling, Grounding with Google Maps, Image generation, Live API, Priority inference, Search grounding, Structured outputs, Text generation, Thinking e URL context.",
+      "limitacoes": "Lançamento: 2026-12-15. Latência end-to-end reportada pelo provedor: 120–170 ms. Entradas: Texto, Imagem, Vídeo, Áudio e PDF. Saída: probabilidades calibradas (yes/no 'noul', choice, score) com 0 tokens de saída. Entrada máxima: 262.144 tokens. Saída máxima: 0 tokens. Máximo de 1.000 perguntas por requisição; 2 a 255 opções/níveis em choice e score. Não gera texto nem suporta ferramentas de agentes, function calling, search grounding, code execution, computer use, Live API, Batch API, Priority/Flex inference, structured outputs ou context caching. Preços API (USD por 1M tokens): Free Tier entrada US$ 0,00 (dados usados para aprimorar produtos do Google); Paid Tier entrada US$ 0,10 (dados não usados para aprimorar produtos); saída não aplicável (0 tokens); context caching não disponível. Nota de cobrança: tokens de entrada compartilhados são cobrados uma vez independentemente da quantidade de perguntas; cada pergunta adiciona tokens de suas instruções, critérios e formatação. Rate limits (Decisions API, Google AI Studio): Free 200 RPM / 50.000 TPM; Tier 1 4.500 RPM / 3.000.000 TPM; Tier 2 15.000 RPM / 12.000.000 TPM; Tier 3 90.000 RPM / 60.000.000 TPM (coluna RPD truncada no snippet consultado). Data de aposentadoria e corte de conhecimento: não encontrados nas páginas consultadas.",
+      "disponibilidade": [
+        {
+          "plataforma": "Google AI Studio / Gemini API (Decisions API v1beta)",
+          "plano": "Free Tier (US$ 0,00; 200 RPM / 50.000 TPM) e Paid Tier (US$ 0,10/1M tokens de entrada; Tiers 1 a 3 até 90.000 RPM / 60.000.000 TPM)",
+          "fonte": "Google AI Studio — Gemini Decision 2 e Rate limits",
+          "url": "https://aistudio.google.com/docs/models/gemini-decision-2"
+        },
+        {
+          "plataforma": "Google Cloud / Gemini for business",
+          "plano": "Public preview via Gemini Decisions API no Google Cloud",
+          "fonte": "Google Blog — Gemini Decision 2: A frontier decision model",
+          "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-decision-2/"
+        }
+      ],
+      "fonte": "Google AI Studio / Google Blog / Google AI Studio Rate limits",
+      "url": "https://aistudio.google.com/docs/models/gemini-decision-2",
+      "dataDaFonte": "2026-12-15",
+      "observacao": "Atualizado em 2026-12-24 via busca web: confirmado que 'noul' é o identificador literal oficial da Decisions API (exemplos Python/JS na página do AI Studio), confirmada data exata de lançamento (2026-12-15), latência reportada (120–170 ms), public preview em Gemini for business no Google Cloud, integrações de frameworks e limites RPM/TPM de Free a Tier 3. Pendentes: valores da coluna RPD na tabela de rate limits (truncada no snippet), data de aposentadoria e corte de conhecimento."
+    },
+    {
+      "variante": "GPT-6.3 Astra",
+      "provedor": "OpenAI",
+      "classificacao": "FATO-PRIM",
+      "raciocinio": "Model ID: gpt-6.3-astra. Thinking suportado com 5 níveis fixos: low, medium, high, xhigh e max. Suporta persistent reasoning (omitir reasoning effort ao usar persistent reasoning; permite trabalhar por horas numa única requisição Responses API).",
+      "ferramentas": "Recursos suportados: Streaming, Function calling, Structured outputs e janelas de conclusão em background com desconto (30% abaixo de Standard para 2 h; 40% abaixo de Standard para 8 h). Ferramentas Responses API: Web search, File search, Image generation, Code interpreter, Hosted shell, Apply patch, Skills, Computer use, MCP, Video understanding e Tool search. APIs confirmadas explicitamente: Responses API (v1/responses), Client SDKs e Batch. Modos de velocidade: Standard, Fast mode (2x Standard) e Batch (50% de Standard). Não suportados: Fine-tuning e Ultrafast mode.",
+      "limitacoes": "Lançamento: 2026-12-11. Entradas: Texto, Imagem e Áudio (vídeo via ferramenta video understanding na Responses API; no ChatGPT Work/Codex consome 20 tokens de entrada por segundo de áudio, incl. áudio em vídeo, e amostras de quadros contam como entrada sem cobrança extra por vídeo). Saída: Texto (Microsoft Foundry menciona suporte a saída de imagem em texto de blog, mas documentação da API OpenAI lista apenas texto — pendente confirmar divergência). Janela de contexto: 1.050.000 tokens. Entrada máxima: 922.000 tokens. Saída máxima: 128.000 tokens. Corte de conhecimento: 2026-05-18. Não suporta Fine-tuning nem Ultrafast mode. Omitir reasoning effort ao usar persistent reasoning. Preços API (USD por 1M tokens) — contexto padrão até 272.000 tokens: US$ 8,00 entrada / US$ 0,40 cached input / US$ 10,00 cache write 30m / US$ 20,00 cache write 12h / US$ 40,00 saída; contexto longo acima de 272.000 tokens (tarifa aplicada à requisição inteira): US$ 16,00 entrada / US$ 0,80 cached input / US$ 20,00 cache write 30m / US$ 40,00 cache write 12h / US$ 60,00 saída; Batch: 50% da taxa Standard; Fast mode: 2x da taxa Standard (Short US$ 16/US$ 80; Long US$ 32/US$ 120); background 2 h: -30%; background 8 h: -40%. Rate limits (OpenAI API): Build 5.000 RPM / 1.000.000 TPM; Launch 10.000 RPM / 4.000.000 TPM; Grow 15.000 RPM / 40.000.000 TPM.",
+      "disponibilidade": [
+        {
+          "plataforma": "OpenAI API",
+          "plano": "Tiers Build, Launch, Grow (Responses API, Client SDKs e Batch)",
+          "fonte": "OpenAI API Docs — GPT-6.3 Astra e Pricing",
+          "url": "https://developers.openai.com/api/docs/models/gpt-6.3-astra"
+        },
+        {
+          "plataforma": "ChatGPT e Codex",
+          "plano": "Planos Plus, Pro, Business, Edu e Enterprise (rollout iniciado em 2026-12-11)",
+          "fonte": "OpenAI Blog — Introducing GPT-6.3 Astra / Codex What's New",
+          "url": "https://openai.com/pt-BR/index/introducing-gpt-6-3-astra/"
+        },
+        {
+          "plataforma": "GitHub Copilot",
+          "plano": "GA para Copilot Pro+, Max, Business e Enterprise (VS Code, Visual Studio, Copilot CLI, coding agent, app, github.com, Mobile iOS/Android, JetBrains, Xcode, Eclipse; também Copilot Fusion Standard/High/Max; usage-based billing a preço de tabela do provedor)",
+          "fonte": "GitHub Changelog — GPT-6.3 Astra in GitHub Copilot",
+          "url": "https://blog.github.com/changelog/2026-12-11-gpt-6-3-astra-in-github-copilot/"
+        },
+        {
+          "plataforma": "Microsoft Foundry (Azure)",
+          "plano": "GA (Global Standard, Data Zone Standard US/EU/APAC, Global PTU US$ 1/PTU/h, Data Zone US PTU US$ 1,10/PTU/h); audio perception e video perception marcados como 'Coming soon'",
+          "fonte": "Microsoft Foundry Blog — GPT-6.3 Astra is broadly available",
+          "url": "https://techcommunity.microsoft.com/blog/azure-ai-foundry-blog/gpt-6-3-astra-is-broadly-available-in-microsoft-foundry/4582566"
+        },
+        {
+          "plataforma": "Microsoft Copilot (Microsoft 365)",
+          "plano": "Copilot Cowork, Word, Excel, PowerPoint e Copilot Studio (usage-based billing); rollout no Copilot Chat via Frontier",
+          "fonte": "Microsoft Copilot Blog — OpenAI's GPT-6.3 Astra in Microsoft Copilot",
+          "url": "https://techcommunity.microsoft.com/blog/microsoft-copilot-blog/available-today-openais-gpt-6-3-astra-in-microsoft-copilot/4583376"
+        }
+      ],
+      "fonte": "OpenAI API Docs / OpenAI Blog / GitHub Changelog / Microsoft Foundry & Copilot Blogs",
+      "url": "https://developers.openai.com/api/docs/models/gpt-6.3-astra",
+      "dataDaFonte": "2026-12-11",
+      "observacao": "Atualizado em 2026-12-24 via busca web: confirmada data de lançamento (2026-12-11), descontos de background completion (30% em 2 h, 40% em 8 h), preço exato Fast mode, tarifação de áudio/vídeo no ChatGPT Work/Codex e disponibilidade em ChatGPT/Codex (Plus, Pro, Business, Edu, Enterprise), GitHub Copilot, Microsoft Foundry e Microsoft Copilot. Pendente conferir a menção de saída de imagem no texto do blog do Microsoft Foundry versus apenas texto na doc OpenAI API."
+    },
+    {
+      "variante": "GPT-6.2 Sol",
+      "provedor": "OpenAI",
+      "classificacao": "FATO-PRIM",
+      "raciocinio": "Model ID: gpt-6.2-sol. Thinking suportado com 5 níveis fixos: low, medium, high, xhigh e max. Restrição: a API rejeita requisições com reasoning effort igual a 'none'.",
+      "ferramentas": "Recursos suportados: Streaming, Function calling, Structured outputs, delegação para subagentes com Multi-agent beta (Responses API) e janelas de conclusão em background com desconto (public beta na Responses API: 30% abaixo de Standard em 2 h; 40% abaixo de Standard em 8 h). Ferramentas Responses API: Web search, File search, Image generation, Code interpreter, Hosted shell, Apply patch, Skills, Computer use, MCP e Tool search. APIs confirmadas explicitamente: Responses API (v1/responses), Client SDKs e Batch. Modos de velocidade: Standard, Batch (50% de Standard), Fast mode (2x Standard) e Ultrafast (3x Standard até 2027-02-28 PT; 6x Standard a partir de 2027-03-01 PT). Não suportados: Fine-tuning, áudio (entrada e saída), vídeo (entrada e saída) e video understanding.",
+      "limitacoes": "Lançamento: 2026-11-17. Entradas: Texto e Imagem. Saída: Texto. Janela de contexto: 1.050.000 tokens. Entrada máxima: 922.000 tokens. Saída máxima: 128.000 tokens. Corte de conhecimento: 2026-06-01. Rejeita reasoning effort = 'none'. Não suporta entrada/saída de áudio ou vídeo nem Fine-tuning; video understanding não está listado entre as ferramentas suportadas na página. Preços API (USD por 1M tokens) — contexto padrão até 272.000 tokens: US$ 2,00 entrada / US$ 0,10 cached input / US$ 2,50 cache write 30m / US$ 5,00 cache write 12h / US$ 10,00 saída; contexto longo acima de 272K tokens (tarifa aplicada à requisição inteira): input e cache dobram (2x) e output é 1,5x da taxa de contexto curto; Batch: 50% da taxa Standard; Fast mode: 2x da taxa Standard (Short US$ 4/US$ 20; Long US$ 8/US$ 30); Ultrafast: 3x até 2027-02-28 (PT) e 6x a partir de 2027-03-01 (PT); background 2 h: -30%; background 8 h: -40%. Rate limits (OpenAI API): Build 5.000 RPM / 1.000.000 TPM; Launch 10.000 RPM / 4.000.000 TPM; Grow 15.000 RPM / 40.000.000 TPM.",
+      "disponibilidade": [
+        {
+          "plataforma": "OpenAI API",
+          "plano": "Tiers Build, Launch, Grow (Responses API, Client SDKs e Batch)",
+          "fonte": "OpenAI API Docs — GPT-6.2 Sol e Pricing",
+          "url": "https://developers.openai.com/api/docs/models/gpt-6.2-sol"
+        },
+        {
+          "plataforma": "ChatGPT Work e Codex",
+          "plano": "Planos Plus, Pro, Enterprise e Edu (modo Rápido disponível no Plus; Ultrafast em GPT-6.2 Sol Work para Pro 200 e Pro 500; plano Business não citado no trecho do anúncio acessado)",
+          "fonte": "OpenAI Developer Community — GPT-6.2 Astra and Sol / ChatGPT Rate Card",
+          "url": "https://community.openai.com/t/gpt-6-2-astra-and-sol-are-now-available/1417531"
+        },
+        {
+          "plataforma": "GitHub Copilot",
+          "plano": "GA para Copilot Pro+, Max, Business e Enterprise (cobrado pelo preço de tabela do provedor em usage-based billing; VS Code, Visual Studio, Copilot CLI, coding agent, app, github.com, Mobile iOS/Android, JetBrains, Xcode, Eclipse)",
+          "fonte": "GitHub Changelog — OpenAI's GPT-6.2 Astra and GPT-6.2 Sol now available",
+          "url": "https://blog.github.com/changelog/2026-11-17-openais-gpt-6-2-astra-and-gpt-6-2-sol-now-available/"
+        },
+        {
+          "plataforma": "Microsoft Foundry (Azure)",
+          "plano": "GA (Global Standard, Data Zone Standard US/EU/APAC, Global PTU US$ 1/PTU/h)",
+          "fonte": "Microsoft Foundry Blog — GPT-6.2 Astra and GPT-6.2 Sol GA",
+          "url": "https://techcommunity.microsoft.com/blog/azure-ai-foundry-blog/gpt-6-2-astra-and-gpt-6-2-sol-now-generally-available-in-microsoft-foundry/4574122"
+        },
+        {
+          "plataforma": "Microsoft Copilot (Microsoft 365)",
+          "plano": "Copilot Chat, Copilot Cowork, Copilot Studio, Excel, PowerPoint e Word (no Cowork é hospedado pela Microsoft e disponível também no GCC; opção Rápida usa OpenAI como subprocessador)",
+          "fonte": "Microsoft Copilot Blog / Microsoft Learn — Cowork models",
+          "url": "https://techcommunity.microsoft.com/blog/microsoft-copilot-blog/available-today-openais-gpt-6-2-sol-and-gpt-6-2-astra-in-microsoft-copilot/4574229"
+        }
+      ],
+      "fonte": "OpenAI API Docs / OpenAI Community / GitHub Changelog / Microsoft Foundry & Copilot Blogs",
+      "url": "https://developers.openai.com/api/docs/models/gpt-6.2-sol",
+      "dataDaFonte": "2026-11-17",
+      "observacao": "Atualizado em 2026-12-24 via busca web: confirmada data de lançamento (2026-11-17), descontos de background completion (-30% 2 h / -40% 8 h), preço exato Fast mode, disponibilidade em ChatGPT Work/Codex (Plus, Pro, Enterprise, Edu; Ultrafast em Pro 200 e Pro 500), Microsoft Foundry e Microsoft Copilot (incluindo Cowork hospedado pela Microsoft e GCC). Pendente confirmar inclusão explícita do plano ChatGPT Business no anúncio oficial."
+    },
+    {
+      "variante": "GPT-6.1 Terra",
+      "provedor": "OpenAI",
+      "classificacao": "FATO-PRIM",
+      "raciocinio": "Model ID: gpt-6.1-terra. Thinking suportado com 6 níveis fixos: none, low, medium (padrão), high, xhigh e max.",
+      "ferramentas": "Recursos suportados: Streaming, Function calling, Structured outputs e janelas de conclusão em background com desconto (public beta na Responses API: 30% abaixo de Standard em 2 h; 40% abaixo de Standard em 8 h). Ferramentas Responses API: Web search, File search, Image generation, Code interpreter, Hosted shell, Apply patch, Skills, Computer use, MCP e Tool search. APIs confirmadas explicitamente: Responses API (obrigatória para tool calling), Client SDKs e Batch. Modos de velocidade: Standard, Batch (50% abaixo de Standard), Flex (50% abaixo de Standard), Fast mode (2x Standard) e Regional processing (+10% onde disponível). Não suportados: Fine-tuning, áudio (entrada e saída), vídeo (entrada e saída) e saída de imagem.",
+      "limitacoes": "Lançamento: 2026-10-26. Entradas: Texto e Imagem. Saída: Texto. Janela de contexto: 1.050.000 tokens (entrada máxima separada não discriminada na página). Saída máxima: 128.000 tokens. Corte de conhecimento: 2026-06-01. Tool calling exige a Responses API. Não suporta tier Free na API, áudio/vídeo, saída de imagem ou Fine-tuning. Preços API (USD por 1M tokens) — contexto padrão até 272.000 tokens: US$ 1,00 entrada / US$ 0,05 cached input / US$ 1,25 cache write 30m / US$ 2,50 cache write 12h / US$ 5,00 saída; contexto longo acima de 272K tokens (tarifa aplicada à requisição inteira): 2x em input e cache e 1,5x em output; Batch e Flex: 50% abaixo de Standard (US$ 0,50 entrada / US$ 2,50 saída); Fast mode: 2x Standard (US$ 2,00 entrada / US$ 10,00 saída); background 2 h: -30%; background 8 h: -40%; Regional processing: +10% onde disponível. Rate limits (OpenAI API): Free não suportado; Build 5.000 RPM / 1.000.000 TPM / 3.000.000 batchQueueLimit; Launch 10.000 RPM / 4.000.000 TPM / 200.000.000 batchQueueLimit; Grow 15.000 RPM / 40.000.000 TPM / 15.000.000.000 batchQueueLimit.",
+      "disponibilidade": [
+        {
+          "plataforma": "OpenAI API",
+          "plano": "Tiers Build, Launch, Grow (tier Free não suportado)",
+          "fonte": "OpenAI API Docs — GPT-6.1 Terra e Pricing",
+          "url": "https://developers.openai.com/api/docs/models/gpt-6.1-terra"
+        },
+        {
+          "plataforma": "ChatGPT Work e Codex",
+          "plano": "Planos Plus, Pro, Enterprise e Edu (plano Business não citado no trecho do anúncio acessado)",
+          "fonte": "OpenAI Blog — Introducing GPT-6.1 Terra",
+          "url": "https://openai.com/index/introducing-gpt-6-1-terra/"
+        },
+        {
+          "plataforma": "GitHub Copilot",
+          "plano": "GA para Copilot Pro, Pro+, Max, Business e Enterprise (VS Code, Visual Studio, Copilot CLI, cloud agent, app, github.com, Mobile iOS/Android, JetBrains; usage-based billing a preço de tabela do provedor)",
+          "fonte": "GitHub Changelog — GPT-6.1 Terra in GitHub Copilot",
+          "url": "https://blog.github.com/changelog/2026-10-26-gpt-6-1-terra-in-github-copilot/"
+        },
+        {
+          "plataforma": "Microsoft Foundry (Azure)",
+          "plano": "GA desde 2026-10-26 (Global Standard, Data Zone Standard US/EU/APAC; aposentadoria prevista em 2027-10-26)",
+          "fonte": "Microsoft Foundry Blog / Cronograma de desativação Microsoft Learn",
+          "url": "https://techcommunity.microsoft.com/blog/azure-ai-foundry-blog/gpt-6-1-terra-now-generally-available-in-microsoft-foundry-build-agents-that-see/4567769"
+        },
+        {
+          "plataforma": "Microsoft Copilot Studio",
+          "plano": "GA desde 2026-11-04",
+          "fonte": "Microsoft Learn — Model availability in Copilot Studio",
+          "url": "https://learn.microsoft.com/en-us/microsoft-copilot-studio/agents-experience/authoring-agent-model-availability"
+        }
+      ],
+      "fonte": "OpenAI API Docs / OpenAI Blog / GitHub Changelog / Microsoft Foundry & Learn",
+      "url": "https://developers.openai.com/api/docs/models/gpt-6.1-terra",
+      "dataDaFonte": "2026-10-26",
+      "observacao": "Atualizado em 2026-12-24 via busca web: confirmada data de lançamento (2026-10-26), descontos de background completion (-30% 2 h / -40% 8 h), disponibilidade em ChatGPT Work/Codex (Plus, Pro, Enterprise, Edu), GitHub Copilot, Microsoft Foundry (com data de aposentadoria prevista 2027-10-26) e Microsoft Copilot Studio (GA em 2026-11-04). Pendentes: entrada máxima separada na OpenAI API e confirmação explícita do plano ChatGPT Business."
+    },
+    {
+      "variante": "GPT-6 Luna",
+      "provedor": "OpenAI",
+      "classificacao": "FATO-PRIM",
+      "raciocinio": "Model ID: gpt-6-luna. Thinking suportado com 6 níveis fixos: none, low, medium (padrão), high, xhigh e max.",
+      "ferramentas": "Recursos suportados: Streaming, Function calling, Structured outputs, residência de dados na UE (Standard, Fast, Flex e Batch) e janelas de conclusão em background com desconto (public beta na Responses API: 30% abaixo de Standard em 2 h; 40% abaixo de Standard em 8 h). Ferramentas Responses API: Web search, File search, Image generation, Code interpreter, Hosted shell, Apply patch, Skills, Computer use, MCP e Tool search. APIs confirmadas explicitamente: Responses API (ferramentas integradas e function calling), Chat Completions (function calling apenas com reasoning_effort='none') e Batch. Modos de velocidade: Standard, Batch (50% de Standard), Flex (50% de Standard), Fast mode (2x das taxas aplicáveis) e Regional processing (+10% onde disponível). Não suportados: Fine-tuning, áudio (entrada e saída), vídeo (entrada e saída) e saída de imagem.",
+      "limitacoes": "Lançamento: 2026-09-22. Entradas: Texto e Imagem. Saída: Texto. Janela de contexto: 1.050.000 tokens (entrada máxima separada não discriminada na página). Saída máxima: 128.000 tokens. Corte de conhecimento: 2026-05-18. No Chat Completions, function calling funciona apenas com reasoning_effort='none'; ferramentas integradas e function calling completo requerem Responses API. Não suporta tier Free na API, áudio/vídeo, saída de imagem ou Fine-tuning. Preços API (USD por 1M tokens) — contexto padrão até 272.000 tokens: US$ 0,10 entrada / US$ 0,01 cached input / US$ 0,125 cache write 30m / US$ 0,25 cache write 12h / US$ 0,50 saída; contexto longo acima de 272K tokens (tarifa aplicada à requisição inteira): 2x em input e cache e 1,5x em output; Batch e Flex: 50% de Standard; Fast mode: 2x das taxas aplicáveis; background 2 h: -30%; background 8 h: -40%; Regional processing: +10% onde disponível. Rate limits (OpenAI API): Free não suportado; Build 5.000 RPM / 2.000.000 TPM / 20.000.000 batchQueueLimit; Launch 10.000 RPM / 10.000.000 TPM / 1.000.000.000 batchQueueLimit; Grow 30.000 RPM / 180.000.000 TPM / 15.000.000.000 batchQueueLimit.",
+      "disponibilidade": [
+        {
+          "plataforma": "OpenAI API",
+          "plano": "Tiers Build, Launch, Grow (tier Free não suportado; EU data residency disponível em Standard, Fast, Flex e Batch)",
+          "fonte": "OpenAI API Docs — GPT-6 Luna e Pricing",
+          "url": "https://developers.openai.com/api/docs/models/gpt-6-luna"
+        },
+        {
+          "plataforma": "ChatGPT Work e Codex",
+          "plano": "Planos Plus, Pro, Business, Enterprise e Edu; usuários Free e Go podem testar GPT-6 Luna no app desktop",
+          "fonte": "OpenAI Blog / OpenAI Developer Community — GPT-6 Sol and Luna",
+          "url": "https://openai.com/pt-BR/index/introducing-gpt-6-sol-and-luna/"
+        },
+        {
+          "plataforma": "GitHub Copilot",
+          "plano": "GA para Copilot Pro, Pro+, Max, Business e Enterprise (VS Code, Visual Studio, Copilot CLI, cloud agent, app, github.com, Mobile iOS/Android, JetBrains, Xcode, Eclipse; usage-based billing)",
+          "fonte": "GitHub Changelog — OpenAI's GPT-6 Sol and GPT-6 Luna now available",
+          "url": "https://blog.github.com/changelog/2026-09-22-openais-gpt-6-sol-and-gpt-6-luna-now-available/"
+        },
+        {
+          "plataforma": "Microsoft Foundry (Azure)",
+          "plano": "Global e Data Zone (disponível desde 2026-09-22)",
+          "fonte": "Microsoft Learn — Cronograma de desativação de modelos",
+          "url": "https://learn.microsoft.com/pt-br/azure/foundry/openai/concepts/model-retirement-schedule"
+        },
+        {
+          "plataforma": "Microsoft Copilot Studio",
+          "plano": "Disponível (substitui agentes que usavam GPT-5 Chat após aposentadoria em 2026-11-12; status/data GA específica truncados no snippet)",
+          "fonte": "Microsoft Learn — Model availability in Copilot Studio",
+          "url": "https://learn.microsoft.com/en-us/microsoft-copilot-studio/agents-experience/authoring-agent-model-availability"
+        }
+      ],
+      "fonte": "OpenAI API Docs / OpenAI Pricing / OpenAI Blog & Community / GitHub Changelog / Microsoft Learn",
+      "url": "https://developers.openai.com/api/docs/models/gpt-6-luna",
+      "dataDaFonte": "2026-09-22",
+      "observacao": "Atualizado em 2026-12-24 via busca web: confirmadas retenções exatas de cache write (US$ 0,125 em 30m e US$ 0,25 em 12h na página OpenAI Pricing), data de lançamento (2026-09-22), descontos de background completion (-30% 2 h / -40% 8 h), disponibilidade em ChatGPT Work/Codex (incluindo teste para Free e Go no app desktop), GitHub Copilot, Microsoft Foundry e Microsoft Copilot Studio. Pendentes: entrada máxima separada na OpenAI API e data exata de GA no Copilot Studio."
+    },
+    {
+      "variante": "Claude Fable 5.2",
+      "provedor": "Anthropic",
+      "classificacao": "FATO-PRIM",
+      "raciocinio": "Model ID: claude-fable-5-2. Adaptive thinking sempre ligado (always on; thinking: {type: 'disabled'} e manual budget_tokens retornam erro 400). Parâmetro effort suporta 5 níveis: low, medium, high (padrão), xhigh e max; suporta também esforço por mensagem (beta) via role: 'system' sem invalidar prompt cache. Preserved thinking (editar turnos anteriores invalida blocos de pensamento; Fable 5.1 não lê blocos de pensamento de Fable 5.2; a API descarta blocos gerados por outra conta não vinculada).",
+      "ferramentas": "Modos e APIs: Messages API, Batch API (50% desconto em input e output) e Fast mode (até 2,5x mais rápido; também no Claude Code; remover speed: 'fast' em Claude Managed Agents). Priority Tier não suportado. Ferramentas e recursos confirmados na doc oficial: Computer use via computer_toolset_20260801 (computer_20251124 retorna erro 400 exceto no Amazon Bedrock); Advisor tool (beta — executor Fable 5.2 aceita apenas claude-fable-5-2 ou claude-mythos-5-2 como advisor, retornando conselho criptografado); Compactação sob demanda (beta, header compact-2026-09-04); Alterações de ferramentas no meio da conversa (beta, headers inline-tools-2026-09-15 e mid-conversation-tool-changes-2026-07-01); Prompt caching (ephemeral 5 min / 1 h; leituras/refreshes a 0,025x da entrada base). Ferramentas listadas no menu lateral da doc do modelo: Web search, Web fetch, Code execution e Tool search (matriz explícita de restrições de MCP e Structured outputs não veio nos snippets acessados). Model IDs por nuvem: Claude API claude-fable-5-2; Amazon Bedrock (bedrock-runtime) global.anthropic.claude-fable-5-2; Claude Platform on AWS claude-fable-5-2; Google Cloud (Anthropic-managed e Google-managed) claude-fable-5-2; Microsoft Foundry claude-fable-5-2.",
+      "limitacoes": "Status: Active (latest). Lançamento: 2026-11-09; aposentadoria mínima: 2027-11-09. Latência comparativa: Moderate. Entradas: Texto e Imagem. Saída: Texto. Janela de contexto: 1.000.000 tokens. Saída máxima: 128.000 tokens (compartilhada com tokens de pensamento). Corte de conhecimento confiável e dados de treinamento: 2026-06. Preços API (USD por 1M tokens): Standard US$ 8,00 entrada / US$ 40,00 saída / US$ 10,00 cache write 5m / US$ 16,00 cache write 1h / US$ 0,20 cache read (0,025x); Batch API: 50% de desconto em input e output; Fast mode: US$ 16,00 entrada / US$ 80,00 saída (até 2,5x mais rápido); inferência US-only: 1,1x em entrada e saída. Restrições de API: adaptive thinking sempre ligado; tool_choice forçado ('any' e 'tool') retorna erro 400; prefill de mensagem do assistente retorna erro 400; omitir temperature, top_p e top_k (inválidos retornam erro 400); Priority Tier não suportado; computer_20251124 retorna erro 400 fora do Bedrock; possui rate limit próprio separado do pool compartilhado Fable 5.1/Fable 5; pode emitir categoria de recusa 'cryptanalysis'. Exige retenção de dados de 30 dias; não disponível sob Legacy Zero Data Retention (Legacy ZDR) salvo autorização expressa da Anthropic. Não disponível no plano Claude Free. No Claude Code, exige versão 2.1.321 ou posterior; no Claude Cowork, exige a versão mais recente do Claude Desktop. Nos planos Max, Ultra e assentos premium Team/Enterprise baseados em assentos, o limite de uso nos modelos Fable é de até 50% do limite semanal regular (não adiciona 50% extras). Variante irmã: Claude Mythos 5.2 (mesmas especificações e preços, restrito a organizações verificadas, ex.: Cyber Verification Program).",
+      "disponibilidade": [
+        {
+          "plataforma": "Claude API e nuvens parceiras",
+          "plano": "Claude API, Amazon Bedrock (bedrock-runtime), Claude Platform on AWS, Claude Models on Google Cloud (Anthropic-managed e Google-managed), Microsoft Foundry (sem Priority Tier)",
+          "fonte": "Claude Platform Docs — Overview / What's new / Migration guide",
+          "url": "https://platform.claude.com/docs/pt-BR/models/fable-5-2/whats-new-fable-5-2"
+        },
+        {
+          "plataforma": "Claude Max, Ultra, Team (assentos premium) e Enterprise legado baseado em assentos (assentos premium)",
+          "plano": "Incluído como parte padrão do plano (até 50% dos limites semanais sem custo adicional; após atingir o limite, continuação via créditos de uso; limites de lançamento expiram em 2027-03-08)",
+          "fonte": "Anthropic Help Center — Modelos Claude Fable no seu plano",
+          "url": "https://support.claude.com/pt/articles/15424964-modelos-claude-fable-no-seu-plano"
+        },
+        {
+          "plataforma": "Claude Pro e Team (assentos padrão)",
+          "plano": "Não incluído nos limites do plano (oferta de lançamento encerrou em 2026-11-16); disponível via créditos de uso conforme necessário",
+          "fonte": "Anthropic Help Center — Modelos Claude Fable no seu plano",
+          "url": "https://support.claude.com/pt/articles/15424964-modelos-claude-fable-no-seu-plano"
+        },
+        {
+          "plataforma": "Claude Enterprise legado baseado em assentos (assentos padrão)",
+          "plano": "Não incluído nos limites do plano; disponível via créditos de uso se habilitado pela organização",
+          "fonte": "Anthropic Help Center — Modelos Claude Fable no seu plano",
+          "url": "https://support.claude.com/pt/articles/15424964-modelos-claude-fable-no-seu-plano"
+        },
+        {
+          "plataforma": "Claude Enterprise baseado em uso",
+          "plano": "Cobrado às taxas padrão da API",
+          "fonte": "Anthropic Help Center — Modelos Claude Fable no seu plano",
+          "url": "https://support.claude.com/pt/articles/15424964-modelos-claude-fable-no-seu-plano"
+        },
+        {
+          "plataforma": "Superfícies Claude",
+          "plano": "Claude na web, Claude Mobile, Claude Desktop, Claude Cowork, Claude Code (>=2.1.321; suporta Fast mode), Claude Design, Claude para Microsoft 365, Claude Tag",
+          "fonte": "Anthropic Help Center / Anthropic Claude Fable product page",
+          "url": "https://www.anthropic.com/claude/fable"
+        },
+        {
+          "plataforma": "GitHub Copilot",
+          "plano": "GA para Copilot Pro+, Max, Business e Enterprise (usage-based billing a preço de tabela; política desligada por padrão por exigir retenção de dados; ZDR disponível para enterprises elegíveis)",
+          "fonte": "GitHub Changelog — Claude Fable 5.2 in GitHub Copilot",
+          "url": "https://blog.github.com/changelog/2026-11-09-claude-fable-5-2-in-github-copilot/"
+        },
+        {
+          "plataforma": "Microsoft Copilot (Microsoft 365)",
+          "plano": "Em rollout no Copilot Cowork (substitui Fable 5.1; exige retenção de dados) e Copilot Studio",
+          "fonte": "Microsoft Copilot Blog / Microsoft Learn — What's new in Copilot Cowork",
+          "url": "https://techcommunity.microsoft.com/blog/microsoft-copilot-blog/available-today-anthropic-claude-fable-5-2-in-microsoft-copilot/4571829"
+        }
+      ],
+      "fonte": "Claude Platform Docs / Anthropic Product Page & Help Center / GitHub Changelog / Microsoft Copilot Blog",
+      "url": "https://platform.claude.com/docs/pt-BR/models/fable-5-2/whats-new-fable-5-2",
+      "dataDaFonte": "2026-11-09",
+      "observacao": "Atualizado em 2026-12-24 via busca web: confirmados os 5 níveis de effort (low, medium, high, xhigh, max), esforço por mensagem (beta), preço exato do Fast mode (US$ 16/US$ 80), multiplicador US-only (1,1x), ausência de Priority Tier, erro 400 em prefill e computer_20251124 fora do Bedrock, requisito de advisor tool, compactação sob demanda e alteração de ferramentas no meio da conversa, além da disponibilidade em GitHub Copilot e Microsoft Copilot. Pendente confirmar em texto explícito a matriz detalhada por nuvem para Web search, Web fetch, Code execution, Tool search, MCP e Structured outputs."
+    }
+  ]
+}

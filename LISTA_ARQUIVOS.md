@@ -1,4 +1,4 @@
-# Inventário do Orquestrador v0.9.1
+# Inventário do Orquestrador v0.9.2
 
 - `CHANGELOG.md`
 - `LISTA_ARQUIVOS.md`
@@ -18,6 +18,7 @@
 - `docs/ESPECIFICACAO.md`
 - `docs/FONTES.md`
 - `docs/PENDENCIAS.md`
+- `docs/PESQUISA_2026-12-24.md`
 - `docs/PROMPT_PESQUISA_HELIUM.md`
 - `index.html`
 - `js/analyzer.js`
@@ -32,12 +33,35 @@
 - `js/storage.js`
 - `js/views.js`
 - `manifest.webmanifest`
+- `pesquisa/A_capacidades_1_v3.json`
+- `pesquisa/A_capacidades_2_v4.json`
+- `pesquisa/A_capacidades_3_v3_recuperado.json`
+- `pesquisa/A_capacidades_3_v4.json`
+- `pesquisa/A_capacidades_4_v3.json`
+- `pesquisa/B_modelos_novos.json`
+- `pesquisa/C_equivalencias.json`
+- `pesquisa/D_medicoes_v3.json`
+- `pesquisa/D_medicoes_v4_correcoes.json`
+- `pesquisa/E_conferencia_livebench_v2_1.json`
+- `pesquisa/E_conferencia_livebench_v2_2.json`
+- `pesquisa/F_benchmarks_por_tarefa_v2.json`
+- `pesquisa/F_fontes_swebench_helm.json`
+- `pesquisa/F_metodologia.json`
+- `pesquisa/F_tipos_de_tarefa.json`
+- `pesquisa/R4_conferencia_ocb.json`
+- `pesquisa/R4_lacunas_claude.json`
+- `pesquisa/R4_lacunas_fichas.json`
+- `pesquisa/R4_tipos_de_tarefa.json`
+- `pesquisa/R4_unidades_versoes.json`
+- `pesquisa/notas-placares-2026-12-24.json`
+- `pesquisa/quarentena.json`
 - `sw.js`
 - `tests/TESTES.md`
 - `tests/VALIDACAO.md`
 - `tests/access.test.py`
 - `tests/browser.test.py`
 - `tests/build_evidence.py`
+- `tests/build_evidence_092.py`
 - `tests/core.test.mjs`
 - `tests/evidence-ui.test.py`
 - `tests/evidence.test.mjs`

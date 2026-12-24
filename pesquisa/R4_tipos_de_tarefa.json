@@ -1,0 +1,136 @@
+{
+ "consultadoEm": "2026-12-24",
+ "benchmarksPorTipoDeTarefa": [
+  {
+   "tarefa": "Revisão e correção de texto",
+   "benchmark": "BEA-2019",
+   "versao": "2019",
+   "oQueMede": "Correção mínima de erros gramaticais e ortográficos (GEC), avaliada em conjunto de teste com ERRANT e fluência Scribendi",
+   "escala": "F0.5 (ex.: 78.32 citado no artigo; unidade não impressa)",
+   "urlMetodologia": "https://arxiv.org/html/2609.10810v1",
+   "urlPlacar": "",
+   "variantesMedidas": [],
+   "dataDaFonte": "2026-09-09"
+  },
+  {
+   "tarefa": "Revisão e correção de texto",
+   "benchmark": "ICNALE proofreading study",
+   "versao": "",
+   "oQueMede": "Comparação entre revisão humana e por LLMs em redações L2 via índices lexicais e sintáticos (sem placar público contínuo)",
+   "escala": "Índices lexicais e sintáticos (unidade não impressa)",
+   "urlMetodologia": "https://arxiv.org/html/2506.09021v1",
+   "urlPlacar": "",
+   "variantesMedidas": [],
+   "dataDaFonte": "2025-06-10"
+  },
+  {
+   "tarefa": "Revisão e correção de texto",
+   "benchmark": "WritingBench",
+   "versao": "",
+   "oQueMede": "Escrita generativa em 1.000 consultas (6 domínios e 100 subdomínios) com critérios por instância (mais amplo que revisão/correção)",
+   "escala": "1 a 10 por critério, reescalado de 10 a 100 no placar",
+   "urlMetodologia": "https://arxiv.org/html/2503.05244v4",
+   "urlPlacar": "https://huggingface.co/spaces/WritingBench/WritingBench",
+   "variantesMedidas": [],
+   "dataDaFonte": "2025-11-27"
+  },
+  {
+   "tarefa": "Documentos longos",
+   "benchmark": "AA-LCR v1.1",
+   "versao": "v1.1",
+   "oQueMede": "Extração, raciocínio e síntese sobre múltiplos documentos longos de 10k a 100k tokens (tokenizer cl100k_base; atenção: teto de 100k, não acima de 100k)",
+   "escala": "%",
+   "urlMetodologia": "https://artificialanalysis.ai/evaluations/artificial-analysis-long-context-reasoning",
+   "urlPlacar": "https://artificialanalysis.ai/evaluations/artificial-analysis-long-context-reasoning",
+   "variantesMedidas": [
+    "Kimi K3.1 Pro",
+    "Claude Opus 5.5",
+    "Claude Fable 5.2",
+    "GPT-6.1 Terra",
+    "Claude Haiku 5.5",
+    "Muse Wonder",
+    "Grok 4.7"
+   ],
+   "dataDaFonte": ""
+  },
+  {
+   "tarefa": "Documentos longos",
+   "benchmark": "RULER",
+   "versao": "",
+   "oQueMede": "Tamanho efetivo de contexto real de modelos de linguagem em múltiplos comprimentos de 4K a 128K tokens (inclui faixa acima de 100k em 128K)",
+   "escala": "0 a 100 (unidade não impressa)",
+   "urlMetodologia": "https://github.com/NVIDIA/RULER",
+   "urlPlacar": "https://github.com/NVIDIA/RULER",
+   "variantesMedidas": [],
+   "dataDaFonte": ""
+  },
+  {
+   "tarefa": "Documentos longos",
+   "benchmark": "LongBench v2",
+   "versao": "v2",
+   "oQueMede": "Compreensão e raciocínio em contextos longos de 8k a 2M palavras (maioria abaixo de 128k)",
+   "escala": "unidade não impressa",
+   "urlMetodologia": "https://github.com/THUDM/LongBench",
+   "urlPlacar": "https://github.com/THUDM/LongBench",
+   "variantesMedidas": [],
+   "dataDaFonte": "2024-12-20"
+  },
+  {
+   "tarefa": "Criação de aplicativos para celular",
+   "benchmark": "Android Bench",
+   "versao": "2.0",
+   "oQueMede": "Tarefas reais de desenvolvimento Android via agentes: criação de apps, conversão de Flutter/React Native, novos recursos e migrações",
+   "escala": "Pass rate (%), CI range (%), Completion rate (%), Avg latency (h), Avg cost ($)",
+   "urlMetodologia": "https://github.com/android-bench/android-bench",
+   "urlPlacar": "https://developer.android.com/bench",
+   "variantesMedidas": [
+    "Claude Fable 5.2",
+    "Claude Sonnet 5.5",
+    "Claude Opus 5.5",
+    "GPT-6.1 Terra",
+    "Gemini 4 Neon",
+    "Qwen4 Max",
+    "Kimi K3.1 Pro",
+    "Gemini 4 Carbon",
+    "Gemini 4 Hydrogen",
+    "Claude Haiku 5.5",
+    "Muse Wonder",
+    "GPT-6.2 Sol"
+   ],
+   "dataDaFonte": "2026-12-02"
+  },
+  {
+   "tarefa": "Criação de aplicativos para celular",
+   "benchmark": "MobileForge",
+   "versao": "",
+   "oQueMede": "Geração de projetos completos de apps móveis multi-tela a partir de capturas de tela (29 apps, 309 telas, 701 testes de navegação) em 5 eixos: build, navegação, fidelidade visual, manutenibilidade e eficiência",
+   "escala": "5 eixos (unidade não impressa no trecho)",
+   "urlMetodologia": "https://arxiv.org/html/2607.28645v1",
+   "urlPlacar": "https://github.com/anoa12159-hue/mobileforge_eval",
+   "variantesMedidas": [],
+   "dataDaFonte": ""
+  },
+  {
+   "tarefa": "Geração de imagem",
+   "benchmark": "AA-Image-T2I v2.1",
+   "versao": "v2.1",
+   "oQueMede": "Qualidade relativa de geração de imagem texto-para-imagem por voto humano em comparação pareada",
+   "escala": "Elo",
+   "urlMetodologia": "https://artificialanalysis.ai/image/models",
+   "urlPlacar": "https://artificialanalysis.ai/image/leaderboard/text-to-image",
+   "variantesMedidas": [],
+   "dataDaFonte": ""
+  },
+  {
+   "tarefa": "Geração de imagem",
+   "benchmark": "Text-to-Image Arena",
+   "versao": "",
+   "oQueMede": "Qualidade de geração de imagem texto-para-imagem por preferência humana em Arena AI",
+   "escala": "Elo (unidade não impressa)",
+   "urlMetodologia": "https://arena.ai/leaderboard/image/text-to-image",
+   "urlPlacar": "https://arena.ai/leaderboard/image/text-to-image",
+   "variantesMedidas": [],
+   "dataDaFonte": "2026-12-16"
+  }
+ ]
+}

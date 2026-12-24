@@ -20,3 +20,6 @@ O filtro de evidência do catálogo atua só nos cartões dos modelos; benchmark
 
 ## Desenho previsto para a recomendação da v1.0
 Notas de benchmarks diferentes não são convertidas nem correlacionadas. O caminho previsto: (1) cada etapa recebe um tipo de tarefa; (2) uma tabela, com base na metodologia publicada de cada fonte, liga o tipo de tarefa aos benchmarks que são evidência para ele; (3) dentro de cada benchmark, só se ordenam modelos medidos na mesma versão e no mesmo esforço de raciocínio; (4) a indicação exige pelo menos dois candidatos medidos e mostra a concordância ou a divergência entre benchmarks, sem nota única; (5) filtros de acesso e de ferramentas vêm antes, e a experiência do usuário desempata e nunca substitui a medição; (6) sem evidência suficiente, o app diz isso.
+
+## v0.9.2
+Benchmarks relatados pelo provedor têm ids próprios e não se comparam com medições independentes. Fichas com apenas parte dos campos ficam como parcial. Modelos que só aparecem em placares entram sem ficha até haver página oficial.

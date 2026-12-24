@@ -1,3 +1,9 @@
+## 0.9.2
+- Pesquisa de 24/12/2026 incorporada: 375 medições (eram 201), 89 benchmarks e 9 fontes.
+- Catálogo com 58 modelos: 28 pesquisados (26 fichas completas e 2 parciais, com fonte oficial) e 30 novos apenas com a existência confirmada.
+- Cartão do catálogo mostra onde cada modelo está disponível, com plano e fonte, e outros dados oficiais confirmados.
+- Nova seção Benchmarks por tipo de trabalho. Resultados relatados pelos provedores ficam separados das medições independentes.
+
 ## 0.9.1
 - Catálogo geral compacto: cada cartão mostra nome, empresa, plataforma, plano e o botão de cadastro; Ver detalhes abre os dados, e Expandir todos fica ao lado do filtro.
 - Fontes auditadas, Medições registradas e Comparar duas variantes começam recolhidas.

@@ -1,0 +1,53 @@
+{
+ "consultadoEm": "2026-12-24",
+ "lacunas": [
+  {
+   "variante": "Claude Fable 5.2",
+   "campo": "structured outputs",
+   "valorEncontrado": "Suportado (página cobre todos os modelos com versão 5.5 ou inferior, citando explicitamente Claude Fable 5.2)",
+   "fonte": "Anthropic Platform Docs - Structured outputs on Claude 5.5 and earlier",
+   "url": "https://platform.claude.com/docs/en/build-with-claude/structured-outputs/earlier-models",
+   "dataDaFonte": ""
+  },
+  {
+   "variante": "Claude Opus 5.5",
+   "campo": "structured outputs",
+   "valorEncontrado": "Suportado (página cobre todos os modelos com versão 5.5 ou inferior)",
+   "fonte": "Anthropic Platform Docs - Structured outputs on Claude 5.5 and earlier",
+   "url": "https://platform.claude.com/docs/en/build-with-claude/structured-outputs/earlier-models",
+   "dataDaFonte": ""
+  },
+  {
+   "variante": "Claude Sonnet 5.5",
+   "campo": "structured outputs",
+   "valorEncontrado": "Suportado (usar output_config.format; output_format está descontinuado)",
+   "fonte": "Anthropic Platform Docs - Claude Sonnet 5.5 migration guide",
+   "url": "https://platform.claude.com/docs/en/models/sonnet-5-5/migration-guide",
+   "dataDaFonte": ""
+  },
+  {
+   "variante": "Claude Haiku 5.5",
+   "campo": "structured outputs",
+   "valorEncontrado": "Suportado (citado explicitamente na página Structured outputs on Claude 5.5 and earlier)",
+   "fonte": "Anthropic Platform Docs - Structured outputs on Claude 5.5 and earlier",
+   "url": "https://platform.claude.com/docs/en/build-with-claude/structured-outputs/earlier-models",
+   "dataDaFonte": ""
+  },
+  {
+   "variante": "Claude Sonnet 5.5",
+   "campo": "effort",
+   "valorEncontrado": "low, medium, high, xhigh, max (padrão na Claude API: high; between_tools aceito apenas em low, medium e high)",
+   "fonte": "Anthropic Platform Docs - Effort",
+   "url": "https://platform.claude.com/docs/en/build-with-claude/effort",
+   "dataDaFonte": ""
+  },
+  {
+   "variante": "Claude Haiku 5.5",
+   "campo": "effort",
+   "valorEncontrado": "low, medium, high, xhigh, max (padrão: medium; thinking disabled aceito em high ou abaixo, erro 400 em xhigh e max)",
+   "fonte": "Anthropic Platform Docs - Effort",
+   "url": "https://platform.claude.com/docs/en/build-with-claude/effort",
+   "dataDaFonte": ""
+  }
+ ]
+}

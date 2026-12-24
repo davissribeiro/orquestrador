@@ -1,0 +1,33 @@
+{
+  "consultadoEm": "2026-12-23",
+  "equivalenciasDeNome": [
+    {
+      "nomeNoCatalogo": "Muse Wonder",
+      "nomeNaFonte": "Muse Wonder 1.0",
+      "mesmoModelo": "sim",
+      "evidencia": "Na documentação oficial da Meta (dev.meta.ai/models/muse-wonder e dev.meta.ai/docs/muse-wonder), o modelo público de API e assinatura tem ID muse-wonder-1.0 e é referenciado como Muse Wonder / Muse Wonder 1.0; o LiveBench 2.0 lista a entrada como Muse Wonder 1.0.",
+      "url": "https://dev.meta.ai/models/muse-wonder"
+    },
+    {
+      "nomeNoCatalogo": "Muse Wonder Full",
+      "nomeNaFonte": "Muse Wonder 1.0",
+      "mesmoModelo": "não",
+      "evidencia": "Conforme a documentação oficial da Meta (dev.meta.ai/models/muse-wonder) e o registro da Parte A (A_capacidades_3.json), Muse Wonder Full possui ID próprio (muse-wonder-full-1.0), é exclusivo dos planos Power/Maximum Usage do Muse Code (sem API pública) e não é selecionado por reasoning_effort='max' em muse-wonder-1.0.",
+      "url": "https://dev.meta.ai/models/muse-wonder"
+    },
+    {
+      "nomeNoCatalogo": "Mistral 5 Flash",
+      "nomeNaFonte": "Mistral 5 Flash (Preview)",
+      "mesmoModelo": "sim",
+      "evidencia": "A documentação oficial da Mistral (docs.mistral.ai/models/mistral-5-flash e release notes de 17/12/2026) confirma que o modelo em Public Preview usa os IDs mistral-5-flash e mistral-5-0-flash; o sufixo '(Preview)' no LiveBench 2.0 apenas reflete o estágio de lançamento.",
+      "url": "https://docs.mistral.ai/models/mistral-5-flash"
+    },
+    {
+      "nomeNoCatalogo": "Amazon Ergo",
+      "nomeNaFonte": "Ergo 1.0",
+      "mesmoModelo": "sim",
+      "evidencia": "A documentação oficial do Amazon Bedrock (model-card-amazon-ergo-1-0.html) confirma o ID amazon.ergo-1.0 para o modelo Amazon Ergo; no LiveBench 2.0 ele aparece abreviado como Ergo 1.0.",
+      "url": "https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-amazon-ergo-1-0.html"
+    }
+  ]
+}

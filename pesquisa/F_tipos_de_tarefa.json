@@ -1,0 +1,108 @@
+{
+ "consultadoEm": "2026-12-24",
+ "benchmarksPorTipoDeTarefa": [
+  {
+   "tarefa": "aplicativos móveis",
+   "benchmark": "sem benchmark público encontrado",
+   "versao": "",
+   "oQueMede": "O repositório oficial google-research/android_world não retornou conteúdo nos snippets desta rodada (agregadores secundários mencionaram AndroidWorld, mas foram descartados pela regra 1). O benchmark OSWorld 2.1 (https://github.com/xlang-ai/OSWorld-V2, 16/09/2026) avalia uso de computador em desktop — não é mobile.",
+   "escala": "",
+   "fonteDaMetodologia": "GitHub (busca por google-research/android_world e xlang-ai/OSWorld-V2)",
+   "url": "https://github.com/xlang-ai/OSWorld-V2",
+   "variantesDoCatalogoMedidas": []
+  },
+  {
+   "tarefa": "geração de imagem",
+   "benchmark": "sem benchmark público encontrado",
+   "versao": "",
+   "oQueMede": "Buscou-se por GenAI-Bench fora da Arena e da Artificial Analysis em fonte oficial, sem retorno de página oficial ou leaderboard primário.",
+   "escala": "",
+   "fonteDaMetodologia": "Busca web (excluindo arena.ai e artificialanalysis.ai)",
+   "url": "",
+   "variantesDoCatalogoMedidas": []
+  },
+  {
+   "tarefa": "geração de vídeo",
+   "benchmark": "Video-Bench",
+   "versao": "arXiv 2024",
+   "oQueMede": "Avaliação automatizada via MLLMs da qualidade estética, consistência temporal, efeitos de movimento, cor, classe de objeto, cena, ação e consistência vídeo-texto.",
+   "escala": "não publicada no snippet",
+   "fonteDaMetodologia": "Repositório oficial Video-Bench (GitHub)",
+   "url": "https://github.com/Video-Bench/Video-Bench",
+   "variantesDoCatalogoMedidas": []
+  },
+  {
+   "tarefa": "integração com ferramentas e serviços (inclusive MCP)",
+   "benchmark": "MCP-Atlas",
+   "versao": "release dez/2025 (paper 18/12/2025; placar ativo)",
+   "oQueMede": "1.000 tarefas (500 no subconjunto público) em 36 servidores MCP reais em Docker com 220 ferramentas (exige 3 a 6 chamadas por tarefa, com ferramentas distratoras). Aprova se cobertura média das alegações >= 75%.",
+   "escala": "Pass Rate % (0% a 100%, com IC)",
+   "fonteDaMetodologia": "Scale Labs — MCP-Atlas Leaderboard",
+   "url": "https://labs.scale.com/leaderboard/mcp_atlas",
+   "variantesDoCatalogoMedidas": [
+    "Gemini 4 Argon (90.70±1.80)",
+    "Claude Opus 5.5 (85.40±2.20)"
+   ]
+  },
+  {
+   "tarefa": "integração com ferramentas e serviços (inclusive MCP)",
+   "benchmark": "Berkeley Function Calling Leaderboard (BFCL)",
+   "versao": "V4 (12/04/2026)",
+   "oQueMede": "Chamadas de função gerais (não usa servidores MCP).",
+   "escala": "pontuação percentual (0 a 100)",
+   "fonteDaMetodologia": "UC Berkeley Gorilla — BFCL V4",
+   "url": "https://gorilla.cs.berkeley.edu/leaderboard.html",
+   "variantesDoCatalogoMedidas": []
+  },
+  {
+   "tarefa": "manipulação de Word, Excel e PDF",
+   "benchmark": "SpreadsheetBench",
+   "versao": "NeurIPS 2024; Verified (dez/2025, 400 instâncias); v2 (arXiv:2606.29955, NeurIPS 2026)",
+   "oQueMede": "912 instruções reais de fóruns de Excel e 2.729 casos de teste (find, extract, sum, modify, calculate etc.) com avaliação estilo online judge em múltiplos arquivos.",
+   "escala": "não publicada no snippet",
+   "fonteDaMetodologia": "RUCKBReasoning — SpreadsheetBench (GitHub)",
+   "url": "https://github.com/RUCKBReasoning/SpreadsheetBench",
+   "variantesDoCatalogoMedidas": []
+  },
+  {
+   "tarefa": "manipulação de Word, Excel e PDF",
+   "benchmark": "OfficeBench",
+   "versao": "arXiv 2407.19056v1 (2024)",
+   "oQueMede": "Agentes de linguagem executando tarefas multiaplicativo em Word, Excel, PDF e Shell.",
+   "escala": "não publicada no snippet",
+   "fonteDaMetodologia": "arXiv — OfficeBench",
+   "url": "https://arxiv.org/html/2407.19056v1",
+   "variantesDoCatalogoMedidas": []
+  },
+  {
+   "tarefa": "manipulação de Word, Excel e PDF",
+   "benchmark": "Office Comprehension Benchmark (OCB)",
+   "versao": "arXiv 2607.01245v1 (mai/2026)",
+   "oQueMede": "Compreensão de arquivos nativos Word (.docx), Excel (.xlsx) e PowerPoint (.pptx) em duas trilhas: File Fidelity e Domain Q&A (12 indústrias; no paper avaliou Claude 4.7 Opus, GPT-5.5 Thinking e Gemini 3.1 Pro).",
+   "escala": "% de asserções atômicas aprovadas por voto majoritário de 3 juízes",
+   "fonteDaMetodologia": "arXiv — Office Comprehension Benchmark",
+   "url": "https://arxiv.org/html/2607.01245v1",
+   "variantesDoCatalogoMedidas": []
+  },
+  {
+   "tarefa": "documentos longos",
+   "benchmark": "sem benchmark público encontrado",
+   "versao": "",
+   "oQueMede": "Busca por LongBench (THUDM/LongBench) e DocBench não retornou página oficial com placar; o único resultado de LongMemEval foi de agregador (benchlm.ai), excluído pela regra 1. GDP.pdf v1.1 é da Artificial Analysis (excluída desta tarefa).",
+   "escala": "",
+   "fonteDaMetodologia": "Busca web (GitHub THUDM/LongBench e arXiv)",
+   "url": "",
+   "variantesDoCatalogoMedidas": []
+  },
+  {
+   "tarefa": "revisão de texto",
+   "benchmark": "sem benchmark público encontrado",
+   "versao": "",
+   "oQueMede": "Não pesquisado devido ao encerramento do limite de comandos desta rodada.",
+   "escala": "",
+   "fonteDaMetodologia": "não pesquisado (limite de comandos atingido)",
+   "url": "",
+   "variantesDoCatalogoMedidas": []
+  }
+ ]
+}

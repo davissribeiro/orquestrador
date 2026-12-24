@@ -40,3 +40,6 @@ Execute node tests/evidence.test.mjs e python tests/evidence-ui.test.py URL. bui
 
 ## v0.9.1
 evidence-ui.test.py cobre o catálogo compacto e o filtro. upgrade.test.py usa a v0.9 como base.
+
+## v0.9.2
+build_evidence_092.py aplica a pesquisa sobre a base da v0.9.1. Os testes de evidências e de interface passam a esperar os novos totais.

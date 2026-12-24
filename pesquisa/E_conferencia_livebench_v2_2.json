@@ -1,0 +1,709 @@
+{
+ "consultadoEm": "2026-12-24",
+ "conferenciaLiveBench": [
+  {
+   "variante": "Claude Sonnet 5.5",
+   "nomeNoPlacar": "Claude Sonnet 5.5",
+   "coluna": "geral",
+   "valorNaFonte": 75.4,
+   "esforcoDeRaciocinio": "",
+   "dataDaTabela": "2026-12-16"
+  },
+  {
+   "variante": "Claude Sonnet 5.5",
+   "nomeNoPlacar": "claude-sonnet-5.5",
+   "coluna": "agentic",
+   "valorNaFonte": 62.5,
+   "esforcoDeRaciocinio": "",
+   "dataDaTabela": "2026-12-16"
+  },
+  {
+   "variante": "Claude Sonnet 5.5",
+   "nomeNoPlacar": "claude-sonnet-5.5",
+   "coluna": "design",
+   "valorNaFonte": 81.3,
+   "esforcoDeRaciocinio": "",
+   "dataDaTabela": "2026-12-16"
+  },
+  {
+   "variante": "Claude Sonnet 5.5",
+   "nomeNoPlacar": "claude-sonnet-5.5",
+   "coluna": "coding",
+   "valorNaFonte": 68.7,
+   "esforcoDeRaciocinio": "",
+   "dataDaTabela": "2026-12-16"
+  },
+  {
+   "variante": "Claude Sonnet 5.5",
+   "nomeNoPlacar": "claude-sonnet-5.5",
+   "coluna": "browser-use",
+   "valorNaFonte": 89.3,
+   "esforcoDeRaciocinio": "",
+   "dataDaTabela": "2026-12-16"
+  },
+  {
+   "variante": "Claude Sonnet 5.5",
+   "nomeNoPlacar": "claude-sonnet-5.5",
+   "coluna": "data-analysis",
+   "valorNaFonte": 59.5,
+   "esforcoDeRaciocinio": "",
+   "dataDaTabela": "2026-12-16"
+  },
+  {
+   "variante": "Claude Sonnet 5.5",
+   "nomeNoPlacar": "claude-sonnet-5.5",
+   "coluna": "research",
+   "valorNaFonte": 88.0,
+   "esforcoDeRaciocinio": "",
+   "dataDaTabela": "2026-12-16"
+  },
+  {
+   "variante": "Claude Sonnet 5.5",
+   "nomeNoPlacar": "claude-sonnet-5.5",
+   "coluna": "reasoning",
+   "valorNaFonte": 91.6,
+   "esforcoDeRaciocinio": "",
+   "dataDaTabela": "2026-12-16"
+  },
+  {
+   "variante": "DeepSeek V4.1 Flash 1214",
+   "nomeNoPlacar": "DeepSeek V4.1 Flash 1214open",
+   "coluna": "geral",
+   "valorNaFonte": 70.2,
+   "esforcoDeRaciocinio": "",
+   "dataDaTabela": "2026-12-16"
+  },
+  {
+   "variante": "DeepSeek V4.1 Flash 1214",
+   "nomeNoPlacar": "deepseek-v4.1-flash-1214",
+   "coluna": "agentic",
+   "valorNaFonte": 45.8,
+   "esforcoDeRaciocinio": "",
+   "dataDaTabela": "2026-12-16"
+  },
+  {
+   "variante": "DeepSeek V4.1 Flash 1214",
+   "nomeNoPlacar": "deepseek-v4.1-flash-1214",
+   "coluna": "design",
+   "valorNaFonte": 77.3,
+   "esforcoDeRaciocinio": "",
+   "dataDaTabela": "2026-12-16"
+  },
+  {
+   "variante": "DeepSeek V4.1 Flash 1214",
+   "nomeNoPlacar": "deepseek-v4.1-flash-1214",
+   "coluna": "coding",
+   "valorNaFonte": 67.3,
+   "esforcoDeRaciocinio": "",
+   "dataDaTabela": "2026-12-16"
+  },
+  {
+   "variante": "DeepSeek V4.1 Flash 1214",
+   "nomeNoPlacar": "deepseek-v4.1-flash-1214",
+   "coluna": "browser-use",
+   "valorNaFonte": 70.8,
+   "esforcoDeRaciocinio": "",
+   "dataDaTabela": "2026-12-16"
+  },
+  {
+   "variante": "DeepSeek V4.1 Flash 1214",
+   "nomeNoPlacar": "deepseek-v4.1-flash-1214",
+   "coluna": "data-analysis",
+   "valorNaFonte": 79.4,
+   "esforcoDeRaciocinio": "",
+   "dataDaTabela": "2026-12-16"
+  },
+  {
+   "variante": "DeepSeek V4.1 Flash 1214",
+   "nomeNoPlacar": "deepseek-v4.1-flash-1214",
+   "coluna": "research",
+   "valorNaFonte": 82.4,
+   "esforcoDeRaciocinio": "",
+   "dataDaTabela": "2026-12-16"
+  },
+  {
+   "variante": "DeepSeek V4.1 Flash 1214",
+   "nomeNoPlacar": "deepseek-v4.1-flash-1214",
+   "coluna": "reasoning",
+   "valorNaFonte": 91.1,
+   "esforcoDeRaciocinio": "",
+   "dataDaTabela": "2026-12-16"
+  },
+  {
+   "variante": "Claude Haiku 5.5",
+   "nomeNoPlacar": "Claude Haiku 5.5",
+   "coluna": "geral",
+   "valorNaFonte": 67.5,
+   "esforcoDeRaciocinio": "",
+   "dataDaTabela": "2026-12-16"
+  },
+  {
+   "variante": "Claude Haiku 5.5",
+   "nomeNoPlacar": "claude-haiku-5.5",
+   "coluna": "agentic",
+   "valorNaFonte": 47.9,
+   "esforcoDeRaciocinio": "",
+   "dataDaTabela": "2026-12-16"
+  },
+  {
+   "variante": "Claude Haiku 5.5",
+   "nomeNoPlacar": "claude-haiku-5.5",
+   "coluna": "design",
+   "valorNaFonte": 79.7,
+   "esforcoDeRaciocinio": "",
+   "dataDaTabela": "2026-12-16"
+  },
+  {
+   "variante": "Claude Haiku 5.5",
+   "nomeNoPlacar": "claude-haiku-5.5",
+   "coluna": "coding",
+   "valorNaFonte": 68.8,
+   "esforcoDeRaciocinio": "",
+   "dataDaTabela": "2026-12-16"
+  },
+  {
+   "variante": "Claude Haiku 5.5",
+   "nomeNoPlacar": "claude-haiku-5.5",
+   "coluna": "browser-use",
+   "valorNaFonte": 69.5,
+   "esforcoDeRaciocinio": "",
+   "dataDaTabela": "2026-12-16"
+  },
+  {
+   "variante": "Claude Haiku 5.5",
+   "nomeNoPlacar": "claude-haiku-5.5",
+   "coluna": "data-analysis",
+   "valorNaFonte": 53.1,
+   "esforcoDeRaciocinio": "",
+   "dataDaTabela": "2026-12-16"
+  },
+  {
+   "variante": "Claude Haiku 5.5",
+   "nomeNoPlacar": "claude-haiku-5.5",
+   "coluna": "research",
+   "valorNaFonte": 84.3,
+   "esforcoDeRaciocinio": "",
+   "dataDaTabela": "2026-12-16"
+  },
+  {
+   "variante": "Claude Haiku 5.5",
+   "nomeNoPlacar": "claude-haiku-5.5",
+   "coluna": "reasoning",
+   "valorNaFonte": 82.4,
+   "esforcoDeRaciocinio": "",
+   "dataDaTabela": "2026-12-16"
+  },
+  {
+   "variante": "Muse Ember 1.1",
+   "nomeNoPlacar": "Muse Ember 1.1",
+   "coluna": "geral",
+   "valorNaFonte": 66.3,
+   "esforcoDeRaciocinio": "",
+   "dataDaTabela": "2026-12-16"
+  },
+  {
+   "variante": "Muse Ember 1.1",
+   "nomeNoPlacar": "muse-ember-1.1",
+   "coluna": "agentic",
+   "valorNaFonte": 40.1,
+   "esforcoDeRaciocinio": "",
+   "dataDaTabela": "2026-12-16"
+  },
+  {
+   "variante": "Muse Ember 1.1",
+   "nomeNoPlacar": "muse-ember-1.1",
+   "coluna": "design",
+   "valorNaFonte": 70.7,
+   "esforcoDeRaciocinio": "",
+   "dataDaTabela": "2026-12-16"
+  },
+  {
+   "variante": "Muse Ember 1.1",
+   "nomeNoPlacar": "muse-ember-1.1",
+   "coluna": "coding",
+   "valorNaFonte": 56.8,
+   "esforcoDeRaciocinio": "",
+   "dataDaTabela": "2026-12-16"
+  },
+  {
+   "variante": "Muse Ember 1.1",
+   "nomeNoPlacar": "muse-ember-1.1",
+   "coluna": "browser-use",
+   "valorNaFonte": 63.7,
+   "esforcoDeRaciocinio": "",
+   "dataDaTabela": "2026-12-16"
+  },
+  {
+   "variante": "Muse Ember 1.1",
+   "nomeNoPlacar": "muse-ember-1.1",
+   "coluna": "data-analysis",
+   "valorNaFonte": 80.0,
+   "esforcoDeRaciocinio": "",
+   "dataDaTabela": "2026-12-16"
+  },
+  {
+   "variante": "Muse Ember 1.1",
+   "nomeNoPlacar": "muse-ember-1.1",
+   "coluna": "research",
+   "valorNaFonte": 90.9,
+   "esforcoDeRaciocinio": "",
+   "dataDaTabela": "2026-12-16"
+  },
+  {
+   "variante": "Muse Ember 1.1",
+   "nomeNoPlacar": "muse-ember-1.1",
+   "coluna": "reasoning",
+   "valorNaFonte": 90.6,
+   "esforcoDeRaciocinio": "",
+   "dataDaTabela": "2026-12-16"
+  },
+  {
+   "variante": "Kimi K3.1 Pro",
+   "nomeNoPlacar": "Kimi K3.1 Proopen",
+   "coluna": "geral",
+   "valorNaFonte": 66.3,
+   "esforcoDeRaciocinio": "",
+   "dataDaTabela": "2026-12-16"
+  },
+  {
+   "variante": "Kimi K3.1 Pro",
+   "nomeNoPlacar": "kimi-k3.1-pro",
+   "coluna": "agentic",
+   "valorNaFonte": 38.7,
+   "esforcoDeRaciocinio": "",
+   "dataDaTabela": "2026-12-16"
+  },
+  {
+   "variante": "Kimi K3.1 Pro",
+   "nomeNoPlacar": "kimi-k3.1-pro",
+   "coluna": "design",
+   "valorNaFonte": 76.3,
+   "esforcoDeRaciocinio": "",
+   "dataDaTabela": "2026-12-16"
+  },
+  {
+   "variante": "Kimi K3.1 Pro",
+   "nomeNoPlacar": "kimi-k3.1-pro",
+   "coluna": "coding",
+   "valorNaFonte": 51.0,
+   "esforcoDeRaciocinio": "",
+   "dataDaTabela": "2026-12-16"
+  },
+  {
+   "variante": "Kimi K3.1 Pro",
+   "nomeNoPlacar": "kimi-k3.1-pro",
+   "coluna": "browser-use",
+   "valorNaFonte": 75.9,
+   "esforcoDeRaciocinio": "",
+   "dataDaTabela": "2026-12-16"
+  },
+  {
+   "variante": "Kimi K3.1 Pro",
+   "nomeNoPlacar": "kimi-k3.1-pro",
+   "coluna": "data-analysis",
+   "valorNaFonte": 79.1,
+   "esforcoDeRaciocinio": "",
+   "dataDaTabela": "2026-12-16"
+  },
+  {
+   "variante": "Kimi K3.1 Pro",
+   "nomeNoPlacar": "kimi-k3.1-pro",
+   "coluna": "research",
+   "valorNaFonte": 82.1,
+   "esforcoDeRaciocinio": "",
+   "dataDaTabela": "2026-12-16"
+  },
+  {
+   "variante": "Kimi K3.1 Pro",
+   "nomeNoPlacar": "kimi-k3.1-pro",
+   "coluna": "reasoning",
+   "valorNaFonte": 91.1,
+   "esforcoDeRaciocinio": "",
+   "dataDaTabela": "2026-12-16"
+  },
+  {
+   "variante": "GLM-5.4",
+   "nomeNoPlacar": "GLM-5.4",
+   "coluna": "geral",
+   "valorNaFonte": 66.1,
+   "esforcoDeRaciocinio": "",
+   "dataDaTabela": "2026-12-16"
+  },
+  {
+   "variante": "GLM-5.4",
+   "nomeNoPlacar": "glm-5.4",
+   "coluna": "agentic",
+   "valorNaFonte": 41.3,
+   "esforcoDeRaciocinio": "",
+   "dataDaTabela": "2026-12-16"
+  },
+  {
+   "variante": "GLM-5.4",
+   "nomeNoPlacar": "glm-5.4",
+   "coluna": "design",
+   "valorNaFonte": 75.8,
+   "esforcoDeRaciocinio": "",
+   "dataDaTabela": "2026-12-16"
+  },
+  {
+   "variante": "GLM-5.4",
+   "nomeNoPlacar": "glm-5.4",
+   "coluna": "coding",
+   "valorNaFonte": 60.4,
+   "esforcoDeRaciocinio": "",
+   "dataDaTabela": "2026-12-16"
+  },
+  {
+   "variante": "GLM-5.4",
+   "nomeNoPlacar": "glm-5.4",
+   "coluna": "browser-use",
+   "valorNaFonte": 64.5,
+   "esforcoDeRaciocinio": "",
+   "dataDaTabela": "2026-12-16"
+  },
+  {
+   "variante": "GLM-5.4",
+   "nomeNoPlacar": "glm-5.4",
+   "coluna": "data-analysis",
+   "valorNaFonte": 72.2,
+   "esforcoDeRaciocinio": "",
+   "dataDaTabela": "2026-12-16"
+  },
+  {
+   "variante": "GLM-5.4",
+   "nomeNoPlacar": "glm-5.4",
+   "coluna": "research",
+   "valorNaFonte": 86.0,
+   "esforcoDeRaciocinio": "",
+   "dataDaTabela": "2026-12-16"
+  },
+  {
+   "variante": "GLM-5.4",
+   "nomeNoPlacar": "glm-5.4",
+   "coluna": "reasoning",
+   "valorNaFonte": 85.2,
+   "esforcoDeRaciocinio": "",
+   "dataDaTabela": "2026-12-16"
+  },
+  {
+   "variante": "MiniMax-M4",
+   "nomeNoPlacar": "minimax-m4",
+   "coluna": "geral",
+   "valorNaFonte": null,
+   "esforcoDeRaciocinio": "",
+   "dataDaTabela": "2026-12-16"
+  },
+  {
+   "variante": "MiniMax-M4",
+   "nomeNoPlacar": "minimax-m4",
+   "coluna": "agentic",
+   "valorNaFonte": 50.9,
+   "esforcoDeRaciocinio": "",
+   "dataDaTabela": "2026-12-16"
+  },
+  {
+   "variante": "MiniMax-M4",
+   "nomeNoPlacar": "minimax-m4",
+   "coluna": "design",
+   "valorNaFonte": 78.0,
+   "esforcoDeRaciocinio": "",
+   "dataDaTabela": "2026-12-16"
+  },
+  {
+   "variante": "MiniMax-M4",
+   "nomeNoPlacar": "minimax-m4",
+   "coluna": "coding",
+   "valorNaFonte": 60.2,
+   "esforcoDeRaciocinio": "",
+   "dataDaTabela": "2026-12-16"
+  },
+  {
+   "variante": "MiniMax-M4",
+   "nomeNoPlacar": "minimax-m4",
+   "coluna": "browser-use",
+   "valorNaFonte": 68.5,
+   "esforcoDeRaciocinio": "",
+   "dataDaTabela": "2026-12-16"
+  },
+  {
+   "variante": "MiniMax-M4",
+   "nomeNoPlacar": "minimax-m4",
+   "coluna": "data-analysis",
+   "valorNaFonte": 78.8,
+   "esforcoDeRaciocinio": "",
+   "dataDaTabela": "2026-12-16"
+  },
+  {
+   "variante": "MiniMax-M4",
+   "nomeNoPlacar": "minimax-m4",
+   "coluna": "research",
+   "valorNaFonte": 86.8,
+   "esforcoDeRaciocinio": "",
+   "dataDaTabela": "2026-12-16"
+  },
+  {
+   "variante": "MiniMax-M4",
+   "nomeNoPlacar": "minimax-m4",
+   "coluna": "reasoning",
+   "valorNaFonte": 85.8,
+   "esforcoDeRaciocinio": "",
+   "dataDaTabela": "2026-12-16"
+  },
+  {
+   "variante": "GPT-6 Luna",
+   "nomeNoPlacar": "GPT-6 Luna",
+   "coluna": "geral",
+   "valorNaFonte": 58.3,
+   "esforcoDeRaciocinio": "",
+   "dataDaTabela": "2026-12-16"
+  },
+  {
+   "variante": "GPT-6 Luna",
+   "nomeNoPlacar": "gpt-6-luna",
+   "coluna": "agentic",
+   "valorNaFonte": 24.7,
+   "esforcoDeRaciocinio": "",
+   "dataDaTabela": "2026-12-16"
+  },
+  {
+   "variante": "GPT-6 Luna",
+   "nomeNoPlacar": "gpt-6-luna",
+   "coluna": "design",
+   "valorNaFonte": 76.1,
+   "esforcoDeRaciocinio": "",
+   "dataDaTabela": "2026-12-16"
+  },
+  {
+   "variante": "GPT-6 Luna",
+   "nomeNoPlacar": "gpt-6-luna",
+   "coluna": "coding",
+   "valorNaFonte": 58.1,
+   "esforcoDeRaciocinio": "",
+   "dataDaTabela": "2026-12-16"
+  },
+  {
+   "variante": "GPT-6 Luna",
+   "nomeNoPlacar": "gpt-6-luna",
+   "coluna": "browser-use",
+   "valorNaFonte": 70.3,
+   "esforcoDeRaciocinio": "",
+   "dataDaTabela": "2026-12-16"
+  },
+  {
+   "variante": "GPT-6 Luna",
+   "nomeNoPlacar": "gpt-6-luna",
+   "coluna": "data-analysis",
+   "valorNaFonte": 73.4,
+   "esforcoDeRaciocinio": "",
+   "dataDaTabela": "2026-12-16"
+  },
+  {
+   "variante": "GPT-6 Luna",
+   "nomeNoPlacar": "gpt-6-luna",
+   "coluna": "research",
+   "valorNaFonte": 48.5,
+   "esforcoDeRaciocinio": "",
+   "dataDaTabela": "2026-12-16"
+  },
+  {
+   "variante": "GPT-6 Luna",
+   "nomeNoPlacar": "gpt-6-luna",
+   "coluna": "reasoning",
+   "valorNaFonte": 81.8,
+   "esforcoDeRaciocinio": "",
+   "dataDaTabela": "2026-12-16"
+  },
+  {
+   "variante": "Muse Wonder 1.0",
+   "nomeNoPlacar": "Muse Wonder 1.0",
+   "coluna": "geral",
+   "valorNaFonte": 67.8,
+   "esforcoDeRaciocinio": "",
+   "dataDaTabela": "2026-12-16"
+  },
+  {
+   "variante": "Muse Wonder 1.0",
+   "nomeNoPlacar": "muse-wonder-1.0",
+   "coluna": "agentic",
+   "valorNaFonte": 46.2,
+   "esforcoDeRaciocinio": "",
+   "dataDaTabela": "2026-12-16"
+  },
+  {
+   "variante": "Muse Wonder 1.0",
+   "nomeNoPlacar": "muse-wonder-1.0",
+   "coluna": "design",
+   "valorNaFonte": 71.3,
+   "esforcoDeRaciocinio": "",
+   "dataDaTabela": "2026-12-16"
+  },
+  {
+   "variante": "Muse Wonder 1.0",
+   "nomeNoPlacar": "muse-wonder-1.0",
+   "coluna": "coding",
+   "valorNaFonte": 56.9,
+   "esforcoDeRaciocinio": "",
+   "dataDaTabela": "2026-12-16"
+  },
+  {
+   "variante": "Muse Wonder 1.0",
+   "nomeNoPlacar": "muse-wonder-1.0",
+   "coluna": "browser-use",
+   "valorNaFonte": 60.0,
+   "esforcoDeRaciocinio": "",
+   "dataDaTabela": "2026-12-16"
+  },
+  {
+   "variante": "Muse Wonder 1.0",
+   "nomeNoPlacar": "muse-wonder-1.0",
+   "coluna": "data-analysis",
+   "valorNaFonte": 81.6,
+   "esforcoDeRaciocinio": "",
+   "dataDaTabela": "2026-12-16"
+  },
+  {
+   "variante": "Muse Wonder 1.0",
+   "nomeNoPlacar": "muse-wonder-1.0",
+   "coluna": "research",
+   "valorNaFonte": 93.0,
+   "esforcoDeRaciocinio": "",
+   "dataDaTabela": "2026-12-16"
+  },
+  {
+   "variante": "Muse Wonder 1.0",
+   "nomeNoPlacar": "muse-wonder-1.0",
+   "coluna": "reasoning",
+   "valorNaFonte": 90.6,
+   "esforcoDeRaciocinio": "",
+   "dataDaTabela": "2026-12-16"
+  },
+  {
+   "variante": "Mistral 5 Flash (Preview)",
+   "nomeNoPlacar": "Mistral 5 Flash (Preview)open",
+   "coluna": "geral",
+   "valorNaFonte": 70.0,
+   "esforcoDeRaciocinio": "",
+   "dataDaTabela": "2026-12-16"
+  },
+  {
+   "variante": "Mistral 5 Flash (Preview)",
+   "nomeNoPlacar": "mistral-5-flash",
+   "coluna": "agentic",
+   "valorNaFonte": 46.3,
+   "esforcoDeRaciocinio": "",
+   "dataDaTabela": "2026-12-16"
+  },
+  {
+   "variante": "Mistral 5 Flash (Preview)",
+   "nomeNoPlacar": "mistral-5-flash",
+   "coluna": "design",
+   "valorNaFonte": 78.9,
+   "esforcoDeRaciocinio": "",
+   "dataDaTabela": "2026-12-16"
+  },
+  {
+   "variante": "Mistral 5 Flash (Preview)",
+   "nomeNoPlacar": "mistral-5-flash",
+   "coluna": "coding",
+   "valorNaFonte": 66.3,
+   "esforcoDeRaciocinio": "",
+   "dataDaTabela": "2026-12-16"
+  },
+  {
+   "variante": "Mistral 5 Flash (Preview)",
+   "nomeNoPlacar": "mistral-5-flash",
+   "coluna": "browser-use",
+   "valorNaFonte": 69.6,
+   "esforcoDeRaciocinio": "",
+   "dataDaTabela": "2026-12-16"
+  },
+  {
+   "variante": "Mistral 5 Flash (Preview)",
+   "nomeNoPlacar": "mistral-5-flash",
+   "coluna": "data-analysis",
+   "valorNaFonte": 81.6,
+   "esforcoDeRaciocinio": "",
+   "dataDaTabela": "2026-12-16"
+  },
+  {
+   "variante": "Mistral 5 Flash (Preview)",
+   "nomeNoPlacar": "mistral-5-flash",
+   "coluna": "research",
+   "valorNaFonte": 76.5,
+   "esforcoDeRaciocinio": "",
+   "dataDaTabela": "2026-12-16"
+  },
+  {
+   "variante": "Mistral 5 Flash (Preview)",
+   "nomeNoPlacar": "mistral-5-flash",
+   "coluna": "reasoning",
+   "valorNaFonte": 91.6,
+   "esforcoDeRaciocinio": "",
+   "dataDaTabela": "2026-12-16"
+  },
+  {
+   "variante": "Ergo 1.0",
+   "nomeNoPlacar": "Ergo 1.0open",
+   "coluna": "geral",
+   "valorNaFonte": 60.5,
+   "esforcoDeRaciocinio": "",
+   "dataDaTabela": "2026-12-16"
+  },
+  {
+   "variante": "Ergo 1.0",
+   "nomeNoPlacar": "ergo-1.0",
+   "coluna": "agentic",
+   "valorNaFonte": 43.9,
+   "esforcoDeRaciocinio": "",
+   "dataDaTabela": "2026-12-16"
+  },
+  {
+   "variante": "Ergo 1.0",
+   "nomeNoPlacar": "ergo-1.0",
+   "coluna": "design",
+   "valorNaFonte": 72.9,
+   "esforcoDeRaciocinio": "",
+   "dataDaTabela": "2026-12-16"
+  },
+  {
+   "variante": "Ergo 1.0",
+   "nomeNoPlacar": "ergo-1.0",
+   "coluna": "coding",
+   "valorNaFonte": 65.6,
+   "esforcoDeRaciocinio": "",
+   "dataDaTabela": "2026-12-16"
+  },
+  {
+   "variante": "Ergo 1.0",
+   "nomeNoPlacar": "ergo-1.0",
+   "coluna": "browser-use",
+   "valorNaFonte": 0.0,
+   "esforcoDeRaciocinio": "",
+   "dataDaTabela": "2026-12-16"
+  },
+  {
+   "variante": "Ergo 1.0",
+   "nomeNoPlacar": "ergo-1.0",
+   "coluna": "data-analysis",
+   "valorNaFonte": 79.1,
+   "esforcoDeRaciocinio": "",
+   "dataDaTabela": "2026-12-16"
+  },
+  {
+   "variante": "Ergo 1.0",
+   "nomeNoPlacar": "ergo-1.0",
+   "coluna": "research",
+   "valorNaFonte": 81.7,
+   "esforcoDeRaciocinio": "",
+   "dataDaTabela": "2026-12-16"
+  },
+  {
+   "variante": "Ergo 1.0",
+   "nomeNoPlacar": "ergo-1.0",
+   "coluna": "reasoning",
+   "valorNaFonte": 87.7,
+   "esforcoDeRaciocinio": "",
+   "dataDaTabela": "2026-12-16"
+  }
+ ]
+}

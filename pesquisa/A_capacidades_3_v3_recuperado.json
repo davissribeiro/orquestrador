@@ -1,0 +1,711 @@
+{
+  "meta": {
+    "arquivo": "A_capacidades_3_v3_recuperado.json",
+    "bloco": "A_capacidades_3",
+    "tarefa": "Tarefa 2 — Reconciliação de A_capacidades_3_v2.json vs A_capacidades_3.json",
+    "dataConsulta": "2026-12-24",
+    "variantesTotal": 4,
+    "notaMetodologica": "Todos os dados marcados como confirmados foram verificados em páginas oficiais e snippets desta rodada (2026-12-24). Onde o snippet oficial truncou uma tabela completa ou não exibiu um campo específico (como a matriz completa por modelo de server tools da Anthropic, o corpo da página de knowledge-cutoff da Meta e as linhas literais de preço pico/fora de pico da DeepSeek), a lacuna foi registrada explicitamente sem extrapolar nem herdar de outro modelo.",
+    "atualizacaoRelevanteContexto": "Em 2026-12-21 a Anthropic lançou Claude Opus 5.6 e Claude Sonnet 5.6, deixando Claude Opus 5.5 e Claude Sonnet 5.5 com status 'Active (legacy)'. Claude Haiku 5.5 permanece 'Active (latest)'.",
+    "recuperadoEm": "2026-12-24",
+    "situacao": "O arquivo original foi cortado no meio do preço do Muse Wonder (JSON inválido). Aqui estão apenas os 4 registros completos. Muse Wonder (parcial), Muse Ember 1.1 e DeepSeek V4.1 Flash 1214 continuam pendentes.",
+    "pendentes": [
+      "Muse Wonder",
+      "Muse Ember 1.1",
+      "DeepSeek V4.1 Flash 1214"
+    ]
+  },
+  "registros": [
+    {
+      "variante": "Claude Opus 5.5",
+      "empresa": "Anthropic",
+      "provedorApi": "Claude API / Amazon Bedrock / Claude Platform on AWS / Google Cloud / Microsoft Foundry",
+      "idApi": {
+        "claudeApi": "claude-opus-5-5",
+        "amazonBedrockMantle": "anthropic.claude-opus-5-5",
+        "amazonBedrockRuntime": "global.anthropic.claude-opus-5-5 (ou prefixo regional)",
+        "claudePlatformOnAws": "claude-opus-5-5",
+        "googleCloudAnthropicManaged": "claude-opus-5-5",
+        "googleCloudGoogleManaged": "claude-opus-5-5",
+        "microsoftFoundry": "claude-opus-5-5 (padrão) | claude-opus-5-5-fast (modo rápido)"
+      },
+      "dataLancamento": "2026-09-22",
+      "status": "Active (legacy)",
+      "aposentadoria": "Não antes de 2027-09-22",
+      "contextoMaxTokens": 1000000,
+      "saidaMaxTokens": {
+        "padrao": 128000,
+        "batchApiBeta": 300000,
+        "headerBatchBeta": "output-300k-2026-03-24"
+      },
+      "corteConhecimento": {
+        "confiavel": "2026-06",
+        "treinamento": "2026-06"
+      },
+      "modalidadesEntrada": [
+        "text",
+        "images"
+      ],
+      "modalidadesSaida": [
+        "text"
+      ],
+      "raciocinio": {
+        "tipo": "adaptive (sempre ativo; não pode ser desativado)",
+        "desativacao": "thinking.type='disabled' e budget_tokens manual retornam erro HTTP 400",
+        "parametroEffort": "output_config.effort",
+        "niveisEffortAceitos": [
+          "low",
+          "medium",
+          "high",
+          "xhigh",
+          "max"
+        ],
+        "effortPadrao": "medium",
+        "displayPadrao": "omitted (notas entre tool calls vêm em blocos thinking; usar display='summarized' para resumos)",
+        "thinkingPreservado": "Blocos de raciocínio vinculados ao modelo e à conversa (prefix check)",
+        "fastMode": "Suportado com speed='fast' (até 2,5x tokens de saída/s, sem ganho de TTFT). No Microsoft Foundry usa implantação claude-opus-5-5-fast sem o campo speed. Compartilha limite de taxa de fast mode com Opus 5.6 nas plataformas com ambos. Disponível na Claude API, Google Cloud (Anthropic managed, desde 2026-10-22) e Microsoft Foundry."
+      },
+      "precosOficiais": {
+        "moeda": "USD por 1M tokens",
+        "entrada": 4.0,
+        "saida": 20.0,
+        "cacheWrite5m": 5.0,
+        "cacheWrite1h": 8.0,
+        "cacheRead": 0.2,
+        "minTokensCacheavel": 512,
+        "batchApiDesconto": "50% na entrada e saída",
+        "fastModeEntrada": 8.0,
+        "fastModeSaida": 40.0,
+        "notaFastMode": "Multiplicador sobre toda a janela de contexto; multiplicadores de cache e residência de dados incidem sobre o preço do fast mode."
+      },
+      "ferramentas": {
+        "matrizFerramentas": {
+          "web_search": "Família existe na API (web_search_20250305, web_search_20260209 com filtragem dinâmica para Claude 4.6+, web_search_20260318); linha específica por modelo para claude-opus-5-5 não exibida no snippet (consultar capabilities.server_tools.web_search na Models API).",
+          "web_fetch": "Família existe na API (web_fetch_20250910, web_fetch_20260209, web_fetch_20260309, web_fetch_20260318); linha específica por modelo não exibida no snippet.",
+          "code_execution": "Família existe na API (code_execution_20250825, code_execution_20260120, code_execution_20260521); linha específica por modelo não exibida no snippet (consultar capabilities.server_tools.code_execution na Models API).",
+          "computer_use": "Suportado via computer_toolset_20260801 (estável, sem beta header). computer_20251124 retorna erro 400 na Claude API ('does not support tool types: computer_20251124'), mas também funciona no Amazon Bedrock.",
+          "browser_use": "Suportado (browser_toolset_20260801).",
+          "mcp": "Conector MCP existe na API (mcp_toolset; headers mcp-client-2025-11-20, mcp-client-2026-09-15, mcp-client-2026-11-21 beta); linha específica por modelo para claude-opus-5-5 não exibida no snippet.",
+          "tool_search": "Família existe na API (tool_search_tool_regex_20251119, tool_search_tool_bm25_20251119); linha específica por modelo não exibida no snippet.",
+          "structured_outputs": "Suportado (claude-opus-5-5 exemplificado na doc; coberto por 'Structured outputs on Claude 5.5 and earlier'; usa output_config.format; stop reason schema_enforcement_failed aplica-se apenas a modelos posteriores ao 5.5)."
+        },
+        "outrosRecursos": [
+          "Define tools in a message (beta)",
+          "Compact on demand (beta)",
+          "Mid-conversation system messages (role='system')",
+          "Dreams (research preview)"
+        ],
+        "usoForcadoDeFerramenta": "Não suportado (tool_choice 'any' ou 'tool' retorna erro HTTP 400)."
+      },
+      "limitacoes": [
+        "Não exige retenção de dados de 30 dias (indicado pela Anthropic como alternativa ao Opus 5.6 para organizações que não atendem a esse requisito).",
+        "Priority Tier não suportado (diferente do Opus 4.8).",
+        "Classificadores de salvaguarda incluem cyber, bio, cryptanalysis, frontier_llm e reasoning_extraction. Modelos de fallback permitidos: claude-opus-5 e claude-opus-4-8.",
+        "Salvaguarda cryptanalysis não é suspensa pelo Cyber Verification Program; biologia conta com Life Sciences Verification Program.",
+        "Thinking usa mais tokens por turno que o Opus 5 no mesmo nível (principalmente xhigh e max); em exemplo oficial, max consumiu ~5x–10x os tokens de saída de xhigh.",
+        "Limite de tamanho de upload de arquivos/PDF não encontrado nos snippets desta verificação.",
+        "Marca d'água de texto: nota de 2026-11-16 cita Opus 4.6, Opus 4.5, Sonnet 4.5 e Haiku 4.5; não confirmada especificamente para Opus 5.5 nos snippets."
+      ],
+      "disponibilidade": {
+        "nuvensEApis": [
+          "Claude API",
+          "Amazon Bedrock (bedrock-runtime e bedrock-mantle)",
+          "Claude Platform on AWS",
+          "Google Cloud (Anthropic managed e Google managed)",
+          "Microsoft Foundry"
+        ],
+        "appClaude": "Disponível em claude.ai, iOS e Android (confirmado pela página de system prompts e pelo artigo de seletor de esforço em support.claude.com). A matriz exata por plano (Free/Pro/Max/Ultra/Team/Enterprise) para o Opus 5.5 não apareceu linha a linha nos snippets desta rodada."
+      },
+      "reconciliacaoV1V2": {
+        "statusEAposentadoria": "Confirmado: Active (legacy), lançado em 2026-09-22, aposentadoria não antes de 2027-09-22.",
+        "fastModePreco": "Confirmado US$ 8 / US$ 40 por MTok na visão geral oficial (models/opus-5-5/overview).",
+        "thinkingErro400": "Confirmado: disabled e budget_tokens retornam HTTP 400; tool_choice forçado retorna HTTP 400.",
+        "bedrockIds": "Confirmado: anthropic.claude-opus-5-5 (bedrock-mantle) e global.anthropic.claude-opus-5-5 (bedrock-runtime).",
+        "fallback": "Confirmado: claude-opus-5 e claude-opus-4-8."
+      },
+      "fontes": [
+        {
+          "url": "https://platform.claude.com/docs/en/models/opus-5-5/overview",
+          "titulo": "Claude Opus 5.5 - Claude Platform Docs",
+          "tipo": "oficial",
+          "dataConsulta": "2026-12-24"
+        },
+        {
+          "url": "https://platform.claude.com/docs/en/models/opus-5-5/whats-new-opus-5-5",
+          "titulo": "What's new in Claude Opus 5.5",
+          "tipo": "oficial",
+          "dataConsulta": "2026-12-24"
+        },
+        {
+          "url": "https://platform.claude.com/docs/en/models/opus-5-5/migration-guide",
+          "titulo": "Claude Opus 5.5 migration guide",
+          "tipo": "oficial",
+          "dataConsulta": "2026-12-24"
+        },
+        {
+          "url": "https://platform.claude.com/docs/pt-BR/build-with-claude/fast-mode",
+          "titulo": "Modo rápido - Claude Platform Docs",
+          "tipo": "oficial",
+          "dataConsulta": "2026-12-24"
+        },
+        {
+          "url": "https://platform.claude.com/docs/en/build-with-claude/refusals-and-fallback/reference/fallback-models",
+          "titulo": "Fallback models - Claude Platform Docs",
+          "tipo": "oficial",
+          "dataConsulta": "2026-12-24"
+        },
+        {
+          "url": "https://platform.claude.com/docs/en/build-with-claude/thinking/examples/comparing-effort-levels",
+          "titulo": "Comparing effort levels - Claude Platform Docs",
+          "tipo": "oficial",
+          "dataConsulta": "2026-12-24"
+        },
+        {
+          "url": "https://platform.claude.com/docs/en/agents-and-tools/tool-use/tool-reference",
+          "titulo": "Tool reference - Claude Platform Docs",
+          "tipo": "oficial",
+          "dataConsulta": "2026-12-24"
+        },
+        {
+          "url": "https://platform.claude.com/docs/en/build-with-claude/structured-outputs/earlier-models",
+          "titulo": "Structured outputs on Claude 5.5 and earlier",
+          "tipo": "oficial",
+          "dataConsulta": "2026-12-24"
+        },
+        {
+          "url": "https://platform.claude.com/docs/en/release-notes/overview",
+          "titulo": "Claude Platform release notes",
+          "tipo": "oficial",
+          "dataPublicacaoOuAtualizacao": "2026-12-21",
+          "dataConsulta": "2026-12-24"
+        },
+        {
+          "url": "https://support.claude.com/en/articles/8664678-change-the-model-effort-and-thinking-settings",
+          "titulo": "Change the model, effort, and thinking settings | Claude Help Center",
+          "tipo": "oficial",
+          "dataPublicacaoOuAtualizacao": "2026-12-21",
+          "dataConsulta": "2026-12-24"
+        }
+      ],
+      "divergenciasOuLacunas": [
+        "Tabela de compatibilidade exata por modelo nas páginas de web_search, web_fetch, code_execution, tool_search e mcp-connector não veio nos snippets — verificar via Models API (capabilities.server_tools).",
+        "Planos exatos do app Claude (Free/Pro/Max/Ultra/Team/Enterprise) para Opus 5.5 não apareceram detalhados linha a linha.",
+        "Limite de tamanho de arquivo/PDF e status de marca d'água específico para Opus 5.5 não encontrados nos snippets.",
+        "A linha '$8 / $40 | Adaptive (always on) | high' no snippet truncado de comparação da página de overview refere-se a outro modelo da tabela (como Fable 5.2); a especificação e os guias do Opus 5.5 confirmam effort padrão 'medium'."
+      ]
+    },
+    {
+      "variante": "Claude Sonnet 5.5",
+      "empresa": "Anthropic",
+      "provedorApi": "Claude API / Amazon Bedrock / Claude Platform on AWS / Google Cloud / Microsoft Foundry",
+      "idApi": {
+        "claudeApi": "claude-sonnet-5-5",
+        "amazonBedrockMantle": "anthropic.claude-sonnet-5-5",
+        "amazonBedrockRuntime": "global.anthropic.claude-sonnet-5-5 (ou prefixo regional)",
+        "claudePlatformOnAws": "claude-sonnet-5-5",
+        "googleCloudAnthropicManaged": "claude-sonnet-5-5",
+        "googleCloudGoogleManaged": "claude-sonnet-5-5",
+        "microsoftFoundry": "claude-sonnet-5-5"
+      },
+      "dataLancamento": "2026-09-28",
+      "status": "Active (legacy)",
+      "aposentadoria": "Não antes de 2027-09-28",
+      "contextoMaxTokens": {
+        "api": 1000000,
+        "planosPagosClaude": "1M tokens (500K se chat e Cowork estiverem combinados na conta)"
+      },
+      "saidaMaxTokens": {
+        "padrao": 128000,
+        "batchApiBeta": 300000,
+        "headerBatchBeta": "output-300k-2026-03-24"
+      },
+      "corteConhecimento": {
+        "confiavel": "2026-06",
+        "treinamento": "2026-06"
+      },
+      "modalidadesEntrada": [
+        "text",
+        "images"
+      ],
+      "modalidadesSaida": [
+        "text"
+      ],
+      "raciocinio": {
+        "tipo": "adaptive (ativo por padrão)",
+        "valoresThinkingTypeAceitos": [
+          "adaptive",
+          "between_tools"
+        ],
+        "betweenTools": "Desativa raciocínio inicial em todas as plataformas que oferecem Sonnet 5.5; aceito em effort low, medium e high; retorna HTTP 400 em xhigh e max.",
+        "desativacao": "thinking.type='disabled' retorna erro HTTP 400.",
+        "parametroEffort": "output_config.effort",
+        "niveisEffortAceitos": [
+          "low",
+          "medium",
+          "high",
+          "xhigh",
+          "max"
+        ],
+        "effortPadraoApi": "high",
+        "notaEffortApps": "v1 indicou padrão 'medium' em Claude Code/apps; este snippet confirmou apenas 'high' na Claude API.",
+        "displayPadrao": "omitted (notas entre tool calls vêm em blocos thinking; sob between_tools retorna resumo das atualizações de progresso)",
+        "thinkingPreservado": "Vinculado ao modelo, conta (ou vinculada) e conversa (prefix check). Lê blocos de raciocínio do Haiku 4.5, mas não lê blocos do Opus 5.5 ou Opus 5."
+      },
+      "precosOficiais": {
+        "moeda": "USD por 1M tokens",
+        "entrada": 2.0,
+        "saida": 10.0,
+        "cacheWrite5m": 2.5,
+        "cacheWrite1h": 4.0,
+        "cacheRead": 0.1,
+        "minTokensCacheavel": 512,
+        "batchApiDesconto": "50% na entrada e saída"
+      },
+      "ferramentas": {
+        "matrizFerramentas": {
+          "web_search": "Família existe na API (web_search_20250305, 20260209, 20260318; filtragem dinâmica em Claude 4.6+); linha específica por modelo não exibida no snippet (consultar Models API).",
+          "web_fetch": "Família existe na API (web_fetch_20250910, 20260209, 20260309, 20260318); linha específica por modelo não exibida no snippet.",
+          "code_execution": "Família existe na API (code_execution_20250825, 20260120, 20260521); linha específica por modelo não exibida no snippet (consultar Models API).",
+          "computer_use": "Suportado via toolset; computer_20251124 NÃO é suportado na Claude API ('claude-sonnet-5-5' does not support tool types: computer_20251124).",
+          "mcp": "Conector mcp_toolset existe na API; referência de Managed Agents lista claude-sonnet-5-5 junto a mcp_toolset; linha específica na Messages API não exibida no snippet.",
+          "tool_search": "Família existe na API (tool_search_tool_regex_20251119, tool_search_tool_bm25_20251119); Claude Cookbook usa MODEL='claude-sonnet-5-5' no exemplo de tool search com embeddings.",
+          "structured_outputs": "Suportado ('Structured outputs on Claude 5.5 and earlier'); usar output_config.format (output_format sem beta header structured-outputs-2025-11-13 retorna 400)."
+        },
+        "outrosRecursos": [
+          "Advisor tool (beta, lista reduzida de advisors; conselho criptografado em advisor_redacted_result)",
+          "Per-message effort (beta)",
+          "Mid-conversation system messages",
+          "Mid-conversation tool changes (beta)",
+          "Compact on demand (beta)",
+          "Dreams (research preview)"
+        ],
+        "usoForcadoDeFerramenta": "Não suportado (tool_choice 'any' ou 'tool' retorna erro HTTP 400, inclusive no endpoint de contagem de tokens)."
+      },
+      "limitacoes": [
+        "temperature, top_p e top_k retornam HTTP 400.",
+        "Assistant prefill retorna HTTP 400.",
+        "Tokenizer produz ~30% mais tokens que Sonnet 4.6, Sonnet 4.5 e Haiku 4.5.",
+        "Tier de imagem de alta resolução: até 2.576 px na borda longa e até 4.784 tokens visuais (imagem 2000x1500 custa ~2,5x mais tokens que em Sonnet 4.6/4.5/Haiku 4.5).",
+        "Fast mode NÃO suportado (não consta na lista de modelos compatíveis em fast-mode docs).",
+        "Compatível com Zero Data Retention (ZDR); não exige retenção de 30 dias.",
+        "Classificadores de salvaguarda: cyber, bio, frontier_llm, reasoning_extraction e general_harms. fallbacks='default' reenvia recusas cyber e frontier_llm para Claude Sonnet 5 (biologia bloqueia sem fallback; troca automática ativa por padrão no app/Desktop/Mobile e opt-in na API).",
+        "Limite de tamanho de upload de arquivo/PDF não encontrado nos snippets desta verificação."
+      ],
+      "disponibilidade": {
+        "nuvensEApis": [
+          "Claude API",
+          "Amazon Bedrock (bedrock-runtime e bedrock-mantle)",
+          "Claude Platform on AWS",
+          "Google Cloud (Anthropic managed e Google managed)",
+          "Microsoft Foundry"
+        ],
+        "appClaude": "Disponível em Claude na web, Claude Mobile, Claude Desktop e Claude Code (esforço no seletor confirmado; recomendado em lugar de Sonnet 4.6 em Pro, Max e Ultra no Claude Code desde 2026-12-17; janela nos planos pagos Pro, Max, Ultra, Team e Enterprise documentada em support.claude.com). Disponibilidade no plano Free não confirmada nos snippets."
+      },
+      "reconciliacaoV1V2": {
+        "effort": "Resolvido: aceita 5 níveis (low, medium, high, xhigh, max); padrão na API é 'high'.",
+        "betweenTools": "Confirmado em low/medium/high; 400 em xhigh/max; disabled sempre 400.",
+        "statusEAposentadoria": "Confirmado: Active (legacy), lançado em 2026-09-28, aposentadoria não antes de 2027-09-28.",
+        "planosApp": "Parcialmente resolvido: web, Desktop, Mobile e Claude Code confirmados; contexto pago cobre Pro, Max, Ultra, Team e Enterprise; plano Free não confirmado nos snippets."
+      },
+      "fontes": [
+        {
+          "url": "https://platform.claude.com/docs/en/models/sonnet-5-5/overview",
+          "titulo": "Claude Sonnet 5.5 - Claude Platform Docs",
+          "tipo": "oficial",
+          "dataConsulta": "2026-12-24"
+        },
+        {
+          "url": "https://platform.claude.com/docs/en/models/sonnet-5-5/whats-new-sonnet-5-5",
+          "titulo": "What's new in Claude Sonnet 5.5",
+          "tipo": "oficial",
+          "dataConsulta": "2026-12-24"
+        },
+        {
+          "url": "https://platform.claude.com/docs/en/models/sonnet-5-5/migration-guide",
+          "titulo": "Claude Sonnet 5.5 migration guide",
+          "tipo": "oficial",
+          "dataConsulta": "2026-12-24"
+        },
+        {
+          "url": "https://platform.claude.com/docs/en/build-with-claude/refusals-and-fallback/reference/fallback-models",
+          "titulo": "Fallback models - Claude Platform Docs",
+          "tipo": "oficial",
+          "dataConsulta": "2026-12-24"
+        },
+        {
+          "url": "https://support.claude.com/en/articles/17161993-why-claude-switched-models-in-your-conversation-with-sonnet-5-5",
+          "titulo": "Why Claude switched models in your conversation with Sonnet 5.5",
+          "tipo": "oficial",
+          "dataPublicacaoOuAtualizacao": "2026-12-07",
+          "dataConsulta": "2026-12-24"
+        },
+        {
+          "url": "https://support.claude.com/en/articles/18537562-claude-sonnet-4-6-was-removed-from-the-model-selector-and-model-list",
+          "titulo": "Claude Sonnet 4.6 was removed from the model selector and model list",
+          "tipo": "oficial",
+          "dataPublicacaoOuAtualizacao": "2026-12-17",
+          "dataConsulta": "2026-12-24"
+        },
+        {
+          "url": "https://support.claude.com/en/articles/8606394-how-large-is-the-context-window-on-paid-claude-plans",
+          "titulo": "How large is the context window on paid Claude plans?",
+          "tipo": "oficial",
+          "dataPublicacaoOuAtualizacao": "2026-12-21",
+          "dataConsulta": "2026-12-24"
+        },
+        {
+          "url": "https://support.claude.com/en/articles/8664678-change-the-model-effort-and-thinking-settings",
+          "titulo": "Change the model, effort, and thinking settings | Claude Help Center",
+          "tipo": "oficial",
+          "dataPublicacaoOuAtualizacao": "2026-12-21",
+          "dataConsulta": "2026-12-24"
+        }
+      ],
+      "divergenciasOuLacunas": [
+        "Tabela de compatibilidade exata por modelo nas páginas de web_search, web_fetch, code_execution e mcp-connector não veio nos snippets — verificar via Models API.",
+        "Não confirmado nos snippets se o Sonnet 5.5 aparece no plano Free de claude.ai, nem o valor padrão exato de effort no Claude Code/apps.",
+        "Versão exata do computer_toolset (20260801) não veio literalmente no snippet do Sonnet 5.5, apenas a rejeição de computer_20251124 e menção ao 'toolset'.",
+        "Limite de tamanho de upload de arquivo/PDF não encontrado nos snippets."
+      ]
+    },
+    {
+      "variante": "Claude Haiku 5.5",
+      "empresa": "Anthropic",
+      "provedorApi": "Claude API / Amazon Bedrock / Claude Platform on AWS / Google Cloud / Microsoft Foundry",
+      "idApi": {
+        "claudeApi": "claude-haiku-5-5 (ID fixo, sem sufixo de data nem alias)",
+        "amazonBedrock": "anthropic.claude-haiku-5-5",
+        "amazonBedrockRuntime": "global.anthropic.claude-haiku-5-5 (ou prefixo regional)",
+        "claudePlatformOnAws": "claude-haiku-5-5",
+        "googleCloudAnthropicManaged": "claude-haiku-5-5",
+        "googleCloudGoogleManaged": "claude-haiku-5-5",
+        "microsoftFoundry": "claude-haiku-5-5"
+      },
+      "dataLancamento": "2026-10-07",
+      "status": "Active (latest)",
+      "aposentadoria": "Não antes de 2027-10-07",
+      "contextoMaxTokens": {
+        "api": 1000000,
+        "planosPagosClaude": "1M tokens (chat) / 500K tokens listado em outra seção da tabela de planos pagos (Cowork/Code)"
+      },
+      "saidaMaxTokens": {
+        "padrao": 128000,
+        "batchApiBeta": 300000,
+        "headerBatchBeta": "output-300k-2026-03-24"
+      },
+      "corteConhecimento": {
+        "confiavel": "2026-06",
+        "treinamento": "Não exibido separadamente no snippet"
+      },
+      "modalidadesEntrada": [
+        "text",
+        "images"
+      ],
+      "modalidadesSaida": [
+        "text"
+      ],
+      "raciocinio": {
+        "tipo": "adaptive (ativo por padrão; primeiro Haiku com controle de esforço)",
+        "desativacao": "thinking: {'type': 'disabled'} aceito com effort 'high' ou inferior; retorna HTTP 400 em 'xhigh' e 'max'.",
+        "budgetTokens": "Retorna erro HTTP 400.",
+        "parametroEffort": "output_config.effort",
+        "niveisEffortAceitos": [
+          "low",
+          "medium",
+          "high",
+          "xhigh",
+          "max"
+        ],
+        "effortPadrao": "medium",
+        "displayPadrao": "omitted (blocos thinking vazios por padrão; usar display='summarized' para resumo)",
+        "thinkingPreservado": "Funciona apenas na conta que gerou ou conta vinculada; exige histórico append-only (falha de prefix check pode ou não gerar 400)."
+      },
+      "precosOficiais": {
+        "moeda": "USD por 1M tokens",
+        "ate100kTokensEntrada": {
+          "entrada": 0.1,
+          "saida": 0.5,
+          "cacheWrite1h": 0.2,
+          "cacheRead": 0.01
+        },
+        "acima100kTokensEntrada": {
+          "entrada": 0.5,
+          "saida": 2.5,
+          "cacheWrite1h": 1.0,
+          "cacheRead": 0.05
+        },
+        "cacheWrite5m": "Não exibido no snippet desta rodada",
+        "minTokensCacheavel": 512,
+        "batchApiDesconto": "50% na entrada e saída"
+      },
+      "ferramentas": {
+        "matrizFerramentas": {
+          "web_search": "Família existe na API; guia oficial de prompting do Haiku 5.5 orienta enviar a data atual junto à ferramenta de busca; linha específica por modelo não exibida no snippet (consultar Models API).",
+          "web_fetch": "Família existe na API; linha específica por modelo não exibida no snippet.",
+          "code_execution": "Guia de migração instrui migrar code_execution_20250522 para code_execution_20250825 ou posterior ao sair do Haiku 3.5; linha específica de todas as versões não exibida no snippet.",
+          "computer_use": "Suportado (página oficial destaca uso para automação de navegador/desktop; no Amazon Bedrock aceita computer_20251124 com header computer-use-2025-11-24).",
+          "browser_use": "Suportado (browser_toolset_20260801; Haiku 4.5 não suporta).",
+          "mcp": "Conector mcp_toolset existe na API; Managed Agents lista claude-haiku-5-5 junto a mcp_toolset; linha específica na Messages API não exibida no snippet.",
+          "tool_search": "Família existe na API; linha específica por modelo não exibida no snippet.",
+          "structured_outputs": "Suportado (citado diretamente em 'Structured outputs on Claude 5.5 and earlier' e no guia de prompting do Haiku 5.5)."
+        },
+        "outrosRecursos": [
+          "text_editor_20250728 (indicado no guia de migração)",
+          "Advisor tool (executor Haiku aceito com advisor Opus/Fable; mantém todos os turnos por padrão)"
+        ],
+        "usoForcadoDeFerramenta": "SUPORTADO (tool_choice 'any' ou 'tool' funciona no Haiku 5.5, diferente de Opus 5.5 e Sonnet 5.5)."
+      },
+      "limitacoes": [
+        "Omitir temperature, top_p e top_k.",
+        "Assistant prefill retorna HTTP 400, mesmo com thinking desativado.",
+        "Tokenizer produz ~30% mais tokens que Haiku 4.5; imagem 2000x1500 custa ~2,5x mais tokens visuais que Haiku 4.5.",
+        "Fast mode NÃO suportado (mais lento que Opus em Fast Mode, segundo nota oficial do anúncio).",
+        "Não exige retenção de dados de 30 dias.",
+        "Classificadores incluem cyber e frontier_llm; SEM fallback server-side e SEM crédito de fallback (fallbacks='default' mantém recusa; passar lista retorna 400; apenas retry client-side).",
+        "Em xhigh em chats multi-turno pode encerrar turno sem texto visível (resposta inteira no thinking); com thinking desativado ou low pode vazar texto de raciocínio ou pular chamada de ferramenta com saída JSON.",
+        "Limite de tamanho de upload de arquivo/PDF não encontrado nos snippets."
+      ],
+      "disponibilidade": {
+        "nuvensEApis": [
+          "Claude API",
+          "Amazon Bedrock (bedrock e bedrock-runtime)",
+          "Claude Platform on AWS",
+          "Google Cloud (Google managed e Anthropic managed)",
+          "Microsoft Foundry"
+        ],
+        "appClaude": "Em 2026-10-29 substituiu o Haiku 4.5 no seletor de modelos em chat, Claude Cowork e Claude Design nos planos Free, Pro e Max (web, Desktop e Mobile). Também consta na tabela de contexto dos planos pagos (Pro, Max, Ultra, Team e Enterprise) e no seletor de esforço em support.claude.com."
+      },
+      "reconciliacaoV1V2": {
+        "effort": "Resolvido: 5 níveis confirmados (low, medium, high, xhigh, max), padrão 'medium'; disabled permitido até 'high'.",
+        "statusEAposentadoria": "Confirmado: Active (latest), lançado em 2026-10-07, aposentadoria não antes de 2027-10-07.",
+        "planosApp": "Confirmado Free, Pro e Max (anúncio oficial de 2026-10-29); Team e Enterprise aparecem no artigo geral de janela de contexto pago, sem anúncio dedicado de substituição.",
+        "forcedToolUse": "Confirmado: Haiku 5.5 aceita tool_choice forçado ('any'/'tool')."
+      },
+      "fontes": [
+        {
+          "url": "https://platform.claude.com/docs/en/models/haiku-5-5/overview",
+          "titulo": "Claude Haiku 5.5 - Claude Platform Docs",
+          "tipo": "oficial",
+          "dataConsulta": "2026-12-24"
+        },
+        {
+          "url": "https://platform.claude.com/docs/en/models/haiku-5-5/migration-guide",
+          "titulo": "Claude Haiku 5.5 migration guide",
+          "tipo": "oficial",
+          "dataConsulta": "2026-12-24"
+        },
+        {
+          "url": "https://platform.claude.com/docs/pt-BR/build-with-claude/prompt-engineering/prompting-claude-haiku-5-5",
+          "titulo": "Prompting do Claude Haiku 5.5 - Claude Platform Docs",
+          "tipo": "oficial",
+          "dataConsulta": "2026-12-24"
+        },
+        {
+          "url": "https://www.anthropic.com/claude-haiku-5-5",
+          "titulo": "Introducing Claude Haiku 5.5 - Anthropic",
+          "tipo": "oficial",
+          "dataPublicacaoOuAtualizacao": "2026-10-07",
+          "dataConsulta": "2026-12-24"
+        },
+        {
+          "url": "https://platform.claude.com/docs/en/about-claude/model-deprecations",
+          "titulo": "Model deprecations - Claude Platform Docs",
+          "tipo": "oficial",
+          "dataConsulta": "2026-12-24"
+        },
+        {
+          "url": "https://support.claude.com/en/articles/17444146-claude-haiku-4-5-was-removed-from-the-model-selector",
+          "titulo": "Claude Haiku 4.5 was removed from the model selector",
+          "tipo": "oficial",
+          "dataPublicacaoOuAtualizacao": "2026-10-29",
+          "dataConsulta": "2026-12-24"
+        },
+        {
+          "url": "https://support.claude.com/en/articles/8606394-how-large-is-the-context-window-on-paid-claude-plans",
+          "titulo": "How large is the context window on paid Claude plans?",
+          "tipo": "oficial",
+          "dataPublicacaoOuAtualizacao": "2026-12-21",
+          "dataConsulta": "2026-12-24"
+        },
+        {
+          "url": "https://support.claude.com/en/articles/8664678-change-the-model-effort-and-thinking-settings",
+          "titulo": "Change the model, effort, and thinking settings | Claude Help Center",
+          "tipo": "oficial",
+          "dataPublicacaoOuAtualizacao": "2026-12-21",
+          "dataConsulta": "2026-12-24"
+        }
+      ],
+      "divergenciasOuLacunas": [
+        "Tabela de compatibilidade exata por versão de ferramenta (web_search, web_fetch, code_execution, tool_search, mcp_toolset) não exibida integralmente nos snippets.",
+        "Preço de 5m cache write e data de corte de treinamento separada não apareceram no snippet.",
+        "Confirmação textual direta de anúncio de substituição em Team e Enterprise não encontrada separadamente do artigo de contexto pago."
+      ]
+    },
+    {
+      "variante": "Muse Wonder Full",
+      "empresa": "Meta",
+      "provedorApi": "Nenhum (sem API pública; exclusivo em assinatura no Muse Code)",
+      "idApi": {
+        "identificadorOficial": "muse-wonder-full-1.0",
+        "modelApiPublica": false,
+        "nota": "Confirmado na página oficial dev.meta.ai/models/muse-wonder. Definir reasoning_effort='max' em muse-wonder-1.0 na Model API NÃO seleciona o Muse Wonder Full."
+      },
+      "dataLancamento": "2026-10-12",
+      "status": "Active (exclusivo via assinatura no Muse Code; sem API pública)",
+      "aposentadoria": "Não encontrado",
+      "contextoMaxTokens": 1000000,
+      "saidaMaxTokens": "Não encontrado especificamente para Muse Wonder Full (524.288 aparece na documentação geral da Meta Model API para modelos da API)",
+      "corteConhecimento": "Não encontrado em documentação oficial da Meta nesta verificação (página dev.meta.ai/help/about-model-api/knowledge-cutoff existe, mas o corpo não apareceu no snippet; fonte secundária cita 2026-01-04 para Muse Wonder, não validado oficialmente).",
+      "modalidadesEntrada": [
+        "text",
+        "image",
+        "video",
+        "charts/documents (segundo blog de lançamento; suporte a áudio depende de confirmação na superfície)"
+      ],
+      "modalidadesSaida": [
+        "text"
+      ],
+      "raciocinio": {
+        "niveisConfirmadosOficialmente": "max (confirmado explicitamente em dev.meta.ai/docs/reasoning: 'In Muse Code, Muse Wonder Full also supports max')",
+        "demaisNiveis": "Lista completa de níveis além de 'max' dentro do Muse Code não exibida explicitamente no snippet oficial."
+      },
+      "precosOficiais": {
+        "apiPayAsYouGo": "Não disponível",
+        "assinaturaMuseCode": {
+          "Power Usage": "US$ 50,00/mês (20x limite do Everyday Usage, acesso antecipado, maiores uploads)",
+          "Maximum Usage": "US$ 200,00/mês (80x limite do Everyday Usage, resets de 5h e semanais)"
+        },
+        "modos": [
+          "Standard mode",
+          "Contributor mode"
+        ]
+      },
+      "ferramentas": {
+        "museCode": "Execução multi-agente de longo prazo no terminal (planejamento, delegação a subagentes, chamadas paralelas de ferramentas, computer use em navegador/desktop/apps móveis).",
+        "apiPublica": "Não disponível"
+      },
+      "limitacoes": [
+        "Sem API pública (disponível somente em assinatura Power Usage ou Maximum Usage no Muse Code).",
+        "Indisponível na Coreia do Sul.",
+        "Limite numérico de upload de arquivo não encontrado (Power Usage menciona apenas 'Higher file uploads').",
+        "Fonte secundária (DataCamp) aponta fraqueza em raciocínio espacial 3D e queda em idiomas menos suportados, referenciando o model card (não confirmado diretamente no PDF oficial nesta rodada)."
+      ],
+      "disponibilidade": {
+        "superficie": "Muse Code exclusivamente (macOS, Linux e Windows).",
+        "planos": [
+          "Power Usage (US$ 50/mês)",
+          "Maximum Usage (US$ 200/mês)"
+        ],
+        "restricaoGeografica": "Indisponível na Coreia do Sul"
+      },
+      "reconciliacaoV1V2": {
+        "id": "Confirmado em página oficial da Meta (dev.meta.ai/models/muse-wonder): muse-wonder-full-1.0.",
+        "semApiPublica": "Confirmado em dev.meta.ai/docs/muse-wonder, dev.meta.ai/docs/reasoning e dev.meta.ai/docs/choose-a-model.",
+        "raciocinio": "Confirmado apenas suporte a 'max' no Muse Code em snippet oficial.",
+        "dataFonte": "Blogs oficiais de lançamento datados de 2026-10-12."
+      },
+      "fontes": [
+        {
+          "url": "https://dev.meta.ai/models/muse-wonder",
+          "titulo": "Muse Wonder - Meta AI",
+          "tipo": "oficial",
+          "dataConsulta": "2026-12-24"
+        },
+        {
+          "url": "https://dev.meta.ai/docs/muse-wonder",
+          "titulo": "Muse Wonder - Meta Model API",
+          "tipo": "oficial",
+          "dataConsulta": "2026-12-24"
+        },
+        {
+          "url": "https://dev.meta.ai/docs/reasoning",
+          "titulo": "Reasoning - Meta Model API",
+          "tipo": "oficial",
+          "dataConsulta": "2026-12-24"
+        },
+        {
+          "url": "https://dev.meta.ai/resources/blog/build-with-muse-wonder",
+          "titulo": "Put your ideas to work with Muse Wonder and Muse Wonder Full",
+          "tipo": "oficial",
+          "dataPublicacaoOuAtualizacao": "2026-10-12",
+          "dataConsulta": "2026-12-24"
+        },
+        {
+          "url": "https://research.meta.ai/blog/muse-wonder",
+          "titulo": "Muse Wonder: A Frontier Model For Personal & Professional AI Agents",
+          "tipo": "oficial",
+          "dataPublicacaoOuAtualizacao": "2026-10-12",
+          "dataConsulta": "2026-12-24"
+        }
+      ],
+      "divergenciasOuLacunas": [
+        "Demais níveis de raciocínio além de 'max' no Muse Code não apareceram explicitamente no snippet oficial.",
+        "Data de corte de conhecimento oficial e saída máxima específica do Muse Wonder Full não encontradas em snippets oficiais.",
+        "Limite numérico de upload de arquivos nos planos Power/Maximum não publicado nos snippets."
+      ]
+    }
+  ],
+  "registroParcialMuseWonderAteRaciocinio": {
+    "variante": "Muse Wonder",
+    "empresa": "Meta",
+    "provedorApi": "Meta Model API / Muse Code / Microsoft Foundry / Google Cloud / OpenRouter",
+    "idApi": {
+      "metaModelApi": "muse-wonder-1.0",
+      "googleCloud": "meta/muse-wonder-1.0 (campo model='muse-wonder-1.0' no endpoint global /locations/global/publishers/meta/v1/responses)",
+      "microsoftFoundry": "muse-wonder-1.0"
+    },
+    "dataLancamento": {
+      "metaModelApiEMuseCode": "2026-10-12",
+      "googleCloud": "2026-11-09"
+    },
+    "status": "Preview / Public Preview",
+    "aposentadoria": "Não encontrado",
+    "contextoMaxTokens": 1048576,
+    "saidaMaxTokens": 524288,
+    "corteConhecimento": "Não encontrado em documentação oficial da Meta nesta verificação (página dev.meta.ai/help/about-model-api/knowledge-cutoff existe, mas o corpo não apareceu no snippet; fonte secundária cita 2026-01-04, não validado oficialmente).",
+    "modalidadesEntrada": {
+      "metaModelApi": [
+        "text",
+        "image",
+        "video",
+        "audio",
+        "PDF"
+      ],
+      "googleCloud": [
+        "text",
+        "image"
+      ]
+    },
+    "modalidadesSaida": [
+      "text"
+    ],
+    "raciocinio": {
+      "metaModelApi": {
+        "niveis": [
+          "minimal",
+          "low",
+          "medium",
+          "high",
+          "xhigh",
+          "max"
+        ],
+        "padrao": "max",
+        "none": "Não suportado (retorna HTTP 400)",
+        "nota": "'max' em muse-wonder-1.0 NÃO seleciona Muse Wonder Full.",
+        "resumoEReplay": "Responses API: reasoning.summary ('auto', 'concise', 'detailed'; generate_summary descontinuado; não garantido em toda resposta; indisponível em Chat Completions). Replay stateless: include=['reasoning.encrypted_content']."
+      },
+      "googleCloud": {
+        "niveis": [
+          "minimal",
+          "low",
+          "medium",
+          "high",
+          "xhigh"
+        ],
+        "maxDisponivel": false,
+        "none": "Não suportado",
+        "resumoEReplay": "Resumos de raciocínio NÃO retornados; apenas conteúdo criptografado."
+      }
+    }
+  }
+}

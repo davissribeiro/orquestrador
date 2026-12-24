@@ -1,0 +1,352 @@
+{
+  "consultadoEm": "2026-12-23",
+  "modelosNovos": [
+    {
+      "nome": "Claude Opus 5.6",
+      "provedor": "Anthropic",
+      "apareceEm": [
+        "Arena",
+        "LiveBench",
+        "Artificial Analysis"
+      ],
+      "fonteOficial": "Anthropic — Introducing Claude Opus 5.6 and Claude Sonnet 5.6",
+      "url": "https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6",
+      "dataDaFonte": "2026-12-21"
+    },
+    {
+      "nome": "Claude Sonnet 5.6",
+      "provedor": "Anthropic",
+      "apareceEm": [
+        "Arena",
+        "LiveBench",
+        "Artificial Analysis"
+      ],
+      "fonteOficial": "Anthropic — Introducing Claude Opus 5.6 and Claude Sonnet 5.6",
+      "url": "https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6",
+      "dataDaFonte": "2026-12-21"
+    },
+    {
+      "nome": "Kimi K3.2 Flash",
+      "provedor": "Moonshot AI (Kimi)",
+      "apareceEm": [
+        "Arena",
+        "Artificial Analysis"
+      ],
+      "fonteOficial": "Kimi (Moonshot AI) — Kimi K3.2 Flash Tech Blog",
+      "url": "https://www.kimi.ai/blog/kimi-k3-2-flash",
+      "dataDaFonte": "2026-12-23"
+    },
+    {
+      "nome": "Claude Fable 5.1",
+      "provedor": "Anthropic",
+      "apareceEm": [
+        "Arena"
+      ],
+      "fonteOficial": "Anthropic — Introducing Claude Fable 5.1 and Claude Mythos 5.1",
+      "url": "https://www.anthropic.com/claude-fable-and-mythos-5-1",
+      "dataDaFonte": "2026-09-15"
+    },
+    {
+      "nome": "GPT-6 Astra",
+      "provedor": "OpenAI",
+      "apareceEm": [
+        "Arena"
+      ],
+      "fonteOficial": "OpenAI — GPT-6 Astra System Card (OpenAI Deployment Safety Hub)",
+      "url": "https://deploymentsafety.openai.com/gpt-6-astra",
+      "dataDaFonte": "2026-09-03"
+    },
+    {
+      "nome": "GPT-6.2 Astra",
+      "provedor": "OpenAI",
+      "apareceEm": [
+        "Arena"
+      ],
+      "fonteOficial": "OpenAI — GPT-6.2 System Card (OpenAI Deployment Safety Hub)",
+      "url": "https://deploymentsafety.openai.com/gpt-6-2-astra-sol",
+      "dataDaFonte": "2026-11-17"
+    },
+    {
+      "nome": "Mistral 5 Nano (Preview)",
+      "provedor": "Mistral AI",
+      "apareceEm": [
+        "Arena",
+        "LiveBench",
+        "Artificial Analysis"
+      ],
+      "fonteOficial": "Mistral AI — Mistral 5. Nano and Flash",
+      "url": "https://mistral.ai/news/mistral-5/",
+      "dataDaFonte": "2026-12-17"
+    },
+    {
+      "nome": "Mistral Large 4 1029",
+      "provedor": "Mistral AI",
+      "apareceEm": [
+        "LiveBench",
+        "Artificial Analysis"
+      ],
+      "fonteOficial": "Mistral AI — Introducing Mistral Large 4 (public preview)",
+      "url": "https://mistral.ai/news/mistral-large-4/",
+      "dataDaFonte": "2026-10-06"
+    },
+    {
+      "nome": "DeepSeek V4.1 Flash 1017",
+      "provedor": "DeepSeek",
+      "apareceEm": [
+        "LiveBench"
+      ],
+      "fonteOficial": "DeepSeek — Hugging Face model card (deepseek-ai/DeepSeek-V4.1-Flash-1017)",
+      "url": "https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1017",
+      "dataDaFonte": "2026-12-14"
+    },
+    {
+      "nome": "Muse Spark 1.3",
+      "provedor": "Meta",
+      "apareceEm": [
+        "LiveBench"
+      ],
+      "fonteOficial": "Meta AI Research — Introducing Muse Spark 1.3",
+      "url": "https://research.meta.ai/blog/introducing-muse-spark-1-3",
+      "dataDaFonte": "2026-09-02"
+    },
+    {
+      "nome": "Muse Glimmer 1.5",
+      "provedor": "Meta",
+      "apareceEm": [
+        "LiveBench",
+        "Artificial Analysis"
+      ],
+      "fonteOficial": "Meta AI Research — Muse Glimmer 1.5: Pushing the Frontier of Local Agentic Models",
+      "url": "https://research.meta.ai/blog/muse-glimmer-1-5",
+      "dataDaFonte": "2026-12-18"
+    },
+    {
+      "nome": "Muse Ember 1.0",
+      "provedor": "Meta",
+      "apareceEm": [
+        "Arena"
+      ],
+      "fonteOficial": "Meta AI Research — Introducing Our Smallest, Most Efficient Model: Muse Ember",
+      "url": "https://research.meta.ai/blog/muse-ember",
+      "dataDaFonte": "2026-11-09"
+    },
+    {
+      "nome": "Muse Video 2",
+      "provedor": "Meta",
+      "apareceEm": [
+        "Arena"
+      ],
+      "fonteOficial": "Meta AI Research — Introducing Muse Video 2 and Muse Image 2",
+      "url": "https://research.meta.ai/blog/muse-video2-and-image2",
+      "dataDaFonte": "2026-12-16"
+    },
+    {
+      "nome": "Dreamina Seedance 2.6",
+      "provedor": "ByteDance (Dreamina)",
+      "apareceEm": [
+        "Arena"
+      ],
+      "fonteOficial": "ByteDance / Dreamina — Página oficial do Seedance 2.6",
+      "url": "https://dreamina.capcut.com/pt-br/seedance/seedance-2-6",
+      "dataDaFonte": "sem data publicada na página (consultado em 2026-12-23)"
+    },
+    {
+      "nome": "MiniMax M3.1 Flash",
+      "provedor": "MiniMax",
+      "apareceEm": [
+        "LiveBench"
+      ],
+      "fonteOficial": "MiniMax — MiniMax M3.1 Flash: Redefining Agent Performance and Cost",
+      "url": "https://www.minimax.io/blog/minimax-m31f",
+      "dataDaFonte": "2026-10-19"
+    },
+    {
+      "nome": "GLM-5.3 Flash",
+      "provedor": "Z.ai",
+      "apareceEm": [
+        "LiveBench",
+        "Artificial Analysis"
+      ],
+      "fonteOficial": "Z.ai Developer Docs — Release Notes (New Released)",
+      "url": "https://docs.z.ai/release-notes/new-released",
+      "dataDaFonte": "2026-08-26"
+    },
+    {
+      "nome": "Qwen4-35B-A3B",
+      "provedor": "Alibaba (Qwen)",
+      "apareceEm": [
+        "LiveBench",
+        "Artificial Analysis"
+      ],
+      "fonteOficial": "Qwen — Hugging Face model card (Qwen/Qwen4-35B-A3B)",
+      "url": "https://huggingface.co/Qwen/Qwen4-35B-A3B",
+      "dataDaFonte": "2026-12-04"
+    },
+    {
+      "nome": "MiMo V2.6 Pro",
+      "provedor": "Xiaomi",
+      "apareceEm": [
+        "LiveBench",
+        "Artificial Analysis"
+      ],
+      "fonteOficial": "Xiaomi — MiMo-V2.6",
+      "url": "https://mimo.xiaomi.com/mimo-v2-6",
+      "dataDaFonte": "2026-09-22"
+    },
+    {
+      "nome": "MiMo-V2.6-Flash",
+      "provedor": "Xiaomi",
+      "apareceEm": [
+        "Arena",
+        "Artificial Analysis"
+      ],
+      "fonteOficial": "Xiaomi — MiMo-V2.6",
+      "url": "https://mimo.xiaomi.com/mimo-v2-6",
+      "dataDaFonte": "2026-09-22"
+    },
+    {
+      "nome": "Inkling 2 Small",
+      "provedor": "Thinking Machines Lab",
+      "apareceEm": [
+        "LiveBench",
+        "Artificial Analysis"
+      ],
+      "fonteOficial": "Thinking Machines Lab — Introducing Inkling 2 Small",
+      "url": "https://thinkingmachines.ai/news/inkling-2-small/",
+      "dataDaFonte": "2026-11-05"
+    },
+    {
+      "nome": "Inkling 2 Mini",
+      "provedor": "Thinking Machines Lab",
+      "apareceEm": [
+        "LiveBench",
+        "Artificial Analysis"
+      ],
+      "fonteOficial": "Thinking Machines Lab — Introducing Inkling 2 Mini / Model Card",
+      "url": "https://thinkingmachines.ai/model-card/inkling-2-mini/",
+      "dataDaFonte": "2026-11-20"
+    },
+    {
+      "nome": "Nemotron 3.5 Super VL",
+      "provedor": "NVIDIA",
+      "apareceEm": [
+        "LiveBench",
+        "Artificial Analysis"
+      ],
+      "fonteOficial": "NVIDIA Developer Blog — NVIDIA Nemotron 3.5 Super VL Powers Specialized Agents",
+      "url": "https://developer.nvidia.com/blog/nvidia-nemotron-3-5-super-vl-powers-specialized-agents-with-multimodal-reasoning/",
+      "dataDaFonte": "2026-10-15"
+    },
+    {
+      "nome": "Nemotron 3.5 Super VL (NVFP4)",
+      "provedor": "NVIDIA",
+      "apareceEm": [
+        "Arena",
+        "LiveBench"
+      ],
+      "fonteOficial": "NVIDIA — Hugging Face model card (nvidia/NVIDIA-Nemotron-3.5-Super-VL-120B-A12B-NVFP4)",
+      "url": "https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Super-VL-120B-A12B-NVFP4",
+      "dataDaFonte": "2026-10-16"
+    },
+    {
+      "nome": "SubQ Savant 1.5",
+      "provedor": "Subquadratic",
+      "apareceEm": [
+        "Artificial Analysis"
+      ],
+      "fonteOficial": "Subquadratic — SubQ Savant 1.5: Improved Coding and Long-Horizon Agentic Tasks",
+      "url": "https://subq.ai/subq-savant-1-5",
+      "dataDaFonte": "2026-12-21"
+    },
+    {
+      "nome": "Step 5",
+      "provedor": "StepFun",
+      "apareceEm": [
+        "Artificial Analysis"
+      ],
+      "fonteOficial": "StepFun Documentation — Step 5",
+      "url": "https://platform.stepfun.ai/docs/en/guides/models/step-5",
+      "dataDaFonte": "sem data publicada na página (consultado em 2026-12-23)"
+    },
+    {
+      "nome": "Tencent Hy4",
+      "provedor": "Tencent",
+      "apareceEm": [
+        "Artificial Analysis"
+      ],
+      "fonteOficial": "Tencent — Tencent Launches Hy4, Joining the Ranks of the World's Leading Open-Source AI Models",
+      "url": "https://www.tencent.com/tencent-launches-hy4-joining-the-ranks-of-the-worlds-leading-open-source-ai-models/",
+      "dataDaFonte": "2026-11-04"
+    },
+    {
+      "nome": "Tencent Hy4 Flash",
+      "provedor": "Tencent",
+      "apareceEm": [
+        "Artificial Analysis"
+      ],
+      "fonteOficial": "Tencent — Tencent Launches Hy4 flash to Power High-Speed, Cost-Efficient AI Deployment for Everyday Workflows",
+      "url": "https://www.tencent.com/tencent-launches-hy4-flash-to-power-high-speed-cost-efficient-ai-deployment-for-everyday-workflows/",
+      "dataDaFonte": "2026-11-16"
+    },
+    {
+      "nome": "InclusionAI Ling 3.2 Flash",
+      "provedor": "InclusionAI",
+      "apareceEm": [
+        "Artificial Analysis"
+      ],
+      "fonteOficial": "InclusionAI — Hugging Face model card (inclusionAI/Ling-3.2-flash)",
+      "url": "https://huggingface.co/inclusionAI/Ling-3.2-flash",
+      "dataDaFonte": "2026-12-07"
+    },
+    {
+      "nome": "ERNIE 5.5 Flash Preview",
+      "provedor": "Baidu",
+      "apareceEm": [
+        "Artificial Analysis"
+      ],
+      "fonteOficial": "Baidu — Introducing ERNIE 5.5 Flash Preview",
+      "url": "https://ernie.baidu.com/release/ernie-5-5-flash-preview/",
+      "dataDaFonte": "2026-11-11"
+    },
+    {
+      "nome": "Solar Mini 4.5",
+      "provedor": "Upstage",
+      "apareceEm": [
+        "Artificial Analysis"
+      ],
+      "fonteOficial": "Upstage Console Documentation — Solar Mini 4.5",
+      "url": "https://console.upstage.ai/docs/models/solar-mini-4-5",
+      "dataDaFonte": "2026-12-03"
+    },
+    {
+      "nome": "Beam 1.0",
+      "provedor": "Reflection",
+      "apareceEm": [
+        "Artificial Analysis"
+      ],
+      "fonteOficial": "Reflection — Hugging Face model card (reflection/Beam-1.0-501B-A23B)",
+      "url": "https://huggingface.co/reflection/Beam-1.0-501B-A23B",
+      "dataDaFonte": "2026-11-19"
+    },
+    {
+      "nome": "Cohere Command A+",
+      "provedor": "Cohere",
+      "apareceEm": [
+        "Artificial Analysis"
+      ],
+      "fonteOficial": "Cohere Documentation — Cohere's Command A+ Model",
+      "url": "https://docs.cohere.com/docs/command-a-plus",
+      "dataDaFonte": "2026-05-20"
+    },
+    {
+      "nome": "Cohere North Mini Code",
+      "provedor": "Cohere",
+      "apareceEm": [
+        "Artificial Analysis"
+      ],
+      "fonteOficial": "Cohere Documentation — Announcing Cohere's North Mini Code",
+      "url": "https://docs.cohere.com/changelog/north-mini-code-1-0",
+      "dataDaFonte": "2026-06-09"
+    }
+  ]
+}

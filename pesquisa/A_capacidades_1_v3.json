@@ -1,0 +1,277 @@
+{
+  "consultadoEm": "2026-12-24",
+  "capacidades": [
+    {
+      "variante": "Gemini Helium",
+      "provedor": "Google",
+      "classificacao": "FATO-PRIM",
+      "raciocinio": "Thinking suportado na API com 5 níveis via thinking_level: minimal, low, medium, high (padrão) e xhigh. Raciocínio dinâmico com thought steps. No aplicativo Gemini pessoal, a v2 registrou seleção manual de 3 níveis (Android: Low, Medium, High; Desktop PT: Baixa, Médio, Alto; Baixo por padrão), detalhe não exibido nos trechos retornados da página de ajuda nesta revisão.",
+      "ferramentas": "Suportadas na Gemini API (aistudio.google.com/docs/models/gemini-helium): Agentic video understanding, Code execution, Computer use, Context caching (apenas implícito; explícito não suportado), File search, Function calling, Grounding with Google Maps e Grounding with Google Search; na versão localizada ?hl=ja da mesma página constam ainda Tool retrieval (Supported), Image generation (not-supported) e Live API (not-supported), além do item Structured outputs (status truncado no snippet, registrado como suportado na v2). Audio generation: não suportado. URL context: listado na v2 (não visível no trecho truncado desta consulta). Opções de consumo: Batch API, Flex inference e Priority inference.",
+      "limitacoes": "Entradas: texto, imagem, vídeo, áudio e documentos (PDF, Office, OpenDocument); saída: texto. Janela de contexto unificada (entrada + raciocínio + saída): 1.048.576 tokens. Saída máxima — divergência oficial entre páginas do Google confirmada em 24/12/2026: Google AI Studio Docs (docs/models/gemini-helium e docs/thinking) informa 65.536 tokens padrão síncrono por requisição (até 1.048.576 compartilhados na janela unificada via long decode com background=True ou continuação no cliente), enquanto o Model Card do Google DeepMind (deepmind.google/models/model-cards/gemini-helium/) informa até 128K tokens de saída síncrona padrão / até 1M via background long decode. Corte de conhecimento: março de 2026 (conforme v1/v2; trecho não reexibido nesta consulta). Preço API Paid Tier Standard (por 1M tokens, USD): US$ 1,50 entrada / US$ 7,50 saída (inclui thinking tokens) / US$ 0,075 cache implícito. Free Tier disponível (grátis; dados usados para melhorar produtos). Grounding Search/Maps (pago): 5.000 requisições grátis/mês compartilhadas entre Gemini 3+, depois US$ 14/1.000 (limite diário de 1.500/dia no Search). Limite geral da Gemini API registrado na v1: arquivo de entrada 2 GB e armazenamento 20 GB (não reexibido nos snippets desta revisão).",
+      "disponibilidade": [
+        {
+          "plataforma": "Gemini API / Google AI Studio",
+          "plano": "Free Tier e Paid Tier (Standard, Batch, Flex, Priority; ID: gemini-helium)",
+          "fonte": "Google AI Studio — Gemini Helium specs",
+          "url": "https://aistudio.google.com/docs/models/gemini-helium"
+        },
+        {
+          "plataforma": "Aplicativo Gemini",
+          "plano": "Disponível a todos no lançamento (18/12/2026); na página de ajuda PT-BR/EN: Google AI Plus (Automático* e Helium em chats; Helium em tarefas), Google AI Pro (Automático*, Helium e Neon em chats; Helium e Neon em tarefas) e Google AI Ultra (Automático*, Helium, Neon e Carbon em chats)",
+          "fonte": "Google Help — Sobre os modelos do Gemini; Google Blog",
+          "url": "https://support.google.com/gemini/answer/18648722?hl=pt-br&co=GENIE.Platform%3DAndroid"
+        },
+        {
+          "plataforma": "Google Antigravity, Gemini for business (API), Modo IA na Busca do Google e Google Workspace",
+          "plano": "Rollout global anunciado em 18/12/2026; Modo IA na Busca para assinantes Google AI Pro e Google AI Ultra",
+          "fonte": "Google Blog — Introducing Gemini Helium",
+          "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-helium/"
+        },
+        {
+          "plataforma": "Programa Fairwind (Helium for cyber)",
+          "plano": "Contas aprovadas via API em Gemini for business a partir de 23/12/2026 (variante gemini-helium-cyber-permissive documentada no Google Cloud em 24/12/2026; CodeMender e Wiz Red Agent anunciados como em breve)",
+          "fonte": "Google Cloud Documentation e Google Blog",
+          "url": "https://docs.cloud.google.com/gemini/platform/models/gemini/helium"
+        },
+        {
+          "plataforma": "GitHub Copilot",
+          "plano": "Copilot Pro, Copilot Pro+, Copilot Max, Copilot Business e Copilot Enterprise com usage-based billing (assinaturas anuais que ainda usam premium requests não incluem este modelo). Seletores: Visual Studio Code, Visual Studio, Copilot CLI, Copilot cloud agent, GitHub Copilot app, github.com, GitHub Mobile (iOS/Android), JetBrains IDEs, Xcode e Eclipse",
+          "fonte": "GitHub Changelog — Gemini Helium in GitHub Copilot",
+          "url": "https://blog.github.com/changelog/2026-12-18-gemini-helium-in-github-copilot/"
+        },
+        {
+          "plataforma": "Azure Databricks (Unity Gateway)",
+          "plano": "Service name system.ai.gemini-helium (endpoint global com cross-geography routing e endpoint US; hospedado e faturado pelo Databricks)",
+          "fonte": "Microsoft Learn — Azure Databricks supported models",
+          "url": "https://learn.microsoft.com/en-us/azure/databricks/machine-learning/foundation-model-apis/supported-models"
+        }
+      ],
+      "fonte": "Google AI Studio Docs, Google DeepMind Model Card, Google Blog, Google Cloud Docs, Google Help, GitHub Changelog e Microsoft Learn",
+      "url": "https://aistudio.google.com/docs/models/gemini-helium",
+      "dataDaFonte": "2026-12-24",
+      "observacao": "Revisão v3 (24/12/2026): (1) Plano do GitHub Copilot resolvido no changelog oficial de 18/12/2026 (Pro, Pro+, Max, Business e Enterprise sob usage-based billing; exclui assinaturas anuais com premium requests), corrigindo a lacuna da v2. (2) Restaurado o registro da divergência oficial sobre saída síncrona padrão (65.536 no AI Studio vs. 128K no Model Card), confirmada em ambas as páginas oficiais. (3) Adicionada disponibilidade no Azure Databricks (Unity Gateway) e confirmada variante gemini-helium-cyber-permissive em docs.cloud.google.com (24/12/2026). (4) Disponibilidade no Microsoft Copilot / Microsoft 365 Copilot: não encontrada em fontes oficiais (microsoft.com, learn.microsoft.com, techcommunity.microsoft.com; a menção em developer.microsoft.com/en-us/changelog refere-se ao GitHub Copilot)."
+    },
+    {
+      "variante": "Gemini 4 Neon",
+      "provedor": "Google",
+      "classificacao": "FATO-PRIM",
+      "raciocinio": "Thinking suportado na API com 4 níveis via thinking_level: low, medium, high (padrão) e xhigh. Não suporta minimal (rejeitado com erro conforme v1/v2 e docs/thinking).",
+      "ferramentas": "Confirmadas em aistudio.google.com/docs/models/gemini-4-neon e whats-new-gemini-4-neon: Agentic video understanding (padrão: static), Code execution, Computer use, Context caching (apenas implícito; explícito não suportado), suporte ao agente Antigravity (Gemini Managed Agents) e Audio generation (não suportado). Demais itens registrados na v2 (File search, Function calling, Grounding Search/Maps, Structured outputs, Tool retrieval preview, URL context, Batch/Flex/Priority, Image generation e Live API não suportados) mantidos por consistência com a v2 (não visíveis nos trechos truncados desta consulta).",
+      "limitacoes": "Entradas: texto, imagem, vídeo, áudio e documentos (PDF, Office, OpenDocument); saída: texto (conforme v1/v2). Janela de contexto unificada (entrada + raciocínio + saída): 1.048.576 tokens. Saída máxima síncrona: 65.536 tokens (streaming e não-streaming); até 1.048.576 com long decode (background=True ou continuação no cliente). Sem Free Tier na API. Sem cache explícito (somente implícito). Corte de conhecimento: março de 2026 (em alguns domínios pode ser menos atualizado), confirmado no Model Card oficial. Preço API Paid Tier Standard (por 1M tokens, USD): US$ 3,00 entrada / US$ 15,00 saída (inclui thinking tokens) / US$ 0,15 cache implícito. Grounding Search/Maps: 5.000 requisições grátis/mês compartilhadas entre Gemini 3+, depois US$ 14/1.000 (limite diário de 1.500/dia no Search). Parâmetros temperature, top_p e top_k ignorados se dentro da faixa e erro 400 se fora (registrado na v1, não reexibido no trecho desta revisão).",
+      "disponibilidade": [
+        {
+          "plataforma": "Gemini API / Google AI Studio",
+          "plano": "Paid Tier apenas (sem Free Tier; ID: gemini-4-neon)",
+          "fonte": "Google AI Studio — Gemini Neon specs",
+          "url": "https://aistudio.google.com/docs/models/gemini-4-neon"
+        },
+        {
+          "plataforma": "Aplicativo Gemini",
+          "plano": "Google AI Pro (chats e tarefas) e Google AI Ultra (chats; tarefas conforme v2)",
+          "fonte": "Google Help — Sobre os modelos do Gemini",
+          "url": "https://support.google.com/gemini/answer/18648722?hl=pt-br&co=GENIE.Platform%3DAndroid"
+        },
+        {
+          "plataforma": "Google Antigravity (Managed Agents), Gemini for business e Android Studio",
+          "plano": "Antigravity suporta gemini-4-neon isolado ou pareado com Hydrogen; detalhes de plano de Gemini for business e Android Studio conforme v2",
+          "fonte": "Google AI Studio — What's new in Gemini Neon",
+          "url": "https://aistudio.google.com/docs/whats-new-gemini-4-neon"
+        },
+        {
+          "plataforma": "Fairwind Program (cibersegurança)",
+          "plano": "Variante gemini-4-neon-cyber-permissive (conforme v2)",
+          "fonte": "Google Cloud Docs — Get started with the latest Gemini models",
+          "url": "https://docs.cloud.google.com/gemini/platform/models/start/get-started-with-gemini-4"
+        },
+        {
+          "plataforma": "GitHub Copilot",
+          "plano": "Copilot Pro+, Max, Business e Enterprise (usage-based billing; não inclui Pro). Seletores: Visual Studio Code, Visual Studio, Copilot CLI, GitHub Copilot coding agent, GitHub Copilot app, github.com, GitHub Mobile (iOS/Android), JetBrains IDEs, Xcode e Eclipse",
+          "fonte": "GitHub Changelog — Gemini 4 Neon in GitHub Copilot",
+          "url": "https://blog.github.com/changelog/2026-11-18-gemini-4-neon-in-github-copilot/"
+        },
+        {
+          "plataforma": "Azure Databricks (Unity Gateway)",
+          "plano": "Disponível desde nov/2026 (conforme v2)",
+          "fonte": "Microsoft Learn — Azure Databricks Release Notes",
+          "url": "https://learn.microsoft.com/en-us/azure/databricks/release-notes/product/2026/november"
+        }
+      ],
+      "fonte": "Google DeepMind Model Card, Google AI Studio Docs, Google Help e GitHub Changelog",
+      "url": "https://aistudio.google.com/docs/models/gemini-4-neon",
+      "dataDaFonte": "2026-11-18",
+      "observacao": "Revisão v3 (24/12/2026): (1) Data de corte de conhecimento preenchida como março de 2026 com base no Model Card oficial (deepmind.google/models/model-cards/gemini-4-neon/, 18/11/2026), resolvendo a lacuna da v2. (2) Planos do GitHub Copilot confirmados no changelog oficial de 18/11/2026: Pro+, Max, Business e Enterprise sob usage-based billing (Pro não incluído). (3) Preço de cache implícito (US$ 0,15/1M tokens) e tabela de Grounding confirmados diretamente em aistudio.google.com/docs/models/gemini-4-neon, resolvendo a omissão da v1. (4) Disponibilidade no Microsoft Copilot / Microsoft 365 Copilot: não encontrada em fontes oficiais."
+    },
+    {
+      "variante": "Gemini 4 Carbon",
+      "provedor": "Google",
+      "classificacao": "FATO-PRIM",
+      "raciocinio": "Thinking suportado na API com 3 níveis via thinking_level: low, medium (padrão) e high (em gemini-4-carbon-cyber-permissive o padrão é HIGH). Definir thinking_budget ou thinking_level='MINIMAL' retorna erro HTTP 400 (Google Cloud Docs).",
+      "ferramentas": "Google AI Studio informa que Carbon, Neon e Hydrogen compartilham a mesma arquitetura de long decode e built-in tools (v2 detalha Agentic video understanding padrão static, Code execution, Computer use, implicit caching only, File search, Function calling, Grounding Search/Maps, Structured outputs, Tool retrieval preview, URL context; Audio/Image/Live API não suportados). No Google Cloud, Computer use é suportado em gemini-4-carbon e NÃO suportado em gemini-4-carbon-cyber-permissive. Demais detalhes de Google Cloud da v1 (Parallel Web Search, Exa, Enterprise Web Grounding, RAG, tuning não suportado) mantidos como referência não reexibida no snippet curto.",
+      "limitacoes": "Entradas: texto, imagem, vídeo, áudio e documentos (PDF, Office, OpenDocument); saída: texto. Janela de contexto unificada (entrada + raciocínio + saída): 1.048.576 tokens. Saída máxima síncrona: até 65.536 tokens em streaming e até 32.768 tokens em chamadas não-streaming (aistudio.google.com/docs/thinking); até 1.048.576 via long decode (background=True ou continuação). Sem Free Tier na API. Sem cache explícito (somente implícito). Corte de conhecimento: março de 2026 (em alguns domínios pode ser menos atualizado), confirmado no Model Card oficial. Preço API Paid Tier Standard (por 1M tokens, USD): US$ 4,00 entrada / US$ 20,00 saída (inclui thinking tokens) / US$ 0,20 cache implícito (obs.: v2 registra preço promocional histórico de lançamento de US$ 2/US$ 10 nos anúncios de 28/10 e 10/11/2026; tabela atual do AI Studio exibe US$ 4,00/US$ 20,00). Limites detalhados de arquivo do Google Cloud registrados na v1 (3.000 imagens/PDFs, 6.500 multimodais c/ texto simples, 10 vídeos, 1.000 áudios, inline 256 MB, Cloud Storage 2 GiB - 500 KiB, URL HTTP/S 15 MiB) mantidos sem reexibição no snippet desta consulta.",
+      "disponibilidade": [
+        {
+          "plataforma": "Gemini API / Google AI Studio",
+          "plano": "Paid Tier apenas (sem Free Tier; ID: gemini-4-carbon)",
+          "fonte": "Google AI Studio — Gemini Carbon specs",
+          "url": "https://aistudio.google.com/docs/models/gemini-4-carbon"
+        },
+        {
+          "plataforma": "Aplicativo Gemini",
+          "plano": "Google AI Ultra (chats; tarefas conforme v2)",
+          "fonte": "Google Help — Sobre os modelos do Gemini",
+          "url": "https://support.google.com/gemini/answer/18648722?hl=pt-br&co=GENIE.Platform%3DAndroid"
+        },
+        {
+          "plataforma": "Google Cloud (Gemini Platform)",
+          "plano": "GA (10/11/2026, regiões global, us, eu conforme v1); variante gemini-4-carbon-cyber-permissive (padrão HIGH, sem Computer use, allowlist Fairwind)",
+          "fonte": "Google Cloud Documentation",
+          "url": "https://docs.cloud.google.com/gemini/platform/models/gemini/4-carbon"
+        },
+        {
+          "plataforma": "GitHub Copilot",
+          "plano": "Copilot Pro+, Max, Business e Enterprise (usage-based billing; não inclui Pro). Seletores: Visual Studio Code, Visual Studio, Copilot CLI, GitHub Copilot coding agent, GitHub Copilot app, github.com, GitHub Mobile (iOS/Android), JetBrains IDEs, Xcode e Eclipse",
+          "fonte": "GitHub Changelog — Gemini 4 Carbon in GitHub Copilot",
+          "url": "https://blog.github.com/changelog/2026-11-10-gemini-4-carbon-in-github-copilot/"
+        },
+        {
+          "plataforma": "Azure Databricks (Unity Gateway)",
+          "plano": "Listado entre os modelos suportados do Unity Gateway",
+          "fonte": "Microsoft Learn — Azure Databricks supported models",
+          "url": "https://learn.microsoft.com/en-us/azure/databricks/machine-learning/foundation-model-apis/supported-models"
+        }
+      ],
+      "fonte": "Google AI Studio Docs, Google DeepMind Model Card, Google Cloud Docs, GitHub Changelog, Google Help e Microsoft Learn",
+      "url": "https://aistudio.google.com/docs/models/gemini-4-carbon",
+      "dataDaFonte": "2026-12-23",
+      "observacao": "Revisão v3 (24/12/2026): (1) Data de corte de conhecimento preenchida como março de 2026 com base no Model Card oficial (deepmind.google/models/model-cards/gemini-4-carbon/, 10/11/2026), resolvendo a lacuna da v2. (2) Planos do GitHub Copilot confirmados no changelog oficial de 10/11/2026: Pro+, Max, Business e Enterprise sob usage-based billing (Pro não incluído). (3) Removido o relato de usuário sobre Visual Studio Copilot que constava na observação da v2; o suporte ao Visual Studio no GitHub Copilot está confirmado oficialmente no changelog do GitHub de 10/11/2026. (4) Acrescentada precisão oficial de aistudio.google.com/docs/thinking: limite síncrono não-streaming de 32.768 tokens (65.536 em streaming), além da confirmação de padrão HIGH e ausência de Computer use em gemini-4-carbon-cyber-permissive (Cloud Docs, 23/12/2026). (5) Adicionado Azure Databricks (Unity Gateway). Disponibilidade no Microsoft Copilot / Microsoft 365 Copilot: não encontrada em fontes oficiais."
+    },
+    {
+      "variante": "Gemini 4 Hydrogen",
+      "provedor": "Google",
+      "classificacao": "FATO-PRIM",
+      "raciocinio": "Thinking suportado na API com 4 níveis via thinking_level: low, medium, high (padrão confirmado em whats-new-gemini-4-hydrogen e docs/thinking) e xhigh. Rejeita minimal com erro.",
+      "ferramentas": "Google AI Studio confirma que Hydrogen, Neon e Carbon compartilham as mesmas built-in tools (v2 detalha Agentic video understanding padrão static, Code execution, Computer use, File search, Function calling, Grounding Search/Maps, Structured outputs, Tool retrieval preview, URL context; Audio/Image/Live API não suportados). É o modelo padrão do agente Antigravity em Gemini Managed Agents. Context caching: apenas implícito (>= 4.096 tokens, 95% de desconto em cache hits); explícito não suportado (cachedContents/caches.create não suportados).",
+      "limitacoes": "Entradas: texto, imagem, vídeo, áudio e documentos (PDF, Office, OpenDocument); saída: texto (conforme v1/v2). Janela de contexto unificada (entrada + raciocínio + saída): 1.048.576 tokens. Saída máxima síncrona: 65.536 tokens (streaming e não-streaming); até 1.048.576 com long decode (background=True ou continuação). Parâmetros temperature, top_p e top_k ignorados se dentro da faixa; erro 400 se fora. Corte de conhecimento: março de 2026 (em alguns domínios pode ser menos atualizado), confirmado no Model Card oficial. Preço API Paid Tier Standard (por 1M tokens, USD, conforme v1/v2): US$ 1,50 entrada / US$ 7,50 saída / US$ 0,075 cache implícito; Free Tier disponível (dados usados para melhorar produtos). Grounding Search/Maps: 5.000 grátis/mês compartilhados, depois US$ 14/1.000 (limite 1.500/dia Search). Opções de consumo (v1/v2): Batch, Flex e Priority.",
+      "disponibilidade": [
+        {
+          "plataforma": "Gemini API / Google AI Studio",
+          "plano": "Free Tier e Paid Tier (ID: gemini-4-hydrogen)",
+          "fonte": "Google AI Studio — What's new in Gemini Hydrogen",
+          "url": "https://aistudio.google.com/docs/whats-new-gemini-4-hydrogen"
+        },
+        {
+          "plataforma": "Google Antigravity (Managed Agents)",
+          "plano": "Modelo padrão do agente Antigravity em Gemini Managed Agents",
+          "fonte": "Google AI Studio — What's new in Gemini Hydrogen",
+          "url": "https://aistudio.google.com/docs/whats-new-gemini-4-hydrogen"
+        },
+        {
+          "plataforma": "Google Sheets, Busca do Google e Gemini for business",
+          "plano": "Sheets: Google AI Pro e Ultra; Busca: todos os usuários (lançamento em 12/11/2026); Gemini for business via API (conforme v1/v2)",
+          "fonte": "Google Blog — Introducing Gemini 4 Hydrogen",
+          "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-4-hydrogen/"
+        },
+        {
+          "plataforma": "GitHub Copilot",
+          "plano": "DISPONÍVEL (NÃO descontinuado): Copilot Pro, Pro+, Max, Business e Enterprise (usage-based billing). Seletores: Visual Studio Code, Visual Studio, Copilot CLI, GitHub Copilot coding agent, GitHub Copilot app, github.com, GitHub Mobile (iOS/Android), JetBrains IDEs, Xcode e Eclipse. No changelog de 15/12/2026 aparece como alternativa sugerida para Gemini 3.8 Flash (descontinuado em 14/12/2026)",
+          "fonte": "GitHub Changelog — anúncio de 13/11/2026 e depreciações de 15/12/2026",
+          "url": "https://blog.github.com/changelog/2026-12-15-github-copilot-models-deprecated-on-december-14-2026/"
+        }
+      ],
+      "fonte": "Google AI Studio Docs, Google DeepMind Model Card e GitHub Changelog",
+      "url": "https://aistudio.google.com/docs/whats-new-gemini-4-hydrogen",
+      "dataDaFonte": "2026-12-15",
+      "observacao": "Revisão v3 (24/12/2026): (1) Dúvida do GitHub Copilot RESOLVIDA: no changelog de 15/12/2026 (blog.github.com/changelog/2026-12-15-github-copilot-models-deprecated-on-december-14-2026/), 'Gemini 4 Hydrogen' NÃO é modelo descontinuado — é a coluna 'Suggested alternative' para 'Gemini 3.8 Flash' (descontinuado em 14/12/2026). Sua disponibilidade ativa nos planos Pro, Pro+, Max, Business e Enterprise (usage-based billing) está confirmada no changelog de 13/11/2026. (2) Data de corte de conhecimento preenchida como março de 2026 (Model Card oficial, 12/11/2026). (3) Confirmado thinking_level padrão 'high' e cache implícito >= 4.096 tokens com 95% de desconto em whats-new-gemini-4-hydrogen. (4) No app Gemini pessoal, a página PT-BR/EN atual exibe Helium/Neon/Carbon em vez de Hydrogen (página localizada es-EC em cache ainda listava Hydrogen em tarefas para planos sem Google AI). Recomendação oficial da Gemini API sugere migração para gemini-helium. Disponibilidade no Microsoft Copilot / Microsoft 365 Copilot: não encontrada em fontes oficiais."
+    },
+    {
+      "variante": "Gemini 4 Argon",
+      "provedor": "Google",
+      "classificacao": "FATO-PRIM",
+      "raciocinio": "Thinking suportado (na especificação pré-descontinuação) com 3 níveis via thinking_level: low, medium (padrão, confirmado em whats-new-gemini-4-neon: 'Carbon and Argon default to medium and cap at high') e high.",
+      "ferramentas": "Documentadas antes da descontinuação (v1/v2 concordam): Agentic video understanding, Code execution, Computer use, Context caching (implícito apenas; explícito não suportado), File search, Function calling, Grounding Search/Maps, Structured outputs, Tool retrieval (Preview), URL context. Não suportadas: Audio generation, Image generation, Live API.",
+      "limitacoes": "DESCONTINUADO (deprecated): removido do seletor do Google AI Studio. Efetivo em 15/12/2026, requisições da API para gemini-4-argon de projetos existentes roteiam automaticamente para gemini-4-carbon às tarifas do Carbon (mesmo schema de API, rate limits e tarifas Standard, Batch, Flex e Priority: US$ 4,00 entrada / US$ 20,00 saída por 1M tokens; gemini-4-carbon pode gastar mais thinking tokens). Novos projetos NÃO podem chamar gemini-4-argon. Migração recomendada: gemini-4-carbon ou gemini-4-neon (respostas mais rápidas). Especificações de referência (v1/v2): janela unificada 1.048.576 tokens; saída máxima 65.536 síncrono / até 1.048.576 via long decode; corte de conhecimento março de 2026; entradas texto, imagem, vídeo, áudio e documentos (PDF, Office, OpenDocument); saída texto.",
+      "disponibilidade": [
+        {
+          "plataforma": "Gemini API / Google AI Studio",
+          "plano": "DESCONTINUADO desde 15/12/2026 (bloqueado para novos projetos; projetos existentes roteiam automaticamente para gemini-4-carbon às tarifas do Carbon; indisponível no seletor do AI Studio)",
+          "fonte": "Google AI Studio — Gemini 4 Argon (deprecated)",
+          "url": "https://aistudio.google.com/docs/models/gemini-4-argon"
+        },
+        {
+          "plataforma": "GitHub Copilot",
+          "plano": "DESCONTINUADO em 14/12/2026 (alternativa sugerida: Gemini 4 Carbon; aviso prévio publicado em 13/11/2026)",
+          "fonte": "GitHub Changelog — GitHub Copilot models deprecated on December 14, 2026",
+          "url": "https://blog.github.com/changelog/2026-12-15-github-copilot-models-deprecated-on-december-14-2026/"
+        }
+      ],
+      "fonte": "Google AI Studio Docs e GitHub Changelog",
+      "url": "https://aistudio.google.com/docs/models/gemini-4-argon",
+      "dataDaFonte": "2026-12-15",
+      "observacao": "Revisão v3 (24/12/2026): Descontinuação, datas e rota automática duplamente confirmadas em fontes oficiais: (1) Gemini API em 15/12/2026 — roteamento automático de projetos existentes para gemini-4-carbon às tarifas do Carbon e bloqueio para novos projetos (aistudio.google.com/docs/models/gemini-4-argon). (2) GitHub Copilot em 14/12/2026 — substituto sugerido Gemini 4 Carbon (changelog oficial de 15/12/2026, divergência de URL entre v1 [aviso de 13/11] e v2 [efetivação de 15/12] reconciliada usando o registro efetivo de 15/12). (3) Confirmado padrão de thinking_level 'medium' (vs. omissão na v2) via whats-new-gemini-4-neon. Variante cyber gemini-4-argon-cyber-permissive citada na v2. Disponibilidade no Microsoft Copilot / Microsoft 365 Copilot: não encontrada em fontes oficiais."
+    },
+    {
+      "variante": "Gemini Titanium",
+      "provedor": "Google",
+      "classificacao": "FATO-PRIM",
+      "raciocinio": "não encontrado (nenhuma lista de níveis configuráveis de thinking_level publicada nas fontes oficiais consultadas; v2 registra que o relatório de avaliação cita apenas execuções em 'highest thinking/reasoning setting' e 'high thinking setting').",
+      "ferramentas": "não encontrada lista pública de ferramentas nativas da Gemini API. Fontes oficiais (Fairwind Program, Google Blog e Wiz Blog) descrevem uso em cibersegurança defensiva e ofensiva autorizada: descoberta/validação de vulnerabilidades, pentesting, engenharia reversa de malware e binários, e integração com agentes especializados CodeMender (verificação/correção) e Wiz Red Agent (recurso swarm aberto a parceiros de lançamento apenas contra domínios estritamente verificados).",
+      "limitacoes": "Modelo NÃO disponível ao público geral (acesso restrito via vetting no tier Fairwind Beacon, exigindo MFA resistente a phishing, controle de acesso interno e due diligence/checagem de antecedentes). Preço confirmado no Google Blog de 16/12/2026: US$ 6,00 por milhão de tokens de entrada e US$ 30,00 por milhão de tokens de saída. ID/endpoint exato na API, janela de contexto, saída máxima, modalidades de entrada/saída e corte de conhecimento: não encontrados em fontes públicas oficiais.",
+      "disponibilidade": [
+        {
+          "plataforma": "Programa Fairwind — tier Fairwind Beacon",
+          "plano": "Acesso restrito mediante vetting e allowlist (defensores verificados, governos e infraestrutura crítica; exige MFA resistente a phishing e due diligence)",
+          "fonte": "Google DeepMind — The Fairwind Program",
+          "url": "https://deepmind.google/fairwind-program/"
+        },
+        {
+          "plataforma": "CodeMender e Wiz Red Agent",
+          "plano": "CodeMender anunciado como 'em breve' (nas próximas semanas a partir de 16/12/2026); Wiz Red Agent swarm disponível apenas para parceiros de lançamento contra domínios estritamente verificados",
+          "fonte": "Google Blog e Wiz Blog",
+          "url": "https://www.wiz.io/blog/gemini-titanium-offensive-security-wiz"
+        }
+      ],
+      "fonte": "Google Blog, Google DeepMind Fairwind Program, Safety & Security Report (PDF) e Wiz Blog",
+      "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-titanium-frontier-cyber-defense/",
+      "dataDaFonte": "2026-12-16",
+      "observacao": "Revisão v3 (24/12/2026): Preço de US$ 6/1M entrada e US$ 30/1M saída confirmado diretamente no Google Blog (16/12/2026), resolvendo a omissão da v1; confirmado também status de CodeMender ('nas próximas semanas') e Wiz Red Agent swarm (parceiros de lançamento, wiz.io/blog/gemini-titanium-offensive-security-wiz). Procurados novamente ID de API, thinking_level, janela de contexto, saída máxima, modalidades e corte de conhecimento em deepmind.google/models/model-cards/, deepmind.google/fairwind-program/, docs.cloud.google.com, ai.google.dev e gemini_titanium_safety_report.pdf (storage.googleapis.com), sem retorno público desses parâmetros — mantidos explicitamente como 'não encontrado'."
+    },
+    {
+      "variante": "Gemini 3.5 Flash-Lite",
+      "provedor": "Google",
+      "classificacao": "FATO-PRIM",
+      "raciocinio": "Thinking suportado na API com 4 níveis via thinking_level: minimal (padrão), low, medium e high (confirmado em Google Cloud Docs e aistudio.google.com/docs/thinking).",
+      "ferramentas": "Google Cloud Docs confirma: Thinking, System instructions, Structured output, Context caching (implícito em memória E explícito), RAG Engine, Tuning (supervised fine-tuning, continuous tuning e tuning checkpoints), Agentic video understanding (Supported), GenerateContent/Interactions/Count Tokens/Chat Completions APIs. Não suportados no Google Cloud: Decisions API preview e Gemini Live API. v1/v2 registram ainda Code execution, Computer use, File search, Function calling, Grounding Search/Maps, URL context (suportados) e Audio/Image generation e Tool search preview (não suportados). Opções de consumo: Batch API, Flex inference, Priority inference, Provisioned Throughput, PayGo (Standard/Flex/Priority) e Deferred tier; Fixed quota não suportada.",
+      "limitacoes": "Entradas: texto, imagem, vídeo, áudio e PDF (não lista Office/OpenDocument); saída: texto. Limite de entrada: 1.048.576 tokens (separado do limite de saída de 65.536 tokens registrado na v1/v2; não é janela unificada). Corte de conhecimento: março de 2026 (confirmado no Model Card de 21/07/2026 e Google Cloud Docs de 21/12/2026; model card ressalva que pode variar em alguns domínios). Data de desativação prevista no Google Cloud: 21/07/2027 ou posterior. Parâmetros temperature, top-K e top-P customizados ignorados; frequency/presence penalty e turno final com role 'model' retornam erro. Limites de arquivo (Google Cloud Docs): até 3.000 imagens/PDFs combinados (6.500 com texto simples), 3.000 páginas/PDF, 10 vídeos (~45 min c/ áudio, ~1 h s/ áudio), 1.000 áudios (~8,4 h ou até 1M tokens); inline 256 MB, Cloud Storage 2 GiB - 500 KiB, URL HTTP/S 15 MiB. Preço API Paid Tier Standard (por 1M tokens, USD): US$ 0,30 entrada (texto/imagem/vídeo/áudio) / US$ 2,50 saída (inclui thinking tokens) / cache (US$ 0,03 registrado na v1/v2 + armazenamento confirmado de US$ 1,00/1M tokens/hora). Free Tier disponível (dados usados para melhorar produtos). Grounding Search/Maps: 5.000 grátis/mês compartilhados, depois US$ 14/1.000 (limite 1.500/dia Search).",
+      "disponibilidade": [
+        {
+          "plataforma": "Gemini API / Google AI Studio",
+          "plano": "Free Tier e Paid Tier (Standard, Batch, Flex, Priority; ID: gemini-3.5-flash-lite)",
+          "fonte": "Google AI Studio — Gemini 3.5 Flash-Lite specs",
+          "url": "https://aistudio.google.com/docs/models/gemini-3.5-flash-lite"
+        },
+        {
+          "plataforma": "Google Cloud (Gemini Platform)",
+          "plano": "GA (lançado em 21/07/2026; desativação prevista em 21/07/2027 ou posterior)",
+          "fonte": "Google Cloud Documentation",
+          "url": "https://docs.cloud.google.com/gemini/platform/models/gemini/3-5-flash-lite"
+        },
+        {
+          "plataforma": "Azure Databricks (Foundation Model APIs)",
+          "plano": "Listado como Gemini 3.5 Flash Lite nos modelos suportados (página atualizada em 22/12/2026)",
+          "fonte": "Microsoft Learn — Azure Databricks supported models",
+          "url": "https://learn.microsoft.com/en-us/azure/databricks/machine-learning/foundation-model-apis/supported-models"
+        },
+        {
+          "plataforma": "Aplicativo Gemini",
+          "plano": "Listado no model card de jul/2026 e em versão regional mais antiga da página de ajuda (es-EC: 'Automático o Flash-Lite*' sem plano Google AI). Na página atual PT-BR/EN de answer/18648722, não aparece nominalmente para Plus/Pro/Ultra (apenas Automático*, Helium, Neon e Carbon)",
+          "fonte": "Google DeepMind Model Card e Google Help",
+          "url": "https://deepmind.google/models/model-cards/gemini-3-5-flash-lite/"
+        }
+      ],
+      "fonte": "Google AI Studio Docs, Google Cloud Docs, Google DeepMind Model Card, Google Help e Microsoft Learn",
+      "url": "https://docs.cloud.google.com/gemini/platform/models/gemini/3-5-flash-lite",
+      "dataDaFonte": "2026-12-22",
+      "observacao": "Revisão v3 (24/12/2026): (1) Divergência v1 vs. v2 resolvida: 'Agentic video understanding: Supported' confirmado diretamente no Google Cloud Docs (aistudio truncava a lista). (2) Corte de conhecimento (março de 2026) confirmado tanto no Model Card (21/07/2026) quanto no guia do Google Cloud (21/12/2026). (3) Data de desativação no Google Cloud (21/07/2027 ou posterior) restaurada da v1 e confirmada. (4) Disponibilidade no Azure Databricks (Microsoft Learn, 22/12/2026) adicionada. (5) No app Gemini, esclarecida a divergência temporal entre o model card de jul/2026 / ajuda regional es-EC (Flash-Lite*) e o seletor atual PT-BR/EN de dez/2026 (Helium/Neon/Carbon). Disponibilidade no GitHub Copilot e Microsoft Copilot / Microsoft 365 Copilot: não encontrada em fontes oficiais."
+    }
+  ]
+}

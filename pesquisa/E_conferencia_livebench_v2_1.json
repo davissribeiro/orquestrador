@@ -1,0 +1,709 @@
+{
+ "consultadoEm": "2026-12-24",
+ "conferenciaLiveBench": [
+  {
+   "variante": "Gemini 4 Neon",
+   "nomeNoPlacar": "Gemini 4 Neon",
+   "coluna": "geral",
+   "valorNaFonte": 85.7,
+   "esforcoDeRaciocinio": "",
+   "dataDaTabela": "2026-12-16"
+  },
+  {
+   "variante": "Gemini 4 Neon",
+   "nomeNoPlacar": "gemini-4-neon",
+   "coluna": "agentic",
+   "valorNaFonte": 82.6,
+   "esforcoDeRaciocinio": "",
+   "dataDaTabela": "2026-12-16"
+  },
+  {
+   "variante": "Gemini 4 Neon",
+   "nomeNoPlacar": "gemini-4-neon",
+   "coluna": "design",
+   "valorNaFonte": 81.7,
+   "esforcoDeRaciocinio": "",
+   "dataDaTabela": "2026-12-16"
+  },
+  {
+   "variante": "Gemini 4 Neon",
+   "nomeNoPlacar": "gemini-4-neon",
+   "coluna": "coding",
+   "valorNaFonte": 79.0,
+   "esforcoDeRaciocinio": "",
+   "dataDaTabela": "2026-12-16"
+  },
+  {
+   "variante": "Gemini 4 Neon",
+   "nomeNoPlacar": "gemini-4-neon",
+   "coluna": "browser-use",
+   "valorNaFonte": 95.6,
+   "esforcoDeRaciocinio": "",
+   "dataDaTabela": "2026-12-16"
+  },
+  {
+   "variante": "Gemini 4 Neon",
+   "nomeNoPlacar": "gemini-4-neon",
+   "coluna": "data-analysis",
+   "valorNaFonte": 85.3,
+   "esforcoDeRaciocinio": "",
+   "dataDaTabela": "2026-12-16"
+  },
+  {
+   "variante": "Gemini 4 Neon",
+   "nomeNoPlacar": "gemini-4-neon",
+   "coluna": "research",
+   "valorNaFonte": 94.5,
+   "esforcoDeRaciocinio": "",
+   "dataDaTabela": "2026-12-16"
+  },
+  {
+   "variante": "Gemini 4 Neon",
+   "nomeNoPlacar": "gemini-4-neon",
+   "coluna": "reasoning",
+   "valorNaFonte": 89.6,
+   "esforcoDeRaciocinio": "",
+   "dataDaTabela": "2026-12-16"
+  },
+  {
+   "variante": "Claude Fable 5.2",
+   "nomeNoPlacar": "Claude Fable 5.2 (xhigh)",
+   "coluna": "geral",
+   "valorNaFonte": 85.1,
+   "esforcoDeRaciocinio": "xhigh",
+   "dataDaTabela": "2026-12-16"
+  },
+  {
+   "variante": "Claude Fable 5.2",
+   "nomeNoPlacar": "claude-fable-5.2",
+   "coluna": "agentic",
+   "valorNaFonte": 82.9,
+   "esforcoDeRaciocinio": "xhigh",
+   "dataDaTabela": "2026-12-16"
+  },
+  {
+   "variante": "Claude Fable 5.2",
+   "nomeNoPlacar": "claude-fable-5.2",
+   "coluna": "design",
+   "valorNaFonte": 86.5,
+   "esforcoDeRaciocinio": "xhigh",
+   "dataDaTabela": "2026-12-16"
+  },
+  {
+   "variante": "Claude Fable 5.2",
+   "nomeNoPlacar": "claude-fable-5.2",
+   "coluna": "coding",
+   "valorNaFonte": 79.2,
+   "esforcoDeRaciocinio": "xhigh",
+   "dataDaTabela": "2026-12-16"
+  },
+  {
+   "variante": "Claude Fable 5.2",
+   "nomeNoPlacar": "claude-fable-5.2",
+   "coluna": "browser-use",
+   "valorNaFonte": 86.9,
+   "esforcoDeRaciocinio": "xhigh",
+   "dataDaTabela": "2026-12-16"
+  },
+  {
+   "variante": "Claude Fable 5.2",
+   "nomeNoPlacar": "claude-fable-5.2",
+   "coluna": "data-analysis",
+   "valorNaFonte": 81.5,
+   "esforcoDeRaciocinio": "xhigh",
+   "dataDaTabela": "2026-12-16"
+  },
+  {
+   "variante": "Claude Fable 5.2",
+   "nomeNoPlacar": "claude-fable-5.2",
+   "coluna": "research",
+   "valorNaFonte": 94.5,
+   "esforcoDeRaciocinio": "xhigh",
+   "dataDaTabela": "2026-12-16"
+  },
+  {
+   "variante": "Claude Fable 5.2",
+   "nomeNoPlacar": "claude-fable-5.2",
+   "coluna": "reasoning",
+   "valorNaFonte": 88.8,
+   "esforcoDeRaciocinio": "xhigh",
+   "dataDaTabela": "2026-12-16"
+  },
+  {
+   "variante": "GPT-6.3 Astra",
+   "nomeNoPlacar": "GPT-6.3 Astra",
+   "coluna": "geral",
+   "valorNaFonte": 85.0,
+   "esforcoDeRaciocinio": "",
+   "dataDaTabela": "2026-12-16"
+  },
+  {
+   "variante": "GPT-6.3 Astra",
+   "nomeNoPlacar": "gpt-6.3-astra",
+   "coluna": "agentic",
+   "valorNaFonte": 74.4,
+   "esforcoDeRaciocinio": "",
+   "dataDaTabela": "2026-12-16"
+  },
+  {
+   "variante": "GPT-6.3 Astra",
+   "nomeNoPlacar": "gpt-6.3-astra",
+   "coluna": "design",
+   "valorNaFonte": 84.8,
+   "esforcoDeRaciocinio": "",
+   "dataDaTabela": "2026-12-16"
+  },
+  {
+   "variante": "GPT-6.3 Astra",
+   "nomeNoPlacar": "gpt-6.3-astra",
+   "coluna": "coding",
+   "valorNaFonte": 88.6,
+   "esforcoDeRaciocinio": "",
+   "dataDaTabela": "2026-12-16"
+  },
+  {
+   "variante": "GPT-6.3 Astra",
+   "nomeNoPlacar": "gpt-6.3-astra",
+   "coluna": "browser-use",
+   "valorNaFonte": 96.6,
+   "esforcoDeRaciocinio": "",
+   "dataDaTabela": "2026-12-16"
+  },
+  {
+   "variante": "GPT-6.3 Astra",
+   "nomeNoPlacar": "gpt-6.3-astra",
+   "coluna": "data-analysis",
+   "valorNaFonte": 82.9,
+   "esforcoDeRaciocinio": "",
+   "dataDaTabela": "2026-12-16"
+  },
+  {
+   "variante": "GPT-6.3 Astra",
+   "nomeNoPlacar": "gpt-6.3-astra",
+   "coluna": "research",
+   "valorNaFonte": 86.8,
+   "esforcoDeRaciocinio": "",
+   "dataDaTabela": "2026-12-16"
+  },
+  {
+   "variante": "GPT-6.3 Astra",
+   "nomeNoPlacar": "gpt-6.3-astra",
+   "coluna": "reasoning",
+   "valorNaFonte": 90.1,
+   "esforcoDeRaciocinio": "",
+   "dataDaTabela": "2026-12-16"
+  },
+  {
+   "variante": "Qwen4 Max",
+   "nomeNoPlacar": "Qwen4-Max",
+   "coluna": "geral",
+   "valorNaFonte": 69.3,
+   "esforcoDeRaciocinio": "",
+   "dataDaTabela": "2026-12-16"
+  },
+  {
+   "variante": "Qwen4 Max",
+   "nomeNoPlacar": "qwen4-max",
+   "coluna": "agentic",
+   "valorNaFonte": 46.6,
+   "esforcoDeRaciocinio": "",
+   "dataDaTabela": "2026-12-16"
+  },
+  {
+   "variante": "Qwen4 Max",
+   "nomeNoPlacar": "qwen4-max",
+   "coluna": "design",
+   "valorNaFonte": 79.4,
+   "esforcoDeRaciocinio": "",
+   "dataDaTabela": "2026-12-16"
+  },
+  {
+   "variante": "Qwen4 Max",
+   "nomeNoPlacar": "qwen4-max",
+   "coluna": "coding",
+   "valorNaFonte": 47.1,
+   "esforcoDeRaciocinio": "",
+   "dataDaTabela": "2026-12-16"
+  },
+  {
+   "variante": "Qwen4 Max",
+   "nomeNoPlacar": "qwen4-max",
+   "coluna": "browser-use",
+   "valorNaFonte": 80.7,
+   "esforcoDeRaciocinio": "",
+   "dataDaTabela": "2026-12-16"
+  },
+  {
+   "variante": "Qwen4 Max",
+   "nomeNoPlacar": "qwen4-max",
+   "coluna": "data-analysis",
+   "valorNaFonte": 83.4,
+   "esforcoDeRaciocinio": "",
+   "dataDaTabela": "2026-12-16"
+  },
+  {
+   "variante": "Qwen4 Max",
+   "nomeNoPlacar": "qwen4-max",
+   "coluna": "research",
+   "valorNaFonte": 84.7,
+   "esforcoDeRaciocinio": "",
+   "dataDaTabela": "2026-12-16"
+  },
+  {
+   "variante": "Qwen4 Max",
+   "nomeNoPlacar": "qwen4-max",
+   "coluna": "reasoning",
+   "valorNaFonte": 92.2,
+   "esforcoDeRaciocinio": "",
+   "dataDaTabela": "2026-12-16"
+  },
+  {
+   "variante": "Grok 4.7",
+   "nomeNoPlacar": "Grok 4.7",
+   "coluna": "geral",
+   "valorNaFonte": 64.2,
+   "esforcoDeRaciocinio": "",
+   "dataDaTabela": "2026-12-16"
+  },
+  {
+   "variante": "Grok 4.7",
+   "nomeNoPlacar": "grok-4.7",
+   "coluna": "agentic",
+   "valorNaFonte": 45.3,
+   "esforcoDeRaciocinio": "",
+   "dataDaTabela": "2026-12-16"
+  },
+  {
+   "variante": "Grok 4.7",
+   "nomeNoPlacar": "grok-4.7",
+   "coluna": "design",
+   "valorNaFonte": 75.4,
+   "esforcoDeRaciocinio": "",
+   "dataDaTabela": "2026-12-16"
+  },
+  {
+   "variante": "Grok 4.7",
+   "nomeNoPlacar": "grok-4.7",
+   "coluna": "coding",
+   "valorNaFonte": 50.3,
+   "esforcoDeRaciocinio": "",
+   "dataDaTabela": "2026-12-16"
+  },
+  {
+   "variante": "Grok 4.7",
+   "nomeNoPlacar": "grok-4.7",
+   "coluna": "browser-use",
+   "valorNaFonte": 49.3,
+   "esforcoDeRaciocinio": "",
+   "dataDaTabela": "2026-12-16"
+  },
+  {
+   "variante": "Grok 4.7",
+   "nomeNoPlacar": "grok-4.7",
+   "coluna": "data-analysis",
+   "valorNaFonte": 76.9,
+   "esforcoDeRaciocinio": "",
+   "dataDaTabela": "2026-12-16"
+  },
+  {
+   "variante": "Grok 4.7",
+   "nomeNoPlacar": "grok-4.7",
+   "coluna": "research",
+   "valorNaFonte": 89.5,
+   "esforcoDeRaciocinio": "",
+   "dataDaTabela": "2026-12-16"
+  },
+  {
+   "variante": "Grok 4.7",
+   "nomeNoPlacar": "grok-4.7",
+   "coluna": "reasoning",
+   "valorNaFonte": 82.7,
+   "esforcoDeRaciocinio": "",
+   "dataDaTabela": "2026-12-16"
+  },
+  {
+   "variante": "Claude Opus 5.5",
+   "nomeNoPlacar": "Claude Opus 5.5",
+   "coluna": "geral",
+   "valorNaFonte": 82.3,
+   "esforcoDeRaciocinio": "",
+   "dataDaTabela": "2026-12-16"
+  },
+  {
+   "variante": "Claude Opus 5.5",
+   "nomeNoPlacar": "claude-opus-5.5",
+   "coluna": "agentic",
+   "valorNaFonte": 72.8,
+   "esforcoDeRaciocinio": "",
+   "dataDaTabela": "2026-12-16"
+  },
+  {
+   "variante": "Claude Opus 5.5",
+   "nomeNoPlacar": "claude-opus-5.5",
+   "coluna": "design",
+   "valorNaFonte": 84.5,
+   "esforcoDeRaciocinio": "",
+   "dataDaTabela": "2026-12-16"
+  },
+  {
+   "variante": "Claude Opus 5.5",
+   "nomeNoPlacar": "claude-opus-5.5",
+   "coluna": "coding",
+   "valorNaFonte": 79.3,
+   "esforcoDeRaciocinio": "",
+   "dataDaTabela": "2026-12-16"
+  },
+  {
+   "variante": "Claude Opus 5.5",
+   "nomeNoPlacar": "claude-opus-5.5",
+   "coluna": "browser-use",
+   "valorNaFonte": 88.4,
+   "esforcoDeRaciocinio": "",
+   "dataDaTabela": "2026-12-16"
+  },
+  {
+   "variante": "Claude Opus 5.5",
+   "nomeNoPlacar": "claude-opus-5.5",
+   "coluna": "data-analysis",
+   "valorNaFonte": 80.3,
+   "esforcoDeRaciocinio": "",
+   "dataDaTabela": "2026-12-16"
+  },
+  {
+   "variante": "Claude Opus 5.5",
+   "nomeNoPlacar": "claude-opus-5.5",
+   "coluna": "research",
+   "valorNaFonte": 88.9,
+   "esforcoDeRaciocinio": "",
+   "dataDaTabela": "2026-12-16"
+  },
+  {
+   "variante": "Claude Opus 5.5",
+   "nomeNoPlacar": "claude-opus-5.5",
+   "coluna": "reasoning",
+   "valorNaFonte": 92.2,
+   "esforcoDeRaciocinio": "",
+   "dataDaTabela": "2026-12-16"
+  },
+  {
+   "variante": "Gemini Helium",
+   "nomeNoPlacar": "Gemini Helium",
+   "coluna": "geral",
+   "valorNaFonte": 80.9,
+   "esforcoDeRaciocinio": "",
+   "dataDaTabela": "2026-12-16"
+  },
+  {
+   "variante": "Gemini Helium",
+   "nomeNoPlacar": "gemini-helium",
+   "coluna": "agentic",
+   "valorNaFonte": 72.0,
+   "esforcoDeRaciocinio": "",
+   "dataDaTabela": "2026-12-16"
+  },
+  {
+   "variante": "Gemini Helium",
+   "nomeNoPlacar": "gemini-helium",
+   "coluna": "design",
+   "valorNaFonte": 76.0,
+   "esforcoDeRaciocinio": "",
+   "dataDaTabela": "2026-12-16"
+  },
+  {
+   "variante": "Gemini Helium",
+   "nomeNoPlacar": "gemini-helium",
+   "coluna": "coding",
+   "valorNaFonte": 73.8,
+   "esforcoDeRaciocinio": "",
+   "dataDaTabela": "2026-12-16"
+  },
+  {
+   "variante": "Gemini Helium",
+   "nomeNoPlacar": "gemini-helium",
+   "coluna": "browser-use",
+   "valorNaFonte": 96.1,
+   "esforcoDeRaciocinio": "",
+   "dataDaTabela": "2026-12-16"
+  },
+  {
+   "variante": "Gemini Helium",
+   "nomeNoPlacar": "gemini-helium",
+   "coluna": "data-analysis",
+   "valorNaFonte": 81.9,
+   "esforcoDeRaciocinio": "",
+   "dataDaTabela": "2026-12-16"
+  },
+  {
+   "variante": "Gemini Helium",
+   "nomeNoPlacar": "gemini-helium",
+   "coluna": "research",
+   "valorNaFonte": 91.4,
+   "esforcoDeRaciocinio": "",
+   "dataDaTabela": "2026-12-16"
+  },
+  {
+   "variante": "Gemini Helium",
+   "nomeNoPlacar": "gemini-helium",
+   "coluna": "reasoning",
+   "valorNaFonte": 90.2,
+   "esforcoDeRaciocinio": "",
+   "dataDaTabela": "2026-12-16"
+  },
+  {
+   "variante": "GPT-6.2 Sol",
+   "nomeNoPlacar": "GPT-6.2 Sol",
+   "coluna": "geral",
+   "valorNaFonte": 80.0,
+   "esforcoDeRaciocinio": "",
+   "dataDaTabela": "2026-12-16"
+  },
+  {
+   "variante": "GPT-6.2 Sol",
+   "nomeNoPlacar": "gpt-6.2-sol",
+   "coluna": "agentic",
+   "valorNaFonte": 63.6,
+   "esforcoDeRaciocinio": "",
+   "dataDaTabela": "2026-12-16"
+  },
+  {
+   "variante": "GPT-6.2 Sol",
+   "nomeNoPlacar": "gpt-6.2-sol",
+   "coluna": "design",
+   "valorNaFonte": 83.8,
+   "esforcoDeRaciocinio": "",
+   "dataDaTabela": "2026-12-16"
+  },
+  {
+   "variante": "GPT-6.2 Sol",
+   "nomeNoPlacar": "gpt-6.2-sol",
+   "coluna": "coding",
+   "valorNaFonte": 77.8,
+   "esforcoDeRaciocinio": "",
+   "dataDaTabela": "2026-12-16"
+  },
+  {
+   "variante": "GPT-6.2 Sol",
+   "nomeNoPlacar": "gpt-6.2-sol",
+   "coluna": "browser-use",
+   "valorNaFonte": 88.2,
+   "esforcoDeRaciocinio": "",
+   "dataDaTabela": "2026-12-16"
+  },
+  {
+   "variante": "GPT-6.2 Sol",
+   "nomeNoPlacar": "gpt-6.2-sol",
+   "coluna": "data-analysis",
+   "valorNaFonte": 81.1,
+   "esforcoDeRaciocinio": "",
+   "dataDaTabela": "2026-12-16"
+  },
+  {
+   "variante": "GPT-6.2 Sol",
+   "nomeNoPlacar": "gpt-6.2-sol",
+   "coluna": "research",
+   "valorNaFonte": 90.1,
+   "esforcoDeRaciocinio": "",
+   "dataDaTabela": "2026-12-16"
+  },
+  {
+   "variante": "GPT-6.2 Sol",
+   "nomeNoPlacar": "gpt-6.2-sol",
+   "coluna": "reasoning",
+   "valorNaFonte": 90.6,
+   "esforcoDeRaciocinio": "",
+   "dataDaTabela": "2026-12-16"
+  },
+  {
+   "variante": "GPT-6.1 Terra",
+   "nomeNoPlacar": "GPT-6.1 Terra",
+   "coluna": "geral",
+   "valorNaFonte": 76.9,
+   "esforcoDeRaciocinio": "",
+   "dataDaTabela": "2026-12-16"
+  },
+  {
+   "variante": "GPT-6.1 Terra",
+   "nomeNoPlacar": "gpt-6.1-terra",
+   "coluna": "agentic",
+   "valorNaFonte": 55.3,
+   "esforcoDeRaciocinio": "",
+   "dataDaTabela": "2026-12-16"
+  },
+  {
+   "variante": "GPT-6.1 Terra",
+   "nomeNoPlacar": "gpt-6.1-terra",
+   "coluna": "design",
+   "valorNaFonte": 81.0,
+   "esforcoDeRaciocinio": "",
+   "dataDaTabela": "2026-12-16"
+  },
+  {
+   "variante": "GPT-6.1 Terra",
+   "nomeNoPlacar": "gpt-6.1-terra",
+   "coluna": "coding",
+   "valorNaFonte": 77.7,
+   "esforcoDeRaciocinio": "",
+   "dataDaTabela": "2026-12-16"
+  },
+  {
+   "variante": "GPT-6.1 Terra",
+   "nomeNoPlacar": "gpt-6.1-terra",
+   "coluna": "browser-use",
+   "valorNaFonte": 93.1,
+   "esforcoDeRaciocinio": "",
+   "dataDaTabela": "2026-12-16"
+  },
+  {
+   "variante": "GPT-6.1 Terra",
+   "nomeNoPlacar": "gpt-6.1-terra",
+   "coluna": "data-analysis",
+   "valorNaFonte": 82.3,
+   "esforcoDeRaciocinio": "",
+   "dataDaTabela": "2026-12-16"
+  },
+  {
+   "variante": "GPT-6.1 Terra",
+   "nomeNoPlacar": "gpt-6.1-terra",
+   "coluna": "research",
+   "valorNaFonte": 79.1,
+   "esforcoDeRaciocinio": "",
+   "dataDaTabela": "2026-12-16"
+  },
+  {
+   "variante": "GPT-6.1 Terra",
+   "nomeNoPlacar": "gpt-6.1-terra",
+   "coluna": "reasoning",
+   "valorNaFonte": 88.7,
+   "esforcoDeRaciocinio": "",
+   "dataDaTabela": "2026-12-16"
+  },
+  {
+   "variante": "Gemini 4 Carbon",
+   "nomeNoPlacar": "Gemini 4 Carbon",
+   "coluna": "geral",
+   "valorNaFonte": 82.2,
+   "esforcoDeRaciocinio": "",
+   "dataDaTabela": "2026-12-16"
+  },
+  {
+   "variante": "Gemini 4 Carbon",
+   "nomeNoPlacar": "gemini-4-carbon",
+   "coluna": "agentic",
+   "valorNaFonte": 71.8,
+   "esforcoDeRaciocinio": "",
+   "dataDaTabela": "2026-12-16"
+  },
+  {
+   "variante": "Gemini 4 Carbon",
+   "nomeNoPlacar": "gemini-4-carbon",
+   "coluna": "design",
+   "valorNaFonte": 80.8,
+   "esforcoDeRaciocinio": "",
+   "dataDaTabela": "2026-12-16"
+  },
+  {
+   "variante": "Gemini 4 Carbon",
+   "nomeNoPlacar": "gemini-4-carbon",
+   "coluna": "coding",
+   "valorNaFonte": 83.3,
+   "esforcoDeRaciocinio": "",
+   "dataDaTabela": "2026-12-16"
+  },
+  {
+   "variante": "Gemini 4 Carbon",
+   "nomeNoPlacar": "gemini-4-carbon",
+   "coluna": "browser-use",
+   "valorNaFonte": 80.0,
+   "esforcoDeRaciocinio": "",
+   "dataDaTabela": "2026-12-16"
+  },
+  {
+   "variante": "Gemini 4 Carbon",
+   "nomeNoPlacar": "gemini-4-carbon",
+   "coluna": "data-analysis",
+   "valorNaFonte": 86.5,
+   "esforcoDeRaciocinio": "",
+   "dataDaTabela": "2026-12-16"
+  },
+  {
+   "variante": "Gemini 4 Carbon",
+   "nomeNoPlacar": "gemini-4-carbon",
+   "coluna": "research",
+   "valorNaFonte": 92.5,
+   "esforcoDeRaciocinio": "",
+   "dataDaTabela": "2026-12-16"
+  },
+  {
+   "variante": "Gemini 4 Carbon",
+   "nomeNoPlacar": "gemini-4-carbon",
+   "coluna": "reasoning",
+   "valorNaFonte": 90.6,
+   "esforcoDeRaciocinio": "",
+   "dataDaTabela": "2026-12-16"
+  },
+  {
+   "variante": "Gemini 4 Hydrogen",
+   "nomeNoPlacar": "Gemini 4 Hydrogen",
+   "coluna": "geral",
+   "valorNaFonte": 75.4,
+   "esforcoDeRaciocinio": "",
+   "dataDaTabela": "2026-12-16"
+  },
+  {
+   "variante": "Gemini 4 Hydrogen",
+   "nomeNoPlacar": "gemini-4-hydrogen",
+   "coluna": "agentic",
+   "valorNaFonte": 61.8,
+   "esforcoDeRaciocinio": "",
+   "dataDaTabela": "2026-12-16"
+  },
+  {
+   "variante": "Gemini 4 Hydrogen",
+   "nomeNoPlacar": "gemini-4-hydrogen",
+   "coluna": "design",
+   "valorNaFonte": 77.8,
+   "esforcoDeRaciocinio": "",
+   "dataDaTabela": "2026-12-16"
+  },
+  {
+   "variante": "Gemini 4 Hydrogen",
+   "nomeNoPlacar": "gemini-4-hydrogen",
+   "coluna": "coding",
+   "valorNaFonte": 68.6,
+   "esforcoDeRaciocinio": "",
+   "dataDaTabela": "2026-12-16"
+  },
+  {
+   "variante": "Gemini 4 Hydrogen",
+   "nomeNoPlacar": "gemini-4-hydrogen",
+   "coluna": "browser-use",
+   "valorNaFonte": 77.1,
+   "esforcoDeRaciocinio": "",
+   "dataDaTabela": "2026-12-16"
+  },
+  {
+   "variante": "Gemini 4 Hydrogen",
+   "nomeNoPlacar": "gemini-4-hydrogen",
+   "coluna": "data-analysis",
+   "valorNaFonte": 83.2,
+   "esforcoDeRaciocinio": "",
+   "dataDaTabela": "2026-12-16"
+  },
+  {
+   "variante": "Gemini 4 Hydrogen",
+   "nomeNoPlacar": "gemini-4-hydrogen",
+   "coluna": "research",
+   "valorNaFonte": 86.8,
+   "esforcoDeRaciocinio": "",
+   "dataDaTabela": "2026-12-16"
+  },
+  {
+   "variante": "Gemini 4 Hydrogen",
+   "nomeNoPlacar": "gemini-4-hydrogen",
+   "coluna": "reasoning",
+   "valorNaFonte": 88.6,
+   "esforcoDeRaciocinio": "",
+   "dataDaTabela": "2026-12-16"
+  }
+ ]
+}

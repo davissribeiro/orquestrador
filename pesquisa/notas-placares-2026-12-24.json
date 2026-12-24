@@ -1,0 +1,476 @@
+{
+  "consultadoEm": "2026-12-24",
+  "medicoes": [
+    {
+      "variante": "GPT-6.1 Terra",
+      "nomeNoPlacar": "GPT 6.1 Terra",
+      "benchmark": "Android Bench",
+      "versao": "2.0",
+      "configuracao": "(max) codex",
+      "coluna": "Pass rate",
+      "nota": 28.7,
+      "unidade": "unidade não impressa",
+      "dataDaMedicao": "Nov 4th, 2026",
+      "url": "https://developer.android.com/bench",
+      "observacao": "Valor 28.7 aparece imediatamente após 'GPT 6.1 Terra (max) codex. chevron_right.' no snippet de tabela; símbolo '%' não está impresso nessa célula do snippet (nos cartões superiores aparece 'Pass rate 40.0%'). Data de adição no changelog: Nov 4th, 2026 (não há data exibida na linha da tabela)."
+    },
+    {
+      "variante": "GPT-6.1 Terra",
+      "nomeNoPlacar": "GPT 6.1 Terra",
+      "benchmark": "Android Bench",
+      "versao": "2.0",
+      "configuracao": "(max) codex",
+      "coluna": "CI range",
+      "nota": null,
+      "unidade": "",
+      "dataDaMedicao": "Nov 4th, 2026",
+      "url": "https://developer.android.com/bench",
+      "observacao": "Valor ausente no snippet (omitido por '...'). Não foi possível abrir a página interativa completa; apenas trechos (snippets) de busca foram acessados."
+    },
+    {
+      "variante": "GPT-6.1 Terra",
+      "nomeNoPlacar": "GPT 6.1 Terra",
+      "benchmark": "Android Bench",
+      "versao": "2.0",
+      "configuracao": "(max) codex",
+      "coluna": "Avg completion rate",
+      "nota": null,
+      "unidade": "",
+      "dataDaMedicao": "Nov 4th, 2026",
+      "url": "https://developer.android.com/bench",
+      "observacao": "Valor ausente no snippet (omitido por '...'). Não foi possível abrir a página interativa completa; apenas trechos (snippets) de busca foram acessados."
+    },
+    {
+      "variante": "GPT-6.1 Terra",
+      "nomeNoPlacar": "GPT 6.1 Terra",
+      "benchmark": "Android Bench",
+      "versao": "2.0",
+      "configuracao": "(max) codex",
+      "coluna": "Avg latency",
+      "nota": null,
+      "unidade": "",
+      "dataDaMedicao": "Nov 4th, 2026",
+      "url": "https://developer.android.com/bench",
+      "observacao": "No snippet aparece '... 18.7. $178.3. GPT 6 Astra (high) codex.' após '28.7.', mas devido às reticências não há certeza absoluta se 18.7 pertence a GPT 6.1 Terra ou a uma linha intermediária omitida. Não atribuído por cautela. Não foi possível abrir a página interativa completa; apenas trechos (snippets) de busca foram acessados."
+    },
+    {
+      "variante": "GPT-6.1 Terra",
+      "nomeNoPlacar": "GPT 6.1 Terra",
+      "benchmark": "Android Bench",
+      "versao": "2.0",
+      "configuracao": "(max) codex",
+      "coluna": "Avg cost",
+      "nota": null,
+      "unidade": "",
+      "dataDaMedicao": "Nov 4th, 2026",
+      "url": "https://developer.android.com/bench",
+      "observacao": "No snippet aparece '... 18.7. $178.3. GPT 6 Astra (high) codex.' após '28.7.', mas devido às reticências não há certeza absoluta se $178.3 pertence a GPT 6.1 Terra ou a uma linha intermediária omitida. Não atribuído por cautela. Não foi possível abrir a página interativa completa; apenas trechos (snippets) de busca foram acessados."
+    },
+    {
+      "variante": "GPT-6.2 Sol",
+      "nomeNoPlacar": "GPT 6.2 Sol",
+      "benchmark": "Android Bench",
+      "versao": "2.0",
+      "configuracao": "(max) codex",
+      "coluna": "Pass rate",
+      "nota": 28.0,
+      "unidade": "unidade não impressa",
+      "dataDaMedicao": "Dec 2nd, 2026",
+      "url": "https://developer.android.com/bench",
+      "observacao": "Valor 28.0 aparece imediatamente após 'GPT 6.2 Sol (max) codex. chevron_right.' no snippet de tabela; símbolo '%' não está impresso nessa célula do snippet. Data de adição no changelog: Dec 2nd, 2026 (não há data exibida na linha da tabela)."
+    },
+    {
+      "variante": "GPT-6.2 Sol",
+      "nomeNoPlacar": "GPT 6.2 Sol",
+      "benchmark": "Android Bench",
+      "versao": "2.0",
+      "configuracao": "(max) codex",
+      "coluna": "CI range",
+      "nota": null,
+      "unidade": "",
+      "dataDaMedicao": "Dec 2nd, 2026",
+      "url": "https://developer.android.com/bench",
+      "observacao": "Valor ausente no snippet (omitido por '...'). Não foi possível abrir a página interativa completa; apenas trechos (snippets) de busca foram acessados."
+    },
+    {
+      "variante": "GPT-6.2 Sol",
+      "nomeNoPlacar": "GPT 6.2 Sol",
+      "benchmark": "Android Bench",
+      "versao": "2.0",
+      "configuracao": "(max) codex",
+      "coluna": "Avg completion rate",
+      "nota": null,
+      "unidade": "",
+      "dataDaMedicao": "Dec 2nd, 2026",
+      "url": "https://developer.android.com/bench",
+      "observacao": "Valor ausente no snippet (omitido por '...'). Não foi possível abrir a página interativa completa; apenas trechos (snippets) de busca foram acessados."
+    },
+    {
+      "variante": "GPT-6.2 Sol",
+      "nomeNoPlacar": "GPT 6.2 Sol",
+      "benchmark": "Android Bench",
+      "versao": "2.0",
+      "configuracao": "(max) codex",
+      "coluna": "Avg latency",
+      "nota": null,
+      "unidade": "",
+      "dataDaMedicao": "Dec 2nd, 2026",
+      "url": "https://developer.android.com/bench",
+      "observacao": "Valor ausente no snippet (omitido por '...'). Não foi possível abrir a página interativa completa; apenas trechos (snippets) de busca foram acessados."
+    },
+    {
+      "variante": "GPT-6.2 Sol",
+      "nomeNoPlacar": "GPT 6.2 Sol",
+      "benchmark": "Android Bench",
+      "versao": "2.0",
+      "configuracao": "(max) codex",
+      "coluna": "Avg cost",
+      "nota": null,
+      "unidade": "",
+      "dataDaMedicao": "Dec 2nd, 2026",
+      "url": "https://developer.android.com/bench",
+      "observacao": "Valor ausente no snippet (omitido por '...'). Não foi possível abrir a página interativa completa; apenas trechos (snippets) de busca foram acessados."
+    },
+    {
+      "variante": "GPT-6 Luna",
+      "nomeNoPlacar": "GPT 6 Luna",
+      "benchmark": "Android Bench",
+      "versao": "2.0",
+      "configuracao": "(default) codex",
+      "coluna": "Pass rate",
+      "nota": 10.7,
+      "unidade": "unidade não impressa",
+      "dataDaMedicao": "Oct 6th, 2026",
+      "url": "https://developer.android.com/bench",
+      "observacao": "Valor 10.7 aparece imediatamente após 'GPT 6 Luna (default) codex. chevron_right.' no snippet de tabela; símbolo '%' não está impresso nessa célula do snippet. Data de adição no changelog: Oct 6th, 2026 (não há data exibida na linha da tabela)."
+    },
+    {
+      "variante": "GPT-6 Luna",
+      "nomeNoPlacar": "GPT 6 Luna",
+      "benchmark": "Android Bench",
+      "versao": "2.0",
+      "configuracao": "(default) codex",
+      "coluna": "CI range",
+      "nota": null,
+      "unidade": "",
+      "dataDaMedicao": "Oct 6th, 2026",
+      "url": "https://developer.android.com/bench",
+      "observacao": "Valor ausente no snippet (trecho termina logo após 10.7.). Não foi possível abrir a página interativa completa; apenas trechos (snippets) de busca foram acessados."
+    },
+    {
+      "variante": "GPT-6 Luna",
+      "nomeNoPlacar": "GPT 6 Luna",
+      "benchmark": "Android Bench",
+      "versao": "2.0",
+      "configuracao": "(default) codex",
+      "coluna": "Avg completion rate",
+      "nota": null,
+      "unidade": "",
+      "dataDaMedicao": "Oct 6th, 2026",
+      "url": "https://developer.android.com/bench",
+      "observacao": "Valor ausente no snippet (trecho termina logo após 10.7.). Não foi possível abrir a página interativa completa; apenas trechos (snippets) de busca foram acessados."
+    },
+    {
+      "variante": "GPT-6 Luna",
+      "nomeNoPlacar": "GPT 6 Luna",
+      "benchmark": "Android Bench",
+      "versao": "2.0",
+      "configuracao": "(default) codex",
+      "coluna": "Avg latency",
+      "nota": null,
+      "unidade": "",
+      "dataDaMedicao": "Oct 6th, 2026",
+      "url": "https://developer.android.com/bench",
+      "observacao": "Valor ausente no snippet (trecho termina logo após 10.7.). Não foi possível abrir a página interativa completa; apenas trechos (snippets) de busca foram acessados."
+    },
+    {
+      "variante": "GPT-6 Luna",
+      "nomeNoPlacar": "GPT 6 Luna",
+      "benchmark": "Android Bench",
+      "versao": "2.0",
+      "configuracao": "(default) codex",
+      "coluna": "Avg cost",
+      "nota": null,
+      "unidade": "",
+      "dataDaMedicao": "Oct 6th, 2026",
+      "url": "https://developer.android.com/bench",
+      "observacao": "Valor ausente no snippet (trecho termina logo após 10.7.). Não foi possível abrir a página interativa completa; apenas trechos (snippets) de busca foram acessados."
+    },
+    {
+      "variante": "Claude Fable 5.2",
+      "nomeNoPlacar": "Claude Fable 5.2",
+      "benchmark": "Android Bench",
+      "versao": "2.0",
+      "configuracao": "claude-code",
+      "coluna": "Pass rate",
+      "nota": null,
+      "unidade": "",
+      "dataDaMedicao": "sem data exibida",
+      "url": "https://developer.android.com/bench?hl=pt-br",
+      "observacao": "Snippet pt-BR truncado em 'Taxa de aprovação 40 ...', sem casa decimal ou unidade visível no trecho. No snippet pt-BR aparece 'Claude Fable 5.2 • claude-code. Modelo de pesos fechados. close. Taxa de aprovação 40 ...' (esforço de raciocínio não exibido no trecho). Na versão EN aparecem dois cartões com Pass rate 40.0% sem o nome do modelo no trecho (1º: Avg completion rate 87.7%, Avg latency 84.3 h, Avg cost $2989.6; 2º: Avg completion rate 80.9%, Avg latency 70.7 h, Avg cost $1574.9), não sendo possível atribuir com certeza qual conjunto pertence a Claude Fable 5.2. Não foi possível abrir a página interativa completa."
+    },
+    {
+      "variante": "Claude Fable 5.2",
+      "nomeNoPlacar": "Claude Fable 5.2",
+      "benchmark": "Android Bench",
+      "versao": "2.0",
+      "configuracao": "claude-code",
+      "coluna": "CI range",
+      "nota": null,
+      "unidade": "",
+      "dataDaMedicao": "sem data exibida",
+      "url": "https://developer.android.com/bench?hl=pt-br",
+      "observacao": "Valor ausente no snippet. Não foi possível abrir a página interativa completa; apenas trechos (snippets) de busca foram acessados."
+    },
+    {
+      "variante": "Claude Fable 5.2",
+      "nomeNoPlacar": "Claude Fable 5.2",
+      "benchmark": "Android Bench",
+      "versao": "2.0",
+      "configuracao": "claude-code",
+      "coluna": "Avg completion rate",
+      "nota": null,
+      "unidade": "",
+      "dataDaMedicao": "sem data exibida",
+      "url": "https://developer.android.com/bench?hl=pt-br",
+      "observacao": "No snippet pt-BR aparece 'Claude Fable 5.2 • claude-code. Modelo de pesos fechados. close. Taxa de aprovação 40 ...' (esforço de raciocínio não exibido no trecho). Na versão EN aparecem dois cartões com Pass rate 40.0% sem o nome do modelo no trecho (1º: Avg completion rate 87.7%, Avg latency 84.3 h, Avg cost $2989.6; 2º: Avg completion rate 80.9%, Avg latency 70.7 h, Avg cost $1574.9), não sendo possível atribuir com certeza qual conjunto pertence a Claude Fable 5.2. Não foi possível abrir a página interativa completa."
+    },
+    {
+      "variante": "Claude Fable 5.2",
+      "nomeNoPlacar": "Claude Fable 5.2",
+      "benchmark": "Android Bench",
+      "versao": "2.0",
+      "configuracao": "claude-code",
+      "coluna": "Avg latency",
+      "nota": null,
+      "unidade": "",
+      "dataDaMedicao": "sem data exibida",
+      "url": "https://developer.android.com/bench?hl=pt-br",
+      "observacao": "No snippet pt-BR aparece 'Claude Fable 5.2 • claude-code. Modelo de pesos fechados. close. Taxa de aprovação 40 ...' (esforço de raciocínio não exibido no trecho). Na versão EN aparecem dois cartões com Pass rate 40.0% sem o nome do modelo no trecho (1º: Avg completion rate 87.7%, Avg latency 84.3 h, Avg cost $2989.6; 2º: Avg completion rate 80.9%, Avg latency 70.7 h, Avg cost $1574.9), não sendo possível atribuir com certeza qual conjunto pertence a Claude Fable 5.2. Não foi possível abrir a página interativa completa."
+    },
+    {
+      "variante": "Claude Fable 5.2",
+      "nomeNoPlacar": "Claude Fable 5.2",
+      "benchmark": "Android Bench",
+      "versao": "2.0",
+      "configuracao": "claude-code",
+      "coluna": "Avg cost",
+      "nota": null,
+      "unidade": "",
+      "dataDaMedicao": "sem data exibida",
+      "url": "https://developer.android.com/bench?hl=pt-br",
+      "observacao": "No snippet pt-BR aparece 'Claude Fable 5.2 • claude-code. Modelo de pesos fechados. close. Taxa de aprovação 40 ...' (esforço de raciocínio não exibido no trecho). Na versão EN aparecem dois cartões com Pass rate 40.0% sem o nome do modelo no trecho (1º: Avg completion rate 87.7%, Avg latency 84.3 h, Avg cost $2989.6; 2º: Avg completion rate 80.9%, Avg latency 70.7 h, Avg cost $1574.9), não sendo possível atribuir com certeza qual conjunto pertence a Claude Fable 5.2. Não foi possível abrir a página interativa completa."
+    },
+    {
+      "variante": "Kimi K3.1 Pro",
+      "nomeNoPlacar": "Kimi K3.1 Pro",
+      "benchmark": "AA-LCR",
+      "versao": "v1.1",
+      "configuracao": "Max (indicado na FAQ em inglês; omitido no rótulo do gráfico)",
+      "coluna": "nota",
+      "nota": 86.3,
+      "unidade": "%",
+      "dataDaMedicao": "sem data exibida",
+      "url": "https://artificialanalysis.ai/evaluations/artificial-analysis-long-context-reasoning",
+      "observacao": "Valor 86.3% confirmado em texto tanto na FAQ da página EN ('Kimi K3.1 Pro (Max) has the highest AA-LCR score, with a score of 86.3%') quanto na seção 'Links relacionados' da página PT ('Kimi K3 (Max) alcança a maior pontuação em AA-LCR v1.1, com 88.7%, seguido por Step 5 Preview, com pontuação de 88.3% e Kimi K3.1 Pro, com pontuação de 86.3%'). Divergência interna da página: o rótulo do gráfico exibe 'Kimi K3.1 Pro' sem '(Max)' e a página PT lista Kimi K3 (Max) e Step 5 Preview acima de 86.3%."
+    },
+    {
+      "variante": "Claude Opus 5.5",
+      "nomeNoPlacar": "Claude Opus 5.5 (max)",
+      "benchmark": "AA-LCR",
+      "versao": "v1.1",
+      "configuracao": "max",
+      "coluna": "nota",
+      "nota": null,
+      "unidade": "",
+      "dataDaMedicao": "sem data exibida",
+      "url": "https://artificialanalysis.ai/pt/evaluations/artificial-analysis-long-context-reasoning",
+      "observacao": "Modelo listado no gráfico 'AA-LCR v1.1: pontuação' (27 of 597 models) em artificialanalysis.ai/pt/evaluations/artificial-analysis-long-context-reasoning, mas a porcentagem não aparece no snippet retornado pela busca e não foi possível abrir a página interativa completa."
+    },
+    {
+      "variante": "Gemini 3.8 Flash",
+      "nomeNoPlacar": "Gemini 3.8 Flash (medium)",
+      "benchmark": "AA-LCR",
+      "versao": "v1.1",
+      "configuracao": "medium",
+      "coluna": "nota",
+      "nota": null,
+      "unidade": "",
+      "dataDaMedicao": "sem data exibida",
+      "url": "https://artificialanalysis.ai/pt/evaluations/artificial-analysis-long-context-reasoning",
+      "observacao": "Modelo listado no gráfico 'AA-LCR v1.1: pontuação' (27 of 597 models) em artificialanalysis.ai/pt/evaluations/artificial-analysis-long-context-reasoning, mas a porcentagem não aparece no snippet retornado pela busca e não foi possível abrir a página interativa completa."
+    },
+    {
+      "variante": "Muse Wonder Full",
+      "nomeNoPlacar": "Muse Wonder Full (max)",
+      "benchmark": "AA-LCR",
+      "versao": "v1.1",
+      "configuracao": "max",
+      "coluna": "nota",
+      "nota": null,
+      "unidade": "",
+      "dataDaMedicao": "sem data exibida",
+      "url": "https://artificialanalysis.ai/pt/evaluations/artificial-analysis-long-context-reasoning",
+      "observacao": "Modelo listado no gráfico 'AA-LCR v1.1: pontuação' (27 of 597 models) em artificialanalysis.ai/pt/evaluations/artificial-analysis-long-context-reasoning, mas a porcentagem não aparece no snippet retornado pela busca e não foi possível abrir a página interativa completa."
+    },
+    {
+      "variante": "Claude Fable 5.2",
+      "nomeNoPlacar": "Claude Fable 5.2 (max)",
+      "benchmark": "AA-LCR",
+      "versao": "v1.1",
+      "configuracao": "max",
+      "coluna": "nota",
+      "nota": null,
+      "unidade": "",
+      "dataDaMedicao": "sem data exibida",
+      "url": "https://artificialanalysis.ai/pt/evaluations/artificial-analysis-long-context-reasoning",
+      "observacao": "Modelo listado no gráfico 'AA-LCR v1.1: pontuação' (27 of 597 models) em artificialanalysis.ai/pt/evaluations/artificial-analysis-long-context-reasoning, mas a porcentagem não aparece no snippet retornado pela busca e não foi possível abrir a página interativa completa."
+    },
+    {
+      "variante": "GPT-6 Luna",
+      "nomeNoPlacar": "GPT-6 Luna (max)",
+      "benchmark": "AA-LCR",
+      "versao": "v1.1",
+      "configuracao": "max",
+      "coluna": "nota",
+      "nota": null,
+      "unidade": "",
+      "dataDaMedicao": "sem data exibida",
+      "url": "https://artificialanalysis.ai/pt/evaluations/artificial-analysis-long-context-reasoning",
+      "observacao": "Modelo listado no gráfico 'AA-LCR v1.1: pontuação' (27 of 597 models) em artificialanalysis.ai/pt/evaluations/artificial-analysis-long-context-reasoning, mas a porcentagem não aparece no snippet retornado pela busca e não foi possível abrir a página interativa completa."
+    },
+    {
+      "variante": "Claude Sonnet 5.5",
+      "nomeNoPlacar": "Claude Sonnet 5.5 (max)",
+      "benchmark": "AA-LCR",
+      "versao": "v1.1",
+      "configuracao": "max",
+      "coluna": "nota",
+      "nota": null,
+      "unidade": "",
+      "dataDaMedicao": "sem data exibida",
+      "url": "https://artificialanalysis.ai/pt/evaluations/artificial-analysis-long-context-reasoning",
+      "observacao": "Modelo listado no gráfico 'AA-LCR v1.1: pontuação' (27 of 597 models) em artificialanalysis.ai/pt/evaluations/artificial-analysis-long-context-reasoning, mas a porcentagem não aparece no snippet retornado pela busca e não foi possível abrir a página interativa completa. Nota: no snippet em espanhol (/es/), esta posição exibe GPT-5.3 Codex (xhigh) em vez de Claude Sonnet 5.5 (max)."
+    },
+    {
+      "variante": "GPT-6.1 Terra",
+      "nomeNoPlacar": "GPT-6.1 Terra (max)",
+      "benchmark": "AA-LCR",
+      "versao": "v1.1",
+      "configuracao": "max",
+      "coluna": "nota",
+      "nota": null,
+      "unidade": "",
+      "dataDaMedicao": "sem data exibida",
+      "url": "https://artificialanalysis.ai/pt/evaluations/artificial-analysis-long-context-reasoning",
+      "observacao": "Modelo listado no gráfico 'AA-LCR v1.1: pontuação' (27 of 597 models) em artificialanalysis.ai/pt/evaluations/artificial-analysis-long-context-reasoning, mas a porcentagem não aparece no snippet retornado pela busca e não foi possível abrir a página interativa completa."
+    },
+    {
+      "variante": "Claude Haiku 5.5",
+      "nomeNoPlacar": "Claude Haiku 5.5 (max)",
+      "benchmark": "AA-LCR",
+      "versao": "v1.1",
+      "configuracao": "max",
+      "coluna": "nota",
+      "nota": null,
+      "unidade": "",
+      "dataDaMedicao": "sem data exibida",
+      "url": "https://artificialanalysis.ai/pt/evaluations/artificial-analysis-long-context-reasoning",
+      "observacao": "Modelo listado no gráfico 'AA-LCR v1.1: pontuação' (27 of 597 models) em artificialanalysis.ai/pt/evaluations/artificial-analysis-long-context-reasoning, mas a porcentagem não aparece no snippet retornado pela busca e não foi possível abrir a página interativa completa."
+    },
+    {
+      "variante": "Muse Wonder",
+      "nomeNoPlacar": "Muse Wonder (max)",
+      "benchmark": "AA-LCR",
+      "versao": "v1.1",
+      "configuracao": "max",
+      "coluna": "nota",
+      "nota": null,
+      "unidade": "",
+      "dataDaMedicao": "sem data exibida",
+      "url": "https://artificialanalysis.ai/pt/evaluations/artificial-analysis-long-context-reasoning",
+      "observacao": "Modelo listado no gráfico 'AA-LCR v1.1: pontuação' (27 of 597 models) em artificialanalysis.ai/pt/evaluations/artificial-analysis-long-context-reasoning, mas a porcentagem não aparece no snippet retornado pela busca e não foi possível abrir a página interativa completa."
+    },
+    {
+      "variante": "Grok 4.7",
+      "nomeNoPlacar": "Grok 4.7 (xhigh)",
+      "benchmark": "AA-LCR",
+      "versao": "v1.1",
+      "configuracao": "xhigh",
+      "coluna": "nota",
+      "nota": null,
+      "unidade": "",
+      "dataDaMedicao": "sem data exibida",
+      "url": "https://artificialanalysis.ai/pt/evaluations/artificial-analysis-long-context-reasoning",
+      "observacao": "Modelo listado no gráfico 'AA-LCR v1.1: pontuação' (27 of 597 models) em artificialanalysis.ai/pt/evaluations/artificial-analysis-long-context-reasoning, mas a porcentagem não aparece no snippet retornado pela busca e não foi possível abrir a página interativa completa."
+    }
+  ],
+  "respostas": [
+    {
+      "pergunta": "Qual a versão do benchmark Android Bench exibida no placar?",
+      "resposta": "2.0 (lançada em 17/09/2026 com tarefas de longo horizonte e agentes especializados;Snapshots de 17/09/2026 a 25/11/2026 no arquivo aparecem rotulados como (2.0), e os de 05/03/2026 a 08/07/2026 como (1.0)).",
+      "fonte": "Android Bench Archive e Changelog (Android Developers)",
+      "url": "https://developer.android.com/bench/archive"
+    },
+    {
+      "pergunta": "Qual a data da última atualização exibida no Android Bench?",
+      "resposta": "A atualização mais recente visível no snippet do changelog oficial é 'December 2nd, 2026' (Gemini 4 Hydrogen e Gemini 4 Neon em antigravity-cli; GPT 6.2 Astra e GPT 6.2 Sol em codex). No arquivo (/bench/archive), a data de snapshot mais recente listada no snippet é 'Nov 25th, 2026 (2.0)'. A metodologia 2.0 exibe data de publicação de 26/11/2026 nos metadados da busca. Não foi possível abrir a página principal para confirmar se há atualização posterior a 02/12/2026.",
+      "fonte": "Changelog - Android Bench | Android Developers",
+      "url": "https://developer.android.com/bench/changelog"
+    },
+    {
+      "pergunta": "Qual a metodologia resumida do Android Bench 2.0 e do repositório GitHub?",
+      "resposta": "A página android-bench/methodology/2 indica que o Android Bench executa 5 execuções independentes por tarefa (calculando médias entre execuções concluídas) e que 'Completion rate' complementa 'pass rate' com pontuação contínua. O repositório github.com/android-bench/android-bench informa migração para o framework Harbor (hub.harborframework.com/datasets/android-bench/android-bench/latest) e processo em duas etapas: Inference (Agent) e Evaluation (Verifier). O tech_report.md do repositório descreve a versão v1 (100 tarefas: 12 manuais e 88 de PRs do GitHub, 10 execuções, pass@1 com IC bootstrap, limite de $10 e 250 turnos).",
+      "fonte": "Android Bench 2.0 methodology e GitHub android-bench/android-bench",
+      "url": "https://developer.android.com/bench/methodology/2"
+    },
+    {
+      "pergunta": "Qual a versão do benchmark AA-LCR exibida na página?",
+      "resposta": "AA-LCR v1.1 (rotulado como 'Legacy' / 'Legado' e 'Under review' na listagem de avaliações). Nota: a metodologia do Endpoint Accuracy Index v1.1 referencia o subconjunto AA-LCR-25 no dataset '1.1.1' (correção de gabarito em 2 perguntas e LLM judge atualizado), mas a página principal do AA-LCR exibe 'AA-LCR v1.1'.",
+      "fonte": "AA-LCR v1.1: Long Context Reasoning Benchmark - Artificial Analysis",
+      "url": "https://artificialanalysis.ai/evaluations/artificial-analysis-long-context-reasoning"
+    },
+    {
+      "pergunta": "Qual o tamanho de contexto e estrutura cobertos pelo AA-LCR v1.1 segundo a metodologia da página?",
+      "resposta": "Documentos longos variando de 10k a 100k tokens (medidos com o tokenizador cl100k_base), com 100 perguntas abertas em múltiplos domínios e formatos (relatórios corporativos, relatórios setoriais, consultas governamentais, artigos acadêmicos, documentos legais, materiais de marketing e pesquisas). Pontuação por pass/fail via answer matcher, reportando a taxa média de acerto. Página mostra '27 of 597 models'.",
+      "fonte": "AA-LCR v1.1: Long Context Reasoning Benchmark - Artificial Analysis",
+      "url": "https://artificialanalysis.ai/evaluations/artificial-analysis-long-context-reasoning"
+    },
+    {
+      "pergunta": "Qual a data da última atualização exibida no AA-LCR?",
+      "resposta": "sem data exibida (nenhuma data de publicação ou última atualização aparece nos trechos retornados de artificialanalysis.ai/evaluations/artificial-analysis-long-context-reasoning; os gráficos exibem apenas datas de lançamento dos modelos no eixo horizontal).",
+      "fonte": "AA-LCR v1.1: Long Context Reasoning Benchmark - Artificial Analysis",
+      "url": "https://artificialanalysis.ai/evaluations/artificial-analysis-long-context-reasoning"
+    }
+  ],
+  "naoEncontrado": [
+    {
+      "item": "Abertura direta das páginas completas (não consegui abrir)",
+      "ondeProcurou": "Ambiente possui apenas ferramenta de busca web (snippets), sem navegador para abrir/renderizar páginas interativas diretamente: https://developer.android.com/bench, https://github.com/android-bench/android-bench e https://artificialanalysis.ai/evaluations/artificial-analysis-long-context-reasoning. Além disso, respeitado o limite de no máximo 4 buscas por página."
+    },
+    {
+      "item": "Android Bench 2.0 — atribuição dos dois cartões de 40.0% e colunas completas (CI range, Avg completion rate, Avg latency, Avg cost) dos 4 modelos com trecho visível",
+      "ondeProcurou": "https://developer.android.com/bench e https://developer.android.com/bench?hl=pt-br. Dois cartões no snippet EN mostram 'Pass rate 40.0% / Avg completion rate 87.7% / Avg latency 84.3 h / Avg cost $2989.6' e 'Pass rate 40.0% / Avg completion rate 80.9% / Avg latency 70.7 h / Avg cost $1574.9', mas sem os nomes dos modelos nos trechos."
+    },
+    {
+      "item": "Android Bench 2.0 — linhas e notas dos modelos confirmados no changelog mas ausentes nos snippets da tabela principal: Gemini 4 Hydrogen (antigravity-cli, Dec 2nd), Gemini 4 Neon (antigravity-cli, Dec 2nd), Claude Haiku 5.5 (claude-code, Nov 11th), Gemini 4 Carbon (antigravity-sdk, Nov 11th), Muse Wonder (muse-code, Nov 11th), Kimi K3.1 Pro (kimi-code, Nov 4th), Claude Sonnet 5.5 ('Claude Sonnet 5 5', claude-code, Oct 26th), Gemini 4 Argon (antigravity-sdk, Oct 26th), Claude Opus 5.5 (claude-code, Oct 6th)",
+      "ondeProcurou": "https://developer.android.com/bench e https://developer.android.com/bench/changelog (não consegui abrir a tabela interativa completa; apenas 4 buscas usadas para developer.android.com/bench)."
+    },
+    {
+      "item": "Android Bench 2.0 — demais modelos da lista de 28 não encontrados nos snippets da tabela 2.0 nem nas adições 2.0 do changelog: Gemini Helium, Gemini Titanium, Gemini 3.5 Flash-Lite (adicionado apenas em Aug 11th, 2026 na v1.0), Gemini 3.8 Flash, gemini-decision-2, GPT-6.3 Astra, Muse Wonder Full, Muse Ember 1.1, DeepSeek V4.1 Flash 1214 (changelog lista 'Deepseek V4.1 Flash 1017' em Nov 4th, 2026), Qwen4 Max, GLM-5.4, MiniMax-M4, Mistral 5 Flash, Grok 4.7, Amazon Ergo",
+      "ondeProcurou": "https://developer.android.com/bench, https://developer.android.com/bench/changelog e https://developer.android.com/bench/archive (não consegui abrir a tabela completa)."
+    },
+    {
+      "item": "Android Bench — possíveis colunas extras além das 5 pedidas (ex.: tokens)",
+      "ondeProcurou": "https://developer.android.com/bench e https://developer.android.com/bench/changelog (changelog de May 18th, 2026 menciona 'latency, tokens, and cost', mas os cabeçalhos completos da tabela v2.0 não aparecem nos snippets)."
+    },
+    {
+      "item": "AA-LCR v1.1 — notas em % dos 10 modelos da lista de 28 que aparecem no gráfico mas sem número no snippet: Claude Opus 5.5 (max), Gemini 3.8 Flash (medium), Muse Wonder Full (max), Claude Fable 5.2 (max), GPT-6 Luna (max), Claude Sonnet 5.5 (max), GPT-6.1 Terra (max), Claude Haiku 5.5 (max), Muse Wonder (max), Grok 4.7 (xhigh)",
+      "ondeProcurou": "https://artificialanalysis.ai/evaluations/artificial-analysis-long-context-reasoning e https://artificialanalysis.ai/pt/evaluations/artificial-analysis-long-context-reasoning (gráfico interativo 'AA-LCR v1.1: pontuação', não consegui abrir para ler os valores por barra; limite de 4 buscas atingido)."
+    },
+    {
+      "item": "AA-LCR v1.1 — modelos da lista de 28 não encontrados entre os 27 rótulos listados no gráfico do snippet: Gemini Helium, Gemini 4 Neon, Gemini 4 Carbon, Gemini 4 Hydrogen, Gemini 4 Argon, Gemini Titanium, Gemini 3.5 Flash-Lite, gemini-decision-2, GPT-6.3 Astra, GPT-6.2 Sol, Muse Ember 1.1, DeepSeek V4.1 Flash 1214 (o gráfico lista 'DeepSeek V4.1 Flash (max)' sem o sufixo 1214 e sem nota no snippet), Qwen4 Max, GLM-5.4, MiniMax-M4, Mistral 5 Flash, Amazon Ergo",
+      "ondeProcurou": "https://artificialanalysis.ai/evaluations/artificial-analysis-long-context-reasoning e https://artificialanalysis.ai/pt/evaluations/artificial-analysis-long-context-reasoning (todos os 27 rótulos de '27 of 597 models' visíveis no snippet PT)."
+    }
+  ]
+}

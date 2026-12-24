@@ -1,0 +1,66 @@
+[
+ {
+  "variante": "Amazon Ergo",
+  "campo": "cache write (Amazon Bedrock, 30 min)",
+  "valorEncontrado": "Global cross-region: $1.25 / 1M tokens; US cross-region: $1.375 / 1M tokens (mesmo valor em Standard, Flex e Batch)",
+  "fonte": "ManageEngine (verificado com a tabela de preços do Amazon Bedrock)",
+  "url": "https://www.manageengine.com/cloudspend/articles/amazon-ergo-pricing.html",
+  "dataDaFonte": "2026-12-17"
+ },
+ {
+  "variante": "Amazon Ergo",
+  "campo": "preço cross-Region dos EUA (Amazon Bedrock)",
+  "valorEncontrado": "US cross-region (us.amazon.ergo-1.0): $1.10 input, $3.30 output, $0.033 cache read, 1.00 / $3.00 / $0.03 / $1.25)",
+  "fonte": "Respan / ManageEngine (referenciando tabela oficial Bedrock)",
+  "url": "https://www.respan.ai/articles/what-is-amazon-ergo",
+  "dataDaFonte": "2026-12-04"
+ },
+ {
+  "variante": "Amazon Ergo",
+  "campo": "esforço de raciocínio",
+  "valorEncontrado": "O modelo sempre raciocina antes de responder; reasoning_effort pode ser ajustado mas não desligado (none retorna erro 400); a documentação citada não trouxe a lista completa do nível mínimo ao máximo no trecho retornado",
+  "fonte": "Sharkly / Respan (guia Bedrock)",
+  "url": "https://sharkly.ai/blog/amazon-ergo-claude-code-cursor-codex/",
+  "dataDaFonte": "2026-12-02"
+ },
+ {
+  "variante": "Kimi K3.1 Pro",
+  "campo": "timeout em segundos",
+  "valorEncontrado": "900 segundos (15 minutos): retorna erro 504 em chamadas não-streaming sem resposta; recomenda-se usar stream: true",
+  "fonte": "MorphLLM (documentação API Moonshot/Kimi)",
+  "url": "https://www.morphllm.com/kimi-api",
+  "dataDaFonte": "2026-09-14"
+ },
+ {
+  "variante": "Kimi K3.1 Pro",
+  "campo": "rate limits por nível de recarga (RPM / TPD)",
+  "valorEncontrado": "Tier 0: 1 concorrente, 3 RPM, cap 1.5M TPD; Tier 1 ($10): 100 RPM (remove cap diário TPD); Tier 2 (100): 200 RPM; Tier 4 ($1,000): 200 RPM; Tier 5: 300 RPM, 5.000.000 TPM, TPD ilimitado",
+  "fonte": "Kimi Help Center / MorphLLM (página oficial de recarga e rate limits Moonshot)",
+  "url": "https://www.kimi.com/en/help/kimi-api/api-rate-limits",
+  "dataDaFonte": "2026-09-14"
+ },
+ {
+  "variante": "GPT-6.3 Astra",
+  "campo": "saída de imagem vs. texto",
+  "valorEncontrado": "Conflito nas páginas da Microsoft: o Catálogo do Microsoft Foundry (ai.azure.com/catalog/models/gpt-6.3-astra) lista Output type: text (Input: text, image, audio), alinhado à OpenAI; já o post de anúncio no Azure AI Foundry Blog (15/12/2026) cita 'Text and image output' ao descrever o carryover da linha Astra",
+  "fonte": "Microsoft Foundry Model Catalog vs. Azure AI Foundry Blog",
+  "url": "https://ai.azure.com/catalog/models/gpt-6.3-astra",
+  "dataDaFonte": "2026-12-15"
+ },
+ {
+  "variante": "GPT-6.2 Sol",
+  "campo": "inclusão no ChatGPT Business",
+  "valorEncontrado": "Sim, incluído no rollout iniciado em 23/11/2026 para Plus, Pro, Business e Enterprise",
+  "fonte": "Gradually AI (referenciando rollout oficial OpenAI)",
+  "url": "https://www.gradually.ai/en/ai-models/gpt-6.2-sol/",
+  "dataDaFonte": "2026-12-04"
+ },
+ {
+  "variante": "GPT-6.2 Sol",
+  "campo": "entrada máxima de tokens (separada da janela total de 1.050.000)",
+  "valorEncontrado": "922.000 tokens de entrada (com saída máxima de 128.000 tokens)",
+  "fonte": "Gradually AI / DataStudios / ToolColumn",
+  "url": "https://www.gradually.ai/en/ai-models/gpt-6.2-sol/",
+  "dataDaFonte": "2026-12-04"
+ }
+]

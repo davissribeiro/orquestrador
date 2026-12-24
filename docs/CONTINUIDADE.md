@@ -39,3 +39,6 @@ O arquivo data/evidence.json é gerado por tests/build_evidence.py a partir de k
 
 ## Base atual: v0.9.1
 Ajuste de interface e correção do filtro sobre a v0.9; os dados em data/ não mudaram. O próximo passo de dados é a pesquisa descrita em docs/PROMPT_PESQUISA_HELIUM.md: o resultado deve chegar no esquema JSON do prompt para ser incorporado a evidence.json e ao catálogo. Depois, v0.10.
+
+## Base atual: v0.9.2
+data/evidence.json (revision 2) e data/knowledge.json v0.3 vêm da pesquisa de 24/12/2026 via tests/build_evidence_092.py, aplicado sobre a base da v0.9.1. O ranking experimental ainda lê ranking.json. Próxima: v0.10 (prompts por etapa e kits). A recomendação da v1.0 vai usar evidence.json e taskTypes.

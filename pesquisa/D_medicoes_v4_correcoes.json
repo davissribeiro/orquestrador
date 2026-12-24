@@ -1,0 +1,512 @@
+{
+ "consultadoEm": "2026-12-24",
+ "medicoes": [
+  {
+   "referenciaDaLinha": "Muse Wonder | Agent Arena Index | max",
+   "camposAlterados": [
+    "url",
+    "configuracao",
+    "dataDaMedicao"
+   ],
+   "variante": "Muse Wonder",
+   "benchmark": "Agent Arena Index",
+   "versao": "",
+   "configuracao": "rank #32 of 76; IC ±15; 14.316 sessões",
+   "esforcoDeRaciocinio": "max",
+   "nota": 1116,
+   "unidade": "pontos",
+   "dataDaMedicao": "2026-12-17",
+   "url": "https://arena.ai/leaderboard/agent/models/muse-wonder-max-e8c3",
+   "origem": "terceiro independente"
+  },
+  {
+   "referenciaDaLinha": "Muse Wonder | Coding Index | max",
+   "camposAlterados": [
+    "url",
+    "configuracao",
+    "dataDaMedicao"
+   ],
+   "variante": "Muse Wonder",
+   "benchmark": "Coding Index",
+   "versao": "",
+   "configuracao": "rank #31 of 79; IC ±23; 5.540 sessões",
+   "esforcoDeRaciocinio": "max",
+   "nota": 1136,
+   "unidade": "pontos",
+   "dataDaMedicao": "2026-12-15",
+   "url": "https://arena.ai/leaderboard/agent/code/models/muse-wonder-max-e8c3",
+   "origem": "terceiro independente"
+  },
+  {
+   "referenciaDaLinha": "Muse Wonder | Text Arena | max",
+   "camposAlterados": [
+    "url",
+    "configuracao",
+    "dataDaMedicao"
+   ],
+   "variante": "Muse Wonder",
+   "benchmark": "Text Arena",
+   "versao": "",
+   "configuracao": "rank #5 of 433; IC ±5; 25.614 votos",
+   "esforcoDeRaciocinio": "max",
+   "nota": 1514,
+   "unidade": "pontos",
+   "dataDaMedicao": "2026-12-20",
+   "url": "https://arena.ai/leaderboard/chat/text/models/muse-wonder-max-j0hb",
+   "origem": "terceiro independente"
+  },
+  {
+   "referenciaDaLinha": "Muse Wonder | Code Arena WebDev | max",
+   "camposAlterados": [
+    "configuracao",
+    "dataDaMedicao"
+   ],
+   "variante": "Muse Wonder",
+   "benchmark": "Code Arena WebDev",
+   "versao": "",
+   "configuracao": "rank #38 of 178 no quadro WebDev geral (aparece em barra comparativa na página de Muse Ember 1.1; URL própria de Muse Wonder não localizada)",
+   "esforcoDeRaciocinio": "max",
+   "nota": 1644,
+   "unidade": "pontos",
+   "dataDaMedicao": "2026-12-23",
+   "url": "https://arena.ai/leaderboard/code/webdev/models/muse-ember-1.1-max-bglv",
+   "origem": "terceiro independente"
+  },
+  {
+   "referenciaDaLinha": "Muse Wonder Full | Code Arena WebDev | max",
+   "camposAlterados": [
+    "url",
+    "configuracao",
+    "dataDaMedicao"
+   ],
+   "variante": "Muse Wonder Full",
+   "benchmark": "Code Arena | WebDev · Data & Analytics",
+   "versao": "",
+   "configuracao": "rank #14 of 171; IC ±31; 412 votos (na mesma página: Brand & Marketing 1718 #9/171; Reference-Based Design 1725 #16/171; Gaming 1797 #16/171; Simulations 1777 #17/171; Content Creation Tools 1676 #17/164)",
+   "esforcoDeRaciocinio": "max",
+   "nota": 1622,
+   "unidade": "pontos",
+   "dataDaMedicao": "2026-12-15",
+   "url": "https://arena.ai/leaderboard/code/webdev/data-analytics/models/muse-wonder-full-max-pcc0",
+   "origem": "terceiro independente"
+  },
+  {
+   "referenciaDaLinha": "Muse Wonder Full | AA-Briefcase | max",
+   "camposAlterados": [
+    "url",
+    "configuracao",
+    "dataDaMedicao"
+   ],
+   "variante": "Muse Wonder Full",
+   "benchmark": "AA-Briefcase",
+   "versao": "v1.1",
+   "configuracao": "6º lugar de 30 no gráfico principal da página própria do benchmark",
+   "esforcoDeRaciocinio": "max",
+   "nota": 1729,
+   "unidade": "Elo",
+   "dataDaMedicao": "sem data exibida",
+   "url": "https://artificialanalysis.ai/evaluations/aa-briefcase",
+   "origem": "terceiro independente"
+  },
+  {
+   "referenciaDaLinha": "Mistral 5 Flash | AA-Briefcase | max",
+   "camposAlterados": [
+    "nota",
+    "url",
+    "configuracao",
+    "dataDaMedicao"
+   ],
+   "variante": "Mistral 5 Flash",
+   "benchmark": "AA-Briefcase",
+   "versao": "v1.1",
+   "configuracao": "9º lugar de 30 no gráfico principal da página própria do benchmark (valor lido na lista 1:1 é 1674, corrigindo 1673)",
+   "esforcoDeRaciocinio": "max",
+   "nota": 1674,
+   "unidade": "Elo",
+   "dataDaMedicao": "sem data exibida",
+   "url": "https://artificialanalysis.ai/evaluations/aa-briefcase",
+   "origem": "terceiro independente"
+  },
+  {
+   "referenciaDaLinha": "Muse Wonder | AA-Briefcase | max",
+   "camposAlterados": [
+    "url",
+    "configuracao",
+    "dataDaMedicao"
+   ],
+   "variante": "Muse Wonder",
+   "benchmark": "AA-Briefcase",
+   "versao": "v1.1",
+   "configuracao": "11º lugar de 30 no gráfico principal da página própria do benchmark",
+   "esforcoDeRaciocinio": "max",
+   "nota": 1659,
+   "unidade": "Elo",
+   "dataDaMedicao": "sem data exibida",
+   "url": "https://artificialanalysis.ai/evaluations/aa-briefcase",
+   "origem": "terceiro independente"
+  },
+  {
+   "referenciaDaLinha": "Amazon Ergo | AA-Briefcase | padrão",
+   "camposAlterados": [
+    "nota",
+    "url",
+    "configuracao",
+    "dataDaMedicao"
+   ],
+   "variante": "Amazon Ergo",
+   "benchmark": "AA-Briefcase",
+   "versao": "v1.1",
+   "configuracao": "15º lugar de 30 no gráfico principal da página própria do benchmark (valor lido na lista 1:1 é 1628, corrigindo 1627; nota: tabela da Amazon de 01/12/2026 publica Briefcase-AA 1.1 = 1615†)",
+   "esforcoDeRaciocinio": "",
+   "nota": 1628,
+   "unidade": "Elo",
+   "dataDaMedicao": "sem data exibida",
+   "url": "https://artificialanalysis.ai/evaluations/aa-briefcase",
+   "origem": "terceiro independente"
+  },
+  {
+   "referenciaDaLinha": "Gemini 3.8 Flash | AA-Briefcase | low",
+   "camposAlterados": [
+    "url",
+    "configuracao",
+    "dataDaMedicao"
+   ],
+   "variante": "Gemini 3.8 Flash",
+   "benchmark": "AA-Briefcase",
+   "versao": "v1.1",
+   "configuracao": "IC -8/+8 na tabela da página oficial do benchmark (nome truncado no snippet; alinhado com 1064 do catálogo)",
+   "esforcoDeRaciocinio": "low",
+   "nota": 1064,
+   "unidade": "Elo",
+   "dataDaMedicao": "2026-09",
+   "url": "https://artificialanalysis.ai/evaluations/aa-briefcase",
+   "origem": "terceiro independente"
+  },
+  {
+   "referenciaDaLinha": "Gemini 3.8 Flash | AA-Briefcase | medium",
+   "camposAlterados": [
+    "url",
+    "configuracao",
+    "dataDaMedicao"
+   ],
+   "variante": "Gemini 3.8 Flash",
+   "benchmark": "AA-Briefcase",
+   "versao": "v1.1",
+   "configuracao": "IC -8/+8 na tabela da página oficial do benchmark (nome truncado no snippet; alinhado com 1183 do catálogo)",
+   "esforcoDeRaciocinio": "medium",
+   "nota": 1183,
+   "unidade": "Elo",
+   "dataDaMedicao": "2026-09",
+   "url": "https://artificialanalysis.ai/evaluations/aa-briefcase",
+   "origem": "terceiro independente"
+  },
+  {
+   "referenciaDaLinha": "Gemini 3.8 Flash | AA-Briefcase | high",
+   "camposAlterados": [
+    "url",
+    "configuracao",
+    "dataDaMedicao"
+   ],
+   "variante": "Gemini 3.8 Flash",
+   "benchmark": "AA-Briefcase",
+   "versao": "v1.1",
+   "configuracao": "IC -8/+7 na tabela da página oficial do benchmark",
+   "esforcoDeRaciocinio": "high",
+   "nota": 1204,
+   "unidade": "Elo",
+   "dataDaMedicao": "2026-09",
+   "url": "https://artificialanalysis.ai/evaluations/aa-briefcase",
+   "origem": "terceiro independente"
+  },
+  {
+   "referenciaDaLinha": "Gemini 3.5 Flash-Lite | AA-Briefcase | padrão",
+   "camposAlterados": [
+    "url",
+    "configuracao",
+    "dataDaMedicao"
+   ],
+   "variante": "Gemini 3.5 Flash-Lite",
+   "benchmark": "AA-Briefcase",
+   "versao": "v1.1",
+   "configuracao": "IC -8/+8 na tabela da página oficial do benchmark",
+   "esforcoDeRaciocinio": "",
+   "nota": 659,
+   "unidade": "Elo",
+   "dataDaMedicao": "2026-07",
+   "url": "https://artificialanalysis.ai/evaluations/aa-briefcase",
+   "origem": "terceiro independente"
+  },
+  {
+   "referenciaDaLinha": "Gemini 4 Argon | Coding Index | high",
+   "camposAlterados": [
+    "dataDaMedicao",
+    "url",
+    "configuracao"
+   ],
+   "variante": "Gemini 4 Argon",
+   "benchmark": "Coding Index",
+   "versao": "",
+   "configuracao": "rank #20 of 78; IC ±15; 15.429 sessões",
+   "esforcoDeRaciocinio": "high",
+   "nota": 1224,
+   "unidade": "pontos",
+   "dataDaMedicao": "2026-12-18",
+   "url": "https://arena.ai/leaderboard/agent/code/models/gemini-4-argon-high-fpb3",
+   "origem": "terceiro independente"
+  },
+  {
+   "referenciaDaLinha": "Gemini 4 Argon | Text Arena | high",
+   "camposAlterados": [
+    "url",
+    "configuracao",
+    "dataDaMedicao"
+   ],
+   "variante": "Gemini 4 Argon",
+   "benchmark": "Text Arena",
+   "versao": "",
+   "configuracao": "rank #3 of 433; IC ±5; 44.426 votos; confirmado 1523 (1514 é Gemini 4 Neon xHigh #4 e Muse Wonder Max #5)",
+   "esforcoDeRaciocinio": "high",
+   "nota": 1523,
+   "unidade": "pontos",
+   "dataDaMedicao": "2026-12-20",
+   "url": "https://arena.ai/leaderboard/chat/text/models/gemini-4-argon-high-0p8w",
+   "origem": "terceiro independente"
+  },
+  {
+   "referenciaDaLinha": "Gemini 4 Argon | Artificial Analysis | high",
+   "camposAlterados": [
+    "dataDaMedicao"
+   ],
+   "variante": "Gemini 4 Argon",
+   "benchmark": "Artificial Analysis (página do modelo)",
+   "versao": "",
+   "configuracao": "sem data exibida no corpo do snippet (metadado de publicação da busca: 2026-09-30)",
+   "esforcoDeRaciocinio": "high",
+   "nota": null,
+   "unidade": "",
+   "dataDaMedicao": "sem data exibida",
+   "url": "https://artificialanalysis.ai/models/gemini-4-argon",
+   "origem": "terceiro independente"
+  },
+  {
+   "referenciaDaLinha": "gemini-decision-2 | Decision Index | padrão",
+   "camposAlterados": [
+    "dataDaMedicao",
+    "configuracao"
+   ],
+   "variante": "gemini-decision-2",
+   "benchmark": "Artificial Analysis Decision Index",
+   "versao": "",
+   "configuracao": "123 ms por tarefa; mediana dos modelos de decisão: 70",
+   "esforcoDeRaciocinio": "",
+   "nota": 79,
+   "unidade": "pontos",
+   "dataDaMedicao": "sem data exibida",
+   "url": "https://artificialanalysis.ai/decision-models/gemini-decision-2",
+   "origem": "terceiro independente"
+  },
+  {
+   "referenciaDaLinha": "Amazon Ergo | FMR-Bench AI SWE | padrão",
+   "camposAlterados": [
+    "unidade",
+    "versao"
+   ],
+   "variante": "Amazon Ergo",
+   "benchmark": "FMR-Bench AI SWE",
+   "versao": "internal",
+   "configuracao": "tabela oficial About Amazon (01/12/2026); sem símbolo % impresso",
+   "esforcoDeRaciocinio": "",
+   "nota": 65.4,
+   "unidade": "pass@1",
+   "dataDaMedicao": "2026-12-01",
+   "url": "https://www.aboutamazon.com/amazon-ergo",
+   "origem": "relatado pelo provedor"
+  },
+  {
+   "referenciaDaLinha": "Amazon Ergo | Ultra Long Horizon | padrão",
+   "camposAlterados": [
+    "unidade",
+    "versao"
+   ],
+   "variante": "Amazon Ergo",
+   "benchmark": "FMR-Bench Ultra Long Horizon",
+   "versao": "internal",
+   "configuracao": "tabela oficial About Amazon (01/12/2026); sem símbolo % impresso",
+   "esforcoDeRaciocinio": "",
+   "nota": 20.5,
+   "unidade": "pass@1",
+   "dataDaMedicao": "2026-12-01",
+   "url": "https://www.aboutamazon.com/amazon-ergo",
+   "origem": "relatado pelo provedor"
+  },
+  {
+   "referenciaDaLinha": "Amazon Ergo | Code Quality | padrão",
+   "camposAlterados": [
+    "unidade",
+    "versao"
+   ],
+   "variante": "Amazon Ergo",
+   "benchmark": "FMR-Bench Code Quality",
+   "versao": "internal",
+   "configuracao": "tabela oficial About Amazon (01/12/2026)",
+   "esforcoDeRaciocinio": "",
+   "nota": 32.1,
+   "unidade": "Rubric score",
+   "dataDaMedicao": "2026-12-01",
+   "url": "https://www.aboutamazon.com/amazon-ergo",
+   "origem": "relatado pelo provedor"
+  },
+  {
+   "referenciaDaLinha": "Amazon Ergo | DeepSWE | padrão",
+   "camposAlterados": [
+    "unidade"
+   ],
+   "variante": "Amazon Ergo",
+   "benchmark": "DeepSWE",
+   "versao": "versão não exibida na tabela",
+   "configuracao": "no texto acima da tabela About Amazon consta '74.2%'",
+   "esforcoDeRaciocinio": "",
+   "nota": 74.2,
+   "unidade": "pass@1 (%)",
+   "dataDaMedicao": "2026-12-01",
+   "url": "https://www.aboutamazon.com/amazon-ergo",
+   "origem": "relatado pelo provedor"
+  },
+  {
+   "referenciaDaLinha": "Amazon Ergo | FrontierSWE v2 | padrão",
+   "camposAlterados": [
+    "unidade",
+    "versao"
+   ],
+   "variante": "Amazon Ergo",
+   "benchmark": "FrontierSWE",
+   "versao": "v2",
+   "configuracao": "no texto acima da tabela About Amazon consta '31.5%'",
+   "esforcoDeRaciocinio": "",
+   "nota": 31.5,
+   "unidade": "Score (%)",
+   "dataDaMedicao": "2026-12-01",
+   "url": "https://www.aboutamazon.com/amazon-ergo",
+   "origem": "relatado pelo provedor"
+  },
+  {
+   "referenciaDaLinha": "Amazon Ergo | Terminal-Bench 4.0 | padrão",
+   "camposAlterados": [
+    "unidade",
+    "versao"
+   ],
+   "variante": "Amazon Ergo",
+   "benchmark": "Terminal-Bench",
+   "versao": "4.0",
+   "configuracao": "tabela oficial About Amazon (01/12/2026)",
+   "esforcoDeRaciocinio": "",
+   "nota": 46.2,
+   "unidade": "pass@1",
+   "dataDaMedicao": "2026-12-01",
+   "url": "https://www.aboutamazon.com/amazon-ergo",
+   "origem": "relatado pelo provedor"
+  },
+  {
+   "referenciaDaLinha": "Amazon Ergo | ProgramBench | padrão",
+   "camposAlterados": [
+    "unidade"
+   ],
+   "variante": "Amazon Ergo",
+   "benchmark": "ProgramBench",
+   "versao": "versão não exibida na tabela",
+   "configuracao": "tabela oficial About Amazon (01/12/2026)",
+   "esforcoDeRaciocinio": "",
+   "nota": 23.5,
+   "unidade": "Almost resolved",
+   "dataDaMedicao": "2026-12-01",
+   "url": "https://www.aboutamazon.com/amazon-ergo",
+   "origem": "relatado pelo provedor"
+  },
+  {
+   "referenciaDaLinha": "Amazon Ergo | Terminal-Bench Science | padrão",
+   "camposAlterados": [
+    "unidade",
+    "versao"
+   ],
+   "variante": "Amazon Ergo",
+   "benchmark": "Terminal-Bench Science",
+   "versao": "0.1",
+   "configuracao": "tabela oficial About Amazon (01/12/2026)",
+   "esforcoDeRaciocinio": "",
+   "nota": 21.3,
+   "unidade": "pass@1",
+   "dataDaMedicao": "2026-12-01",
+   "url": "https://www.aboutamazon.com/amazon-ergo",
+   "origem": "relatado pelo provedor"
+  },
+  {
+   "referenciaDaLinha": "Amazon Ergo | FrontierML | padrão",
+   "camposAlterados": [
+    "unidade"
+   ],
+   "variante": "Amazon Ergo",
+   "benchmark": "FrontierML",
+   "versao": "versão não exibida na tabela",
+   "configuracao": "tabela oficial About Amazon (01/12/2026)",
+   "esforcoDeRaciocinio": "",
+   "nota": 24.5,
+   "unidade": "Score",
+   "dataDaMedicao": "2026-12-01",
+   "url": "https://www.aboutamazon.com/amazon-ergo",
+   "origem": "relatado pelo provedor"
+  },
+  {
+   "referenciaDaLinha": "Amazon Ergo | GDPval-AA | padrão",
+   "camposAlterados": [
+    "unidade",
+    "versao"
+   ],
+   "variante": "Amazon Ergo",
+   "benchmark": "GDPval-AA",
+   "versao": "1.0",
+   "configuracao": "tabela oficial About Amazon (01/12/2026)",
+   "esforcoDeRaciocinio": "",
+   "nota": 86.2,
+   "unidade": "Weighted score",
+   "dataDaMedicao": "2026-12-01",
+   "url": "https://www.aboutamazon.com/amazon-ergo",
+   "origem": "relatado pelo provedor"
+  },
+  {
+   "referenciaDaLinha": "Amazon Ergo | AutomationBench-AA | padrão",
+   "camposAlterados": [
+    "unidade"
+   ],
+   "variante": "Amazon Ergo",
+   "benchmark": "AutomationBench-AA",
+   "versao": "versão não exibida na tabela (marcado com †)",
+   "configuracao": "tabela oficial About Amazon (01/12/2026); nota de rodapé para † não apareceu no snippet",
+   "esforcoDeRaciocinio": "",
+   "nota": 70.0,
+   "unidade": "AA score",
+   "dataDaMedicao": "2026-12-01",
+   "url": "https://www.aboutamazon.com/amazon-ergo",
+   "origem": "relatado pelo provedor"
+  }
+ ],
+ "respostas": [
+  {
+   "pergunta": "3(d) Gemini 4 Argon Text Arena: vale 1523 ou 1514?",
+   "resposta": "Vale 1.523 (±5, #3 de 433, 44.426 votos, atualizado em 20/12/2026). O valor 1.514 pertence à linha imediatamente abaixo na barra comparativa: Gemini 4 Neon (xHigh) (#4).",
+   "fonte": "Arena AI — Gemini 4 Argon (High) Text Arena",
+   "url": "https://arena.ai/leaderboard/chat/text/models/gemini-4-argon-high-0p8w"
+  },
+  {
+   "pergunta": "3(f) Versão e escala nas notas de rodapé de dev.meta.ai/models/muse-wonder (Harvey LAB-AA, AutomationBench-AA, GDP.pdf, JobBench, MemoryBench, SWE-Marathon, ProgramBench, Personal Superintelligence Index).",
+   "resposta": "Os trechos retornados da página oficial exibiram apenas rótulos curtos (AutomationBench-AA: 'E2E business workflows'; ProgramBench: 'From scratch programming'; SWE-Marathon: 'Ultra-long horizon engineering'; Personal Superintelligence Index: 'Internal composite index of personal and knowledge work') sem exibir as notas de rodapé com versão e escala; Harvey LAB-AA, GDP.pdf, JobBench e MemoryBench não apareceram nos trechos retornados.",
+   "fonte": "Meta AI — Muse Wonder",
+   "url": "https://dev.meta.ai/models/muse-wonder"
+  },
+  {
+   "pergunta": "3(g) Por que Amazon Ergo tem Browser Use = 0,0 no LiveBench?",
+   "resposta": "não explicado nos trechos oficiais retornados de livebench.ai e github.com/LiveBench/LiveBench (a página exibe o filtro 'Without Browser' e o CSV de 16/12/2026 traz 0.0 para ergo-1.0, assim como o CSV de 14/10/2026 trouxe 0.0 para deepseek-v4-flash).",
+   "fonte": "LiveBench 2.0",
+   "url": "https://livebench.ai/data/20261216/table.csv"
+  }
+ ]
+}

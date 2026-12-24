@@ -57,3 +57,6 @@ Use o ZIP de atualização sobre a v0.8.1. Em Catálogo geral há Fontes auditad
 
 ## 0.9.1
 Use o ZIP de atualização sobre a v0.9. Em Catálogo geral, use Ver detalhes em um cartão ou Expandir todos. O filtro Dados do modelo separa Fonte primária de Não verificado. As três seções de baixo abrem ao clicar no título. O prompt para pesquisar as lacunas está em docs/PROMPT_PESQUISA_HELIUM.md.
+
+## 0.9.2
+Use o ZIP de atualização sobre a v0.9.1. Em Catálogo geral, Ver detalhes mostra a ficha e onde o modelo está disponível. A seção Benchmarks por tipo de trabalho mostra quais benchmarks medem cada tipo de tarefa. Os JSON da pesquisa estão em pesquisa/ e o relatório em docs/PESQUISA_2026-12-24.md.

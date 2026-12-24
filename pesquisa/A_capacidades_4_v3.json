@@ -1,0 +1,247 @@
+{
+  "consultadoEm": "2026-12-24",
+  "capacidades": [
+    {
+      "variante": "Qwen4 Max",
+      "provedor": "Alibaba Cloud (Qwen)",
+      "classificacao": "FATO-PRIM",
+      "raciocinio": "Suporta modos deep thinking (enable_thinking: true por padrão; preserve_thinking: true por padrão; thinking_budget: 131072 por padrão) e non-thinking. Três níveis via reasoning_effort (OpenAI Chat Completions / DashScope), reasoning.effort (OpenAI Responses) ou output_config.effort (Anthropic Messages): low, high (padrão) e xhigh. Mapeamento oficial na doc Model Studio: OpenAI Chat Completions / DashScope / Responses mapeiam minimal -> low, medium -> high e max -> xhigh; Anthropic Messages mapeia medium -> high e max -> xhigh.",
+      "ferramentas": "Documentação Model Studio (todas as regiões): Streaming output, Deep thinking, Parallel tool calls, Web search, Prefix completion, Function Calling, Chain-of-thought summarization and encryption (resumo para exibição e ciphertext que deve ser reenviado intacto em conversas multi-turn), Structured output (JSON Object e JSON Schema), Explicit cache (TTLs de 5m e 1h) e Implicit cache. APIs suportadas: OpenAI Chat Completions, OpenAI Responses, Anthropic Messages e DashScope. Model fine-tuning e model deployment: não suportados em nenhuma região. Batch inference: SUPORTADO apenas em China (Beijing) na tabela da doc Model Studio (NÃO suportado em Singapura, Alemanha/Frankfurt, EUA/Virginia, Japão/Tóquio e Hong Kong); na doc de Batch Inference (help.aliyun.com, 2026-12-08), exige API compatível com OpenAI (https://dashscope.aliyuncs.com/compatible-mode/v1 — SDK DashScope não oferece interface batch), contexto máximo de 256 K tokens por requisição, enable_thinking e thinking_budget devem ir no nível raiz do JSONL body (não em extra_body) e tarefas são excluídas automaticamente 30 dias após conclusão. Batch suporta AI Universal Savings Plan, mas não é elegível a Savings Plans pré-pagos, cota grátis de novos usuários ou context caching. Blog oficial também cita o companion open-source Qwen-Live-Delivery-Plugin para entrega iterativa.",
+      "limitacoes": "Arquitetura MoE fechada (somente hospedada; sem pesos abertos — blog oficial): backbone esparso de 2,4 trilhões de parâmetros totais com 71B ativos por token, visão nativa e Gated DeltaNet comprimindo histórico em estado de tamanho fixo. Janela de contexto: 1.000.000 tokens (em Batch inference: 256 K tokens por requisição). Entrada máxima: 991.808 tokens (non-thinking) / 983.616 tokens (thinking). Saída máxima: 131.072 tokens (non-thinking) / 262.144 tokens (thinking; orçamento compartilhado CoT + resposta); CoT máximo: 262.144 tokens. Entradas: texto, imagem (até 16 MP por imagem) e vídeo (até 2 horas / 2 GB); saída: texto (não gera imagem nem vídeo). Parâmetros padrão (Model Studio): temperature 1.0 (thinking) / 0.7 (non-thinking), top_p 0.95 (thinking) / 0.8 (non-thinking), top_k 20, repetition_penalty 1.0, presence_penalty 0.0 (thinking) / 1.5 (non-thinking), logprobs false, max_completion_tokens 262144 (thinking) / 131072 (non-thinking). Preço API Model Studio (USD por 1M tokens, 0 < Token ≤ 1M, modos thinking e non-thinking): escopo International (Singapura) e Virginia local US$ 1,50 entrada / US$ 4,50 saída; escopo Global (Singapura, Frankfurt, Virginia, Tóquio, Hong Kong) e China (Beijing) US$ 1,413 entrada / US$ 4,24 saída. Batch (China/Beijing, por 1M tokens): Batch File US$ 0,707 entrada / US$ 2,12 saída; Batch Chat com 50% off por tempo limitado (original US$ 1,413 / US$ 4,24). Cache-hit implícito (blog oficial, taxa de lista, exclui escrita em cache): US$ 0,075 por 1M tokens de entrada. Cota gratuita (doc e blog): 1 milhão de tokens, válida por 90 dias a partir da ativação do Model Studio, lançamento do modelo ou aprovação do pedido (o que for posterior). Rate limits (Model Studio, incluem entrada + saída; pode haver limite por RPS = RPM/60 e TPS = TPM/60): escopo Global 30.000 RPM / 5.000.000 TPM; Virginia local 15.000 RPM / 3.000.000 TPM; tiers TPM por gasto mensal em Singapura (International) e China (Beijing): Level 1 (≤ US$ 8.000) 5.000.000, Level 2 (US$ 8.000–140.000) 10.000.000, Level 3 (> US$ 140.000) 20.000.000. Corte de conhecimento não encontrado nas páginas oficiais consultadas.",
+      "disponibilidade": [
+        {
+          "plataforma": "Alibaba Cloud Model Studio",
+          "plano": "Pago (ID: qwen4-max; qwen4-max-preview aposentado e roteado automaticamente para qwen4-max à tarifa padrão, sem desconto de preview). Regiões: China (Beijing), Singapura (International/Global), Alemanha (Frankfurt, Global), EUA (Virginia, Global/Virginia), Japão (Tóquio, Global) e Hong Kong (China, Global). Cota grátis inicial de 1M tokens (90 dias).",
+          "fonte": "Alibaba Cloud Model Studio Docs",
+          "url": "https://www.alibabacloud.com/help/en/model-studio/qwen4-max"
+        },
+        {
+          "plataforma": "Token Plan (Alibaba Cloud) e produtos relacionados (Qoder e Qwen)",
+          "plano": "Token Plan confirmado no FAQ do blog oficial como forma de acesso hospedado ao Qwen4-Max; Qoder e Qwen aparecem em 'Related Products' sem detalhamento de plano individual na página.",
+          "fonte": "Alibaba Cloud Blog",
+          "url": "https://www.alibabacloud.com/blog/qwen4-max-one-flagship-for-complex-work-and-at-a-price-that-scales_603806"
+        }
+      ],
+      "fonte": "Alibaba Cloud Model Studio Docs (modelo e Batch Inference) e Alibaba Cloud Blog",
+      "url": "https://www.alibabacloud.com/help/en/model-studio/qwen4-max",
+      "dataDaFonte": "2026-12-11",
+      "observacao": "Schema normalizado e revisado em 2026-12-24 sobre a base de A_capacidades_4_v2.json (dataDaFonte refere-se à doc Model Studio qwen4-max de 2026-12-11; doc de Batch Inference em help.aliyun.com de 2026-12-08; blog oficial de 2026-11-23). Novidade confirmada na doc de Batch Inference (2026-12-08): teto de 256 K tokens por requisição em Batch, exigência de OpenAI-compatible API com enable_thinking e thinking_budget no nível raiz do JSONL body (não em extra_body), retenção de 30 dias e inelegibilidade a Savings Plans pré-pagos/context caching/cota grátis (aceita AI Universal Savings Plan). Pendentes: corte de conhecimento e eventual disponibilidade em Microsoft Copilot, Microsoft Foundry, GitHub Copilot ou Amazon Bedrock (não encontrados nas fontes oficiais consultadas)."
+    },
+    {
+      "variante": "Kimi K3.1 Pro",
+      "provedor": "Moonshot AI",
+      "classificacao": "FATO-PRIM",
+      "raciocinio": "Somente modo thinking (não pode ser desativado; off, none e disabled retornam HTTP 400; não passar o parâmetro thinking). Três níveis via reasoning_effort no nível raiz da requisição: low, high e max. Padrão varia por superfície oficial: na Kimi API Platform (platform.kimi.ai/docs/guide/use-reasoning-effort e use-thinking-models), o padrão é 'max'; no Kimi Code Docs, o padrão é 'high' (mapeamento: null/undefined -> high; ultra/max/xhigh -> max; high/medium -> high; low/minimum/light -> low; off/none/disabled ou desconhecido -> HTTP 400). Preserved Thinking sempre ativado: em conversas multi-turn e tool calls é obrigatório reenviar intacta a mensagem completa do assistente (incluindo reasoning_content e tool_calls). Alterar modelo ou esforço de raciocínio invalida o cache de contexto; model ID digitado incorretamente cai silenciosamente em K2.8 Preview sem thinking.",
+      "ferramentas": "Kimi API Platform (base_url https://api.moonshot.ai/v1) suporta Chat Completions (compatível OpenAI), Context Caching automático (TTL padrão 5 min; tiers de escrita 5m e 1h), entrada multimodal (texto, imagem e vídeo via base64, URLs ou client.files.create(..., purpose='video') com URI ms://{video.id}), Batch API Inference (kimi-k3.1-pro e kimi-k3) e streaming (stream=True recomendado para evitar timeouts). Kimi Code API suporta protocolos OpenAI (Responses e Chat Completions; recomenda-se Responses nativo) e compatível com Anthropic (China: https://api.kimi.com/coding/v1 e /coding/; Overseas: https://api.kimi.ai/coding/v1 e /coding/). Clientes oficiais: Kimi Code Desktop, CLI (/model) e extensão VS Code; docs listam guias para Claude Code, OpenCode e Codex. Como modelo open-weight (Hugging Face), suporta Transformers (trust_remote_code=True), vLLM, SGLang e Docker Model Runner. Suporte nativo a MCP ou computer use não consta nas páginas oficiais acessadas.",
+      "limitacoes": "Janela de contexto: 1.048.576 tokens (1M; no Kimi Code exige planos superiores Pro / legado Allegretto e acima). Saída padrão (max_completion_tokens na Kimi API Platform, Troubleshooting doc): 131.072 tokens; reasoning_content e content compartilham o orçamento de max_tokens (thinking consome primeiro; doc recomenda max_tokens >= 16.000). Parâmetros na API: temperature fixo em 1.0 (não enviar explicitamente); não enviar parâmetro thinking. Arquitetura (model card oficial Hugging Face): MoE open-weight pós-treinado a partir do Kimi K3 com RL conjunto em centenas de domínios; 2,8T parâmetros totais ('3T-class' na doc Kimi Code) e 104B ativos; 93 camadas (1 densa; atenção: 69 KDA + 24 Gated DSA, substituindo Gated MLA do Kimi K3); atenção hidden dim 7168, 96 heads, DSA index dim 128, 32 heads, top-K 2048; dimensão latente MoE 3584, hidden dim por expert 3072, 896 experts (16 selecionados + 2 compartilhados); vocabulário 160K; ativação SiTU-GLU; encoder visual MoonViT-V2 (401M parâmetros); quantização MXFP4 (pesos) / MXFP8 (ativações, QAT). Padrões de avaliação no HF: reasoning effort max, temperature = 1.0, top_p = 0.95. Divergência de modalidades entre fontes oficiais confirmada: Kimi API Platform (use-kimi-vision-model e quickstart) e Kimi Code Docs listam texto, imagem e vídeo; já o model card do Hugging Face lista 'Text, Image' (Image-Text-to-Text). Preços diretos Kimi API Platform (USD por 1M tokens, pay-as-you-go plano sem faixas por tamanho de contexto, desbloqueado após recarga mínima de US$ 1): kimi-k3.1-pro — US$ 2,00 entrada / US$ 10,00 saída / US$ 0,20 cached input / US$ 2,00 cache write 5m / US$ 4,00 cache write 1h; kimi-k3.1-pro-highspeed — US$ 4,00 entrada / US$ 20,00 saída / US$ 0,20 cached input / US$ 4,00 cache write 5m / US$ 8,00 cache write 1h. Batch API (kimi-k3.1-pro): 60% do preço padrão. Requisições que sofrem timeout ainda são cobradas conforme consumo real de recursos. Variante k3.1-pro-highspeed entrega ~2–3× a velocidade de saída (~2× cota no Kimi Code). Amazon Bedrock (Kimi K3.1 Pro - Highspeed): burndown rate de 10× para tokens de saída no endpoint bedrock-runtime. Licença: kimi-k3.1-pro (customizada, vinculada no model card). Corte de conhecimento, valores numéricos das faixas de rate limits (RPM/TPM/TPD por recarga acumulada) e timeout exato em segundos não encontrados nos trechos oficiais acessados.",
+      "disponibilidade": [
+        {
+          "plataforma": "Kimi API Platform",
+          "plano": "Pago pay-as-you-go (platform.kimi.ai internacional / platform.kimi.com China; desbloqueado após recarga mínima de US$ 1; faixas de RPM/TPM/TPD por recarga acumulada). IDs: kimi-k3.1-pro (US$ 2,00/10,00/0,20 cache read; Batch 60%) e kimi-k3.1-pro-highspeed (US$ 4,00/20,00/0,20 cache read).",
+          "fonte": "Kimi API Platform — Model Inference Pricing & Quickstart",
+          "url": "https://platform.kimi.ai/docs/pricing/chat"
+        },
+        {
+          "plataforma": "Kimi Code (CLI, Desktop e VS Code)",
+          "plano": "ID k3.1-pro: novos planos Plus e acima (1M de contexto em Pro e acima); legados Moderato e acima (1M em Allegretto e acima). ID k3.1-pro-highspeed: Pro e acima (novos) / Allegretto e acima (legados), ~2–3× velocidade e ~2× cota.",
+          "fonte": "Kimi Code Docs",
+          "url": "https://www.kimi.com/en/help/kimi-code/models"
+        },
+        {
+          "plataforma": "Pesos abertos (Hugging Face)",
+          "plano": "Gratuito sob licença kimi-k3.1-pro (repositório moonshotai/Kimi-K3.1-Pro).",
+          "fonte": "Hugging Face Model Card oficial",
+          "url": "https://huggingface.co/moonshotai/Kimi-K3.1-Pro"
+        },
+        {
+          "plataforma": "GitHub Copilot",
+          "plano": "GA desde 2026-12-15 via Fireworks AI com usage-based billing em GitHub AI Credits (tarifas de lista Moonshot): Copilot Pro, Pro+, Max, Business e Enterprise (desligado por padrão em Business/Enterprise; não incluído em assinaturas anuais com premium requests). Clientes: Visual Studio Code, Visual Studio, Copilot CLI, GitHub Copilot cloud agent, GitHub Copilot app, github.com, GitHub Mobile (iOS e Android), JetBrains IDEs, Xcode e Eclipse.",
+          "fonte": "GitHub Changelog",
+          "url": "https://blog.github.com/changelog/2026-12-15-kimi-k3-1-pro-is-now-available-in-github-copilot/"
+        },
+        {
+          "plataforma": "Amazon Bedrock",
+          "plano": "Kimi K3.1 Pro - Highspeed disponível com perfil Global cross-Region e perfil US (moonshotai.kimi-k3.1; burndown rate de 10× em output no bedrock-runtime). Preço e data exatos reportados por fonte secundária (2026-11-04; US$ 4,00/US$ 20,00 Global Standard), pendentes de conferência direta em aws.amazon.com/bedrock/pricing/.",
+          "fonte": "AWS Documentation — Kimi K3.1 Pro - Highspeed",
+          "url": "https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-moonshot-ai-kimi-k3-1-highspeed.html"
+        }
+      ],
+      "fonte": "Kimi API Platform Docs, Kimi Code Docs, Hugging Face Model Card, GitHub Changelog e AWS Documentation",
+      "url": "https://platform.kimi.ai/docs/pricing/chat",
+      "dataDaFonte": "2026-12-15",
+      "observacao": "Atualizado em 2026-12-24 via busca web (dataDaFonte refere-se ao GitHub Changelog de 2026-12-15; quickstart da Kimi API de 2026-12-11; HF de 2026-11-06). Fechadas as pendências que haviam dado PERMISSION_DENIED no v2: preços diretos da API (kimi-k3.1-pro US$ 2,00/10,00/0,20 cache read + writes 5m/1h; highspeed US$ 4,00/20,00/0,20), cache TTL padrão de 5m, Batch API a 60% do padrão, cobrança de requisições com timeout, max_completion_tokens padrão de 131.072, confirmação oficial do padrão 'max' na API (vs. 'high' no Kimi Code), confirmação direta de entrada de vídeo na Kimi API Platform (divergente do HF que lista só Text, Image) e confirmação da página oficial do Kimi K3.1 Pro - Highspeed no Amazon Bedrock. Pendentes: valor numérico de timeout em segundos (900 s citado no v1 não retornou), faixas numéricas RPM/TPM/TPD por recarga acumulada, corte de conhecimento, texto integral da licença kimi-k3.1-pro, Dynamically Loaded Tools e preços diretos na página aws.amazon.com/bedrock/pricing/."
+    },
+    {
+      "variante": "GLM-5.4",
+      "provedor": "Z.AI",
+      "classificacao": "FATO-PRIM",
+      "raciocinio": "Forced thinking sempre ativado: thinking.type aceita apenas 'enabled' (definir 'disabled' gera erro na API). Três níveis via reasoning_effort na API (docs.z.ai/api-reference/llm/chat-completion): low (mild), high (enhanced) e max (padrão e recomendado, deep inference; qualquer outro valor gera erro). No Coding Plan: none/minimal/low mapeiam para low; medium/high para high; xhigh/max para max. Recomendações oficiais: thinking.clear_thinking: false, temperature: 1 (1.0) e top_p: 0.95. A resposta retorna reasoning_content separado de content. Blog oficial (2026-11-23) informa redução de 10–14% no tamanho médio de saída na maioria dos benchmarks (ex.: GPQA-Diamond, MMLU-Pro) ao deslocar parte do raciocínio para a profundidade implícita do loop.",
+      "ferramentas": "Documentação oficial Z.AI (docs.z.ai/guides/llm/glm-5.4 e docs.z.ai/guides/tools/web-search): Thinking Mode, Streaming Messages (recomenda stream: true e tool_stream: true), Function Calling, Context Caching, Structured Output (JSON) e Web Search in Chat na Completions API (suporte multi-mecanismo com fontes citadas; US$ 0,01/uso na tabela oficial de preços). Entrada de imagem via messages[].content[] com type: image_url (URL recomendada ou Base64 Data URL; múltiplas imagens suportadas). SDK Python oficial: zai-sdk (exemplo cita 0.2.3). Como modelo open-weight (Hugging Face zai-org/GLM-5.4, publicado em 2026-12-23), suporta SGLang, vLLM (receita comunitária/relato indica vLLM >= 0.37.0 nightly), TokenSpeed, Hugging Face Transformers e Docker Model Runner (docker model run hf.co/zai-org/GLM-5.4). Suporte a MCP ou computer use não consta nas páginas acessadas.",
+      "limitacoes": "Arquitetura Loop Transformer baseada no modelo GLM-5 (escala 750B): executa loop de 28 camadas por duas iterações com Gated Progressive Updates, Hybrid KV Cache (compartilhamento global + sliding window independente) e Sparse Attention Index Reuse (Z.AI afirma inteligência comparável a modelos de 2T–3T parâmetros). Janela de contexto: 1M tokens. Saída máxima: 128K tokens. Modalidades de entrada: vídeo, imagem, texto e arquivo; saída: texto. Throughput informado oficialmente: até 200 tokens/s fora de pico e 70–80 tokens/s em pico. Limitação documentada oficialmente pela Z.AI: tende a entrar em loops excessivamente longos de 'marathon thinking' (reflexão prolongada que melhora a acurácia além da contagem de parâmetros). Preço direto da API Z.AI (docs.z.ai/guides/overview/pricing, USD por 1M tokens): US$ 1,40 entrada / US$ 0,26 cached input / armazenamento de cache 'Limited-time Free' / US$ 4,40 saída; Web Search: US$ 0,01 por uso. Preço na plataforma Mistral (terceiro, docs.mistral.ai/inference/pricing, USD por 1M tokens): US$ 1,40 entrada / US$ 0,18 cached input / US$ 4,40 saída (+10% em endpoints regionais). Amazon Bedrock (us.zai.glm-5.4 e global.zai.glm-5.4): burndown rate de 10× para tokens de saída no bedrock-runtime. Pesos abertos publicados em 2026-12-23 sob arquivo LICENSE próprio ('GLM-5.4 License, Copyright (c) 2026 Z.AI'). Corte de conhecimento, rate limits exatos e tamanho máximo de arquivo não constam nas páginas oficiais acessadas.",
+      "disponibilidade": [
+        {
+          "plataforma": "Z.AI API",
+          "plano": "Pago via endpoint https://api.z.ai/api/paas/v4/chat/completions (ID: glm-5.4, padrão da API reference; US$ 1,40 entrada / US$ 0,26 cached input / armazenamento gratuito por tempo limitado / US$ 4,40 saída por 1M tokens; Web Search US$ 0,01/uso).",
+          "fonte": "Z.AI Developer Document — Pricing Overview",
+          "url": "https://docs.z.ai/guides/overview/pricing"
+        },
+        {
+          "plataforma": "GLM Coding Plan (Z.AI)",
+          "plano": "Personal Plan e Team Plan (cota semanal aumentada para 1,5× a do GLM-5.3).",
+          "fonte": "Z.AI Developer Document",
+          "url": "https://docs.z.ai/guides/llm/glm-5.4"
+        },
+        {
+          "plataforma": "Pesos abertos (Hugging Face)",
+          "plano": "Gratuito sob GLM-5.4 License (repositório zai-org/GLM-5.4, lançado em 2026-12-23; suporta SGLang, vLLM, TokenSpeed, Transformers e Docker Model Runner).",
+          "fonte": "Hugging Face Model Card — zai-org/GLM-5.4",
+          "url": "https://huggingface.co/zai-org/GLM-5.4"
+        },
+        {
+          "plataforma": "Mistral Cloud / Mistral API",
+          "plano": "Disponível como modelo de terceiros pago desde 2026-12-02 (US$ 1,40 / US$ 0,18 cache / US$ 4,40 por 1M tokens; +10% para inferência regional).",
+          "fonte": "Mistral Documentation",
+          "url": "https://docs.mistral.ai/inference/pricing"
+        },
+        {
+          "plataforma": "Amazon Bedrock",
+          "plano": "GA desde 2026-12-04 com perfis us.zai.glm-5.4 e global.zai.glm-5.4 (burndown rate de 10× em output no bedrock-runtime). Preços reportados por fonte secundária (Global Standard US$ 1,40/4,40; US US$ 1,54/4,84), pendentes de conferência direta em aws.amazon.com/bedrock/pricing/.",
+          "fonte": "AWS What's New & Bedrock Docs — GLM 5.4",
+          "url": "https://aws.amazon.com/about-aws/whats-new/2026/12/amazon-bedrock-glm-5-4/"
+        }
+      ],
+      "fonte": "Z.AI Developer Document, Z.AI Blog, Hugging Face (zai-org/GLM-5.4), Mistral Documentation e AWS Bedrock Docs",
+      "url": "https://docs.z.ai/guides/llm/glm-5.4",
+      "dataDaFonte": "2026-12-23",
+      "observacao": "Atualizado em 2026-12-24 via busca web (dataDaFonte refere-se ao lançamento dos pesos abertos em zai-org/GLM-5.4 em 2026-12-23; blog oficial de 2026-11-23; Mistral Cloud de 2026-12-02; AWS Bedrock de 2026-12-04). Fechadas as pendências do v2: confirmados diretamente os preços da API Z.AI (US$ 1,40 / 0,26 cached / armazenamento 'Limited-time Free' / 4,40) e Web Search (US$ 0,01/uso), redução média de 10–14% em tokens de saída no Loop Transformer, lançamento dos pesos abertos em 2026-12-23 sob GLM-5.4 License e GA no Amazon Bedrock (perfis us.zai.glm-5.4 e global.zai.glm-5.4; burndown 10×). Pendentes: texto integral/tipo da licença GLM-5.4 License, confirmação por modelo se há restrições em Web Search, preços diretos na página aws.amazon.com/bedrock/pricing/, corte de conhecimento, rate limits exatos, tamanho máximo de arquivo, MCP/computer use e disponibilidade em Microsoft Copilot, Foundry ou GitHub Copilot."
+    },
+    {
+      "variante": "MiniMax-M4",
+      "provedor": "MiniMax",
+      "classificacao": "FATO-PRIM",
+      "raciocinio": "Adaptive thinking sempre ativado (não pode ser desativado: thinking: {type: 'disabled'} ou effort: 'none' retornam HTTP 400 'model \"MiniMax-M4\" requires adaptive thinking'). Cinco níveis: low, medium, high, xhigh e max (padrão quando omitido: max). Campo e retorno por protocolo: output_config.effort / bloco thinking (Anthropic Messages), reasoning_effort / reasoning_content (OpenAI Chat Completions) e reasoning.effort / item type 'reasoning' (OpenAI Responses). Suporta interleaved thinking entre tool calls (é preciso devolver a resposta completa, incluindo blocos de raciocínio, no turno seguinte). Comportamento 'thinks on demand': em tool calls simples pode acionar a ferramenta diretamente sem emitir bloco de thinking.",
+      "ferramentas": "Tool Calling suportado nas APIs Anthropic Messages (recomendada; base URL https://api.minimax.io/anthropic), OpenAI Chat Completions e OpenAI Responses (https://api.minimax.io/v1). Para US Hosting (por parceiros, somente pay-as-you-go): https://api-us.minimax.io/anthropic e https://api-us.minimax.io/v1. Prompt Caching (platform.minimax.io/docs/api-reference/text-prompt-caching) confirmado explicitamente com model='MiniMax-M4': caching automático por prefixo (system prompts -> tool list -> user messages), retornando usage.cache_read_input_tokens (Anthropic) ou usage.prompt_tokens_details.cached_tokens (OpenAI). Server Tools em Beta (platform.minimax.io/docs/guides/server-tools): web_search é atualmente a única ferramenta disponível (chamável via Anthropic Messages API e OpenAI Responses API). Suporte nativo a MCP, computer use ou structured output não apareceu nas páginas oficiais acessadas.",
+      "limitacoes": "Flagship nativamente multimodal de 2,74T parâmetros totais e 66B parâmetros ativos por token. Status de pesos abertos em 2026-12-24: AINDA NÃO PUBLICADOS (repositório huggingface.co/MiniMaxAI/models exibe apenas M3.1-Flash e M3; FAQ oficial em code.minimax.io informa que a liberação está planejada para 'as próximas semanas' após avaliações internas e de terceiros, sem data confirmada nem licença publicada). Versão pública tem capacidades de cibersegurança atenuadas, com edição Cyber dedicada prevista para instituições de pesquisa conformes (blog oficial). Janela de contexto: 1.000.000 tokens (1M). Saída máxima: padrão 128K / máximo 256K tokens. Entradas: texto, imagem e vídeo; saída: texto. Parâmetros temperature (fixo em 1), top_p (fixo em 0,95) e service_tier não são suportados/ajustáveis. Variante MiniMax-M4-Highspeed oferece ~2–3× velocidade de saída (somente pay-as-you-go). Endpoint US Hosting (by partners, api-us.minimax.io): descriptografia e roteamento exclusivos nos EUA, Zero Data Retention (ZDR) ativado por padrão, somente API key pay-as-you-go (chaves do M Plan não são aceitas). Preços API (platform.minimax.io/docs/pricing/overview, USD por 1M tokens — entrada / saída / cache read): MiniMax-M4 US$ 0,80 / US$ 3,10 / US$ 0,05 (6,25% da entrada); MiniMax-M4-Highspeed US$ 1,60 / US$ 6,20 / US$ 0,10; MiniMax-M4 US Hosting (by partners) US$ 1,20 / US$ 4,65 / US$ 0,075; MiniMax-M4-Highspeed US Hosting (by partners) US$ 2,40 / US$ 9,30 / US$ 0,15 (esta quarta linha confirmada via espelho de rastreamento de preços, pendente de visualização direta no overview). Rate limits (platform.minimax.io/docs/guides/rate-limits): MiniMax-M4 200 RPM / 10.000.000 TPM (valores das linhas Highspeed e US Hosting não alinhados no trecho extraído). Corte de conhecimento, licença dos pesos e limite de tamanho de arquivo não encontrados nas páginas consultadas.",
+      "disponibilidade": [
+        {
+          "plataforma": "MiniMax API",
+          "plano": "Pay-as-you-go via api.minimax.io (MiniMax-M4 US$ 0,80/3,10/0,05; 200 RPM / 10M TPM; MiniMax-M4-Highspeed US$ 1,60/6,20/0,10) e hospedagem EUA por parceiros via api-us.minimax.io (ZDR padrão; somente pay-as-you-go; US Hosting US$ 1,20/4,65/0,075; Highspeed US Hosting US$ 2,40/9,30/0,15 via espelho).",
+          "fonte": "MiniMax API Docs — Pricing Overview & Rate Limits",
+          "url": "https://platform.minimax.io/docs/pricing/overview"
+        },
+        {
+          "plataforma": "M Plan (assinatura individual MiniMax)",
+          "plano": "Oferta de lançamento M4 a partir de US$ 22/mês (code.minimax.io). Tiers: Go (1×), Explore (3×), Build (7,5×) e Scale (11,5×). M4 disponível nos quatro planos; em Go/Explore/Build conta somente no limite semanal (sem limite de 5h) e em Scale todos os modelos usam apenas limite semanal. Produtos suportados: MiniMax Code (app oficial recomendado; login direto sem API key) e ferramentas de terceiros via API key do M Plan (Claude Code, Codex, Cursor, OpenCode, Pi, Hermes Agent e OpenClaw).",
+          "fonte": "MiniMax API Docs (M Plan) & MiniMax Code",
+          "url": "https://code.minimax.io/tools/minimax-m4"
+        }
+      ],
+      "fonte": "MiniMax API Docs (Pricing Overview, Rate Limits, Prompt Caching, Server Tools), MiniMax Blog e MiniMax Code",
+      "url": "https://platform.minimax.io/docs/pricing/overview",
+      "dataDaFonte": "2026-12-18",
+      "observacao": "Atualizado em 2026-12-24 via busca web (dataDaFonte refere-se à página Pricing Overview atualizada em 2026-12-18; Rate Limits em 2026-12-17; paper HF 2612.11484 em 2026-12-08). Fechadas as pendências do v2: confirmados diretamente os preços de MiniMax-M4, Highspeed e US Hosting, rate limit de MiniMax-M4 (200 RPM / 10M TPM), Prompt Caching automático com exemplo explícito em MiniMax-M4, Server Tools beta (web_search), oferta de lançamento M Plan a partir de US$ 22/mês, atenuação de cibersegurança com edição Cyber separada e confirmação de que os pesos abertos ainda não foram publicados no Hugging Face em 2026-12-24. Pendentes: snippet direto da quarta linha (Highspeed US Hosting) em platform.minimax.io/docs/pricing/overview, RPM/TPM das linhas Highspeed e US Hosting, data/licença de publicação dos pesos, corte de conhecimento, limite de tamanho de arquivo, MCP/computer use/structured output e disponibilidade em Microsoft Copilot, Foundry, GitHub Copilot ou Amazon Bedrock."
+    },
+    {
+      "variante": "Mistral 5 Flash",
+      "provedor": "Mistral AI",
+      "classificacao": "FATO-PRIM",
+      "raciocinio": "Model card oficial no Hugging Face (NemoChonk-Flash-422B-A24B-Preview) documenta 3 níveis de reasoning effort: low (respostas mais rápidas para tarefas simples), high (padrão, equilíbrio tempo/precisão) e max (raciocínio mais profundo para tarefas complexas multi-step). Amostragem recomendada: temperature=1.0, top_p=1.0 e min_p=0.005.",
+      "ferramentas": "Documentação oficial da Mistral (docs.mistral.ai/models/mistral-5-flash e release notes): Function Calling, Structured Outputs, Agents & Conversations, Built-In Tools (Connectors), Prefix e Batching. Inferência local recomendada no model card: fork vLLM mantido pela Mistral (mistral/Mistral5-NemoChonk-Preview) com decodificação especulativa MTP de 3 tokens. Suporte nativo específico a MCP ou computer use não consta nas páginas oficiais acessadas.",
+      "limitacoes": "Status em 2026-12-24: segue em Public Preview (v5.0), lançado em 2026-12-17 (sem release note de GA até 2026-12-21 no changelog oficial). Arquitetura MoE open-weight (família NemoChonk) pré-treinada do zero em conjunto com a NVIDIA (Nemotron Coalition) na plataforma NVIDIA DSX AI Factory (currículo 70/30) e pós-treinada pela Mistral: 422,1B parâmetros totais, 24,1B ativos, encoder visual de 1,6B parâmetros, 92 subcamadas, 512 experts roteados (top-10) + 1 compartilhado, shortcut MoE, MTP de 3 tokens, atenção linear híbrida GDP, otimizador Muon (AdamW para o roteador GDP), treino em MXFP8; tokenizador n4-v6 (~262k vocab). 49 idiomas (tag HF). Hardware exigido para self-hosting (HF): 8×H100, 4×H200, 2×B200 ou 2×B300. Janela de contexto: 1M (1.048.576) tokens. Entrada máxima: 1M tokens. Saída máxima: 256K tokens. Modalidades (confirmadas diretamente nas release notes e no HF): entrada texto e imagem; saída texto. Licença: Mistral 5 Ecosystem Open-Weight License (MIT modificada para uso comercial e não comercial — RESTRIÇÃO CRÍTICA: operar negócio Model-as-a-Service ou uso por organizações com receita anual acima de US$ 1 bilhão exige acordo separado com a Mistral; veda violação de direitos/PI de terceiros). Preço API Mistral (USD por 1M tokens, Standard): US$ 0,21 entrada / US$ 0,025 cached input / US$ 0,60 saída (inferência regional UE/global +10%). Limitações declaradas (HF): não projetado para diagnóstico médico, aconselhamento jurídico ou decisões críticas sem revisão humana; avaliações preliminares indicam que não é best-in-class em capacidades ofensivas cibernéticas (taxa de recusa 97,7%–100% em StrongREJECT, JailbreakBench e AgentHarm cyber; red teaming externo em andamento); pode alucinar e perder desempenho fora dos idiomas suportados. Corte de conhecimento, rate limits e tamanho máximo de arquivo não encontrados nas páginas acessadas.",
+      "disponibilidade": [
+        {
+          "plataforma": "Mistral API e Mistral Vibe",
+          "plano": "Public Preview (IDs: mistral-5-flash e mistral-5-0-flash; US$ 0,21 entrada / US$ 0,025 cached / US$ 0,60 saída por 1M tokens; endpoints regionais +10%). Blog oficial de 2026-12-17 confirma acesso ao preview para todos os usuários pagos no Mistral Vibe.",
+          "fonte": "Mistral AI News & Documentation (Release Notes e Pricing)",
+          "url": "https://mistral.ai/news/mistral-5/"
+        },
+        {
+          "plataforma": "Pesos abertos (Hugging Face) e OpenRouter",
+          "plano": "Gratuito sob Mistral 5 Ecosystem Open-Weight License — com restrição de acordo separado para MaaS ou organizações com receita anual > US$ 1B (repositório mistralai/NemoChonk-Flash-422B-A24B-Preview). Anúncio oficial cita também acesso via OpenRouter.",
+          "fonte": "Hugging Face Model Card oficial & Mistral AI News",
+          "url": "https://huggingface.co/mistralai/NemoChonk-Flash-422B-A24B-Preview"
+        }
+      ],
+      "fonte": "Mistral AI News, Mistral Documentation e Hugging Face Model Card oficial",
+      "url": "https://docs.mistral.ai/models/mistral-5-flash",
+      "dataDaFonte": "2026-12-17",
+      "observacao": "Atualizado em 2026-12-24 via busca web (dataDaFonte refere-se às release notes, blog oficial e HF de 2026-12-17). Confirmado no anúncio oficial (mistral.ai/news/mistral-5/) que os previews de Mistral 5 Flash e Nano estão disponíveis para todos os usuários pagos no Mistral Vibe (no v2 essa informação havia sido removida por constar apenas em blog secundário) e que o modelo segue em Public Preview em 2026-12-24 (nenhuma nota de GA encontrada após o release de 2026-12-21 no changelog da Mistral). Pendentes: data de transição para GA, corte de conhecimento, rate limits, tamanho máximo de arquivo, confirmação explícita de MCP/computer use e disponibilidade em Microsoft Copilot, Foundry, GitHub Copilot ou Amazon Bedrock."
+    },
+    {
+      "variante": "Grok 4.7",
+      "provedor": "SpaceXSI (anteriormente/em paralelo referido como xAI / SpaceXAI)",
+      "classificacao": "FATO-PRIM",
+      "raciocinio": "Quatro níveis via reasoning_effort: low, medium, high (padrão) e xhigh (não pode ser desativado). Na Responses API (POST /v1/responses), reasoning.encrypted_content é sempre retornado (mesmo sem constar em include; recomenda-se incluí-lo explicitamente e reenviar os itens de reasoning intactos no turno seguinte; Chat Completions inalterado). Documentação oficial de raciocínio (2026-12-16) confirma que grok-4.7 expõe resumos do raciocínio interno em streaming (response.reasoning_summary_text.delta / response.reasoning_text.delta). No Grok Build, Fast é o tier de velocidade padrão em Premium+ e legados Pro/Pro+/Ultra; planos Plus e legado Start (apenas Índia) ficam fixos em esforço medium e velocidade padrão.",
+      "ferramentas": "Grok API (Responses API): Function calling, Web search, X search, Code execution, Structured outputs, Batch API suportada (desconto se aplica apenas a modelos de texto/linguagem), recomendação de context compaction para loops longos e prompt_cache_key (Responses) / header x-grok-conv-id (Chat Completions) para cache confiável. Release notes da plataforma Grok API também listam Remote MCP Tools e Collections Search Tool (sem confirmação isolada por modelo para grok-4.7 no snippet). Grok Build (Agents Window): Search files and folders, Web, Read files (inclui imagens), Edit files, Run shell commands, Browser (screenshots e testes visuais), Image generation, Ask questions e Fetch rules. Microsoft Foundry: Chat Completions e Responses APIs, tool calling, streaming e autenticação via Microsoft Entra ID ou API key. Amazon Bedrock: endpoint bedrock-runtime (/openai/v1).",
+      "limitacoes": "Lançamento na API Grok: 2026-09-17. Janela de contexto: 500.000 tokens (no Grok Build: 256k padrão e 500k contexto longo). Limite de saída: 'No text output limit' (guia SpaceXSI). Modalidades: entrada texto e imagem; saída texto. Corte de conhecimento: maio de 2026. Rate limits (Grok API): 150 RPS e 50.000.000 TPM. Regiões API: us-east-1, us-west-2 e us-central-1; endpoint regional EUA (https://us.api.grok.com/v1) mantém inferência nos EUA com prêmio de +10%. Preço Grok API (docs.grok.com/developers/pricing, 2026-12-17, USD por 1M tokens — cobrança de contexto longo aplicada a TODOS os tokens da requisição): contexto padrão (< 200K) US$ 2,00 entrada / US$ 0,50 cached input / US$ 6,00 saída; contexto longo (≥ 200K) US$ 4,00 entrada / US$ 1,00 cached input / US$ 12,00 saída. Microsoft Foundry (USD por 1M tokens) — Global Standard: < 200K US$ 2,00 / US$ 0,50 cache / US$ 6,00 saída; ≥ 200K US$ 4,00 / US$ 1,00 cache / US$ 12,00 saída. US DataZone: < 200K US$ 2,20 / US$ 0,55 cache / US$ 6,60 saída; ≥ 200K US$ 4,40 / US$ 1,10 cache / US$ 13,20 saída. Grok Build (uso além do pool semanal/mensal, USD por 1M tokens, limiar de contexto longo > 256K): padrão US$ 2,00 / US$ 0,50 / US$ 6,00; Fast (2×) US$ 4,00 / US$ 1,00 / US$ 12,00; 500k padrão (2×) US$ 4,00 / US$ 1,00 / US$ 12,00; 500k Fast (1,5× sobre o longo / 3× sobre o padrão base) US$ 6,00 / US$ 1,50 / US$ 18,00. Grok 4.7 Fast é exclusivo do Grok Build (não incluído no free tier nem disponível na Grok API pública). Percentual exato de desconto Batch para grok-4.7, preço oficial direto do Amazon Bedrock e limite de tamanho de arquivo não constam nos trechos oficiais acessados.",
+      "disponibilidade": [
+        {
+          "plataforma": "Grok API",
+          "plano": "Pago (ID: grok-4.7; alias: grok-4.7-latest; < 200K US$ 2,00/0,50/6,00; ≥ 200K US$ 4,00/1,00/12,00; suporta Batch API; endpoint regional EUA +10%).",
+          "fonte": "SpaceXSI Docs — API Pricing & Release Notes",
+          "url": "https://docs.grok.com/developers/pricing"
+        },
+        {
+          "plataforma": "Grok Build",
+          "plano": "Modelo padrão do agente de código em todos os planos; consome pool semanal de modelos incluídos em planos pagos atuais (mensal nos legados). Fast padrão em Premium+ e legados Pro/Pro+/Ultra (não incluso no free tier); Plus e legado Start (Índia) fixos em esforço medium e velocidade padrão.",
+          "fonte": "SpaceXSI Docs (Grok Build)",
+          "url": "https://docs.grok.com/build/agents-window/models/grok-4-7"
+        },
+        {
+          "plataforma": "Model gateways (OpenRouter, Vercel e Cloudflare)",
+          "plano": "Listados em 'Where it runs' na documentação oficial da SpaceXSI.",
+          "fonte": "SpaceXSI Docs",
+          "url": "https://docs.grok.com/developers/grok-4-7"
+        },
+        {
+          "plataforma": "Microsoft Foundry",
+          "plano": "GA desde 2026-10-06 (Global Standard e US DataZone Standard; Entra ID ou API key).",
+          "fonte": "Microsoft Foundry Blog",
+          "url": "https://techcommunity.microsoft.com/blog/azure-ai-foundry-blog/introducing-grok-4-7-on-microsoft-foundry/4562168"
+        },
+        {
+          "plataforma": "Amazon Bedrock",
+          "plano": "GA desde 2026-09-28 com perfis us.xai.grok-4.7 (US Geo) e global.xai.grok-4.7 (Global cross-Region) via bedrock-runtime (/openai/v1). Preço reportado por fonte secundária (Global Standard US$ 2,00/US$ 6,00), pendente de conferência direta em aws.amazon.com/bedrock/pricing/.",
+          "fonte": "AWS What's New & Bedrock Blog — Grok 4.7",
+          "url": "https://aws.amazon.com/about-aws/whats-new/2026/09/amazon-bedrock-grok-4-7/"
+        },
+        {
+          "plataforma": "GitHub Copilot",
+          "plano": "GA desde 2026-09-21 (ATIVO em 2026-12-24; alternativa oficial sugerida ao Grok 4.6, descontinuado em 2026-12-14). Planos: Copilot Pro, Pro+, Max, Business e Enterprise (usage-based billing ao preço de lista do provedor; habilitado por padrão salvo desativação pelo admin). Clientes: VS Code, Visual Studio, Copilot CLI, GitHub Copilot cloud agent, GitHub Copilot app, JetBrains, Xcode e Eclipse.",
+          "fonte": "GitHub Changelog — Grok 4.7 launch (2026-09-21) & Deprecations (2026-12-15)",
+          "url": "https://blog.github.com/changelog/2026-09-21-grok-4-7-is-now-available-in-github-copilot/"
+        }
+      ],
+      "fonte": "SpaceXSI Docs (Pricing, Release Notes, Reasoning), Microsoft Foundry Blog, AWS Bedrock Docs e GitHub Changelog",
+      "url": "https://docs.grok.com/developers/pricing",
+      "dataDaFonte": "2026-12-17",
+      "observacao": "Atualizado em 2026-12-24 via busca web (dataDaFonte refere-se à página API Pricing de 2026-12-17; Release Notes e Reasoning docs de 2026-12-16; GitHub Copilot deprecação Grok 4.6 de 2026-12-15 e lançamento Grok 4.7 de 2026-09-21; Grok Build de 2026-11-23; Microsoft Foundry de 2026-10-06; Amazon Bedrock de 2026-09-28; lançamento API Grok em 2026-09-17). Fechadas as pendências do v2: tabela Long context (≥ 200K) da Grok API confirmada diretamente (US$ 4,00 / 1,00 cache / 12,00), lançamento original no GitHub Copilot (2026-09-21, Pro/Pro+/Max/Business/Enterprise e lista completa de clientes), resumo de raciocínio em streaming e confirmação oficial do Grok 4.7 no Amazon Bedrock (perfis us.xai.grok-4.7 e global.xai.grok-4.7). Pendentes: % exato de desconto Batch para grok-4.7, preços diretos em aws.amazon.com/bedrock/pricing/, confirmação isolada de suporte a Remote MCP no grok-4.7, limite de tamanho de arquivo, planos do app consumidor Grok (grok.com/X) e disponibilidade no Microsoft 365 Copilot."
+    },
+    {
+      "variante": "Amazon Ergo",
+      "provedor": "Amazon (Amazon Frontier Model Research — FMR)",
+      "classificacao": "FATO-PRIM",
+      "raciocinio": "Esforço de raciocínio fixo — o modelo sempre raciocina (confirmado diretamente no Hugging Face oficial e na documentação do Amazon Bedrock: 'Amazon Ergo-1.0 always reasons at a fixed effort level'). A frase seguinte na doc AWS inicia com 'Reasoning effort values from low to...', porém o restante do período veio truncado no snippet de busca (mantido pendente para confirmar se valores enviados são aceitos/ignorados).",
+      "ferramentas": "Suporte dia 1 a SGLang, vLLM e Docker Model Runner (docker model run hf.co/Amazon-FMR/Ergo), além de Hugging Face Transformers usando o checkpoint BF16 (Amazon-FMR/Ergo-bf16). No Amazon Bedrock, o model card oficial do HF cita Amazon Bedrock Guardrails (camada opcional); a documentação oficial da AWS contém as páginas específicas 'Amazon Ergo-1.0' (model-card-amazon-ergo-1-0.html), 'Use Amazon Ergo-1.0 with coding tools' (model-card-amazon-ergo-1-0-coding-tools.html) e 'Amazon Ergo License FAQs'. O menu lateral global da documentação Bedrock lista Invoke, Converse, Responses, Chat Completions e Messages APIs, Claude Code, Codex, OpenCode e workspaces bedrock-mantle — porém os trechos retornados não confirmam individualmente cada ferramenta/endpoint/MCP especificamente para ergo-1.0.",
+      "limitacoes": "Arquitetura Mixture-of-Experts open-weight: 1,1 trilhão de parâmetros totais, 55 bilhões ativos por token, 256 experts roteados (8 ativos por token) + 1 expert compartilhado por camada. Checkpoints e tamanhos de download (HF oficial): MXFP4 (Amazon-FMR/Ergo, 626 GB), MXFP8 (Amazon-FMR/Ergo-mxfp8, 1,17 TB) e BF16 (Amazon-FMR/Ergo-bf16, 2,22 TB). Tipos de tensor: F32, BF16, U8 (Safetensors). Janela de contexto: 1M (1.048.576) tokens (confirmado em HF e AWS Bedrock docs). Saída máxima: 128K (131.072) tokens (confirmado em HF e AWS Bedrock docs). Parâmetros recomendados (HF): temperature = 1.0, top_p = 0.99. Corte de conhecimento (HF oficial): junho de 2026. Data de lançamento (HF oficial e Bedrock): 2026-12-01. Modalidades: SOMENTE TEXTO (HF oficial: 'Text only: Amazon Ergo cannot read images, screenshots, or diagrams in this release.'). Velocidade no Amazon Bedrock (HF e AWS Bedrock docs): mais de 400 tokens/s de saída; modo Turbo atinge 2.200 tokens/s em preview limitado (preço ainda a anunciar). Preço no Amazon Bedrock (Global cross-Region, global.amazon.ergo-1.0 — confirmado em HF, AWS docs e LiteLLM Day 0, USD por 1M tokens): US$ 1,00 entrada / US$ 0,03 cached input / US$ 3,00 saída. Fontes secundárias (Opper AI) reportam cache write de US$ 1,25/1M, ainda pendente de confirmação direta em aws.amazon.com/bedrock/pricing/. Privacidade no Amazon Bedrock: Zero Data Retention (sem armazenar prompts/respostas, nunca usado para treino; executado no AWS Nitro System com zero acesso de operador). Em self-hosting, o cliente responde pela segurança e controles de runtime. Licença: Amazon Ergo Open-Weights License (gratuita; permite executar, fazer fine-tuning, modificar, redistribuir e embutir em produtos comerciais, respeitando a acceptable use policy). Conformidade EU AI Act: provedor na UE Amazon Media EU S.à r.l.; contato de direitos autorais gpai-models@amazon.com. Outras limitações declaradas (HF): fica atrás dos modelos fechados mais fortes em acurácia na primeira tentativa (recomenda-se permitir que o agente teste e verifique alterações); foco mais estreito em código e agentes (scores relativamente menores em conhecimento geral e raciocínio científico); pode gerar respostas incorretas confiantes e vieses demográficos/culturais/linguísticos. Valores de cache write, preço US cross-Region, preço Turbo, lista completa de regiões Bedrock e quotas/rate limits exatos não retornaram diretamente da página oficial da AWS.",
+      "disponibilidade": [
+        {
+          "plataforma": "Amazon Bedrock",
+          "plano": "GA desde 2026-12-01 com perfis US Geo (us.amazon.ergo-1.0) e Global cross-Region (global.amazon.ergo-1.0); US$ 1,00 entrada / US$ 0,03 cached input / US$ 3,00 saída por 1M tokens, > 400 tok/s, ZDR e modo Turbo 2.200 tok/s em preview limitado.",
+          "fonte": "AWS Documentation — Amazon Ergo-1.0 & Hugging Face Model Card",
+          "url": "https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-amazon-ergo-1-0.html"
+        },
+        {
+          "plataforma": "Pesos abertos (Hugging Face)",
+          "plano": "Gratuito sob Amazon Ergo Open-Weights License (repositório Amazon-FMR/Ergo; variantes MXFP4 626 GB, MXFP8 1,17 TB e BF16 2,22 TB).",
+          "fonte": "Hugging Face Model Card oficial",
+          "url": "https://huggingface.co/Amazon-FMR/Ergo"
+        }
+      ],
+      "fonte": "AWS Documentation (Amazon Ergo-1.0 e coding tools) e Hugging Face Model Card oficial (Amazon-FMR/Ergo)",
+      "url": "https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-amazon-ergo-1-0.html",
+      "dataDaFonte": "2026-12-01",
+      "observacao": "Atualizado em 2026-12-24 via busca web (dataDaFonte refere-se ao lançamento oficial em 2026-12-01). Recuperados diretamente do corpo da documentação do Amazon Bedrock: perfis us.amazon.ergo-1.0 e global.amazon.ergo-1.0, janela de contexto de 1M tokens, saída máxima de 128K (131.072), velocidade > 400 output tok/s, preço US$ 1,00/US$ 3,00 (com US$ 0,03 cache read confirmado via HF e LiteLLM Day 0) e confirmação da frase sobre raciocínio fixo. Pendentes: final da frase 'Reasoning effort values from low to...' na doc AWS, confirmação direta em aws.amazon.com/bedrock/pricing/ de cache write (US$ 1,25 reportado por Opper AI), preço do perfil US cross-Region e do modo Turbo, lista exata de regiões Bedrock, quotas/rate limits, suporte específico de ergo-1.0 a bedrock-mantle/MCP/coding tools individuais e disponibilidade em Microsoft Copilot, Microsoft Foundry ou GitHub Copilot."
+    }
+  ]
+}

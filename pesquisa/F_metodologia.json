@@ -1,0 +1,83 @@
+{
+ "consultadoEm": "2026-12-24",
+ "respostas": [
+  {
+   "pergunta": "AA-Briefcase v1.1 (oQueMede, escala, versao)",
+   "resposta": "Versão: v1.1. O que mede: trabalho de conhecimento agêntico avaliado em três frentes: Rubric (aprovação binária), Analytical Quality (comparação par a par) e Presentation (comparação par a par). Escala: Elo combinado (agrega qualidade analítica, apresentação e taxa de aprovação na rubrica convertida via confrontos sintéticos; Elo e IC 95% truncados em 0).",
+   "fonte": "Artificial Analysis — AA-Briefcase v1.1",
+   "url": "https://artificialanalysis.ai/evaluations/aa-briefcase"
+  },
+  {
+   "pergunta": "AA-Omniscience v1.1 (oQueMede, escala, versao)",
+   "resposta": "Versão: v1.1 (removeu perguntas saturadas em relação à v1). O que mede: recordação factual e alucinação em domínios economicamente relevantes (premia acertos, penaliza alucinações, sem penalidade por recusa). Escala: Net Score de -100 a 100 (além de Accuracy % e Hallucination Rate %).",
+   "fonte": "Artificial Analysis — AA-Omniscience v1.1",
+   "url": "https://artificialanalysis.ai/evaluations/omniscience"
+  },
+  {
+   "pergunta": "FrontierCode-AA 2.0 (oQueMede, escala, versao)",
+   "resposta": "Versão: 2.0 (benchmark da Cognition executado independentemente pela Artificial Analysis). O que mede: 132 tarefas em repositórios open-source reais, avaliando se a alteração feita pelo agente é boa o bastante para um mantenedor aceitar o merge (falhas em checagem bloqueante ou busca da solução zeram a tentativa). Escala: média de 3 tentativas por tarefa (unidade percentual não explicitada no trecho retornado; escala numérica não publicada no snippet).",
+   "fonte": "Artificial Analysis — FrontierCode-AA 2.0",
+   "url": "https://artificialanalysis.ai/evaluations/frontiercode-2-0"
+  },
+  {
+   "pergunta": "HLE-Diamond (oQueMede, escala, versao)",
+   "resposta": "Versão: HLE-Diamond (conjunto refinado de 1.000 questões de Humanity's Last Exam). O que mede: dividido igualmente em 500 questões de raciocínio e 500 de conhecimento (272 incluem imagem). Escala: % de questões corretas em pass@1 (0% a 100%).",
+   "fonte": "Artificial Analysis — HLE-Diamond",
+   "url": "https://artificialanalysis.ai/evaluations/hle-diamond"
+  },
+  {
+   "pergunta": "AutomationBench-AA v1.5 (oQueMede, escala, versao)",
+   "resposta": "Versão: v1.5. O que mede: conjunto privado de 100 tarefas de automação de workflows SaaS em seis domínios de negócio (Finance, HR, Marketing, Operations, Sales, Support), usando ambientes simulados (Gmail, Google Sheets, Salesforce, Slack, Xero, QuickBooks) com verificação de estado final e violações de guardrails. Escala: % (0% a 100%; líder citado como 91,8%; também reporta Objectives Completed % e média de violações por tarefa).",
+   "fonte": "Artificial Analysis — AutomationBench-AA v1.5",
+   "url": "https://artificialanalysis.ai/evaluations/automationbench-aa"
+  },
+  {
+   "pergunta": "Terminal-Bench 4.1 (oQueMede, escala, versao)",
+   "resposta": "Versão: 4.1 (mesmas 66 tarefas do Terminal-Bench 4.0 com verificadores atualizados, executadas com harness mini-swe-agent). O que mede: trabalho complexo em terminal cobrindo software, ML, ciência, operações, segurança, hardware e mídia; passa apenas se todos os testes da tarefa passarem. Escala: % pass@1 médio sobre 3 repetições por tarefa (0% a 100%).",
+   "fonte": "Artificial Analysis — Terminal-Bench 4.1",
+   "url": "https://artificialanalysis.ai/evaluations/terminalbench-4-1"
+  },
+  {
+   "pergunta": "FrontierPhysics (oQueMede, escala, versao)",
+   "resposta": "Versão: não especificada (benchmark da BenchFlow incluído no Intelligence Index v5.1 em 18/12/2026). O que mede: 54 tarefas privadas escritas por físicos em 9 domínios, onde agentes revisam literatura, executam simulações/análises e submetem um manuscrito. Escala: % (0% a 100%; líder GPT-6.3 Astra max com 35,2%).",
+   "fonte": "Artificial Analysis — Intelligence Index v5.1 e FrontierPhysics",
+   "url": "https://artificialanalysis.ai/articles/artificial-analysis-intelligence-index-v5-1"
+  },
+  {
+   "pergunta": "Terminal-Bench-Science 0.1 (oQueMede, escala, versao)",
+   "resposta": "Versão: 0.1. O que mede: 70 tarefas de workflows de pesquisa científica (ciências da vida, físicas, da terra, matemática e engenharia) concluídas em terminal com harness mini-swe-agent e validadas por testes próprios. Escala: % pass@1 médio sobre 3 repetições por tarefa (0% a 100%).",
+   "fonte": "Artificial Analysis — Terminal-Bench-Science 0.1",
+   "url": "https://artificialanalysis.ai/evaluations/terminal-bench-science"
+  },
+  {
+   "pergunta": "GDP.pdf v1.1 (oQueMede, escala, versao)",
+   "resposta": "Versão: v1.1 (benchmark da Surge AI avaliado independentemente pela Artificial Analysis). O que mede: 100 tarefas de trabalho profissional sobre documentos PDF longos em 10 domínios (4.592 páginas-fonte e 1.275 critérios atômicos avaliados por voto majoritário de 5 sessões de juízes). Escala: % (All-pass % e Task-macro Criterion Pass Rate %).",
+   "fonte": "Artificial Analysis — GDP.pdf v1.1",
+   "url": "https://artificialanalysis.ai/evaluations/gdp-pdf"
+  },
+  {
+   "pergunta": "As 8 suítes do LiveBench 2.0 (oQueMede, escala, versao)",
+   "resposta": "Versão: LiveBench 2.0 (release 2026-12-16; v1 congelada em tag v1-final). O que mede: modelos atuando como agentes em sandbox Linux (Data Analysis e Reasoning vêm da v1 com avaliadores originais). No GitHub constam as suítes: cli_longitudinal e long_agentic_app (categoria Long Agentic), browser (ex.: rollup em app kanban só via navegador), design (ex.: PDF renderizado em Chromium), research (relatório a partir de arquivos-semente), coding (ex.: correção de bugs). O placar exibe 7 suítes mais o Overall = média ponderada (Long Agentic ×2, Design ×1,5, Coding ×1,5, demais ×1). Escala: escala 0 a 100 confirmada pelo exemplo demo (100.0) e valores do placar.",
+   "fonte": "LiveBench 2.0 e repositório oficial GitHub",
+   "url": "https://github.com/LiveBench/LiveBench"
+  },
+  {
+   "pergunta": "Agent Arena Index, Coding Index, Work Index e Alignment Index (oQueMede, escala, versao)",
+   "resposta": "Versão: metodologia atualizada em 18/11/2026 (sinal Tool Hallucination aposentado; Confirmed Success renomeado para Task Completion; novo reescalonamento). O que mede: Agent Arena Index avalia traces agênticos reais em todas as categorias (na página Methodology: 9 sinais — Task Completion, Praise vs Complaint, Steerability e 6 sinais de Tool Use: Write and Manage Files, Build and Test, Web Retrieval, Execute, Read Efficiency, Process Control; nota: o post de 18/11 cita os 4 sinais base antes da expansão). Coding Index e Work Index usam os mesmos sinais filtrados por tarefas de programação e de trabalho do conhecimento, respectivamente. Alignment Index corre em paralelo usando Unauthorized Action, False Attribution e Deceptive Completion. Escala: média ponderada e normalizada de sinais com offset constante inicializado para média ~1.000 em julho de 2026 (limite superior/inferior não publicado).",
+   "fonte": "Arena AI — Methodology e Introducing the Agent Arena Index",
+   "url": "https://arena.ai/leaderboard/methodology"
+  },
+  {
+   "pergunta": "WebDev Arena (oQueMede, escala, versao)",
+   "resposta": "Versão: não especificada (atualizado até 23/12/2026). O que mede: votação cega par a par em aplicações web construídas por modelos, dividida em subcategorias (Brand & Marketing, Reference-Based Design, Data & Analytics, Consumer Product, Gaming, Simulations, Content Creation Tools). Escala: rating Arena (escala não publicada nos snippets retornados).",
+   "fonte": "Arena AI — Code Arena",
+   "url": "https://arena.ai/leaderboard/code/webdev/reference-based-design"
+  },
+  {
+   "pergunta": "O 'Image-to-WebDev' do rodapé do Arena é o mesmo benchmark que 'Reference-Based Design'?",
+   "resposta": "Não. São dois quadros distintos no Arena AI: (1) Image-to-WebDev (https://arena.ai/leaderboard/code/image-to-webdev, atualizado em 23/12/2026, 250.130 votos, 75 modelos) avalia conversão de captura de tela em código de app web (líder: Claude Opus 5.5 Max, 1.768); (2) Reference-Based Design (https://arena.ai/leaderboard/code/webdev/reference-based-design) é uma subcategoria do Code Arena | WebDev focada em design-to-site (líder: GPT-6.3 Astra Max, 1.983).",
+   "fonte": "Arena AI — Image-to-WebDev e Reference-Based Design",
+   "url": "https://arena.ai/leaderboard/code/image-to-webdev"
+  }
+ ]
+}

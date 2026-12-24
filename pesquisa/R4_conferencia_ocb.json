@@ -1,0 +1,11 @@
+{
+ "consultadoEm": "2026-12-24",
+ "respostas": [
+  {
+   "pergunta": "Qual é a data real de publicação do artigo Office Comprehension Benchmark (OCB) no arXiv (arXiv:2607.01245) e se ele tem outro nome oficial?",
+   "resposta": "Apesar de o identificador começar com 2607, a data real de submissão da versão 1 (v1) na página do arXiv é 29 de maio de 2026 (Fri, 29 May 2026 03:19:32 UTC), com última revisão (v2) em 3 de outubro de 2026 (Sat, 3 Oct 2026 04:39:18 UTC). O título do artigo é 'Office Comprehension Benchmark', mas no resumo os autores também usam a forma oficial 'Office Comprehension Bench (OCB)'. Aceito no Findings of EMNLP 2026.",
+   "fonte": "arXiv:2607.01245",
+   "url": "https://arxiv.org/abs/2607.01245"
+  }
+ ]
+}

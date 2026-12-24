@@ -214,11 +214,11 @@ test('validação de plano em backups', () => {
 test('JSON do plano sobrevive a serialização (IndexedDB/backup)', () => {
   const p = built(); ok(validPlan(JSON.parse(JSON.stringify(p))));
 });
-test('dados de benchmark e catálogo permanecem idênticos aos da v0.4 (SHA-256)', () => {
+test('dados de benchmark e catálogo correspondem ao catálogo pesquisado em 24/12/2026 (SHA-256)', () => {
   const h = f => createHash('sha256').update(readFileSync(join(root, f))).digest('hex');
   eq(h('data/ranking.json'), '9d3be7b64182f924727560f9ad05eb0021da57558cb192063fadcae0808db31a');
   eq(h('data/catalog.json'), '505f557b9cd03081c578f9c6dad561f49018396ec82a9e59323565b0aeae50d9');
-  eq(h('data/knowledge.json'), 'd9dccf3aa65a1fb4b81b02e9fe226686058c863807e6a787486e5545219df52e');
+  eq(h('data/knowledge.json'), '8c5f546e7d380a8e6feb23566d8e38d7e6374c440cad842a8259bd65b1b76179');
 });
 test('interface sem emojis (arquivos de código e HTML)', () => {
   for (const f of ['index.html', 'js/app.js', 'js/views.js', 'js/knowledge.js', 'js/kits.js', 'js/analyzer.js', 'js/planner.js', 'js/planner-ui.js', 'js/ranking.js', 'css/app.css', 'sw.js'])

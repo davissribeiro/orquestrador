@@ -43,3 +43,9 @@ Testar no Brave do PC e Android e em GitHub Pages. Ajustar etapas sugeridas para
 - Aguardando a pesquisa do prompt docs/PROMPT_PESQUISA_HELIUM.md: fichas das 28 variantes, modelos que faltam no catálogo, equivalências de nome, medições das 9 variantes sem nota, conferência do LiveBench 2.0 e benchmarks por tipo de tarefa.
 - Incorporar o resultado a data/knowledge.json e data/evidence.json mantendo origem, versão e data. Atualizar tests/build_evidence.py.
 - Decidir se HELM continua como fonte se não houver medições de variantes do catálogo.
+
+## Após v0.9.2
+- Fichas dos 30 modelos novos; ferramentas dos modelos Claude por matriz oficial; notas completas de Android Bench e AA-LCR; revisar a data do OCB.
+- Decidir se o HELM sai das fontes (manutenção desde 01/06/2026).
+- Revisão de texto segue sem benchmark público para as variantes do catálogo.
+- Testar no Brave (PC e Android) o catálogo com 58 cartões e a tabela de 375 linhas.
