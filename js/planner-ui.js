@@ -1,5 +1,7 @@
 // Planning UI: does not load metrics, rank models or modify legacy model fields.
 import {addStep, buildWorkPlan, emptyWorkPlan, moveStep, planCategories, removeStep, schedule, STATES, updateStep, validPlan} from './planner.js';
+import {runMarkup, attachRun, download} from './step-run.js';
+import {accessLabel, planMarkdown, splitNames} from './prompts.js';
 
 export function mountPlanner(view, ctx){
   const {data,esc,projectId,projectText,setStatus}=ctx;
@@ -8,6 +10,8 @@ export function mountPlanner(view, ctx){
   const plan=base||emptyWorkPlan();
   const sc=schedule(plan.steps), byId=new Map(plan.steps.map(s=>[s.id,s]));
   let editor=null, proposal=null, saving=false, editedProposal=false;
+  let runId=ctxLast()&&byId.has(ctxLast())?ctxLast():null;
+  function ctxLast(){const last=view.firstElementChild;return last?.dataset.plProject===projectId?(last.dataset.plRun||null):null}
   const lastView=view.firstElementChild;
   const expanded=new Set(lastView?.dataset.plProject===projectId
     ? [...lastView.querySelectorAll('[data-step] [data-pl-action=toggle][aria-expanded=true]')].map(b=>b.dataset.id).filter(id=>byId.has(id)) : []);
@@ -29,9 +33,9 @@ export function mountPlanner(view, ctx){
     return `<article class="card step" data-step="${esc(id)}"><h3>${esc(s.title)}</h3>
       <p class="plan-dep-summary"><strong>Depende de:</strong> ${esc(depNames.join('; ')||'Nenhuma etapa')}</p>
       <label>Situação<select data-pl-state="${esc(id)}">${select(s.state)}</select></label>
-      <div class="row"><button type="button" data-pl-action="toggle" data-id="${esc(id)}" aria-controls="step-details-${i}-${sc.phase[id]}" aria-expanded="${open}">${open?'Visão simplificada':'Visão completa'}</button>${button('edit','Editar etapa',id)}${button('up','Subir',id,i===0)}${button('down','Descer',id,i===group.length-1)}${button('delete','Excluir etapa',id)}</div>
+      <div class="row"><button type="button" data-pl-action="toggle" data-id="${esc(id)}" aria-controls="step-details-${i}-${sc.phase[id]}" aria-expanded="${open}">${open?'Visão simplificada':'Visão completa'}</button>${button('run','Executar',id)}${button('edit','Editar etapa',id)}${button('up','Subir',id,i===0)}${button('down','Descer',id,i===group.length-1)}${button('delete','Excluir etapa',id)}</div>
       <div id="step-details-${i}-${sc.phase[id]}" data-pl-detail ${open?'':'hidden'}>
-      ${waiting&&s.state!=='Concluída'?'<p class="tag">Aguarda dependências</p>':''}<dl class="plan-fields">${fields.slice(1).map(([key,label])=>key==='notes'&&!s.notes?'':`<dt>${label}</dt><dd>${esc(s[key]||'A definir')}</dd>`).join('')}</dl>
+      ${waiting&&s.state!=='Concluída'?'<p class="tag">Aguarda dependências</p>':''}<dl class="plan-fields">${fields.slice(1).map(([key,label])=>key==='notes'&&!s.notes?'':`<dt>${label}</dt><dd>${esc(s[key]||'A definir')}</dd>`).join('')}${accessLabel(data.models,s)?`<dt>IA escolhida</dt><dd>${esc(accessLabel(data.models,s))}</dd>`:''}${s.result?`<dt>Resultado registrado</dt><dd>${esc(s.result.length>240?s.result.slice(0,240)+'\u2026':s.result)}</dd>`:''}${splitNames(s.outputFiles).length?`<dt>Arquivos gerados</dt><dd>${esc(splitNames(s.outputFiles).join(', '))}</dd>`:''}</dl>
       </div></article>`;
   }
   function toggleCard(b,on){
@@ -136,14 +140,16 @@ export function mountPlanner(view, ctx){
   }
   const root=document.createElement('div');
   root.dataset.plProject=projectId;view.replaceChildren(root);
+  const runPanel=()=>runId&&byId.has(runId)&&!proposal?runMarkup({esc,project,plan,step:byId.get(runId),models:data.models}):'';
   function redraw(){
     root.innerHTML=`<div class="page-head"><div><h1>Planejamento</h1><p>${esc(project?.name||'Projeto não encontrado')}</p></div><div class="row">${button('back','Voltar para Projetos')}</div></div>`;
     if(!project)return;
-    root.innerHTML+=`<div class="card"><h2>Etapas do projeto</h2><p>As sugestões são locais e editáveis. Nenhuma IA é indicada neste planejamento.</p>${plan.steps.length?`<p>${done} de ${plan.steps.length} etapas concluídas</p><progress max="${plan.steps.length}" value="${done}" aria-label="Progresso das etapas"></progress><p class="meta">Etapas da mesma fase podem avançar em paralelo. Subir e Descer mudam a ordem dentro da fase; para mudar de fase, ajuste as dependências.</p>`:'<p>Sem etapas. Adicione uma manualmente ou gere uma proposta; se faltar contexto, complete a ficha em Projetos.</p>'}<div class="row">${plan.steps.length&&!proposal?`<button type="button" data-pl-action="toggle-all" aria-expanded="${allExpanded()}" aria-controls="planner-phases">${allExpanded()?'Visão simplificada em todos':'Visão completa em todos'}</button>`:''}${button('add','Adicionar etapa','',!!proposal)}${button('propose',base?'Propor replanejamento':'Sugerir etapas','',!!proposal)}</div></div>`;
-    root.innerHTML+=(editorMarkup()+proposalMarkup()+(proposal?'':`<div id="planner-phases">${sc.phases.map((group,i)=>`<section class="phase" aria-label="Fase ${i+1}"><h2>Fase ${i+1}${group.length>1?' · em paralelo':''}</h2><div class="cards plan-phase-grid">${group.map(card).join('')}</div></section>`).join('')}</div>`));
+    root.innerHTML+=`<div class="card"><h2>Etapas do projeto</h2><p>As sugestões são locais e editáveis. Você escolhe a IA de cada etapa; o aplicativo não indica nenhuma.</p>${plan.steps.length?`<p>${done} de ${plan.steps.length} etapas concluídas</p><progress max="${plan.steps.length}" value="${done}" aria-label="Progresso das etapas"></progress><p class="meta">Etapas da mesma fase podem avançar em paralelo. Subir e Descer mudam a ordem dentro da fase; para mudar de fase, ajuste as dependências.</p>`:'<p>Sem etapas. Adicione uma manualmente ou gere uma proposta; se faltar contexto, complete a ficha em Projetos.</p>'}<div class="row">${plan.steps.length&&!proposal?`<button type="button" data-pl-action="toggle-all" aria-expanded="${allExpanded()}" aria-controls="planner-phases">${allExpanded()?'Visão simplificada em todos':'Visão completa em todos'}</button>`:''}${button('add','Adicionar etapa','',!!proposal)}${plan.steps.length?button('export','Exportar plano (.md)','',false):''}${button('propose',base?'Propor replanejamento':'Sugerir etapas','',!!proposal)}</div></div>`;
+    root.dataset.plRun=runId||'';
+    root.innerHTML+=(editorMarkup()+runPanel()+proposalMarkup()+(proposal?'':`<div id="planner-phases">${sc.phases.map((group,i)=>`<section class="phase" aria-label="Fase ${i+1}"><h2>Fase ${i+1}${group.length>1?' · em paralelo':''}</h2><div class="cards plan-phase-grid">${group.map(card).join('')}</div></section>`).join('')}</div>`));
     updateComparison();
   }
-  const hasDraft=()=>!!root.querySelector('[data-pl-editor][data-pl-dirty="true"]');
+  const hasDraft=()=>!!root.querySelector('[data-pl-editor][data-pl-dirty="true"],[data-pl-run][data-pl-dirty="true"]');
   const discardEditor=()=>!hasDraft()||confirm('Descartar os dados não salvos da etapa?');
   function apply(r,msg){
     if(r.error){const error=view.querySelector('[data-pl-error]');if(error)error.textContent=r.error;else setStatus(r.error);return;}
@@ -167,6 +173,7 @@ export function mountPlanner(view, ctx){
     const current=byId.get(editor);if(current&&!planCategories.includes(current.category))patch.category='general';
     apply(current?updateStep(plan,current.id,patch):addStep(plan,patch),'Etapa salva.');
   });
+  attachRun(root,{esc,say:setStatus,state:()=>({project,plan,models:data.models}),save:(id,patch,msg)=>apply(updateStep(plan,id,patch),msg)});
   root.addEventListener('toggle',e=>{if(e.target.matches('[data-pl-compare-phase]'))refreshComparisonToggle(e.target.closest('[data-pl-column]'));},true);
   root.addEventListener('click',e=>{
     const b=e.target.closest('[data-pl-action]');if(!b||saving)return;
@@ -174,6 +181,7 @@ export function mountPlanner(view, ctx){
     if(a==='back'){ctx.back();return;}
     if(!project)return;
     if(a==='toggle'){toggleCard(b,b.getAttribute('aria-expanded')!=='true');refreshToggle();return;}
+    if(a==='export'){const slug=String(project.name||'projeto').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'')||'projeto';download('plano-'+slug+'.md',new TextEncoder().encode(planMarkdown(project,plan,data.models)),'text/markdown');setStatus('Plano exportado.');return;}
     if(a==='toggle-all'){
       const on=!allExpanded();for(const item of root.querySelectorAll('[data-pl-action=toggle]'))toggleCard(item,on);
       refreshToggle();return;
@@ -192,9 +200,12 @@ export function mountPlanner(view, ctx){
       next.notes=text;row.querySelector('[data-pl-value=notes]').value=text;markProposalEdited();setStatus('Anotação adicionada à proposta, sem alterar o plano salvo.');return;
     }
     if(!discardEditor())return;
-    if(a==='add'||a==='edit'){proposal=null;editor=a==='add'?'new':id;redraw();focusEditor();return;}
+    if(a==='run'){proposal=null;editor=null;runId=id;redraw();root.querySelector('[data-pl-run]')?.scrollIntoView({block:'start'});root.querySelector('[data-pl-run] select')?.focus({preventScroll:true});return;}
+    if(a==='run-close'){runId=null;redraw();return;}
+    if(a==='add'||a==='edit'){proposal=null;runId=null;editor=a==='add'?'new':id;redraw();focusEditor();return;}
     if(a==='cancel-edit'){editor=null;redraw();root.querySelector('[data-pl-action=add]')?.focus();return;}
     if(a==='propose'){
+      runId=null;
       const r=buildWorkPlan(projectText(project));
       if(!r.ok){setStatus('Faltam informações para sugerir etapas. Complete o objetivo e a entrega na ficha do projeto ou adicione etapas manualmente.');return;}
       editor=null;proposal=r.plan;editedProposal=false;redraw();root.querySelector('[data-pl-compare-phase] summary')?.focus();return;
@@ -203,7 +214,8 @@ export function mountPlanner(view, ctx){
     if(a==='apply'&&proposal){
       const candidate={...proposal,updatedAt:new Date().toISOString(),steps:proposal.steps.map(s=>({...s,title:s.title.trim()}))};
       if(!validPlan(candidate)){updateComparison();return;}
-      if(base&&!confirm('Substituir o plano salvo pela proposta editada? Só serão mantidos os dados que estão na proposta.'))return;
+      const withResults=plan.steps.filter(x=>x.result||x.modelId||x.aiOther).length;
+      if(base&&!confirm('Substituir o plano salvo pela proposta editada? Só serão mantidos os dados que estão na proposta.'+(withResults?` Os resultados e as IAs escolhidas em ${withResults} etapa(s) do plano atual serão perdidos.`:'')))return;
       return apply({plan:candidate},'Proposta aplicada ao projeto.');
     }
     if(a==='delete'){

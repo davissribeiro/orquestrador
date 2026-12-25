@@ -1,4 +1,4 @@
-# Inventário do Orquestrador v0.9.4
+# Inventário do Orquestrador v0.10
 
 - `CHANGELOG.md`
 - `LISTA_ARQUIVOS.md`
@@ -30,7 +30,9 @@
 - `js/knowledge.js`
 - `js/planner-ui.js`
 - `js/planner.js`
+- `js/prompts.js`
 - `js/ranking.js`
+- `js/step-run.js`
 - `js/storage.js`
 - `js/views.js`
 - `manifest.webmanifest`
@@ -70,7 +72,9 @@
 - `tests/fichas_lib.py`
 - `tests/intake.test.py`
 - `tests/planner.test.py`
+- `tests/prompts.test.mjs`
 - `tests/reset.test.py`
+- `tests/run.test.py`
 - `tests/upgrade.test.py`
 - `tests/workplan.test.mjs`
 - `vendor/JSZIP-LICENSE.md`

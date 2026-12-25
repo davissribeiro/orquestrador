@@ -1,3 +1,12 @@
+## 0.10
+- Cada etapa tem o botão Executar, que abre o painel da etapa: escolha da IA (de Meus modelos ou outra), prompt pronto para copiar, campo para colar o resultado e lista dos arquivos gerados.
+- O prompt monta sozinho o contexto do projeto (pedido original, objetivo, entrega, restrições), o que fazer na etapa, as entradas, o resultado das etapas das quais ela depende diretamente e o que deve ser entregue. Atualiza ao vivo quando você muda a IA ou os arquivos. Avisa quando falta o resultado de uma etapa anterior ou quando o texto é muito longo.
+- Se você escolheu um acesso de Meus modelos, o prompt inclui as ferramentas e os limites que você cadastrou nele. Nada é inferido.
+- Kit para levar a outra IA (ZIP, DOCX encapsulado ou DOCX textual): entram o prompt e só os arquivos listados como entrada da etapa. Arquivos de outras etapas ficam de fora, a menos que você marque a opção de incluí-los; arquivos que parecem segredos são sempre bloqueados.
+- Salvar e marcar como concluída. Exportar o plano em Markdown.
+- Substituir o plano num replanejamento avisa quantas etapas têm resultado ou IA registrados, porque eles são perdidos.
+- Não há recomendação de IA, ranking nem uso de benchmark: isso fica para a v1.0. Dados (catálogo, evidências, ranking) não mudaram.
+
 ## 0.9.4
 - Catálogo agrupado por empresa. Dentro de cada empresa a ordem é família (Opus acima de Sonnet, acima de Haiku; Pro acima de Flash e Mini), depois a nota geral do LiveBench 2.0 e depois a versão. Quem não tem nota fica no fim do grupo. Os nomes de empresa foram unificados (Mistral e Mistral AI, Moonshot, Alibaba).
 - Ver detalhes abre o cartão em largura total da linha, com a ficha em colunas (raciocínio, ferramentas, limites e preços, onde está disponível). Os outros cartões sobem ou descem.

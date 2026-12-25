@@ -66,3 +66,6 @@ Use o ZIP de atualização sobre a v0.9.2. As fichas do catálogo ficam completa
 
 ## 0.9.4
 Use o ZIP de atualização sobre a v0.9.3. O Catálogo geral está agrupado por empresa; clique no nome da empresa para recolher o grupo.
+
+## 0.10
+Use o ZIP de atualização sobre a v0.9.4. Em Projetos, abra o planejamento e clique em Executar na etapa. Escolha a IA, copie o prompt, cole na IA e traga o resultado de volta no mesmo painel. Para levar a etapa a outra IA, escolha os arquivos no seu computador e clique em Montar kit. O aplicativo não executa a etapa nem envia nada a servidores.

@@ -60,3 +60,9 @@ Testar no Brave do PC e Android e em GitHub Pages. Ajustar etapas sugeridas para
 - Resolvido: altura dos cartões, preços sem moeda, id do Terminal-Bench, 0 variantes no Android Bench e GDP.pdf, 50 grupos de tipo de trabalho.
 - Os cartões dos 30 modelos novos seguem sem ficha técnica; as notas do Android Bench e do AA-LCR são poucas.
 - Testar no Brave (PC e Android) os grupos por empresa e o cartão em largura total.
+
+## Após v0.10
+- Testar no Brave (PC e Android): copiar o prompt (a área de transferência depende do navegador), escolher arquivos e baixar o kit.
+- Ajuste fino de navegabilidade e visual, combinado com o usuário: cartões do catálogo e painel da etapa.
+- Os 30 modelos novos do catálogo seguem sem ficha técnica; Android Bench e AA-LCR têm poucas notas.
+- v1.0: o tipo de trabalho de cada etapa e a ligação com os benchmarks (`taskCategories` e `benchmarkIds` em `data/evidence.json`).

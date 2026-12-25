@@ -20,3 +20,6 @@ O módulo planner.js preserva as rotinas legadas e acrescenta buildWorkPlan, que
 
 ## Evidências v0.9
 js/evidence.js carrega data/evidence.json e oferece medições por variante exata, cobertura e comparação. Registros: sources, benchmarks (com versão e fonte), measurements (variante, esforço, nota, data, URL, origem) e capabilities. Experiências de uso permanecem no IndexedDB do usuário.
+
+## Prompts e kits por etapa (v0.10)
+`js/prompts.js`: `buildStepPrompt`, `stepInputFiles`, `missingResults`, `promptWarnings`, `planMarkdown`, `accessLabel`. `js/step-run.js`: painel da etapa (`runMarkup`, `attachRun`) e download. O painel reaproveita `makeKit` de `js/kits.js` (ZIP, DOCX encapsulado e DOCX textual) e `isSecret`. O planejador valida os campos novos como texto em `validPlan`, então backups antigos continuam válidos.

@@ -22,3 +22,5 @@ Patch v0.6.3: finaliza os ajustes de entrada e cadastro solicitados para v0.6. P
 A v0.6 foi aceita após v0.6.3. A v0.7 foi implementada e aguarda aceite no Brave. O próximo bloco é a v0.8.
 
 v0.9 entregue: base de evidências, auditoria das cinco fontes e comparação com bloqueio de incomparáveis. Próxima: v0.10.
+
+v0.10 entregue: prompt por etapa, escolha manual da IA, resultado por etapa, kit de transição e exportação do plano. Próxima: v1.0, recomendação por etapa com tipo de trabalho, benchmarks, acessos e ferramentas.

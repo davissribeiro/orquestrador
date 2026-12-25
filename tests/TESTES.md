@@ -49,3 +49,6 @@ build_evidence_092.py aplica a pesquisa sobre a base da v0.9.1. Os testes de evi
 
 ## v0.9.4
 `evidence-ui.test.py` cobre o agrupamento por empresa, a ordem e a largura do cartão expandido.
+
+## v0.10
+`node tests/prompts.test.mjs` e `python tests/run.test.py URL`.

@@ -213,3 +213,9 @@ button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-vis
 .cat-cols h3{font-size:15px;margin:0 0 6px}
 .spec{margin:0;padding-inline-start:18px;font-size:14px;overflow-wrap:anywhere}
 .spec li{margin:3px 0}
+
+/* v0.10: run panel of a step */
+.run-panel{margin-top:14px}
+.run-panel h3{margin:16px 0 6px}
+.run-panel textarea[name=prompt]{font-family:ui-monospace,Consolas,monospace;font-size:13px;width:100%}
+.run-panel .full{grid-column:1/-1}

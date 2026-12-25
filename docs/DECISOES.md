@@ -29,3 +29,6 @@ Uma frase que mistura um fato e uma nota de processo mantém o fato. Um rótulo 
 
 ## v0.9.4
 Quando duas leituras da mesma tabela divergem na versão de um benchmark, vale a mais recente que abriu a página e anotou a versão impressa. Benchmarks sem nenhuma medição não aparecem na lista.
+
+## v0.10
+O prompt de uma etapa leva o resultado só das dependências diretas, para não carregar o projeto inteiro a cada etapa. Um acesso removido de Meus modelos aparece como removido no painel e não entra no prompt. Os arquivos não são guardados no IndexedDB, para manter o backup em JSON leve e sem binários; o plano guarda só os nomes. No kit, a lista de entradas da etapa decide o que entra, e o que não está nela só entra se a pessoa pedir.

@@ -48,3 +48,6 @@ O limpador de fichas fica em `tests/fichas_lib.py` e é usado por `tests/build_e
 
 ## Base atual: v0.9.4 (fecha a v0.9)
 A ordem do catálogo está em `js/catalog-order.js` e não inventa ranking. As categorias de tipo de trabalho e as ligações com os benchmarks são geradas por `tests/build_evidence_092.py` (campos `category` e `benchmarkIds`). Próxima: v0.10, prompts por etapa e kits. A recomendação por etapa continua na v1.0.
+
+## Base atual: v0.10
+Campos novos opcionais na etapa do plano (schema 1 inalterado): `aiOther`, `result` (até 50.000 caracteres), `inputFiles` e `outputFiles` (nomes, um por linha). A IA escolhida usa o `modelId` que já existia e aponta para um acesso de Meus modelos. O prompt e a exportação estão em `js/prompts.js` (funções puras, testadas em Node); o painel está em `js/step-run.js`. Arquivos do kit não são guardados no navegador: você os escolhe de novo a cada kit, e o plano guarda só os nomes. Próxima: v1.0, recomendação por etapa.
