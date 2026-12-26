@@ -8,7 +8,7 @@ import {sameFile} from './prompts.js';
 export const PROMPT_RE = /^PROMPT_etapa-\d+\.md$/i;
 const same = (a, b) => String(a).toLowerCase() === String(b).toLowerCase();
 
-export function planKit({expected = [], kitFiles = [], picked = [], includeUnlisted = false, keepOldPrompts = false}) {
+export function planKit({expected = [], kitFiles = [], picked = [], includeUnlisted = false, keepOldPrompts = false, kitName = ''}) {
   const named = new Map(); // lowercase path -> {file, from}
   const replaced = [], duplicates = [], droppedPrompts = [];
   for (const f of kitFiles) {
@@ -30,15 +30,28 @@ export function planKit({expected = [], kitFiles = [], picked = [], includeUnlis
     if (!expected.length || listed || includeUnlisted || (PROMPT_RE.test(file.path) && keepOldPrompts)) included.push({file, from}); else left.push(file.path);
   }
   const have = [...named.values()].map(x => x.file.path);
-  const missing = expected.filter(x => !have.some(h => sameFile(x, h)));
+  // The previous kit is read, not copied: when the step lists it as an input it is satisfied by the attachment itself and is never missing.
+  const missing = expected.filter(x => !have.some(h => sameFile(x, h)) && !(kitName && sameFile(x, kitName)));
+  const kitListed = !!kitName && expected.some(x => sameFile(x, kitName));
   return {
     files: included.map(x => x.file), included: included.map(x => x.file.path), fromKit: included.filter(x => x.from === 'kit').map(x => x.file.path), fromNew: included.filter(x => x.from === 'new').map(x => x.file.path),
-    replaced, duplicates, droppedPrompts, left, blocked, missing,
+    replaced, duplicates, droppedPrompts, left, blocked, missing, kitListed,
   };
 }
 
 // For the checklist of expected inputs: which are present among what the person gave (previous kit + new files).
-export const inputStatus = (expected, paths) => expected.map(name => ({name, present: paths.some(p => sameFile(name, p))}));
+// Where each expected input comes from. Order matters: the attached previous kit itself, then new files, then files inside the previous kit.
+// The previous kit counts as an input when the step lists it by name, because the person may have written \"the previous kit\" as an input.
+export const INPUT_STATE = {kit: 'kit anexado', new: 'anexado', inside: 'no kit anterior', missing: 'falta'};
+export function inputStatus(expected, {kitName = '', kitPaths = [], newNames = []} = {}) {
+  return expected.map(name => {
+    let state = 'missing';
+    if (kitName && sameFile(name, kitName)) state = 'kit';
+    else if (newNames.some(p => sameFile(name, p))) state = 'new';
+    else if (kitPaths.some(p => sameFile(name, p))) state = 'inside';
+    return {name, state, label: INPUT_STATE[state], present: state !== 'missing'};
+  });
+}
 
 // A generated file that is empty is a likely sign that the AI only described it. Warn, never block.
 const dec = new TextDecoder('utf-8');

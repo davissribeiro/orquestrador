@@ -79,7 +79,7 @@ with sync_playwright() as p:
         click('Fechar', page.locator('form[data-pl-run]')); expect(page.locator('.phase-board')).to_be_visible()
         # 6. replanning keeps filled steps: fill one step, propose, and see the red notice instead of a loss
         mini('Importar e interpretar o PGN').click(); click('Executar', full('Importar e interpretar o PGN'))
-        panel = page.locator('form[data-pl-run]'); panel.locator('[name=result]').fill('RESUMO FINAL\nARQUIVOS FINAIS\n- partidas.json'); click('Salvar', panel); expect(page.locator('#status')).to_have_text('Resumo salvo.'); expect(page.locator('.phase-board')).to_be_visible()
+        panel = page.locator('form[data-pl-run]'); panel.locator('[name=result]').fill('RESUMO FINAL\nARQUIVOS FINAIS\n- partidas.json'); click('Salvar', panel); expect(page.locator('#status')).to_have_text('Etapa salva.'); expect(page.locator('.phase-board')).to_be_visible()
         before = db(); filled = step('Importar')
         assert filled['result'].startswith('RESUMO FINAL') and filled['outputFiles'] == 'partidas.json'
         click('Propor replanejamento'); expect(page.get_by_role('heading', name='Proposta de replanejamento')).to_be_visible(); assert db() == before, 'propor n\u00e3o grava'

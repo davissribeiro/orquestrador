@@ -1,6 +1,7 @@
 // Run screen of one plan step (full screen). Pick the AI, copy the prompt (hidden until asked for, editable only on request), have the
 // conversation in the AI, then paste the final summary the AI writes when asked to close the step. The list of final files is read
 // from that summary. The app never runs the step.
+import {STATES} from './planner.js';
 import {buildStepPrompt, effectivePrompt, promptWarnings, closingRequest, stepNumber, parseFinalFiles, hasFinalFilesSection, splitNames, MAX_RESULT, CLOSE_WORD, FINAL_HEADING} from './prompts.js';
 
 export function download(name, bytes, type) {
@@ -43,12 +44,13 @@ export function runMarkup({esc, project, plan, step, models}) {
     <label>Arquivos finais gerados nesta etapa (um por linha, com a extens\u00e3o)<textarea name="outputFiles" maxlength="2000" rows="3">${esc(step.outputFiles || '')}</textarea></label>
     <p id="run-files-hint" role="status" class="meta">${esc(hint(step.result || '', step.outputFiles || '', false))}</p>
     <div class="row"><button type="button" data-run-action="files-from-summary">Preencher a partir do resumo</button></div>
-    <div class="row"><button type="button" class="primary" data-run-action="save">Salvar</button><button type="button" data-run-action="save-done">Salvar e marcar como conclu\u00edda</button><button type="button" data-pl-action="run-close">Fechar</button></div>
+    <label class="run-state">Situa\u00e7\u00e3o da etapa<select name="state">${STATES.map(v => `<option ${v === step.state ? 'selected' : ''}>${esc(v)}</option>`).join('')}</select></label>
+    <div class="row"><button type="button" class="primary" data-run-action="save">Salvar</button><button type="button" data-pl-action="run-close">Fechar</button></div>
   </form>`;
 }
 
 const val = (form, name) => form.elements[name]?.value ?? '';
-export const readRun = form => ({modelId: val(form, 'modelId'), aiOther: val(form, 'aiOther').trim(), inputFiles: val(form, 'inputFiles'), result: val(form, 'result'), outputFiles: val(form, 'outputFiles')});
+export const readRun = form => ({state: val(form, 'state'), modelId: val(form, 'modelId'), aiOther: val(form, 'aiOther').trim(), inputFiles: val(form, 'inputFiles'), result: val(form, 'result'), outputFiles: val(form, 'outputFiles')});
 
 export function attachRun(root, api) {
   let custom = null, editing = false, touched = false, inited = null;
@@ -112,10 +114,10 @@ export function attachRun(root, api) {
     }
     if (a === 'restore-prompt') { custom = null; editing = false; f.elements.prompt.readOnly = true; const eb = f.querySelector('[data-run-action=edit-prompt]'); eb.textContent = 'Editar prompt'; eb.setAttribute('aria-pressed', 'false'); dirty(f); refresh(); api.say('Prompt autom\u00e1tico restaurado.'); return; }
     if (a === 'files-from-summary') { touched = false; syncFiles(f, true); dirty(f); return; }
-    if (a === 'save' || a === 'save-done') {
+    if (a === 'save') {
       endEdit(f, c.auto);
-      const patch = {...c.vals, promptCustom: custom === null ? '' : custom}; if (a === 'save-done') patch.state = 'Conclu\u00edda';
-      await api.save(c.id, patch, a === 'save-done' ? 'Resumo salvo e etapa conclu\u00edda.' : 'Resumo salvo.');
+      const patch = {...c.vals, promptCustom: custom === null ? '' : custom};
+      await api.save(c.id, patch, 'Etapa salva.');
     }
   });
 }

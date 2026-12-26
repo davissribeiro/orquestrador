@@ -1,4 +1,4 @@
-"""Verify v0.10.1 to v0.10.2 on the same origin and reopen offline."""
+"""Verify v0.10.2 to v0.10.3 on the same origin and reopen offline."""
 import http.server
 import os
 from pathlib import Path
@@ -25,7 +25,7 @@ with http.server.ThreadingHTTPServer(('127.0.0.1',0),Handler) as server, sync_pl
     page.locator('[name="name"]').fill('Projeto antigo')
     page.locator('[data-form="project"] button.primary').click()
     expect(page.locator('#status')).to_have_text('Registro salvo.')
-    page.locator('[data-action="plan-project"]').click();expect(page.locator('.step').first).to_be_visible()
+    page.locator('[data-action="plan-project"]').click();expect(page.locator('.mini').first).to_be_visible()
     def read():
         return page.evaluate('''() => new Promise(resolve=>{let r=indexedDB.open('orquestrador-v01');r.onsuccess=()=>{let q=r.result.transaction('state').objectStore('state').get('main');q.onsuccess=()=>{resolve(q.result);r.result.close()};};})''')
     nav('models');page.get_by_role('button',name='Novo acesso',exact=True).click()
@@ -35,8 +35,8 @@ with http.server.ThreadingHTTPServer(('127.0.0.1',0),Handler) as server, sync_pl
     page.evaluate('navigator.serviceWorker.ready.then(()=>true)')
     roots.pop(0)
     page.evaluate('navigator.serviceWorker.getRegistration().then(r=>r.update()).then(()=>true)')
-    page.wait_for_function("caches.keys().then(x=>x.includes('orquestrador-0.10.2')&&!x.includes('orquestrador-0.10.1'))")
-    page.reload(); expect(page.locator('aside')).to_contain_text('Versão 0.10.2')
+    page.wait_for_function("caches.keys().then(x=>x.includes('orquestrador-0.10.3')&&!x.includes('orquestrador-0.10.2'))")
+    page.reload(); expect(page.locator('aside')).to_contain_text('Versão 0.10.3')
     assert read()==before
     nav('projects');page.locator('[data-action="plan-project"]').click();expect(page.locator('.mini').first).to_be_visible()
     assert read()==before
@@ -46,6 +46,6 @@ with http.server.ThreadingHTTPServer(('127.0.0.1',0),Handler) as server, sync_pl
     page.get_by_role('button',name='Continuar').click()
     expect(page.locator('#intake-hint')).to_contain_text('Demanda pontual')
     assert read()==before
-    print('OK: atualização real da v0.10.1, banco e plano intactos, nova entrada funciona offline')
+    print('OK: atualização real da v0.10.2, banco e plano intactos, nova entrada funciona offline')
     browser.close()
     server.shutdown()

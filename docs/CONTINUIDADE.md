@@ -57,3 +57,6 @@ O estado continua num único registro (`main`) no IndexedDB `orquestrador-v01`, 
 
 ## Base atual: v0.10.2
 Campo novo opcional na etapa: `promptCustom` (até 60.000 caracteres). `result` agora guarda o resumo final da etapa. Novos módulos: `js/plan-md.js` (exportar e importar o plano em Markdown), `js/plan-merge.js` (preservar etapas preenchidas na replanejação), `js/kit-update.js` (regras do kit atualizado e detecção de arquivo vazio), `js/kit-ui.js` (janela do kit). `js/planner.js` ganhou `hasProgress`, `phaseState`, `phaseMoveInfo`, `moveToPreviousPhase` e `moveToNextPhase`; `moveStep` continua existindo, mas sem botão. Próxima: v1.0 (recomendação por etapa), depois do ajuste fino de navegabilidade e visual combinado.
+
+## Base atual: v0.10.3
+`parseFinalFiles` (js/prompts.js) trabalha sobre o texto inteiro: acha o título ARQUIVOS FINAIS, corta na próxima seção (Observação, Pendências, Decisões, Para as próximas etapas) ou na primeira linha em branco depois dos arquivos, divide em itens (por linha; sem quebras, por “nome.ext:” com um limite forte ou fraco) e acha cada nome pela extensão. `inputStatus` (js/kit-update.js) recebe `{kitName, kitPaths, newNames}` e devolve `state` e `label`. `planKit` ganhou `kitName` e devolve `kitListed`. Próxima: a brincadeira de verdade (uso real do fluxo) e, depois, a v1.0.

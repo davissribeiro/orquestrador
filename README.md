@@ -75,3 +75,6 @@ Use o ZIP de atualização sobre a v0.10. **Depois de publicar, feche TODAS as j
 
 ## 0.10.2
 Use o ZIP de atualização sobre a v0.10.1. **Feche todas as janelas e abas do aplicativo antes de abrir a nova versão.** Fluxo de uma etapa: abra a fase, Executar, escolha a IA, Copiar prompt, converse com a IA; quando terminar, envie FECHAR ETAPA (ou use Copiar pedido de fechamento), cole o resumo final no campo e Salvar. Para levar a etapa a outra IA, use Kit; nas etapas seguintes envie o kit anterior e só os arquivos novos.
+
+## 0.10.3
+Use o ZIP de atualização sobre a v0.10.2. Feche todas as janelas e abas do aplicativo antes de abrir a nova versão. Etapas já fechadas com a lista de arquivos vazia: abra a etapa, cole o resumo de novo e use Preencher a partir do resumo.

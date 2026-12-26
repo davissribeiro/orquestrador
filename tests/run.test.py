@@ -55,29 +55,39 @@ with sync_playwright() as p:
         click('Preencher a partir do resumo', panel); assert files.input_value() == 'partidas.json\nlog final.txt'
         res.fill('s\u00f3 um texto sem a se\u00e7\u00e3o'); expect(panel.locator('#run-files-hint')).to_contain_text('n\u00e3o tem a se\u00e7\u00e3o ARQUIVOS FINAIS'); res.fill(SUMMARY); assert files.input_value() == 'partidas.json\nlog final.txt'
         res.fill('x\nARQUIVOS FINAIS\nNenhum arquivo gerado.'); expect(panel.locator('#run-files-hint')).to_contain_text('nenhum arquivo foi gerado'); res.fill(SUMMARY)
+        FLAT = "RESUMO FINAL DA ETAPA 2: Projetar interface e fluxo de usoO que foi feito: Estrutura\u00e7\u00e3o do esbo\u00e7o.Decis\u00f5es tomadas: Tema escuro.Pend\u00eancias: Conte\u00fado real. Para as pr\u00f3ximas etapas: Manter acesso direto. ARQUIVOS FINAIS esboco_telas_hub_projetos.docx: esbo\u00e7o das telas (arquivo de teste contendo apenas a palavra \"interface\")   fluxo_uso_hub_projetos.docx: fluxo principal de uso   especificacao_visual_hub_projetos.docx: especifica\u00e7\u00e3o visual (arquivo de teste em formato .docx em branco)"
+        files.fill(''); res.fill(FLAT); click('Preencher a partir do resumo', panel)
+        assert files.input_value() == 'esboco_telas_hub_projetos.docx\nfluxo_uso_hub_projetos.docx\nespecificacao_visual_hub_projetos.docx', files.input_value()
+        expect(panel.locator('#run-files-hint')).to_contain_text('3 arquivo(s) lido(s)'); res.fill(SUMMARY); click('Preencher a partir do resumo', panel); assert files.input_value() == 'partidas.json\nlog final.txt'
+        # the prompt now asks for a code block and one bare file name per line
+        click('Copiar prompt', panel); tp = clip(); assert 'bloco de c\u00f3digo' in tp and 'UM arquivo por linha' in tp and 'sem descri\u00e7\u00e3o' in tp, tp[-900:]
         # 4. leaving with unsaved text asks first
         seen = []; page.once('dialog', lambda d: (seen.append(d.message), d.dismiss())); nav('models'); assert seen and 'n\u00e3o salvos' in seen[0]; expect(panel).to_be_visible(); assert res.input_value() == SUMMARY
         # 5. saving returns to the plan; the summary keeps its line breaks; the edited prompt is stored
-        click('Salvar e marcar como conclu\u00edda', panel); expect(page.locator('#status')).to_have_text('Resumo salvo e etapa conclu\u00edda.'); expect(panel).to_have_count(0); expect(page.locator('.phase-board')).to_be_visible()
+        expect(panel.get_by_role('button', name='Salvar e marcar como conclu\u00edda', exact=True)).to_have_count(0)  # removed: the state is chosen in the selector
+        state = panel.locator('[name=state]'); assert state.input_value() == 'Pendente' and state.bounding_box()['y'] < panel.get_by_role('button', name='Salvar', exact=True).bounding_box()['y'], 'seletor acima dos bot\u00f5es de baixo'
+        assert [o for o in state.locator('option').all_text_contents()] == ['Pendente', 'Em andamento', 'Conclu\u00edda', 'Bloqueada']
+        state.select_option('Conclu\u00edda'); click('Salvar', panel); expect(page.locator('#status')).to_have_text('Etapa salva.'); expect(panel).to_have_count(0); expect(page.locator('.phase-board')).to_be_visible()
         s2 = step('Importar'); assert s2['result'] == SUMMARY and '\n' in s2['result'] and s2['outputFiles'] == 'partidas.json\nlog final.txt' and s2['state'] == 'Conclu\u00edda' and 'LINHA EXTRA MANUAL' in s2['promptCustom'] and s2['modelId']
         assert 'st-concluida' in mini('Importar e interpretar o PGN').get_attribute('class')
+        amber = mini('Analisar as partidas').evaluate('e=>getComputedStyle(e).borderLeftColor'); rgb = [int(x) for x in re.findall(r'\d+', amber)[:3]]; assert rgb[0] > rgb[2] + 40 and rgb[1] > rgb[2] + 20, ('pendente deve ser \u00e2mbar', amber)
         page.reload(); nav('projects'); click('Abrir planejamento'); run('Importar e interpretar o PGN')
         assert panel.locator('[name=result]').input_value() == SUMMARY and panel.locator('details[data-run-prompt]').get_attribute('open') is not None; expect(panel.locator('#run-custom-note')).to_be_visible()
-        click('Copiar prompt', panel); assert 'LINHA EXTRA MANUAL' in clip(); click('Restaurar prompt autom\u00e1tico', panel); click('Salvar', panel); expect(page.locator('#status')).to_have_text('Resumo salvo.'); assert step('Importar')['promptCustom'] == ''
+        click('Copiar prompt', panel); assert 'LINHA EXTRA MANUAL' in clip(); click('Restaurar prompt autom\u00e1tico', panel); click('Salvar', panel); expect(page.locator('#status')).to_have_text('Etapa salva.'); assert step('Importar')['promptCustom'] == ''
         # 6. the next step receives the summary and the files of its dependency, nothing else
         run('Analisar as partidas'); click('Copiar prompt', panel); t = clip()
         assert '## Resumo final das etapas anteriores' in t and 'RESUMO FINAL DA ETAPA 2' in t and 'Arquivos desta etapa: partidas.json, log final.txt.' in t and 'Arquivos anexados nesta conversa: partidas.json, log final.txt' in t
         expect(panel.locator('#run-warnings .tag')).to_have_count(0); click('Fechar', panel.locator('xpath=..')) if False else click('Fechar', panel)
         # 7. kit button appears once the step leaves Pendente; the dialog lists inputs and outputs; DOCX encapsulado is the default
         expect(card('Importar e interpretar o PGN').get_by_role('button', name='Kit', exact=True)).to_be_visible(); expect(card('Analisar as partidas').get_by_role('button', name='Kit', exact=True)).to_have_count(0)
-        run('Importar e interpretar o PGN'); panel.locator('[name=inputFiles]').fill('base.pgn'); click('Salvar', panel); expect(page.locator('#status')).to_have_text('Resumo salvo.')
+        run('Importar e interpretar o PGN'); panel.locator('[name=inputFiles]').fill('base.pgn'); click('Salvar', panel); expect(page.locator('#status')).to_have_text('Etapa salva.')
         click('Kit', card('Importar e interpretar o PGN')); dlg = page.locator('dialog[open]'); expect(dlg).to_be_visible()
         assert dlg.locator('[name=kitMode]').input_value() == 'embedded' and 'DOCX encapsulado' in dlg.locator('[name=kitMode] option').first.inner_text()
         assert 'base.pgn' in dlg.locator('#kit-inputs').inner_text() and 'partidas.json' in dlg.inner_text() and 'log final.txt' in dlg.inner_text()
         click('Gerar kit', dlg); expect(dlg.locator('#kit-status')).to_have_text('Escolha um kit anterior ou os arquivos novos.')
         dlg.locator('[name=kitFiles]').set_input_files([{'name': 'base.pgn', 'mimeType': 'text/plain', 'buffer': b'1. e4 e5'}, {'name': 'stockfish.exe', 'mimeType': 'application/octet-stream', 'buffer': bytes([0, 1, 2, 3])},
             {'name': 'tela.png', 'mimeType': 'image/png', 'buffer': b'PNG'}, {'name': '.env', 'mimeType': 'text/plain', 'buffer': b'S=1'}])
-        expect(dlg.locator('#kit-inputs [data-kit-file="base.pgn"] .kit-st')).to_have_text('(no kit)')
+        expect(dlg.locator('#kit-inputs [data-kit-file="base.pgn"] .kit-st')).to_have_text('(anexado)')
         dlg.locator('[name=kitUnlisted]').check()
         with page.expect_download() as d: click('Gerar kit', dlg)
         assert d.value.suggested_filename == 'etapa-2-importar-e-interpretar-o-pgn.docx', d.value.suggested_filename
@@ -87,19 +97,27 @@ with sync_playwright() as p:
         # 8. UPDATE a kit: previous kit + only the new files -> updated kit for the next step
         click('Fechar', panel) if panel.count() else None
         card('Analisar as partidas').locator('select[data-pl-state]').select_option('Em andamento'); expect(card('Analisar as partidas').get_by_role('button', name='Kit', exact=True)).to_be_visible()
-        run('Analisar as partidas'); panel.locator('[name=inputFiles]').fill('stockfish.exe'); click('Salvar', panel); expect(page.locator('#status')).to_have_text('Resumo salvo.')
+        run('Analisar as partidas'); panel.locator('[name=inputFiles]').fill('stockfish.exe'); click('Salvar', panel); expect(panel).to_have_count(0); expect(page.locator('.phase-board')).to_be_visible()
         click('Kit', card('Analisar as partidas')); dlg = page.locator('dialog[open]')
-        for nme in ('partidas.json', 'log final.txt'): expect(dlg.locator(f'#kit-inputs [data-kit-file="{nme}"] .kit-st')).to_have_text('(falta)')
+        click('Fechar', dlg); run('Analisar as partidas'); panel.locator('[name=inputFiles]').fill('stockfish.exe\nkit-etapa-2.docx'); click('Salvar', panel); expect(panel).to_have_count(0); expect(page.locator('.phase-board')).to_be_visible()
+        click('Kit', card('Analisar as partidas')); dlg = page.locator('dialog[open]')
+        for nme in ('partidas.json', 'log final.txt', 'kit-etapa-2.docx'): expect(dlg.locator(f'#kit-inputs [data-kit-file="{nme}"] .kit-st')).to_have_text('(falta)')
         dlg.locator('[name=prevKit]').set_input_files({'name': 'kit-etapa-2.docx', 'mimeType': 'application/octet-stream', 'buffer': kit2})
-        expect(dlg.locator('#kit-prev-info')).to_contain_text('Kit lido: 4 arquivo(s), 1 deles s\u00e3o prompts'); expect(dlg.locator('#kit-inputs [data-kit-file="stockfish.exe"] .kit-st')).to_have_text('(no kit)'); expect(dlg.locator('#kit-inputs [data-kit-file="partidas.json"] .kit-st')).to_have_text('(falta)')
+        expect(dlg.locator('#kit-prev-info')).to_contain_text('Kit lido: 4 arquivo(s), 1 deles s\u00e3o prompts')
+        expect(dlg.locator('#kit-inputs [data-kit-file="kit-etapa-2.docx"] .kit-st')).to_have_text('(kit anexado)')  # the case from the user's print: the previous kit listed as an input
+        expect(dlg.locator('#kit-inputs [data-kit-file="stockfish.exe"] .kit-st')).to_have_text('(no kit anterior)'); expect(dlg.locator('#kit-inputs [data-kit-file="partidas.json"] .kit-st')).to_have_text('(falta)')
         dlg.locator('[name=kitFiles]').set_input_files([{'name': 'partidas.json', 'mimeType': 'application/json', 'buffer': b'{}'}, {'name': 'log final.txt', 'mimeType': 'text/plain', 'buffer': 'leitura ok'.encode()}, {'name': 'stockfish.exe', 'mimeType': 'application/octet-stream', 'buffer': bytes([9, 9])}])
-        for nme in ('partidas.json', 'log final.txt', 'stockfish.exe'): expect(dlg.locator(f'#kit-inputs [data-kit-file="{nme}"] .kit-st')).to_have_text('(no kit)')
+        for nme in ('partidas.json', 'log final.txt', 'stockfish.exe'): expect(dlg.locator(f'#kit-inputs [data-kit-file="{nme}"] .kit-st')).to_have_text('(anexado)')
+        expect(dlg.locator('#kit-inputs [data-kit-file="kit-etapa-2.docx"] .kit-st')).to_have_text('(kit anexado)')
+        # each new file shows its own marker beside the name; one that replaces a file of the previous kit says so
+        expect(dlg.locator('#kit-new [data-new-file="partidas.json"] .kit-st')).to_have_text('(anexado)'); expect(dlg.locator('#kit-new [data-new-file="stockfish.exe"] .kit-st')).to_have_text('(anexado, substitui o do kit anterior)')
+        assert dlg.locator('#kit-new li').count() == 3
         with page.expect_download() as d: click('Gerar kit', dlg)
         assert d.value.suggested_filename == 'etapa-3-analisar-as-partidas-com-stockfish.docx', d.value.suggested_filename
         k3 = docx_of(open(d.value.path(), 'rb').read()); assert sorted(k3) == ['PROMPT_etapa-3.md', 'kit-manifest.json', 'log final.txt', 'partidas.json', 'stockfish.exe'], sorted(k3)
-        assert k3['stockfish.exe'] == bytes([9, 9]), 'o arquivo novo substitui o do kit'; assert b'# Etapa 3 de 5' in k3['PROMPT_etapa-3.md'] and b'RESUMO FINAL DA ETAPA 2' in k3['PROMPT_etapa-3.md']
+        assert 'kit-etapa-2.docx' not in k3, 'o kit anterior n\u00e3o \u00e9 copiado para dentro do kit novo'; assert k3['stockfish.exe'] == bytes([9, 9]), 'o arquivo novo substitui o do kit'; assert b'# Etapa 3 de 5' in k3['PROMPT_etapa-3.md'] and b'RESUMO FINAL DA ETAPA 2' in k3['PROMPT_etapa-3.md']
         msg = dlg.locator('#kit-status').inner_text()
-        for x in ('Kit gerado com o prompt e 3 arquivo(s) (0 do kit anterior, 3 novos)', 'Substitu\u00eddos pelos novos: stockfish.exe', 'Prompts de etapas anteriores removidos: PROMPT_etapa-2.md', 'Fora do kit', 'base.pgn', 'tela.png', 'parecem vazios', 'partidas.json (JSON sem conte\u00fado)'): assert x in msg, (x, msg)
+        for x in ('Kit gerado com o prompt e 3 arquivo(s) (0 do kit anterior, 3 novos)', 'O kit anterior (kit-etapa-2.docx) est\u00e1 na lista de entrada', 'Substitu\u00eddos pelos novos: stockfish.exe', 'Prompts de etapas anteriores removidos: PROMPT_etapa-2.md', 'Fora do kit', 'base.pgn', 'tela.png', 'parecem vazios', 'partidas.json (JSON sem conte\u00fado)'): assert x in msg, (x, msg)
         # without the new stockfish the one from the previous kit is used, and the old prompt can be kept on request
         dlg.locator('[name=kitFiles]').set_input_files([{'name': 'partidas.json', 'mimeType': 'application/json', 'buffer': b'[1]'}, {'name': 'log final.txt', 'mimeType': 'text/plain', 'buffer': b'ok'}]); dlg.locator('[name=kitOldPrompts]').check()
         with page.expect_download() as d: click('Gerar kit', dlg)

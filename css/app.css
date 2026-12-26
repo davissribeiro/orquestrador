@@ -229,7 +229,8 @@ button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-vis
 .snap-list li:first-child{border-top:0}
 
 /* v0.10.2: states by color, phases side by side, run screen, dialogs */
-.st-pendente{--st:var(--muted)}.st-andamento{--st:var(--accent)}.st-concluida{--st:var(--ok)}.st-bloqueada{--st:var(--bad)}
+.st-pendente{--st:#c98a00}
+:root[data-theme=dark] .st-pendente{--st:#f5c26b}.st-andamento{--st:var(--accent)}.st-concluida{--st:var(--ok)}.st-bloqueada{--st:var(--bad)}
 .sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 .st-legend{display:flex;flex-wrap:wrap;gap:6px 16px;list-style:none;margin:8px 0;padding:0;font-size:14px}
 .st-legend .swatch{display:inline-block;width:12px;height:12px;border-radius:3px;background:var(--st);margin-right:6px;vertical-align:-1px}
@@ -259,3 +260,8 @@ button.is-disabled{opacity:.55;cursor:not-allowed}
 .run-prompt{margin:10px 0}
 .run-prompt summary{cursor:pointer}
 .run-panel textarea[name=result]{width:100%}
+
+.kit-new{list-style:none;margin:0;padding:0;font-size:14px}
+.kit-new:empty{display:none}
+.kit-new li{padding:2px 0;overflow-wrap:anywhere}
+.run-state{display:block;margin:14px 0 8px;max-width:320px}

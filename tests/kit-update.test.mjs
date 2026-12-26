@@ -29,7 +29,19 @@ o=planKit({expected:exp,kitFiles:[f('Partidas.JSON')],picked:[f('partidas.json',
 o=planKit({expected:['partidas.json'],kitFiles:[f('saida/partidas.json')],picked:[]});assert.deepEqual(o.included,['saida/partidas.json']);assert.deepEqual(o.missing,[]);
 // what is missing is listed
 o=planKit({expected:['a.txt','b.txt'],kitFiles:[f('a.txt')],picked:[]});assert.deepEqual(o.missing,['b.txt']);
-assert.deepEqual(inputStatus(['a.txt','b.txt'],['pasta/A.TXT']),[{name:'a.txt',present:true},{name:'b.txt',present:false}]);
+const st=(exp,o)=>inputStatus(exp,o).map(x=>[x.name,x.state,x.label]);
+assert.deepEqual(st(['a.txt','b.txt'],{kitPaths:['pasta/A.TXT']}),[['a.txt','inside','no kit anterior'],['b.txt','missing','falta']]);
+// the exact case from the user's test: the step lists the previous kit by name; that name is the attachment itself
+assert.deepEqual(st(['escopo.docx','etapa-1-kit.docx'],{kitName:'etapa-1-kit.docx',kitPaths:['escopo.docx']}),[['escopo.docx','inside','no kit anterior'],['etapa-1-kit.docx','kit','kit anexado']]);
+assert.deepEqual(st(['etapa-1-kit.docx'],{kitName:'Etapa-1-KIT.docx'}),[['etapa-1-kit.docx','kit','kit anexado']],'sem diferen\u00e7a de mai\u00fascula');
+assert.deepEqual(st(['a.txt'],{newNames:['a.txt'],kitPaths:['a.txt']}),[['a.txt','new','anexado']],'um arquivo novo prevalece sobre o do kit');
+assert.deepEqual(st(['a.txt'],{}),[['a.txt','missing','falta']]);assert.deepEqual(st(['a.txt']),[['a.txt','missing','falta']],'sem op\u00e7\u00f5es');
+// planKit: the previous kit listed as input is not missing, is not copied into the new kit, and is reported
+const kit=[f('PROMPT_etapa-1.md'),f('escopo.docx','e'),f('req.json','{"a":1}')];
+let pk=planKit({expected:['escopo.docx','req.json','etapa-1-kit.docx'],kitFiles:kit,picked:[f('novo.docx','n')],kitName:'etapa-1-kit.docx',includeUnlisted:true});
+assert.deepEqual(pk.missing,[],'o kit anexado n\u00e3o \u00e9 falta');assert(pk.kitListed);assert(!pk.included.includes('etapa-1-kit.docx'),'o kit n\u00e3o \u00e9 copiado para dentro de si');assert.deepEqual(pk.included.sort(),['escopo.docx','novo.docx','req.json']);
+pk=planKit({expected:['escopo.docx','etapa-1-kit.docx'],kitFiles:kit,picked:[],kitName:''});assert.deepEqual(pk.missing,['etapa-1-kit.docx'],'sem anexo, o kit listado continua faltando');assert(!pk.kitListed);
+pk=planKit({expected:['escopo.docx'],kitFiles:kit,picked:[],kitName:'etapa-1-kit.docx'});assert(!pk.kitListed,'kit anexado que n\u00e3o est\u00e1 na lista n\u00e3o gera o aviso');
 assert(PROMPT_RE.test('PROMPT_etapa-12.md')&&!PROMPT_RE.test('PROMPT_etapa-x.md')&&!PROMPT_RE.test('docs/PROMPT_etapa-1.md'),'s\u00f3 prompts de etapa na raiz');
 // ---- a textual DOCX or a damaged kit is refused with a message the screen can show
 const text=await makeKit([f('a.txt','ol\u00e1')],'text');await assert.rejects(()=>unpack(text,'t.docx'),/DOCX sem kit encapsulado/);

@@ -55,6 +55,22 @@ assert.deepEqual(parseFinalFiles('sem a se\u00e7\u00e3o'),[]);assert(!hasFinalFi
 assert.deepEqual(parseFinalFiles('ARQUIVOS FINAIS\r\n- a.txt\r\n- b.txt\r\n'),['a.txt','b.txt'],'CRLF');
 assert.deepEqual(parseFinalFiles('ARQUIVOS FINAIS\n- pasta/sub/arquivo.csv: dados\n- sem extensao: nada\n'),['pasta/sub/arquivo.csv'],'sem extens\u00e3o n\u00e3o \u00e9 arquivo');
 assert.deepEqual(parseFinalFiles('ARQUIVOS FINAIS\n\n- a.txt\n- b.txt\n\n4. Outro assunto: c.txt'),['a.txt','b.txt'],'para na primeira linha em branco depois dos arquivos');
+// ---- v0.10.3: a summary copied from a chat often loses its line breaks (real case from the user's test)
+const flat="RESUMO FINAL DA ETAPA 2: Projetar interface e fluxo de usoO que foi feito: Estrutura\u00e7\u00e3o do esbo\u00e7o.Decis\u00f5es tomadas: Tema escuro.Pend\u00eancias: Conte\u00fado real. Para as pr\u00f3ximas etapas: Manter acesso direto. Os arquivos gerados nesta rodada s\u00e3o apenas artefatos de simula\u00e7\u00e3o. ARQUIVOS FINAIS esboco_telas_hub_projetos.docx: esbo\u00e7o das telas (arquivo de teste contendo apenas a palavra \"interface\")   fluxo_uso_hub_projetos.docx: fluxo principal de uso (arquivo de teste contendo apenas a palavra \"fluxo\")   especificacao_visual_hub_projetos.docx: especifica\u00e7\u00e3o visual (arquivo de teste em formato .docx em branco, sem par\u00e1grafos)";
+assert(hasFinalFilesSection(flat));assert.deepEqual(parseFinalFiles(flat),['esboco_telas_hub_projetos.docx','fluxo_uso_hub_projetos.docx','especificacao_visual_hub_projetos.docx'],'texto sem quebras do teste do usu\u00e1rio');
+const variants=[
+ ['uma linha, h\u00edfen','x ARQUIVOS FINAIS - a.txt: um - b.json: dois'],
+ ['uma linha, espa\u00e7os','ARQUIVOS FINAIS a.txt  b.json  c.docx'],
+ ['uma linha, nome com espa\u00e7o','ARQUIVOS FINAIS log final.txt: registro   dados v2.xlsx: planilha'],
+ ['negrito colado','**ARQUIVOS FINAIS**- a.txt\n- b.json'],
+ ['com observa\u00e7\u00e3o depois','ARQUIVOS FINAIS a.txt: x b.json: y Observa\u00e7\u00e3o: n\u00e3o inclua c.md'],
+ ['entre se\u00e7\u00f5es sem quebras','2. Decis\u00f5es: x. ARQUIVOS FINAIS a.txt: x b.json: y Pend\u00eancias: z.pdf'],
+];
+const expect=[['a.txt','b.json'],['a.txt','b.json','c.docx'],['log final.txt','dados v2.xlsx'],['a.txt','b.json'],['a.txt','b.json'],['a.txt','b.json']];
+variants.forEach(([name,t],i)=>assert.deepEqual(parseFinalFiles(t),expect[i],name));
+assert.deepEqual(parseFinalFiles('ARQUIVOS FINAIS Nenhum arquivo gerado.'),[],'nenhum, em uma linha');assert.deepEqual(parseFinalFiles('x ARQUIVOS FINAIS: Nenhum arquivo gerado. Observa\u00e7\u00e3o: v1.txt foi descartado'),[]);
+assert.deepEqual(parseFinalFiles('Os ARQUIVOS FINAIS do projeto s\u00e3o importantes. Nada mais.'),[],'a frase solta n\u00e3o inventa arquivo');
+assert(!hasFinalFilesSection('arquivos finais'.slice(0,8)),'precisa das duas palavras');
 // ---- warnings
 plan=updateStep(plan,s2.id,{result:''}).plan;assert.match(promptWarnings(project,plan,s3.id,models)[0],/Falta registrar o resumo final de: Importar e interpretar o PGN/);
 console.log('OK: exporta\u00e7\u00e3o e importa\u00e7\u00e3o em Markdown, protocolo de fechamento no prompt, prompt editado e leitura dos arquivos finais');

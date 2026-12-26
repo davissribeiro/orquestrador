@@ -1,3 +1,12 @@
+## 0.10.3
+- **Preencher a partir do resumo** lia a seção ARQUIVOS FINAIS só quando o título estava sozinho numa linha. Um resumo copiado do chat costuma perder as quebras de linha, e a lista ficava vazia. O leitor agora acha a seção em qualquer ponto do texto, mesmo numa linha só, separa os arquivos pela extensão e aceita nomes com espaço (`log final.txt`), hífen e pasta.
+- O prompt de fechamento pede o resumo dentro de um único bloco de código (que preserva as quebras ao copiar) e a seção ARQUIVOS FINAIS com um arquivo por linha, só o nome exato com a extensão, sem marcadores nem descrição. O pedido curto de fechamento repete isso.
+- Tela de execução: o seletor de Situação da etapa fica acima dos botões de baixo, e o botão Salvar e marcar como concluída foi removido. A situação é salva junto com o Salvar. (Esse pedido era da v0.10.2 e não foi feito.)
+- Pendente passou a amarelo, no mesmo peso visual das outras três cores, nos dois temas.
+- Gerador de kit: cada arquivo de entrada mostra de onde vem (kit anexado, anexado, no kit anterior ou falta). Se a etapa lista o próprio kit anterior como entrada, ele conta como kit anexado, não como falta, e não é copiado para dentro do kit novo. Cada arquivo novo escolhido ganha um marcador ao lado do nome (anexado; anexado, substitui o do kit anterior; ou fora da lista de entrada).
+- Corrige um defeito introduzido durante esta versão e pego pelo teste de navegador: a lista de arquivos novos ficava vazia porque uma função auxiliar não estava disponível dentro da janela do kit.
+- Dados, catálogo, classificador e armazenamento não mudaram.
+
 ## 0.10.2
 - Planejamento enxuto: as fases ficam lado a lado, cada etapa é um mini cartão só com o nome e a cor da situação. Clicar abre a fase numa única linha abaixo, com os cartões completos. Sem botão de visão simplificada.
 - Cores por situação: Pendente (cinza), Em andamento (azul), Concluída (verde), Bloqueada (vermelho). O traço da fase usa a cor do andamento das etapas dela: tudo concluído = Concluída; qualquer bloqueada = Bloqueada; tudo pendente = Pendente; qualquer outra mistura = Em andamento.

@@ -93,3 +93,10 @@ Observações do teste do usuário: os dois arquivos marcados como gerados estav
 - Testar no Brave (PC e Android): janelas `<dialog>`, escolha de arquivos, download do kit e cópia para a área de transferência.
 - Ajuste fino de navegabilidade e visual, combinado com o usuário: catálogo e esta tela.
 - v1.0: recomendação por etapa.
+
+## Após v0.10.3
+- Resolvidos: leitura da lista de arquivos finais em texto sem quebras, seletor de situação na execução, remoção do Salvar e marcar como concluída, Pendente amarelo, kit anexado e marcadores dos arquivos novos.
+- Não verificado: o texto exato que cada IA devolve. O prompt pede um bloco de código, mas uma IA pode ignorar o formato. O leitor tolera isso e a tela avisa quando não acha a seção.
+- Testar no Brave (PC e Android): janelas `<dialog>`, escolha de arquivos, cópia para a área de transferência e o texto colado de uma resposta real.
+- Ajuste fino de navegabilidade e visual (catálogo e planejamento), combinado com o usuário.
+- v1.0: recomendação por etapa.
