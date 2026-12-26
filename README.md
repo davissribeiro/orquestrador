@@ -69,3 +69,6 @@ Use o ZIP de atualização sobre a v0.9.3. O Catálogo geral está agrupado por 
 
 ## 0.10
 Use o ZIP de atualização sobre a v0.9.4. Em Projetos, abra o planejamento e clique em Executar na etapa. Escolha a IA, copie o prompt, cole na IA e traga o resultado de volta no mesmo painel. Para levar a etapa a outra IA, escolha os arquivos no seu computador e clique em Montar kit. O aplicativo não executa a etapa nem envia nada a servidores.
+
+## 0.10.1
+Use o ZIP de atualização sobre a v0.10. **Depois de publicar, feche TODAS as janelas e abas do aplicativo (inclusive o app instalado) e abra uma só vez.** Uma janela aberta com a versão anterior ainda grava sem a proteção. Antes de atualizar, use Exportar JSON em Configurações na janela que tem os dados mais novos.

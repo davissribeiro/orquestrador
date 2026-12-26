@@ -23,3 +23,6 @@ js/evidence.js carrega data/evidence.json e oferece medições por variante exat
 
 ## Prompts e kits por etapa (v0.10)
 `js/prompts.js`: `buildStepPrompt`, `stepInputFiles`, `missingResults`, `promptWarnings`, `planMarkdown`, `accessLabel`. `js/step-run.js`: painel da etapa (`runMarkup`, `attachRun`) e download. O painel reaproveita `makeKit` de `js/kits.js` (ZIP, DOCX encapsulado e DOCX textual) e `isSecret`. O planejador valida os campos novos como texto em `validPlan`, então backups antigos continuam válidos.
+
+## Armazenamento seguro (v0.10.1)
+`js/storage.js`: `loadWithRev`, `load`, `save` (gravação atômica com verificação), `listSnapshots`, `readSnapshot`, `ensureSnapshot`, `StaleError`. `js/app.js`: `commit` guarda `rev` e `lastJson`, `showStale`, `refreshFromStorage` (via BroadcastChannel `orquestrador-v01`) e `fillSnapshots`. Teste: `tests/safety.test.py`.

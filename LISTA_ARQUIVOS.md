@@ -1,4 +1,4 @@
-# Inventário do Orquestrador v0.10
+# Inventário do Orquestrador v0.10.1
 
 - `CHANGELOG.md`
 - `LISTA_ARQUIVOS.md`
@@ -75,6 +75,7 @@
 - `tests/prompts.test.mjs`
 - `tests/reset.test.py`
 - `tests/run.test.py`
+- `tests/safety.test.py`
 - `tests/upgrade.test.py`
 - `tests/workplan.test.mjs`
 - `vendor/JSZIP-LICENSE.md`

@@ -219,3 +219,11 @@ button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-vis
 .run-panel h3{margin:16px 0 6px}
 .run-panel textarea[name=prompt]{font-family:ui-monospace,Consolas,monospace;font-size:13px;width:100%}
 .run-panel .full{grid-column:1/-1}
+
+/* v0.10.1: stale window warning and automatic copies */
+#stale-bar{position:fixed;left:0;right:0;bottom:0;z-index:50;padding:14px 18px;background:var(--bad,#b3261e);color:#fff;box-shadow:0 -4px 16px rgba(0,0,0,.3)}
+#stale-bar p{margin:6px 0 10px}
+#stale-bar button{color:inherit}
+.snap-list{list-style:none;margin:0;padding:0}
+.snap-list li{padding:10px 0;border-top:1px solid var(--line)}
+.snap-list li:first-child{border-top:0}

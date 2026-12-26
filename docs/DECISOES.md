@@ -32,3 +32,6 @@ Quando duas leituras da mesma tabela divergem na versão de um benchmark, vale a
 
 ## v0.10
 O prompt de uma etapa leva o resultado só das dependências diretas, para não carregar o projeto inteiro a cada etapa. Um acesso removido de Meus modelos aparece como removido no painel e não entra no prompt. Os arquivos não são guardados no IndexedDB, para manter o backup em JSON leve e sem binários; o plano guarda só os nomes. No kit, a lista de entradas da etapa decide o que entra, e o que não está nela só entra se a pessoa pedir.
+
+## v0.10.1
+Se os dados salvos diferem do que a janela leu, a janela não grava e não tenta mesclar: não há como saber qual lado está certo. A comparação inclui o JSON salvo, e não só o número da revisão, para também pegar uma janela de versão anterior, que grava sem atualizar o número. Janelas com código anterior abertas continuam sem proteção até serem recarregadas.

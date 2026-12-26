@@ -1,3 +1,10 @@
+## 0.10.1
+- Corrige a perda de dados entre janelas. Antes, uma janela do app aberta com dados antigos apagava o trabalho mais novo ao fazer qualquer coisa, até trocar o tema. Agora cada gravação confere se os dados salvos mudaram desde que a janela os leu e, se mudaram, recusa gravar e mostra o aviso 'Esta janela está desatualizada. Nada foi gravado.', com os botões Recarregar e Baixar o que está nesta janela.
+- Janelas abertas se atualizam sozinhas quando outra grava, desde que não haja nada sendo digitado nem a tela do planejamento, de análise ou de ferramentas aberta.
+- Cópias automáticas (as últimas oito, neste navegador): antes de excluir, limpar, importar, restaurar ou substituir um plano, e ao abrir o app quando a última tem mais de 10 minutos. Em Configurações > Cópias automáticas: Restaurar (reversivel, pois guarda o estado atual) e Baixar JSON.
+- O app pede ao navegador armazenamento persistente, para reduzir o risco de os dados serem descartados.
+- Nenhum dado, regra de classificação, planejador ou catálogo mudou.
+
 ## 0.10
 - Cada etapa tem o botão Executar, que abre o painel da etapa: escolha da IA (de Meus modelos ou outra), prompt pronto para copiar, campo para colar o resultado e lista dos arquivos gerados.
 - O prompt monta sozinho o contexto do projeto (pedido original, objetivo, entrega, restrições), o que fazer na etapa, as entradas, o resultado das etapas das quais ela depende diretamente e o que deve ser entregue. Atualiza ao vivo quando você muda a IA ou os arquivos. Avisa quando falta o resultado de uma etapa anterior ou quando o texto é muito longo.

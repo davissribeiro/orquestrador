@@ -51,3 +51,6 @@ A ordem do catálogo está em `js/catalog-order.js` e não inventa ranking. As c
 
 ## Base atual: v0.10
 Campos novos opcionais na etapa do plano (schema 1 inalterado): `aiOther`, `result` (até 50.000 caracteres), `inputFiles` e `outputFiles` (nomes, um por linha). A IA escolhida usa o `modelId` que já existia e aponta para um acesso de Meus modelos. O prompt e a exportação estão em `js/prompts.js` (funções puras, testadas em Node); o painel está em `js/step-run.js`. Arquivos do kit não são guardados no navegador: você os escolhe de novo a cada kit, e o plano guarda só os nomes. Próxima: v1.0, recomendação por etapa.
+
+## Base atual: v0.10.1
+O estado continua num único registro (`main`) no IndexedDB `orquestrador-v01`, schema 1. Novas chaves no mesmo store: `rev` (número da gravação) e `snap:<ms>` (cópias). `save(data, {rev, json}, {snapshot})` roda numa transação e lança `StaleError` se `rev` ou o JSON salvo não forem os que a janela viu. Dados sem `rev` (de versões anteriores) valem como revisão 0. Os cadastros existentes não são tocados na atualização. A próxima versão é a v0.10.2 (ajustes de tela, veja PENDENCIAS.md).

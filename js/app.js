@@ -6,7 +6,7 @@ import {getKnowledge,catalogMarkup,filterCatalog,toggleCatalog} from './knowledg
 import {getEvidence,updateCompare} from './evidence.js';
 import {homeView,demandsView,projectsView,modelsView,settingsView,helpers,availability,states,accessModes,accessSummary} from './views.js';
 import {suggestIntake,kinds} from './intake.js';
-import {load,save} from './storage.js';
+import {loadWithRev,save,listSnapshots,readSnapshot,ensureSnapshot,StaleError,counts,isEmpty} from './storage.js';
 
 const $=s=>document.querySelector(s),view=$('#view'),status=$('#status');
 const uid=()=>crypto.randomUUID();
@@ -27,12 +27,33 @@ const defaults=()=>({schema:1,theme:'light',demands:[],projects:[],models:[],exp
 const clone=()=>structuredClone(data);
 const say=m=>{status.textContent=m};
 
+// What this window believes is stored. A write is refused when the stored data changed since: another window may hold newer work.
+let rev=0,lastJson='',locked=false;
+const channel='BroadcastChannel'in window?new BroadcastChannel('orquestrador-v01'):null;
 async function commit(next,msg,opts={}){
-  if(busy)return;busy=true;
-  try{await save(next);data=next;opts.onSaved?.();applyTheme();if(!opts.noRender)render();say(msg)}
-  catch(e){say('Não foi possível salvar: '+e.message)}
+  if(busy||locked)return;busy=true;
+  try{
+    const r=await save(next,{rev,json:lastJson},{snapshot:!!opts.snapshot});
+    rev=r.rev;lastJson=r.json;data=next;channel?.postMessage({rev});
+    opts.onSaved?.();applyTheme();if(!opts.noRender)render();say(msg);
+  }
+  catch(e){if(e instanceof StaleError)showStale();else say('N\u00e3o foi poss\u00edvel salvar: '+e.message)}
   finally{busy=false}
 }
+function downloadJson(obj,file){const url=URL.createObjectURL(new Blob([JSON.stringify(obj,null,2)],{type:'application/json'})),link=document.createElement('a');link.href=url;link.download=file;link.click();setTimeout(()=>URL.revokeObjectURL(url),1000)}
+function showStale(){
+  locked=true;if(document.getElementById('stale-bar'))return;
+  const bar=document.createElement('div');bar.id='stale-bar';bar.setAttribute('role','alert');
+  bar.innerHTML='<strong>Esta janela est\u00e1 desatualizada. Nada foi gravado.</strong><p>Os dados foram alterados em outra janela do aplicativo. Para n\u00e3o apagar o trabalho mais novo, esta janela n\u00e3o pode mais salvar. Se o que voc\u00ea precisa est\u00e1 s\u00f3 aqui, baixe antes de recarregar.</p><div class="row"><button type="button" class="primary" data-stale="reload">Recarregar com os dados salvos</button><button type="button" data-stale="download">Baixar o que est\u00e1 nesta janela</button></div>';
+  bar.addEventListener('click',e=>{const a=e.target.closest('[data-stale]')?.dataset.stale;if(a==='reload')location.reload();if(a==='download')downloadJson(data,'orquestrador-janela-desatualizada.json')});
+  document.body.append(bar);bar.querySelector('button').focus();
+}
+// Another window saved: when this one has nothing half-typed, show what was saved instead of waiting for a conflict.
+async function refreshFromStorage(){
+  if(locked||busy||hasUnsaved()||['planner','analyzer','tools'].includes(page))return;
+  try{const r=await loadWithRev();if(!r.data||r.rev===rev)return;data=r.data;rev=r.rev;lastJson=JSON.stringify(r.data);applyTheme();render()}catch{}
+}
+channel&&(channel.onmessage=()=>{refreshFromStorage()});
 function applyTheme(){document.documentElement.dataset.theme=data.theme}
 
 const formValues=form=>Object.fromEntries(new FormData(form));
@@ -73,7 +94,7 @@ function render(){
   if(page==='demands')view.innerHTML=demandsView(data,state,H);
   if(page==='projects')view.innerHTML=projectsView(data,state,H);
   if(page==='models')view.innerHTML=modelsView(data,state,H);
-  if(page==='settings')view.innerHTML=settingsView(H,data);
+  if(page==='settings'){view.innerHTML=settingsView(H,data);fillSnapshots()}
   syncAccessLabel();
   const form=panelForm();formBaseline=form?JSON.stringify(formValues(form)):'';
   if(focusPanel){focusPanel=false;const panel=view.querySelector('.panel');if(panel){panel.scrollIntoView({block:'nearest'});panel.querySelector('input:not([type=hidden]),textarea,select')?.focus({preventScroll:true})}}
@@ -102,11 +123,20 @@ function analyzerHooks(){
 }
 function plannerContext(){
   return {data,esc,projectId:planProject,projectText,setStatus:say,
-    savePlan:(id,plan,msg)=>{const n=clone(),p=n.projects.find(x=>x.id===id);if(!p)return;p.plan=plan;return commit(n,msg)},
+    savePlan:(id,plan,msg,opts)=>{const n=clone(),p=n.projects.find(x=>x.id===id);if(!p)return;p.plan=plan;return commit(n,msg,opts)},
     back:()=>{if(canLeave())go('projects')}
   };
 }
 
+const when=t=>new Date(t).toLocaleString('pt-BR',{dateStyle:'short',timeStyle:'short'});
+const why={'before-change':'antes de uma altera\u00e7\u00e3o','on-open':'ao abrir o app',periodic:'peri\u00f3dica'};
+async function fillSnapshots(){
+  const box=document.getElementById('snapshots');if(!box)return;
+  try{
+    const list=await listSnapshots();if(page!=='settings'||!document.getElementById('snapshots'))return;
+    box.innerHTML=list.length?`<ul class="snap-list">${list.map(x=>`<li><strong>${esc(when(x.at))}</strong> <span class="meta">(${esc(why[x.reason]||x.reason)})</span><br>${x.counts.demands} demanda(s), ${x.counts.projects} projeto(s), ${x.counts.models} acesso(s), ${x.counts.experiences} experi\u00eancia(s)<div class="row"><button type="button" data-action="snap-restore" data-id="${esc(x.key)}">Restaurar</button><button type="button" data-action="snap-download" data-id="${esc(x.key)}">Baixar JSON</button></div></li>`).join('')}</ul>`:'<p>Ainda n\u00e3o h\u00e1 c\u00f3pias. A primeira \u00e9 criada antes da pr\u00f3xima altera\u00e7\u00e3o.</p>';
+  }catch(e){box.textContent='N\u00e3o foi poss\u00edvel ler as c\u00f3pias: '+e.message}
+}
 function validBackup(d){
   if(!d||d.schema!==1||!['light','dark'].includes(d.theme))return false;
   const rules={demands:['text'],projects:['name','description','state'],models:fields,experiences:['model','task','delivery','friction','notes']};
@@ -210,7 +240,7 @@ view.addEventListener('click',e=>{const t=e.target.closest('[data-cat-toggle]');
 view.addEventListener('click',async e=>{
   const nav=e.target.closest('[data-nav]');if(nav){if(canLeave())go(nav.dataset.nav);return}
   const b=e.target.closest('[data-action]');if(!b||busy)return;
-  const a=b.dataset.action,id=b.dataset.id;let n=clone();
+  const a=b.dataset.action,id=b.dataset.id;let n=clone(),snap=false;
   const replacesForm=['open','cancel','tab','filter-projects','edit','edit-demand','analyze-saved','analyze-project','plan-project','promote'];
   if(replacesForm.includes(a)&&!canLeave())return;
   if(a==='open'){if(id==='demand'&&page!=='home')return;creating=id;editing=null;prefill=null;draft='';focusPanel=true;if(id==='experience')modelsTab='experiences';if(id==='model')modelsTab='models';render();return}
@@ -253,13 +283,19 @@ view.addEventListener('click',async e=>{
     return;
   }
   if(a==='reload'){location.reload();return}
+  if(a==='snap-download'||a==='snap-restore'){
+    const old=await readSnapshot(id);if(!old||!validBackup(old)){say('Esta c\u00f3pia n\u00e3o p\u00f4de ser lida.');return}
+    if(a==='snap-download'){downloadJson(old,'orquestrador-copia.json');return}
+    const c=counts(old);if(!confirm(`Restaurar esta c\u00f3pia?\n\n${c.demands} demanda(s), ${c.projects} projeto(s), ${c.models} acesso(s), ${c.experiences} experi\u00eancia(s)\n\nO que est\u00e1 salvo agora ser\u00e1 guardado como outra c\u00f3pia, e voc\u00ea poder\u00e1 voltar.`))return;
+    await commit(old,'C\u00f3pia restaurada.',{snapshot:true});return;
+  }
   if(a==='clear-registrations'){
     const groups=[['demands','Demandas'],['projects','Projetos (com seus planos)'],['models','Modelos pessoais'],['experiences','Experiências']];
     if(!groups.some(([key])=>n[key].length))return;
     const summary=groups.map(([key,label])=>`${label}: ${n[key].length}`).join('\n');
     if(!confirm(`Apagar definitivamente os cadastros deste navegador?\n\n${summary}\n\nPara recuperar os dados, é necessário um backup exportado antes da limpeza. O catálogo geral e o tema não serão alterados.`))return;
     for(const [key] of groups)n[key]=[];
-    await commit(n,'Cadastros locais apagados.');return;
+    await commit(n,'Cadastros locais apagados.',{snapshot:true});return;
   }
   if(a==='promote'&&page==='home'){
     clearForm();const d=n.demands.find(x=>x.id===id);if(!d)return;
@@ -268,10 +304,9 @@ view.addEventListener('click',async e=>{
     const key={demand:'demands',project:'projects',model:'models',experience:'experiences'}[a.slice(7)];
     if(!key||!canLeave()||!confirm('Excluir este registro?'))return;
     clearForm();
-    n[key]=n[key].filter(x=>x.id!==id);if(editing===id)editing=null;
+    n[key]=n[key].filter(x=>x.id!==id);if(editing===id)editing=null;snap=true;
   }else if(a==='export'){
-    const url=URL.createObjectURL(new Blob([JSON.stringify(data,null,2)],{type:'application/json'})),link=document.createElement('a');
-    link.href=url;link.download='orquestrador-backup.json';link.click();setTimeout(()=>URL.revokeObjectURL(url),1000);return;
+    downloadJson(data,'orquestrador-backup.json');return;
   }else if(a==='import'||a==='import-text'){
     const f=$('#backup').files[0];let text;
     try{
@@ -282,17 +317,19 @@ view.addEventListener('click',async e=>{
       if(!validBackup(n))throw Error('Formato de backup inválido');
       if(!confirm('Substituir todos os registros locais?'))return;
     }catch(err){say(err.message);return}
+    snap=true;
   }else return;
-  commit(n,'Dados atualizados.');
+  commit(n,'Dados atualizados.',{snapshot:snap});
 });
 
 (async()=>{
   try{
-    data=await load();
+    const first=await loadWithRev();data=first.data;rev=first.rev;lastJson=data===undefined?'':JSON.stringify(data);
     if(!data){
       data=defaults();
-      await save(data);
-    }
+      const r=await save(data,{rev,json:lastJson});rev=r.rev;lastJson=r.json;
+    }else ensureSnapshot(data).catch(()=>{});
+    navigator.storage?.persist?.().catch(()=>{});
     applyTheme();render();
     if('serviceWorker'in navigator){
       const had=!!navigator.serviceWorker.controller;

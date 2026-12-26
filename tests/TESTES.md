@@ -52,3 +52,6 @@ build_evidence_092.py aplica a pesquisa sobre a base da v0.9.1. Os testes de evi
 
 ## v0.10
 `node tests/prompts.test.mjs` e `python tests/run.test.py URL`.
+
+## v0.10.1
+`python tests/safety.test.py URL` (usa duas páginas no mesmo perfil).

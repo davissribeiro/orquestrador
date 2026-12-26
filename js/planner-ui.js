@@ -151,10 +151,10 @@ export function mountPlanner(view, ctx){
   }
   const hasDraft=()=>!!root.querySelector('[data-pl-editor][data-pl-dirty="true"],[data-pl-run][data-pl-dirty="true"]');
   const discardEditor=()=>!hasDraft()||confirm('Descartar os dados não salvos da etapa?');
-  function apply(r,msg){
+  function apply(r,msg,opts){
     if(r.error){const error=view.querySelector('[data-pl-error]');if(error)error.textContent=r.error;else setStatus(r.error);return;}
     saving=true;
-    return Promise.resolve(ctx.savePlan(projectId,r.plan,msg)).finally(()=>{saving=false});
+    return Promise.resolve(ctx.savePlan(projectId,r.plan,msg,opts)).finally(()=>{saving=false});
   }
   redraw();
   const focusEditor=()=>{const f=root.querySelector('[data-pl-editor]');f?.querySelector('[name=title]')?.focus();};
@@ -216,7 +216,7 @@ export function mountPlanner(view, ctx){
       if(!validPlan(candidate)){updateComparison();return;}
       const withResults=plan.steps.filter(x=>x.result||x.modelId||x.aiOther).length;
       if(base&&!confirm('Substituir o plano salvo pela proposta editada? Só serão mantidos os dados que estão na proposta.'+(withResults?` Os resultados e as IAs escolhidas em ${withResults} etapa(s) do plano atual serão perdidos.`:'')))return;
-      return apply({plan:candidate},'Proposta aplicada ao projeto.');
+      return apply({plan:candidate},'Proposta aplicada ao projeto.',{snapshot:!!base});
     }
     if(a==='delete'){
       if(!confirm('Excluir esta etapa? Suas dependências serão herdadas pelas etapas que dependiam dela.'))return;

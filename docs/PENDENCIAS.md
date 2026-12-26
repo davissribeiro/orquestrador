@@ -66,3 +66,23 @@ Testar no Brave do PC e Android e em GitHub Pages. Ajustar etapas sugeridas para
 - Ajuste fino de navegabilidade e visual, combinado com o usuário: cartões do catálogo e painel da etapa.
 - Os 30 modelos novos do catálogo seguem sem ficha técnica; Android Bench e AA-LCR têm poucas notas.
 - v1.0: o tipo de trabalho de cada etapa e a ligação com os benchmarks (`taskCategories` e `benchmarkIds` em `data/evidence.json`).
+
+## v0.10.2: ajustes pedidos pelo usuário após testar a v0.10 (25/12/2026), ainda não feitos
+Tela de execução e edição
+- Executar e Editar etapa abrem em tela inteira (não no topo da página); só se volta às etapas ao Salvar ou Fechar.
+- O seletor de situação fica acima dos botões.
+- O prompt vem recolhido; um botão Editar prompt libera a edição manual (sem digitação livre por padrão).
+- O campo Resultado vira o resumo final da etapa. O prompt inicial pede esse resumo como encerramento, e a etapa pode levar muitas mensagens. Botão Copiar pedido de fechamento.
+- O prompt pede, no fechamento, uma seção com o nome exato, com extensão, dos arquivos FINAIS (não as versões intermediárias); o app preenche a lista de arquivos gerados a partir dela.
+Cartões e fases
+- Cada situação tem uma cor; os cartões usam a cor da situação.
+- Visão inicial enxuta: fases lado a lado, com mini cartões (um abaixo do outro na mesma fase), só com nome e a cor da situação. Clicar abre a fase numa linha única abaixo, com o cartão completo (sem botão de visão simplificada).
+- Subir e Descer viram Fase anterior e Fase seguinte; quando indisponível, o tooltip diz o motivo.
+- O traço à esquerda da fase usa a cor da situação das suas etapas (ex.: uma concluída e outra em andamento: cor de em andamento).
+Replanejamento e importação
+- Hoje, substituir o plano apaga resultado, IA, arquivos e situação das etapas atuais. Corrigir: a etapa já preenchida permanece, com mensagem em vermelho, no mesmo modelo de mudança de dados do plano.
+- Importar plano em .md: abre a tela de replanejamento com o plano importado como o replanejado, para comparar. O .md exportado precisa ser reimportável.
+Kit
+- Depois que a etapa sai de Pendente, o card em visão completa ganha um único botão de kit, depois do Executar. Abre um popup com a escolha de arquivos, o formato, a caixa de arquivos de outras etapas, e as listas dos arquivos de entrada e dos gerados.
+- O formato padrão do kit é o DOCX encapsulado, não ZIP.
+Observações do teste do usuário: os dois arquivos marcados como gerados estavam vazios (`{}` e um DOCX sem conteúdo); o popup do kit deve avisar de arquivo vazio. O resultado registrado apareceu sem quebras de linha; verificar se foi ao colar ou ao salvar.
