@@ -294,3 +294,4 @@ button.is-disabled{opacity:.55;cursor:not-allowed}
 .tool-card{border-top:1px solid var(--line);padding:10px 0}
 .tool-card>summary{cursor:pointer}
 .tool-card h4{margin:12px 0 4px;font-size:15px}
+.rec-opinion{margin:8px 0;padding:8px 12px;border-radius:9px;border:1px dashed var(--line);background:color-mix(in srgb,var(--accent) 5%,var(--card))}

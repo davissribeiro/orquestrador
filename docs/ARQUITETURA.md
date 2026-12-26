@@ -29,3 +29,6 @@ js/evidence.js carrega data/evidence.json e oferece medições por variante exat
 
 ## Tela do planejamento (v0.10.2)
 `mountPlanner` guarda o estado de tela em memória e em atributos do elemento raiz (`data-pl-run-id`, `data-pl-phase-open`, `data-pl-focus-id`) para sobreviver ao redesenho após salvar. Não use `data-pl-run` na raiz: esse nome é o marcador do formulário de execução e a página o usa para saber se há alterações não salvas. As janelas de mover fase e de kit usam `<dialog>`.
+
+## Sugestão e plano (v1.2)
+`recommend.js` decide em duas camadas. Evidência: a mais forte entre as suas IAs, por vitórias em uma célula por benchmark e versão. Escolha: entre as que chegam perto dela em confronto direto, a ordem é cota, continuidade, experiência e preço. A opinião da IA planejadora (`plannerAi`) é exibida ao lado, sem entrar na conta. O plano específico vem do fechamento da etapa com `planStep`: `prompts.js` pede a seção, `extractPlan` a recorta, `plan-md.js` a converte e a tela de comparação de `planner-ui.js` a aplica com `mergeProgress`. As seções de arquitetura anteriores descrevem versões antigas; a recomendação calculada na abertura do planejador com snapshot (v0.5) é legado.

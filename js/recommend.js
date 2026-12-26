@@ -1,4 +1,7 @@
-// AI suggestion for one plan step (v1.0). Pure functions: no DOM, no network.
+// AI suggestion for one plan step (v1.0, revised in v1.2). Pure functions: no DOM, no network.
+// v1.2: "enough" is judged only head to head with the strongest AI; one cell per benchmark (each AI at the effort declared in its
+// access, or at its best published effort, said on screen); the step type is read only from its own title and objective; the choice among
+// AIs that are enough follows where the step runs, the quota of each access, continuity, your experience and, last, the price.
 // Rules (docs/DECISOES.md):
 //  1. Eligibility comes first: only the person's own accesses, with a known variant and an availability that allows use.
 //  2. The step gets a type of work (from its text, or chosen by the person). The type points to the benchmarks that measure it.
@@ -34,7 +37,7 @@ const WORDS = [
   [C.reason, /\b(raciocin\w*|logica|calculo|decisao|analise|avaliar|justificar|prova|matematica)\b/],
 ];
 export function detectCategories(step, project) {
-  const text = fold([step?.title, step?.description, step?.deliverable, step?.inputs].filter(Boolean).join(' '));
+  const text = fold([step?.title, step?.description].filter(Boolean).join(' '));
   const score = new Map(), why = new Map();
   const add = (cat, n, reason) => { score.set(cat, (score.get(cat) || 0) + n); if (!why.has(cat)) why.set(cat, reason); };
   for (const cat of FROM_STEP[step?.category] || []) add(cat, 2, 'tipo da etapa no planejamento');
@@ -50,7 +53,7 @@ export const COMPLEXITY = {simple: 'Simples', medium: 'Intermedi\u00e1ria', comp
 const SIMPLE_RE = /\b(documentar|documentacao|readme|preparar a entrega|publicar|formatar|organizar|listar|resumir|resumo|revisar|ortograf\w*|gramatic\w*|traduz\w*|renomear|checklist|configurar|preparar o projeto|ambiente de desenvolvimento|instalar|copiar|converter|pesquisar requisitos|levantar)\b/g;
 const COMPLEX_RE = /\b(arquitetura|arquitetar|funcionalidade principal|integrar|integracao|depurar|depuracao|algoritmo|seguranca|vulnerabilidade\w*|refator\w*|otimiz\w*|desempenho|concorrenc\w*|criptograf\w*|motor|modelagem de dados|validar o fluxo completo)\b/g;
 export function detectComplexity(step) {
-  if (COMPLEXITY[step?.complexity]) return {level: step.complexity, chosen: true, why: 'escolhida por voc\u00ea'};
+  if (COMPLEXITY[step?.complexity]) return {level: step.complexity, chosen: true, why: 'definida na etapa (por voc\u00ea ou pelo plano)'};
   // Only the title and the objective: a deliverable such as "draft for review" says nothing about how hard the step is.
   const text = fold([step?.title, step?.description].filter(Boolean).join(' '));
   const cx = [...new Set(text.match(COMPLEX_RE) || [])], sm = [...new Set(text.match(SIMPLE_RE) || [])];
@@ -66,6 +69,15 @@ export const toleranceFor = (cells, level) => { const kinds = new Set(cells.map(
 // ---------- accesses ----------
 const AVAIL = {'Dispon\u00edvel': 'ok', 'Cota baixa': 'low', 'Desconhecida': 'unknown', 'Cota esgotada': 'out', 'Sem acesso': 'none'};
 const AVAIL_RANK = {ok: 0, low: 1, unknown: 2, out: 3, none: 4};
+// Quota of an access, as the person sees it (v1.2). No number is invented: it is only an order.
+export const QUOTAS = ['Folgada', 'Normal', 'Escassa'];
+// Where a step runs (v1.2). Only "repo" filters: a step that works inside a repository needs an access with a code tool.
+export const SURFACES = {chat: 'Chat', repo: 'Agente no reposit\u00f3rio', web: 'Pesquisa na web', files: 'Arquivos ou documentos longos'};
+export const surfaceFromText = t => { const k = fold(t).replace(/\s+/g, ' ').trim(); if (!k) return ''; if (SURFACES[k]) return k; const hit = Object.entries(SURFACES).find(([, v]) => fold(v) === k); if (hit) return hit[0];
+  if (/reposit|agente|codigo/.test(k)) return 'repo'; if (/web|pesquis|internet/.test(k)) return 'web'; if (/arquiv|document|longo/.test(k)) return 'files'; if (/chat|conversa/.test(k)) return 'chat'; return ''; };
+// Reasoning effort written in the access, read as the effort names the sources use. Free text stays free: unknown text means "not declared".
+const EFFORTS = [['xhigh', /\b(xhigh|x-high|extra high|muito alto|extra alto)\b/], ['max', /\b(max|maximo|maxima)\b/], ['high', /\b(high|alto|alta)\b/], ['medium', /\b(medium|medio|media)\b/], ['low', /\b(low|baixo|baixa)\b/], ['minimal', /\b(minimal|minimo|minima)\b/]];
+export const effortOf = text => { const t = fold(text); for (const [e, re] of EFFORTS) if (re.test(t)) return e; return ''; };
 const accessText = m => [m.name || 'Variante n\u00e3o informada', m.platform, m.plan, m.accessLabel, toolName(m.tool)].filter(Boolean).join(' / ');
 const NEEDS = [['arquivos', /\b(arquivo|arquivos|docx|xlsx|pdf|planilha|documento|upload|anexo)\w*/, /arquiv|file|document|upload|anex|leitur/i], ['pesquisa na web', /\b(pesquis\w*|web|internet|fontes oficiais|referencias externas)\b/, /web|busca|pesquis|search|navega|browse|internet/i]];
 export function needsOf(step) {
@@ -74,25 +86,32 @@ export function needsOf(step) {
 }
 export function candidatesOf(models, ev, step) {
   const known = new Set((ev?.capabilities || []).map(c => variantKey(c.variant))), needs = needsOf(step), price = new Map((ev?.capabilities || []).filter(c => Number.isFinite(c.outputPriceUsd)).map(c => [variantKey(c.variant), c.outputPriceUsd]));
-  const groups = new Map(), excluded = [], noVariant = [];
+  const groups = new Map(), excluded = [], noVariant = [], notes = [];
+  const repo = step?.surface === 'repo', anyTool = (models || []).some(m => String(m.name || '').trim() && m.tool && !['out', 'none'].includes(AVAIL[m.availability]));
+  if (repo && !anyTool) notes.push('Esta etapa roda num reposit\u00f3rio, mas nenhum acesso dispon\u00edvel informa uma ferramenta de c\u00f3digo. Informe em Meus modelos a ferramenta de cada acesso (Claude Code, Codex e outras).');
   for (const m of models || []) {
     const state = AVAIL[m.availability] || 'unknown', label = accessText(m);
     if (!String(m.name || '').trim()) { noVariant.push({label, reason: 'Variante n\u00e3o informada (modo Autom\u00e1tico): n\u00e3o d\u00e1 para avaliar.'}); continue; }
     if (state === 'out' || state === 'none') { excluded.push({label, variant: m.name, reason: state === 'out' ? 'Cota esgotada.' : 'Sem acesso.'}); continue; }
+    if (repo && anyTool && !m.tool) { excluded.push({label, variant: m.name, reason: 'A etapa roda no reposit\u00f3rio e este acesso n\u00e3o informa ferramenta de c\u00f3digo.'}); continue; }
     const warnings = [];
     if (state === 'low') warnings.push('Cota baixa.');
     if (state === 'unknown') warnings.push('Disponibilidade desconhecida.');
+    if (m.quota === 'Escassa') warnings.push('Cota escassa: guardada para etapas complexas.');
     if (String(m.tools || '').trim()) for (const n of needs) if (!n.have.test(m.tools)) warnings.push(`As ferramentas cadastradas n\u00e3o citam ${n.name}; confira.`);
-    const key = variantKey(m.name), g = groups.get(key) || {key, variant: m.name, inCatalog: known.has(key), price: price.has(key) ? price.get(key) : null, accesses: []};
+    const key = variantKey(m.name), g = groups.get(key) || {key, variant: m.name, inCatalog: known.has(key), price: price.has(key) ? price.get(key) : null, accesses: [], efforts: new Set()};
     const prof = (ev?.tools || []).find(t => t.id === m.tool);
     if (prof) {
       if (/encerr/i.test(prof.status || '')) warnings.push(prof.status);
       if (prof.profile && prof.modelsInCatalog?.length && !prof.modelsPartial && !prof.modelsInCatalog.some(n => variantKey(n) === key)) warnings.push(`A lista de modelos pesquisada para ${prof.name} n\u00e3o inclui ${m.name}; a lista pode estar incompleta. Confira se ela est\u00e1 dispon\u00edvel no seu plano.`);
     }
-    g.accesses.push({id: m.id, label, state, warnings, tool: m.tool || ''}); groups.set(key, g);
+    const effort = effortOf(m.reasoning); if (effort) g.efforts.add(effort);
+    g.accesses.push({id: m.id, label, state, warnings, tool: m.tool || '', quota: QUOTAS.includes(m.quota) ? m.quota : '', effort}); groups.set(key, g);
   }
-  const candidates = [...groups.values()].map(g => ({...g, accesses: g.accesses.sort((a, b) => AVAIL_RANK[a.state] - AVAIL_RANK[b.state])}));
-  return {candidates, excluded, noVariant};
+  // Quota pressure of an access: availability first (available 0, unknown 1, low 2), then the quota the person declared (Folgada a bit less, Escassa much more).
+  const pressure = a => ({ok: 0, unknown: 1, low: 2}[a.state] ?? 1) + ({Folgada: -0.5, Normal: 0, Escassa: 2}[a.quota] ?? 0);
+  const candidates = [...groups.values()].map(g => { const accesses = g.accesses.sort((a, b) => pressure(a) - pressure(b) || AVAIL_RANK[a.state] - AVAIL_RANK[b.state]); return {...g, efforts: [...g.efforts], accesses, pressure: pressure(accesses[0])}; });
+  return {candidates, excluded, noVariant, notes};
 }
 
 // ---------- evidence ----------
@@ -103,9 +122,12 @@ export function benchmarksFor(ev, category) {
   const ids = new Set(); for (const t of ev?.taskTypes || []) if (t.category === category) for (const i of t.benchmarkIds || []) ids.add(i);
   return [...ids];
 }
+const effortLabel = r => String(r || 'n\u00e3o informado').toLowerCase();
+// v1.2: one cell per benchmark and version. Each AI enters with the effort declared in its access when the source measured it;
+// otherwise with its best published effort, and the row says which effort that was. The source publishes all of them in one table.
 export function buildCells(ev, candidates, categories) {
   const byId = new Map((ev?.benchmarks || []).map(b => [b.id, b])), src = new Map((ev?.sources || []).map(s => [s.id, s]));
-  const keys = new Set(candidates.map(c => c.key)), toolsOf = new Map(candidates.map(c => [c.key, new Set(c.accesses.map(a => a.tool).filter(Boolean))]));
+  const keys = new Set(candidates.map(c => c.key)), toolsOf = new Map(candidates.map(c => [c.key, new Set(c.accesses.map(a => a.tool).filter(Boolean))])), effortsOf = new Map(candidates.map(c => [c.key, new Set(c.efforts || [])]));
   const cells = [], skipped = [], seen = new Set();
   for (const cat of categories) for (const id of benchmarksFor(ev, cat)) {
     if (seen.has(id)) continue; seen.add(id);
@@ -114,38 +136,41 @@ export function buildCells(ev, candidates, categories) {
     if (!all.length) continue;
     // A measurement made inside a tool counts only for an access that declares that same tool. Nothing is assumed.
     const ms = all.filter(m => !m.tool || toolsOf.get(variantKey(m.variant)).has(m.tool)), dropped = all.filter(m => m.tool && !toolsOf.get(variantKey(m.variant)).has(m.tool));
-    const by = new Map(); for (const m of ms) { const r = String(m.reasoning || 'n\u00e3o informado').toLowerCase(); (by.get(r) || by.set(r, []).get(r)).push(m); }
-    let made = false;
-    for (const [reasoning, list] of by) {
-      const one = new Map(); for (const m of list) { const k = variantKey(m.variant); if (!one.has(k) || m.score > one.get(k).score) one.set(k, m); }
-      if (one.size < 2) continue;
-      made = true;
-      const ranked = [...one.values()].sort((a, c) => c.score - a.score).map(m => ({key: variantKey(m.variant), variant: m.variant, score: m.score, unit: m.unit, date: m.date, url: m.sourceUrl, tool: m.tool || ''}));
-      cells.push({benchmarkId: id, name: b.name, version: b.version, source: src.get(b.sourceId)?.name || b.sourceId, category: cat, reasoning, partialEffort: reasoning === 'n\u00e3o informado', ranked, family: b.family || b.id,
-        conflictNote: b.conflictNote || '', measuresTool: !!ranked.some(r => r.tool), agentDependent: !ranked.some(r => r.tool) && /agente|ambiente/i.test(src.get(b.sourceId)?.comparability || '')});
+    const per = new Map(); for (const m of ms) { const k = variantKey(m.variant); (per.get(k) || per.set(k, []).get(k)).push(m); }
+    const pick = new Map();
+    for (const [k, list] of per) {
+      const declared = effortsOf.get(k), match = list.filter(m => declared.has(effortLabel(m.reasoning)));
+      const pool = match.length ? match : list, best = pool.reduce((a, c) => c.score > a.score ? c : a);
+      pick.set(k, {m: best, declared: match.length > 0});
     }
-    if (!made) {
+    if (pick.size < 2) {
       const list = [...new Set(all.map(m => `${m.variant}${m.tool ? ' (' + toolName(m.tool) + ')' : ''}`))];
       const needsTool = dropped.length > 0 && new Set(all.map(m => variantKey(m.variant))).size >= 2;
       skipped.push({benchmarkId: id, name: b.name, version: b.version, needsTool, variants: [...new Set(all.map(m => m.variant))],
-        reason: needsTool ? `Este benchmark mede a IA dentro de uma ferramenta. Entre as suas IAs foram medidas: ${list.slice(0, 6).join('; ')}${list.length > 6 ? '\u2026' : ''}. Informe em Meus modelos a ferramenta com que voc\u00ea usa cada uma para compar\u00e1-las.`
-          : by.size > 1 || ms.length > 1 ? 'Os esfor\u00e7os de racioc\u00ednio medidos s\u00e3o diferentes entre as suas IAs; n\u00e3o d\u00e1 para comparar.' : 'S\u00f3 uma das suas IAs foi medida neste benchmark.'});
+        reason: needsTool ? `Este benchmark mede a IA dentro de uma ferramenta. Entre as suas IAs foram medidas: ${list.slice(0, 6).join('; ')}${list.length > 6 ? '\u2026' : ''}. Informe em Meus modelos a ferramenta com que voc\u00ea usa cada uma para compar\u00e1-las.` : 'S\u00f3 uma das suas IAs foi medida neste benchmark.'});
+      continue;
     }
+    const ranked = [...pick.values()].sort((a, c) => c.m.score - a.m.score).map(({m, declared}) => ({key: variantKey(m.variant), variant: m.variant, score: m.score, unit: m.unit, date: m.date, url: m.sourceUrl, tool: m.tool || '', effort: effortLabel(m.reasoning), declared}));
+    const efforts = [...new Set(ranked.map(r => r.effort))];
+    cells.push({benchmarkId: id, name: b.name, version: b.version, source: src.get(b.sourceId)?.name || b.sourceId, category: cat, reasoning: efforts.join(', '), mixedEffort: efforts.length > 1, partialEffort: efforts.every(e => e === 'n\u00e3o informado'), ranked, family: b.family || b.id,
+      conflictNote: b.conflictNote || '', measuresTool: !!ranked.some(r => r.tool), agentDependent: !ranked.some(r => r.tool) && /agente|ambiente/i.test(src.get(b.sourceId)?.comparability || '')});
   }
   return {cells, skipped};
 }
 
 const SMALL_GAP = 0.02;
-export function recommend({step, project, models, ev, previous = null, category = ''}) {
+const norm = s => fold(s).replace(/\s+/g, ' ').trim();
+export function recommend({step, project, models, ev, previous = null, category = '', experiences = []}) {
   const detected = detectCategories(step, project);
   const chosen = CATEGORY_NAMES.includes(category) ? category : (CATEGORY_NAMES.includes(step?.taskCategory) ? step.taskCategory : '');
-  const categories = chosen ? [{name: chosen, why: 'escolhido por voc\u00ea'}] : detected;
-  const {candidates, excluded, noVariant} = candidatesOf(models, ev, step);
-  const base = {complexity: detectComplexity(step), categories, detected, chosen: !!chosen, excluded, noVariant, candidates, cells: [], skipped: [], notes: [], warnings: [], leader: null, alternatives: [], unmeasured: []};
-  if (!candidates.length) return {...base, status: 'sem-candidatos', headline: 'Nenhuma IA eleg\u00edvel. Cadastre acessos dispon\u00edveis, com a variante, em Meus modelos.'};
+  const categories = chosen ? [{name: chosen, why: category ? 'escolhido por voc\u00ea' : 'definido na etapa (por voc\u00ea ou pelo plano)'}] : detected;
+  const {candidates, excluded, noVariant, notes: accNotes} = candidatesOf(models, ev, step);
+  const base = {complexity: detectComplexity(step), categories, detected, chosen: !!chosen, excluded, noVariant, candidates, cells: [], skipped: [], notes: [...accNotes], warnings: [], leader: null, alternatives: [], unmeasured: [], surface: step?.surface || ''};
+  const finish = out => ({...out, plannerOpinion: plannerOpinion(step, out)});
+  if (!candidates.length) return finish({...base, status: 'sem-candidatos', headline: step?.surface === 'repo' && accNotes.length ? 'Nenhuma IA eleg\u00edvel para trabalhar no reposit\u00f3rio. Informe a ferramenta de c\u00f3digo dos seus acessos em Meus modelos.' : 'Nenhuma IA eleg\u00edvel. Cadastre acessos dispon\u00edveis, com a variante, em Meus modelos.'});
   const inCat = candidates.filter(c => c.inCatalog), outCat = candidates.filter(c => !c.inCatalog);
   if (outCat.length) base.notes.push(`Fora do cat\u00e1logo, sem como avaliar: ${outCat.map(c => c.variant).join(', ')}.`);
-  if (candidates.length === 1) return {...base, status: 'unica-opcao', leader: {...candidates[0], wins: 0, cells: 0}, headline: `\u00danica op\u00e7\u00e3o eleg\u00edvel: ${candidates[0].variant}. N\u00e3o \u00e9 uma compara\u00e7\u00e3o: \u00e9 a \u00fanica IA dispon\u00edvel com variante cadastrada.`};
+  if (candidates.length === 1) return finish({...base, status: 'unica-opcao', leader: {...candidates[0], wins: 0, cells: 0}, headline: `\u00danica op\u00e7\u00e3o eleg\u00edvel: ${candidates[0].variant}. N\u00e3o \u00e9 uma compara\u00e7\u00e3o: \u00e9 a \u00fanica IA dispon\u00edvel com variante cadastrada.`});
   let built = buildCells(ev, inCat, categories.map(c => c.name)), usedGeneral = false;
   if (!built.cells.length && !categories.some(c => c.name === GENERAL)) { const g = buildCells(ev, inCat, [GENERAL]); if (g.cells.length) { built = {cells: g.cells, skipped: [...built.skipped, ...g.skipped]}; usedGeneral = true; } }
   const {cells, skipped} = built;
@@ -157,18 +182,19 @@ export function recommend({step, project, models, ev, previous = null, category 
   const needTool = skipped.filter(x => x.needsTool);
   if (needTool.length) out.notes.push(`H\u00e1 placares de agentes de c\u00f3digo com as suas IAs (${needTool.map(x => x.name).slice(0, 3).join(', ')}), mas voc\u00ea n\u00e3o informou a ferramenta de cada acesso. Informe em Meus modelos para us\u00e1-los.`);
   if (!toolCells.length && (categories.some(c => [C.code, C.mobile].includes(c.name)) || cells.some(c => c.agentDependent))) out.notes.push('As notas de programa\u00e7\u00e3o costumam depender do agente ou da ferramenta (o app, o Codex, o Claude Code) e n\u00e3o s\u00f3 do modelo. O aplicativo n\u00e3o sabe qual voc\u00ea vai usar.');
+  if (cells.some(c => c.mixedEffort)) out.notes.push('Nem todas as IAs foram medidas com o mesmo esfor\u00e7o de racioc\u00ednio. Cada uma entra com o esfor\u00e7o informado no seu acesso, quando a fonte o mediu, ou com o melhor esfor\u00e7o publicado; a tabela mostra qual. Informe o modo de racioc\u00ednio em Meus modelos para comparar o que voc\u00ea usa.');
   const measured = new Set(cells.flatMap(c => c.ranked.map(r => r.key)));
   out.unmeasured = inCat.filter(c => !measured.has(c.key)).map(c => c.variant);
-  if (!cells.length) return {...out, status: 'sem-evidencia', headline: 'Sem evid\u00eancia suficiente para este tipo de trabalho: nenhum benchmark mediu, com o mesmo esfor\u00e7o, pelo menos duas das suas IAs. Isso n\u00e3o significa que alguma seja ruim.'};
-  const stat = new Map(inCat.filter(c => measured.has(c.key)).map(c => [c.key, {...c, wins: 0, cells: 0, rankSum: 0, bestGap: null}]));
-  for (const cell of cells) cell.ranked.forEach((r, i) => {
-    const s = stat.get(r.key); s.cells++; s.rankSum += i + 1;
-    if (i === 0) { s.wins++; const gap = (r.score - cell.ranked[1].score) / Math.max(Math.abs(r.score), 1); s.bestGap = s.bestGap === null ? gap : Math.min(s.bestGap, gap); }
-  });
-  const order = [...stat.values()].sort((a, b) => b.wins / b.cells - a.wins / a.cells || b.wins - a.wins || a.rankSum / a.cells - b.rankSum / b.cells || a.variant.localeCompare(b.variant, 'pt-BR'));
+  if (!cells.length) return finish({...out, status: 'sem-evidencia', headline: 'Sem evid\u00eancia suficiente para este tipo de trabalho: nenhum benchmark mediu pelo menos duas das suas IAs. Isso n\u00e3o significa que alguma seja ruim.'});
+  const stat = new Map(inCat.filter(c => measured.has(c.key)).map(c => [c.key, {...c, wins: 0, cells: 0, rankSum: 0}]));
+  for (const cell of cells) cell.ranked.forEach((r, i) => { const s = stat.get(r.key); s.cells++; s.rankSum += i + 1; if (i === 0) s.wins++; });
+  // v1.2: more wins first. A rate alone put an AI that won 1 of 1 ahead of one that won 3 of 5.
+  const order = [...stat.values()].sort((a, b) => b.wins - a.wins || b.wins / b.cells - a.wins / a.cells || a.rankSum / a.cells - b.rankSum / b.cells || a.variant.localeCompare(b.variant, 'pt-BR'));
   const bench = new Set(cells.map(c => c.family || c.benchmarkId)).size, top = order[0];
   const topWins = cells.filter(c => c.ranked[0].key === top.key), smallGaps = topWins.length > 0 && topWins.every(c => (c.ranked[0].score - c.ranked[1].score) / Math.max(Math.abs(c.ranked[0].score), 1) < SMALL_GAP);
   const tie = order.length > 1 && order[1].wins === top.wins && order[1].rankSum / order[1].cells === top.rankSum / top.cells;
+  // Head to head: of the cells where the top AI and another AI both appear, how many the top AI wins.
+  const beaten = order.slice(1).filter(o => { const both = cells.filter(c => c.ranked.some(r => r.key === top.key) && c.ranked.some(r => r.key === o.key)); return both.length && both.filter(c => c.ranked.findIndex(r => r.key === top.key) < c.ranked.findIndex(r => r.key === o.key)).length > both.length / 2; });
   let status;
   if (bench === 1) status = 'limitada';
   else if (top.wins === cells.length && !tie) status = 'forte';
@@ -180,11 +206,10 @@ export function recommend({step, project, models, ev, previous = null, category 
   const names = [...new Set(topWins.map(c => `${c.name}${c.version && !/^n\u00e3o/.test(c.version) && !c.name.includes(c.version) ? ' ' + c.version : ''}`))];
   const headlines = {
     forte: `${top.variant} lidera em todos os ${cells.length} resultados comparados (${bench} benchmarks).`,
-    moderada: top.wins === cells.length ? `${top.variant} lidera em todos os ${cells.length} resultados comparados (${bench} benchmarks), mas a evid\u00eancia n\u00e3o \u00e9 forte: veja as observa\u00e7\u00f5es.` : `${top.variant} lidera em ${top.wins} de ${cells.length} resultados comparados (${bench} benchmarks). H\u00e1 diverg\u00eancia: veja a an\u00e1lise.`,
+    moderada: top.wins === cells.length ? `${top.variant} lidera em todos os ${cells.length} resultados comparados (${bench} benchmarks), mas a evid\u00eancia n\u00e3o \u00e9 forte: veja as observa\u00e7\u00f5es.` : `${top.variant} lidera em ${top.wins} de ${cells.length} resultados comparados (${bench} benchmarks)${beaten.length === order.length - 1 ? ' e vence cada uma das outras nos confrontos diretos' : '. H\u00e1 diverg\u00eancia: veja a an\u00e1lise'}.`,
     limitada: `${top.variant} aparece \u00e0 frente em ${names[0] || 'um benchmark'}. Evid\u00eancia limitada${cells.some(c => c.category === categories[0].name) || chosen ? ': \u00e9 um benchmark s\u00f3' : ', indireta ou com poucos benchmarks'}.`,
     divergente: `Os benchmarks divergem: n\u00e3o h\u00e1 uma IA clara. ${order.slice(0, 3).map(o => `${o.variant} (${o.wins} de ${cells.length})`).join(', ')}.`,
   };
-  // Evidence that comes only from a neighbouring type of work is indirect: it is shown, but never stronger than "limitada" or "moderada".
   const direct = cells.some(c => c.category === categories[0].name) || !!chosen;
   if (!direct && !usedGeneral) {
     const none = benchmarksFor(ev, categories[0].name).length === 0;
@@ -192,72 +217,115 @@ export function recommend({step, project, models, ev, previous = null, category 
     out.indirect = true;
     if (status === 'forte') status = 'moderada'; else if (status === 'moderada') status = 'limitada';
   }
-  // The general fallback measures general ability, not this kind of work. It is never a suggestion: the answer stays "sem evid\u00eancia suficiente"
-  // and the general result is shown apart, as a reference.
   if (usedGeneral) {
     out.indirect = true; out.status = 'sem-evidencia'; out.leader = null; out.alternatives = [];
     out.reference = {status, leader: status === 'divergente' ? null : top, alternatives: order.slice(0, 4), cells: cells.length, wins: top.wins};
     out.headline = `Sem evid\u00eancia suficiente para este tipo de trabalho: nenhum benchmark mede \u201c${categories[0].name}\u201d com duas das suas IAs. Isso n\u00e3o significa que alguma seja ruim.${status === 'divergente' ? '' : ` Como refer\u00eancia geral, que n\u00e3o mede este tipo de tarefa, ${top.variant} est\u00e1 \u00e0 frente em ${top.wins} de ${cells.length} resultados de benchmarks gerais.`}`;
-    return out;
+    return finish(out);
   }
   out.status = status; out.headline = headlines[status] || headlines.limitada;
   out.leader = status === 'divergente' ? null : top; out.alternatives = order.filter(o => o.key !== top.key || status === 'divergente').slice(0, 4);
-  out.complexity = detectComplexity(step);
   if (out.leader) {
-    const fit = chooseFit({cells, candidates: inCat.filter(c => measured.has(c.key)), strongest: out.leader, level: out.complexity.level});
+    const prevKey = (() => { const pm = previous?.modelId ? (models || []).find(m => m.id === previous.modelId) : null; return pm?.name ? variantKey(pm.name) : ''; })();
+    const fit = chooseFit({cells, candidates: inCat.filter(c => measured.has(c.key)), strongest: out.leader, level: out.complexity.level, previousKey: prevKey, experiences});
     if (fit) {
       out.fit = fit; out.strongest = out.leader;
-      const ratio = fit.pick.price !== null && out.leader.price !== null && fit.pick.price > 0 ? out.leader.price / fit.pick.price : null;
       const lvl = COMPLEXITY[out.complexity.level].toLowerCase();
       out.evidenceHeadline = out.headline;
       if (!fit.sameAsStrongest) {
-        out.headline = `Sugest\u00e3o: ${fit.pick.variant}, suficiente para uma etapa ${lvl}. A mais forte \u00e9 ${out.leader.variant}${ratio && ratio >= 1.5 ? ` e custa cerca de ${ratio.toFixed(ratio < 10 ? 1 : 0).replace('.', ',')}x mais por token de sa\u00edda` : ''}: guarde a cota dela para as etapas que pedem mais.`;
+        const ratio = fit.pick.price !== null && out.leader.price !== null && fit.pick.price > 0 ? out.leader.price / fit.pick.price : null;
+        out.headline = `Sugest\u00e3o: ${fit.pick.variant}, suficiente para uma etapa ${lvl} (${fit.reason}). A mais forte \u00e9 ${out.leader.variant}${ratio && ratio >= 1.5 ? ` e custa cerca de ${ratio.toFixed(ratio < 10 ? 1 : 0).replace('.', ',')}x mais por token de sa\u00edda` : ''}: guarde a cota dela para as etapas que pedem mais.`;
         out.leader = fit.pick; out.leaderIsFit = true;
         out.alternatives = out.alternatives.filter(x => x.key !== fit.pick.key && x.key !== out.strongest.key);
-      } else out.headline = `${out.headline} Nenhuma IA mais barata chega perto o bastante para uma etapa ${lvl}.`;
+      } else out.headline = fit.pool.length > 1 ? `${out.headline} Outras chegam perto para uma etapa ${lvl}, mas ela continua a sugest\u00e3o: ${fit.reason}.` : `${out.headline} Nenhuma outra IA chega perto o bastante, em confronto direto, para uma etapa ${lvl}.`;
       const gap = [fit.tol.points !== null ? `${fit.tol.points} pontos` : '', fit.tol.rating !== null ? `${fit.tol.rating} pontos de Elo` : ''].filter(Boolean).join(' ou ');
-      out.notes.push(`Etapa lida como ${lvl} (${out.complexity.why}). Considerei suficiente quem fica a at\u00e9 ${gap} da mais forte, em pelo menos 2 de cada 3 resultados em que aparece. O custo \u00e9 o pre\u00e7o de sa\u00edda por milh\u00e3o de tokens publicado pelo fornecedor, uma aproxima\u00e7\u00e3o de quanta cota cada IA consome.`, ...fit.notes);
-      if (out.complexity.level !== 'complex' && candidates.some(c => c.accesses[0]?.state === 'low')) out.notes.push('H\u00e1 acessos com cota baixa; em etapas simples e intermedi\u00e1rias eles ficam por \u00faltimo.');
+      out.notes.push(`Etapa lida como ${lvl} (${out.complexity.why}). Considerei suficiente quem fica a at\u00e9 ${gap} da mais forte em pelo menos 2 de cada 3 confrontos diretos com ela (no m\u00ednimo 2). Entre as suficientes, a ordem \u00e9: cota do acesso, continuidade com a etapa anterior, a sua experi\u00eancia e, por \u00faltimo, o pre\u00e7o de sa\u00edda por milh\u00e3o de tokens.`, ...fit.notes);
+      if (out.complexity.level !== 'complex' && candidates.some(c => c.pressure >= 1.5)) out.notes.push('H\u00e1 acessos com cota baixa ou escassa; em etapas simples e intermedi\u00e1rias eles ficam por \u00faltimo.');
     }
   }
   if (previous?.modelId) {
     const pm = (models || []).find(m => m.id === previous.modelId);
     if (pm?.name) { const pk = variantKey(pm.name), rank = stat.get(pk);
-      if (top && pk === top.key) out.notes.push(`\u00c9 a mesma IA da etapa anterior (${pm.name}): n\u00e3o precisa levar o contexto para outra conversa.`);
+      if (out.leader && pk === out.leader.key) out.notes.push(`\u00c9 a mesma IA da etapa anterior (${pm.name}): n\u00e3o precisa levar o contexto para outra conversa.`);
       else if (rank) out.notes.push(`A etapa anterior usa ${pm.name}, que aparece com ${rank.wins} vit\u00f3ria(s) em ${rank.cells} resultado(s) aqui. Trocar de IA exige levar o contexto; o kit da etapa faz isso.`); }
   }
-  return out;
+  return finish(out);
 }
 
-// The suggestion that matches the need: among the AIs close enough to the strongest one for this level of difficulty, the one that costs the least
-// quota (published output price per million tokens, a proxy for how much quota each call uses). Complex steps use a very tight margin.
-const QUOTA_ORDER = {ok: 0, unknown: 1, low: 2};
-export function chooseFit({cells, candidates, strongest, level}) {
-  const tol = toleranceFor(cells, level), within = (cell, r) => cell.ranked[0].score - r.score <= (scaleOfCell(cell) === 'rating' ? tol.rating : tol.points) + 1e-9;
-  const need = Math.max(1, Math.ceil(cells.length / 2)), rows = [];
+// Successful deliveries the person registered with this variant (Meus modelos > Experiências). It only orders AIs that are already enough.
+export function experienceScore(experiences, variant) {
+  const k = norm(variant);
+  return (experiences || []).filter(e => e?.delivery === 'Sim' && norm(String(e.model || '').split(' / ')[0]) === k).length;
+}
+
+// The suggestion that matches the need: among the AIs close enough to the strongest one, head to head, for this level of difficulty.
+// Order among them (v1.2): quota pressure of the best access (skipped for complex steps), continuity with the previous step,
+// the person's own successful deliveries, then the published output price, then the gap.
+const MIN_H2H = 2;
+export function chooseFit({cells, candidates, strongest, level, previousKey = '', experiences = []}) {
+  const tol = toleranceFor(cells, level), margin = cell => scaleOfCell(cell) === 'rating' ? tol.rating : tol.points;
+  const rows = [];
   for (const c of candidates) {
-    const mine = cells.map(cell => ({cell, r: cell.ranked.find(x => x.key === c.key)})).filter(x => x.r);
-    if (!mine.length) continue;
-    const ok = mine.filter(x => within(x.cell, x.r)).length;
-    const enough = mine.length >= need && ok / mine.length >= 2 / 3;
-    const gaps = mine.map(x => (x.cell.ranked[0].score - x.r.score) / (scaleOfCell(x.cell) === 'rating' ? 100 : 1));
-    rows.push({...c, enough, appears: mine.length, ok, avgGap: gaps.reduce((a, b) => a + b, 0) / gaps.length, access: c.accesses[0]});
+    if (c.key === strongest.key) { rows.push({...c, enough: true, h2h: null, ok: null, avgGap: 0, access: c.accesses[0]}); continue; }
+    const both = cells.filter(cell => cell.ranked.some(r => r.key === strongest.key) && cell.ranked.some(r => r.key === c.key));
+    if (!both.length) { rows.push({...c, enough: false, h2h: 0, ok: 0, avgGap: Infinity, access: c.accesses[0]}); continue; }
+    const gaps = both.map(cell => ({cell, gap: cell.ranked.find(r => r.key === strongest.key).score - cell.ranked.find(r => r.key === c.key).score}));
+    const ok = gaps.filter(g => g.gap <= margin(g.cell) + 1e-9).length;
+    rows.push({...c, enough: both.length >= MIN_H2H && ok / both.length >= 2 / 3, h2h: both.length, ok, avgGap: gaps.reduce((a, g) => a + g.gap / (scaleOfCell(g.cell) === 'rating' ? 100 : 1), 0) / gaps.length, access: c.accesses[0]});
   }
   const pool = rows.filter(r => r.enough);
   if (!pool.length) return null;
-  const quota = r => level === 'complex' ? 0 : (QUOTA_ORDER[r.access?.state] ?? 1);
+  const quota = r => level === 'complex' ? 0 : r.pressure ?? 1;
+  const cont = r => previousKey && r.key === previousKey ? 0 : 1;
+  const exp = r => experienceScore(experiences, r.variant);
   const cost = r => r.price === null ? Infinity : r.price;
-  pool.sort((a, b) => quota(a) - quota(b) || cost(a) - cost(b) || a.avgGap - b.avgGap || a.variant.localeCompare(b.variant, 'pt-BR'));
+  pool.sort((a, b) => quota(a) - quota(b) || cont(a) - cont(b) || exp(b) - exp(a) || cost(a) - cost(b) || a.avgGap - b.avgGap || a.variant.localeCompare(b.variant, 'pt-BR'));
   const pick = pool[0], notes = [];
-  if (pick.price === null && pool.some(r => r.price !== null)) notes.push(`O pre\u00e7o de sa\u00edda de ${pick.variant} n\u00e3o est\u00e1 no cat\u00e1logo; ela foi escolhida por n\u00e3o haver op\u00e7\u00e3o mais barata que sirva.`);
+  // Why this one: compared with the AI that would win on price alone.
+  const cheapest = [...pool].sort((a, b) => cost(a) - cost(b) || a.avgGap - b.avgGap || a.variant.localeCompare(b.variant, 'pt-BR'))[0];
+  let reason = pool.length === 1 ? '\u00e9 a \u00fanica que chega perto da mais forte' : 'a de menor custo entre as suficientes';
+  if (cheapest.key !== pick.key) {
+    if (quota(pick) < quota(cheapest)) reason = 'tem a cota mais folgada entre as suficientes';
+    else if (cont(pick) < cont(cheapest)) reason = 'mesma IA da etapa anterior, sem levar o contexto';
+    else if (exp(pick) > exp(cheapest)) reason = `voc\u00ea registrou ${exp(pick)} entrega(s) com ela`;
+  }
+  const thin = rows.filter(r => !r.enough && r.h2h === 1).map(r => r.variant);
+  if (thin.length) notes.push(`Com s\u00f3 um confronto direto com a mais forte, n\u00e3o d\u00e1 para dizer que basta: ${thin.join(', ')}.`);
+  const never = rows.filter(r => r.h2h === 0).map(r => r.variant);
+  if (never.length) notes.push(`Nunca foram medidas junto com a mais forte nestes benchmarks: ${never.join(', ')}.`);
+  if (pick.price === null && pool.some(r => r.price !== null) && reason.includes('custo')) notes.push(`O pre\u00e7o de sa\u00edda de ${pick.variant} n\u00e3o est\u00e1 no cat\u00e1logo.`);
   const nopr = pool.filter(r => r.price === null && r.key !== pick.key).map(r => r.variant);
   if (nopr.length) notes.push(`Sem pre\u00e7o no cat\u00e1logo, n\u00e3o entraram na compara\u00e7\u00e3o de custo: ${nopr.join(', ')}.`);
-  return {pick, pool, rows, tol, notes, sameAsStrongest: !!strongest && pick.key === strongest.key};
+  return {pick, pool, rows, tol, notes, reason, sameAsStrongest: pick.key === strongest.key};
 }
 
-// All steps of a plan, in execution order, for the overview.
-export function recommendPlan({plan, project, models, ev, order}) {
+// What the planning AI suggested for this step, checked against the evidence. It is an opinion, shown apart; it never ranks.
+export function plannerOpinion(step, rec) {
+  const text = String(step?.plannerAi || '').trim();
+  if (!text) return null;
+  const words = x => ` ${fold(x).replace(/[^a-z0-9.]+/g, ' ').trim()} `, t = words(text);
+  const match = (rec.candidates || []).filter(c => t.includes(words(c.variant))).sort((a, b) => b.variant.length - a.variant.length)[0];
+  if (!match) return {text, verdict: 'n\u00e3o est\u00e1 entre as suas IAs dispon\u00edveis com variante cadastrada'};
+  const leader = rec.leader?.key, strongest = rec.strongest?.key || leader, fitRow = rec.fit?.rows?.find(r => r.key === match.key);
+  let verdict;
+  if (match.key === leader) verdict = 'coincide com a sugest\u00e3o da evid\u00eancia';
+  else if (match.key === strongest) verdict = '\u00e9 a mais forte nesta etapa; a evid\u00eancia sugere poupar a cota dela';
+  else if (fitRow?.enough) verdict = 'a evid\u00eancia tamb\u00e9m a considera suficiente';
+  else if (fitRow && fitRow.h2h >= MIN_H2H) verdict = 'a evid\u00eancia a coloca abaixo da mais forte nesta etapa; confira antes de usar';
+  else if ((rec.unmeasured || []).includes(match.variant) || (fitRow && fitRow.h2h < MIN_H2H)) verdict = 'a evid\u00eancia n\u00e3o confirma nem contradiz (poucas medi\u00e7\u00f5es)';
+  else verdict = 'sem compara\u00e7\u00e3o suficiente nesta etapa';
+  return {text, key: match.key, variant: match.variant, verdict, access: match.accesses[0]};
+}
+
+// All steps of a plan, in execution order, for the overview. A scarce access suggested in many steps gets a warning.
+export function recommendPlan({plan, project, models, ev, order, experiences = []}) {
   const byId = new Map(plan.steps.map(s => [s.id, s]));
-  return (order || plan.steps.map(s => s.id)).map(id => { const s = byId.get(id), prev = s.deps.map(d => byId.get(d)).filter(Boolean).find(d => d.modelId) || null; return {id, step: s, rec: recommend({step: s, project, models, ev, previous: prev})}; });
+  const rows = (order || plan.steps.map(s => s.id)).map(id => { const s = byId.get(id), prev = s.deps.map(d => byId.get(d)).filter(Boolean).find(d => d.modelId) || null; return {id, step: s, rec: recommend({step: s, project, models, ev, previous: prev, experiences})}; });
+  return rows;
+}
+export function scarceUse(rows) {
+  const count = new Map();
+  for (const {rec} of rows) { const a = rec.leader?.accesses?.[0]; if (a?.quota === 'Escassa') count.set(a.label, (count.get(a.label) || 0) + 1); }
+  return [...count].filter(([, n]) => n > 3).map(([label, n]) => `${label} tem cota escassa e foi sugerida em ${n} etapas.`);
 }
 export const STATUS_LABEL = {forte: 'Evid\u00eancia forte', moderada: 'Evid\u00eancia moderada', limitada: 'Evid\u00eancia limitada', divergente: 'Benchmarks divergentes', 'sem-evidencia': 'Sem evid\u00eancia suficiente', 'unica-opcao': '\u00danica op\u00e7\u00e3o eleg\u00edvel', 'sem-candidatos': 'Sem IA eleg\u00edvel'};

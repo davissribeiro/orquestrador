@@ -32,13 +32,13 @@ export function mountAnalysis(view, data, esc, initial = '') {
   const models = () => q('analysis-scope').value === 'catalog' ? catalogModels(ev) : data.models;
   function suggestionMarkup() {
     const {text, a} = last, step = pseudoStep(text, a, over), scope = q('analysis-scope').value;
-    const rec = recommend({step, project: null, models: models(), ev, category: over.category});
+    const rec = recommend({step, project: null, models: models(), ev, category: over.category, experiences: data.experiences});
     const note = scope === 'catalog' ? '<p class="meta">Comparando todas as variantes do cat\u00e1logo, como se todas estivessem dispon\u00edveis. Isso mostra o que existe, n\u00e3o o que voc\u00ea tem.</p>' : '';
     let out = `<div class="card" id="analysis-suggestion"><h2>Sugest\u00e3o de IA</h2>${note}${recBody({esc, rec, step: {...step, complexity: over.complexity, taskCategory: over.category}, models: models(), actions: false})}</div>`;
     if (a.multiStep) {
       const r = buildWorkPlan(text);
       if (r.ok) {
-        const order = schedule(r.plan.steps).order, rows = recommendPlan({plan: r.plan, project: null, models: models(), ev, order});
+        const order = schedule(r.plan.steps).order, rows = recommendPlan({plan: r.plan, project: null, models: models(), ev, order, experiences: data.experiences});
         out += `<div class="card" id="analysis-preview"><h2>Pr\u00e9via por etapa</h2><p>Como o pedido \u00e9 um projeto de v\u00e1rias etapas, a sugest\u00e1o certa \u00e9 por etapa. Esta \u00e9 uma pr\u00e9via do plano que seria criado; nada foi guardado.</p>${previewTable(rows, esc)}</div>`;
       }
     }

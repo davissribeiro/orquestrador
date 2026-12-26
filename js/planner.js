@@ -12,6 +12,8 @@ export const STATE_LABEL = {'Pendente': 'Não iniciado'};
 export const stateLabel = s => STATE_LABEL[s] || s;
 export const stateFromText = t => { const k = String(t ?? '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/\s+/g, ' ').trim(); if (k === 'nao iniciado' || k === 'nao iniciada') return 'Pendente'; return STATES.find(x => x.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase() === k) || ''; };
 export const PLAN_LIMIT = 200;
+// v1.2: where a step runs (see SURFACES in recommend.js), steps whose summary every later step needs (anchor) and the step that writes the plan.
+export const SURFACE_KEYS = ['chat', 'repo', 'web', 'files'];
 export const planCategories = Object.keys(labels);
 const uid = () => globalThis.crypto.randomUUID();
 const nowIso = () => new Date().toISOString();
@@ -158,7 +160,8 @@ export function buildWorkPlan(text){
   const r=buildPlan(text,{...analysis,needsClarification:false},B);
   const byId=new Map(r.plan.steps.map((s,i)=>[s.id,B[i]]));
   const deliver=b=>b.deliverable||outputs[b.k]||'Resultado registrado e conferido contra o objetivo da etapa.';
-  r.plan.steps=r.plan.steps.map((s,i)=>({...s,inputs:B[i].inputs || (s.deps.length?s.deps.map(id=>deliver(byId.get(id))).join(' ').slice(0,2000):'Pedido original, objetivos, restrições e materiais de referência disponíveis.'),deliverable:deliver(B[i])}));
+  const FLAGS={scope:{anchor:'sim',planStep:'sim'},arch:{anchor:'sim'}};
+  r.plan.steps=r.plan.steps.map((s,i)=>({...s,...(FLAGS[B[i].k]||{}),inputs:B[i].inputs || (s.deps.length?s.deps.map(id=>deliver(byId.get(id))).join(' ').slice(0,2000):'Pedido original, objetivos, restrições e materiais de referência disponíveis.'),deliverable:deliver(B[i])}));
   return r;
 }
 export function emptyWorkPlan(){
@@ -174,7 +177,7 @@ function sanitize(step) {
   const description = String(step.description ?? '').slice(0, 2000), notes = String(step.notes ?? '').slice(0, 2000);
   if (!planCategories.includes(step.category)) return { error: 'Categoria inválida.' };
   if (!STATES.includes(step.state)) return { error: 'Situação inválida.' };
-  return { step: { ...step, title, description, notes, inputs: String(step.inputs ?? '').slice(0,2000), deliverable: String(step.deliverable ?? '').slice(0,2000), deps: [...new Set(step.deps || [])], modelId: String(step.modelId || ''), aiOther: String(step.aiOther ?? '').slice(0,200), result: String(step.result ?? '').slice(0,50000), inputFiles: String(step.inputFiles ?? '').slice(0,2000), outputFiles: String(step.outputFiles ?? '').slice(0,2000), promptCustom: String(step.promptCustom ?? '').slice(0,60000), taskCategory: String(step.taskCategory ?? '').slice(0,120), complexity: ['simple','medium','complex'].includes(step.complexity) ? step.complexity : '' } };
+  return { step: { ...step, title, description, notes, inputs: String(step.inputs ?? '').slice(0,2000), deliverable: String(step.deliverable ?? '').slice(0,2000), deps: [...new Set(step.deps || [])], modelId: String(step.modelId || ''), aiOther: String(step.aiOther ?? '').slice(0,200), result: String(step.result ?? '').slice(0,50000), inputFiles: String(step.inputFiles ?? '').slice(0,2000), outputFiles: String(step.outputFiles ?? '').slice(0,2000), promptCustom: String(step.promptCustom ?? '').slice(0,60000), taskCategory: String(step.taskCategory ?? '').slice(0,120), complexity: ['simple','medium','complex'].includes(step.complexity) ? step.complexity : '', surface: SURFACE_KEYS.includes(step.surface) ? step.surface : '', anchor: step.anchor === 'sim' ? 'sim' : '', planStep: step.planStep === 'sim' ? 'sim' : '', plannerAi: String(step.plannerAi ?? '').slice(0,200) } };
 }
 
 function commitSteps(plan, steps) {
@@ -366,7 +369,7 @@ export function validPlan(p) {
   if (!p || typeof p !== 'object' || p.schema !== 1 || !Array.isArray(p.steps) || p.steps.length > PLAN_LIMIT) return false;
   const ids = new Set(p.steps.map(s => s?.id));
   if (ids.size !== p.steps.length) return false;
-  const ok = p.steps.every(s => s && typeof s.id === 'string' && typeof s.title === 'string' && s.title && typeof s.category === 'string' && STATES.includes(s.state) && Array.isArray(s.deps) && s.deps.every(d => typeof d === 'string' && ids.has(d) && d !== s.id) && ['description', 'notes', 'modelId', 'inputs', 'deliverable', 'aiOther', 'result', 'inputFiles', 'outputFiles', 'promptCustom', 'taskCategory', 'complexity'].every(f => s[f] === undefined || typeof s[f] === 'string'));
+  const ok = p.steps.every(s => s && typeof s.id === 'string' && typeof s.title === 'string' && s.title && typeof s.category === 'string' && STATES.includes(s.state) && Array.isArray(s.deps) && s.deps.every(d => typeof d === 'string' && ids.has(d) && d !== s.id) && ['description', 'notes', 'modelId', 'inputs', 'deliverable', 'aiOther', 'result', 'inputFiles', 'outputFiles', 'promptCustom', 'taskCategory', 'complexity', 'surface', 'anchor', 'planStep', 'plannerAi'].every(f => s[f] === undefined || typeof s[f] === 'string'));
   if (!ok) return false;
   if (p.overrides !== undefined && !(p.overrides && Array.isArray(p.overrides.unavailable) && p.overrides.unavailable.every(x => typeof x === 'string'))) return false;
   if (p.snapshot !== undefined && p.snapshot !== null && (typeof p.snapshot !== 'object' || Array.isArray(p.snapshot))) return false;

@@ -128,3 +128,12 @@ Observações do teste do usuário: os dois arquivos marcados como gerados estav
 - **Dados de ferramenta envelhecem rápido** (planos, nomes, fim de serviço do Cline em 15/01/2027): a ficha mostra a data de consulta; vale reconsultar.
 - **Pedido do usuário, não feito:** cartões com a mesma altura (agente de frontend) e banco de dados.
 - Testar no Brave (PC e Android) a nova seção e o campo Ferramenta.
+
+## Após v1.2
+- **Testar no Brave (PC e Android)** o fluxo do plano no resumo: colar um resumo real de cada IA que você usa e conferir se a seção PLANO DO PROJETO é lida. Se uma IA mudar o formato, mande o texto.
+- **Planos antigos:** a etapa de escopo de planos criados antes da v1.2 não vem marcada para gerar o plano. Marque a caixa na tela Executar dela.
+- **Da auditoria, não feitos nesta versão:** retenção das cópias automáticas (8 exclusões seguidas apagam a cópia da abertura); `isSecret` só por nome (não pega `.git/`, `.npmrc`, `local.properties`, chaves dentro de arquivos); versão nas URLs dos módulos ou troca do cache só com todos os arquivos da mesma versão (possível causa do aviso de versão fora de hora no GitHub Pages); limite por entrada antes de descompactar no JSZip; aviso quando a base de evidências passar de 60 dias.
+- **Motor antigo:** continua a pendência da v1.1 (ranking.js, ranking.json e funções legadas do planner.js e do analyzer.js).
+- **Cobertura dos benchmarks:** com o confronto direto, a mais forte aparece em mais etapas, e várias etapas ficam sem outra IA suficiente. Isso é falta de medições em que as suas IAs aparecem juntas, não defeito da regra.
+- **Banco de dados:** opinião registrada na auditoria (começar por exportação automática para uma pasta sincronizada; Supabase quando precisar de PC e celular juntos). Decisão pendente.
+- Pedido do usuário ainda não feito: ajuste fino de visual com o agente de frontend.

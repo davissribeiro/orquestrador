@@ -67,3 +67,6 @@ build_evidence_092.py aplica a pesquisa sobre a base da v0.9.1. Os testes de evi
 
 ## v1.1
 `node tests/tools.test.mjs`, `python tests/tools-ui.test.py URL`. `python tests/build_tools.py` aplica a pesquisa de ferramentas (uma vez) e gera `js/tools-list.js`.
+
+## v1.2
+`node tests/v12.test.mjs` e `python tests/plan-summary.test.py URL`. Os testes de navegador aceitam `CHROMIUM_PATH`. Rode-os em grupos de até três.

@@ -78,7 +78,7 @@ with sync_playwright() as p:
         assert page.locator('#analysis-suggestion button[data-pl-action]').count() == 0, 'a an\u00e1lise n\u00e3o tem bot\u00f5es de guardar'
         assert 'xperimental' not in page.locator('#view').inner_text() and 'ranking' not in page.locator('#view').inner_text().lower()
         before_t = page.locator('#analysis-suggestion .rec-head').inner_text()
-        page.locator('#analysis-suggestion [name=rec-cat]').select_option('Programa\u00e7\u00e3o e engenharia de software'); expect(page.locator('#analysis-suggestion .rec-head')).not_to_have_text(before_t); assert 'Escolhido por voc\u00ea' in page.locator('#analysis-suggestion').inner_text()
+        page.locator('#analysis-suggestion [name=rec-cat]').select_option('Programa\u00e7\u00e3o e engenharia de software'); expect(page.locator('#analysis-suggestion .rec-head')).not_to_have_text(before_t); assert 'escolhido por voc\u00ea' in page.locator('#analysis-suggestion').inner_text()
         page.locator('#analysis-suggestion [name=rec-cx]').select_option('complex'); assert page.locator('#analysis-suggestion [name=rec-cx]').input_value() == 'complex'
         page.locator('#analysis-scope').select_option('catalog'); expect(page.locator('#analysis-suggestion')).to_contain_text('todas as variantes do cat\u00e1logo')
         page.locator('#analysis-scope').select_option('mine')

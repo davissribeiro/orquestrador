@@ -1,3 +1,24 @@
+## 1.2
+**Plano específico do projeto, feito na etapa de escopo.**
+- A etapa de escopo do plano automático passa a ser a etapa de planejamento e é âncora. Na tela Executar, a caixa "Pedir o plano do projeto no fechamento desta etapa" (marcada nessa etapa, disponível em qualquer outra) acrescenta ao fechamento a seção PLANO DO PROJETO: a IA devolve as etapas do projeto com objetivo, entradas, entrega, dependências, tipo de trabalho, dificuldade, onde roda, se é âncora e qual das suas IAs ela usaria.
+- Ao salvar o resumo com um plano novo, o planejamento abre a comparação (a mesma da importação). A etapa de planejamento e as etapas já preenchidas ficam com os dados atuais e ganham os campos do plano que ainda não tinham. Substituir plano aplica. Salvar de novo sem mudar o plano não reabre a comparação; o botão "Salvar e comparar com o plano do resumo" força.
+- Enquanto a etapa de planejamento não tem resumo, a visão do plano avisa que as etapas são um rascunho genérico.
+- O texto do plano não interfere na leitura de ARQUIVOS FINAIS.
+**Sugestão de IA (correções da auditoria).**
+- "Suficiente" agora é medido só em confronto direto com a mais forte: em pelo menos 2 de cada 3 resultados em que as duas aparecem, com no mínimo 2. Antes, a comparação era com quem liderava cada resultado, e uma IA podia ser "suficiente" sem nunca ter sido medida junto com a mais forte.
+- Uma célula por benchmark e versão. Cada IA entra com o esforço de raciocínio informado no acesso, quando a fonte o mediu, ou com o melhor esforço publicado; a tabela mostra qual. Antes, esforços diferentes viravam células separadas, o que isolava variantes (o Gemini Helium quase só em xhigh, o Claude Fable 5.2 no LiveBench) e criava divergências falsas.
+- O tipo de trabalho da etapa vem só do título e do objetivo (ou do tipo definido na etapa). As entradas e a entrega, que repetem o texto das etapas vizinhas, deixaram de contar.
+- A ordem das IAs começa pelo número de vitórias. Antes, quem venceu 1 de 1 ficava à frente de quem venceu 3 de 5.
+- Entre as IAs suficientes, a ordem é: cota do acesso, continuidade com a etapa anterior, entregas registradas em Experiências e, por último, o preço de saída por token. A manchete diz o motivo.
+**Campos novos.**
+- Acesso: Cota (Folgada, Normal ou Escassa). Acesso de cota escassa fica por último em etapas simples e intermediárias; a tabela do plano avisa quando ele aparece em mais de 3 etapas.
+- Etapa: Onde roda (Chat, Agente no repositório, Pesquisa na web, Arquivos ou documentos longos). Etapa no repositório só aceita acessos com ferramenta de código, quando algum tem; sem nenhum, avisa.
+- Etapa: Âncora. O resumo de uma etapa âncora vai para todas as etapas seguintes que dependem dela, mesmo indiretamente, numa seção própria do prompt. Escopo e arquitetura do plano automático são âncoras.
+- Etapa: IA sugerida pelo plano. Aparece como "Opinião da IA planejadora", separada da evidência e conferida com ela.
+- Editar etapa ganha tipo de trabalho, dificuldade, onde roda, âncora e IA sugerida pelo plano.
+- O Markdown do plano exporta e importa tipo de trabalho, dificuldade, onde roda, âncora, gera o plano, IA sugerida e prompt editado. Antes, a ida e volta perdia o tipo, a dificuldade e o prompt editado.
+**Dados.** Nenhum dado de evidence.json, knowledge.json ou catalog.json mudou.
+
 ## 1.1
 **Ferramentas de código (pesquisa do Helium de 26/12/2026).**
 - Meus modelos: novo campo opcional **Ferramenta de código** em cada acesso (Claude Code, OpenAI Codex, Google Antigravity e o SDK dele, GitHub Copilot, Grok Build, Devin Desktop e o CLI, OpenCode, Cline, Kiro, Zed, JetBrains Air). A ferramenta aparece no cartão do acesso, nas sugestões e no prompt da etapa. Backups antigos, sem o campo, continuam válidos.

@@ -3,6 +3,7 @@
 import {hasProgress, schedule, updateStep, stateLabel} from './planner.js';
 
 export const normTitle = s => String(s ?? '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/\s+/g, ' ').trim();
+const PLAN_FIELDS = ['taskCategory', 'complexity', 'surface', 'anchor', 'planStep', 'plannerAi'];
 const splitCount = t => String(t || '').split(/[\n,;]+/).map(x => x.trim()).filter(Boolean).length;
 
 export function describeProgress(s) {
@@ -29,7 +30,9 @@ export function mergeProgress(current, proposal, opts = {}) {
       steps[gi] = {...g, id: f.id}; idMap.set(g.id, f.id);
       notices.set(f.id, {kind: 'replaced', text: `Os dados atuais desta etapa (${describeProgress(f)}) ser\u00e3o substitu\u00eddos pelos do arquivo importado.`});
     } else {
-      steps[gi] = {...f, deps: g.deps}; idMap.set(g.id, f.id); keptIds.add(f.id);
+      // v1.2: the step keeps its progress, and takes from the proposal the plan fields it does not have yet (type, difficulty, where it runs...).
+      const fill = Object.fromEntries(PLAN_FIELDS.filter(k => !String(f[k] ?? '').trim() && String(g[k] ?? '').trim()).map(k => [k, g[k]]));
+      steps[gi] = {...f, ...fill, deps: g.deps}; idMap.set(g.id, f.id); keptIds.add(f.id);
       notices.set(f.id, {kind: 'kept', text: `Etapa j\u00e1 preenchida: mantida com os dados atuais (${describeProgress(f)}). Se voc\u00ea remov\u00ea-la da proposta, esses dados ser\u00e3o perdidos.`});
     }
   }
@@ -57,7 +60,7 @@ export function progressLoss(current, candidate) {
   for (const s of (current?.steps || []).filter(hasProgress)) {
     const n = now.get(s.id);
     if (!n) { removed.push(s.title); continue; }
-    if (['result', 'outputFiles', 'inputFiles', 'modelId', 'aiOther', 'state', 'promptCustom'].some(k => String(n[k] ?? '') !== String(s[k] ?? ''))) changed.push(s.title);
+    if (['result', 'outputFiles', 'inputFiles', 'modelId', 'aiOther', 'state', 'promptCustom'].some(k => String(n[k] ?? '') !== String(s[k] ?? '')) || ['taskCategory', 'complexity'].some(k => String(s[k] ?? '') && String(n[k] ?? '') !== String(s[k]))) changed.push(s.title);
   }
   return {removed, changed};
 }

@@ -23,6 +23,7 @@ with sync_playwright() as p:
         page.locator('[data-action="plan-project"]').click(); expect(page.locator('.mini')).to_have_count(5)
         # 1. lean overview: one column per phase, side by side, one mini card each, no full cards yet
         cols = page.locator('.phase-col'); expect(cols).to_have_count(5); expect(page.locator('#phase-row .step')).to_have_count(0)
+        page.wait_for_timeout(700)  # v1.2: the planning tip makes the page taller; let the scroll to the board settle before measuring
         xs = [cols.nth(i).bounding_box() for i in range(5)]; assert all(xs[i]['x'] < xs[i + 1]['x'] for i in range(4)) and len({round(b['y']) for b in xs}) == 1, 'fases lado a lado'
         for t in ('Visão simplificada', 'Visão completa', 'Subir', 'Descer'): expect(page.get_by_role('button', name=t, exact=True)).to_have_count(0)
         assert len(ranking) == base_req, 'o planejador n\u00e3o carrega ranking'

@@ -19,7 +19,10 @@ plan=updateStep(plan,results.id,{result:'RESULTADO-DE-OUTRA-ETAPA',outputFiles:'
 plan=updateStep(plan,scope.id,{result:'ESCOPO-NAO-DIRETO'}).plan;
 t=buildStepPrompt(project,plan,stock.id,models);
 assert(t.includes('Foram lidas 3 partidas v\u00e1lidas.')&&t.includes('Arquivos desta etapa: partidas.json, log.txt.'));
-assert(!t.includes('RESULTADO-DE-OUTRA-ETAPA')&&!t.includes('ESCOPO-NAO-DIRETO')&&!t.includes('tela.png'),'resultado de etapa n\u00e3o dependente vazou');
+assert(!t.includes('RESULTADO-DE-OUTRA-ETAPA')&&!t.includes('tela.png'),'resultado de etapa n\u00e3o dependente vazou');
+// v1.2: the scope is an anchor step: its summary reaches every later step, in its own section
+assert.equal(scope.anchor,'sim');assert(t.includes('Decis\u00f5es de base do projeto (etapas \u00e2ncora)')&&t.includes('ESCOPO-NAO-DIRETO'),'escopo \u00e2ncora chega \u00e0s etapas seguintes');
+const noAnchor=updateStep(plan,scope.id,{anchor:''}).plan;assert(!buildStepPrompt(project,noAnchor,stock.id,models).includes('ESCOPO-NAO-DIRETO'),'sem \u00e2ncora, s\u00f3 depend\u00eancias diretas');
 assert.equal(missingResults(plan,stock.id).length,0);assert.deepEqual(promptWarnings(project,plan,stock.id,models),[]);
 // 3. input files = outputs of dependencies + files added to this step, without duplicates
 plan=updateStep(plan,stock.id,{inputFiles:'stockfish.exe, partidas.json'}).plan;

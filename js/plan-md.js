@@ -2,14 +2,18 @@
 // can be imported back without ambiguity. The parser also accepts plain "Campo: texto" lines, so a plan restructured by an AI imports too.
 import {schedule, STATES, stateLabel, stateFromText, emptyWorkPlan, validPlan, PLAN_LIMIT} from './planner.js';
 import {splitNames, accessLabel} from './prompts.js';
+import {CATEGORY_NAMES, COMPLEXITY, SURFACES, surfaceFromText} from './recommend.js';
 
 export const MD_LIMIT = 2 * 1024 * 1024;
 const clean = s => String(s ?? '').trim();
 const norm = s => String(s ?? '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/\s+/g, ' ').trim();
-const TEXT = [['description', 'Objetivo'], ['inputs', 'Entradas'], ['deliverable', 'Entrega verific\u00e1vel'], ['notes', 'Anota\u00e7\u00f5es'], ['result', 'Resumo final']];
-const TEXT_ALIAS = new Map([['objetivo', 'description'], ['entradas', 'inputs'], ['entrega verificavel', 'deliverable'], ['anotacoes', 'notes'], ['resumo final', 'result'], ['resultado registrado', 'result'], ['resultado', 'result']]);
-const META_ALIAS = new Map([['situacao', 'state'], ['depende de', 'deps'], ['ia', 'ai'], ['ia escolhida', 'ai'], ['arquivos de entrada', 'inputFiles'], ['arquivos gerados', 'outputFiles']]);
-const LIMITS = {description: 2000, inputs: 2000, deliverable: 2000, notes: 2000, result: 50000, inputFiles: 2000, outputFiles: 2000, aiOther: 200};
+const TEXT = [['description', 'Objetivo'], ['inputs', 'Entradas'], ['deliverable', 'Entrega verific\u00e1vel'], ['notes', 'Anota\u00e7\u00f5es'], ['result', 'Resumo final'], ['promptCustom', 'Prompt editado']];
+const TEXT_ALIAS = new Map([['objetivo', 'description'], ['entradas', 'inputs'], ['entrega verificavel', 'deliverable'], ['anotacoes', 'notes'], ['resumo final', 'result'], ['resultado registrado', 'result'], ['resultado', 'result'], ['prompt editado', 'promptCustom']]);
+const META_ALIAS = new Map([['situacao', 'state'], ['depende de', 'deps'], ['ia', 'ai'], ['ia escolhida', 'ai'], ['arquivos de entrada', 'inputFiles'], ['arquivos gerados', 'outputFiles'], ['tipo de trabalho', 'taskCategory'], ['tipo', 'taskCategory'], ['dificuldade', 'complexity'], ['onde roda', 'surface'], ['ancora', 'anchor'], ['gera o plano', 'planStep'], ['ia sugerida', 'plannerAi'], ['ia sugerida pela ia planejadora', 'plannerAi']]);
+const LIMITS = {description: 2000, inputs: 2000, deliverable: 2000, notes: 2000, result: 50000, inputFiles: 2000, outputFiles: 2000, aiOther: 200, promptCustom: 60000, plannerAi: 200};
+const yes = t => /^\s*(sim|s|yes)\b/i.test(String(t ?? ''));
+const categoryFrom = t => { const k = norm(t).replace(/[.;]+$/, ''); return k ? CATEGORY_NAMES.find(n => norm(n) === k) || CATEGORY_NAMES.find(n => norm(n).startsWith(k) || k.startsWith(norm(n))) || '' : ''; };
+const complexityFrom = t => { const k = norm(t); return Object.entries(COMPLEXITY).find(([, v]) => k.startsWith(norm(v)))?.[0] || (/compl|dific/.test(k) ? 'complex' : /simpl|leve|facil/.test(k) ? 'simple' : /interm|medi/.test(k) ? 'medium' : ''); };
 
 function fence(text) {
   let n = 3; for (const m of String(text).matchAll(/^\s*(~{3,})/gm)) n = Math.max(n, m[1].length + 1);
@@ -24,7 +28,9 @@ export function planMarkdown(project, plan, models = []) {
   const steps = order.map((id, i) => {
     const s = byId.get(id), deps = s.deps.map(d => `etapa ${order.indexOf(d) + 1}`).join(', '), ai = accessLabel(models, s);
     const meta = [`## Etapa ${i + 1}: ${one(s.title)}`, `- Situa\u00e7\u00e3o: ${stateLabel(s.state)}`, `- Depende de: ${deps || 'nenhuma etapa'}`, ai && `- IA escolhida: ${one(ai)}`,
-      splitNames(s.inputFiles).length && `- Arquivos de entrada: ${splitNames(s.inputFiles).join(', ')}`, splitNames(s.outputFiles).length && `- Arquivos gerados: ${splitNames(s.outputFiles).join(', ')}`].filter(Boolean).join('\n');
+      splitNames(s.inputFiles).length && `- Arquivos de entrada: ${splitNames(s.inputFiles).join(', ')}`, splitNames(s.outputFiles).length && `- Arquivos gerados: ${splitNames(s.outputFiles).join(', ')}`,
+      s.taskCategory && `- Tipo de trabalho: ${s.taskCategory}`, COMPLEXITY[s.complexity] && `- Dificuldade: ${COMPLEXITY[s.complexity]}`, SURFACES[s.surface] && `- Onde roda: ${SURFACES[s.surface]}`,
+      s.anchor === 'sim' && '- \u00c2ncora: sim', s.planStep === 'sim' && '- Gera o plano: sim', clean(s.plannerAi) && `- IA sugerida: ${one(s.plannerAi)}`].filter(Boolean).join('\n');
     const blocks = TEXT.filter(([k]) => clean(s[k])).map(([k, label]) => { const f = fence(s[k]); return `### ${label}\n${f}\n${clean(s[k])}\n${f}`; });
     return [meta, ...blocks].join('\n\n');
   });
@@ -47,7 +53,7 @@ export function parsePlanMarkdown(input) {
   const isBoundary = line => header.test(line) || /^###\s+\S/.test(line);
   while (i < lines.length) {
     const line = lines[i], h = line.match(header);
-    if (h) { cur = {number: Number(h[1]), title: h[2].replace(/[*_`]/g, '').trim(), state: '', deps: null, ai: '', inputFiles: '', outputFiles: ''}; steps.push(cur); i++; continue; }
+    if (h) { cur = {number: Number(h[1]), title: h[2].replace(/[*_`]/g, '').trim(), state: '', deps: null, ai: '', inputFiles: '', outputFiles: '', taskCategory: '', complexity: '', surface: '', anchor: '', planStep: '', plannerAi: ''}; steps.push(cur); i++; continue; }
     const top = line.match(/^#\s+Plano\s*:\s*(.+)$/i); if (!cur && top) { name = top[1].trim(); i++; continue; }
     if (!cur) { i++; continue; }
     const sec = line.match(/^###\s+(.+?)\s*$/);
@@ -91,8 +97,12 @@ export function planFromMarkdown(text, models = []) {
     let modelId = '', aiOther = '';
     if (s.ai) { const m = (models || []).find(x => norm(accessLabel([x], {modelId: x.id})) === norm(s.ai)); if (m) modelId = m.id; else aiOther = s.ai; }
     const cut = (k, v) => { const t = String(v ?? ''); if (t.length > LIMITS[k]) { warnings.push(`Etapa ${s.number}: o campo ${k} passou de ${LIMITS[k]} caracteres e foi cortado.`); return t.slice(0, LIMITS[k]); } return t; };
-    return {id: me, title: s.title.slice(0, 200), description: cut('description', s.description), inputs: cut('inputs', s.inputs), deliverable: cut('deliverable', s.deliverable), notes: cut('notes', s.notes),
-      category: 'general', deps: [...new Set(deps)], state, modelId, aiOther: cut('aiOther', aiOther), result: cut('result', s.result), inputFiles: cut('inputFiles', splitNames(s.inputFiles).join('\n')), outputFiles: cut('outputFiles', splitNames(s.outputFiles).join('\n')), origin: 'imported', edited: true};
+    const step = {id: me, title: s.title.slice(0, 200), description: cut('description', s.description), inputs: cut('inputs', s.inputs), deliverable: cut('deliverable', s.deliverable), notes: cut('notes', s.notes),
+      category: 'general', deps: [...new Set(deps)], state, modelId, aiOther: cut('aiOther', aiOther), result: cut('result', s.result), inputFiles: cut('inputFiles', splitNames(s.inputFiles).join('\n')), outputFiles: cut('outputFiles', splitNames(s.outputFiles).join('\n')), promptCustom: cut('promptCustom', s.promptCustom),
+      taskCategory: categoryFrom(s.taskCategory), complexity: complexityFrom(s.complexity), surface: surfaceFromText(s.surface), anchor: yes(s.anchor) ? 'sim' : '', planStep: yes(s.planStep) ? 'sim' : '', plannerAi: /^\s*(nenhum|nenhuma|-|\u2014)?\s*$/i.test(s.plannerAi) ? '' : cut('plannerAi', s.plannerAi.trim()), origin: 'imported', edited: true};
+    if (s.taskCategory && !step.taskCategory) warnings.push(`Etapa ${s.number}: tipo de trabalho "${s.taskCategory}" n\u00e3o reconhecido; a etapa fica com o tipo autom\u00e1tico.`);
+    if (s.surface && !step.surface) warnings.push(`Etapa ${s.number}: "Onde roda: ${s.surface}" n\u00e3o reconhecido.`);
+    return step;
   });
   const plan = {...emptyWorkPlan(), origin: 'imported', steps};
   const sc = schedule(steps);

@@ -25,9 +25,10 @@ ev=E([M('Mod A','b1',90),M('Mod B','b1',80),M('Mod A','b2',90),M('Mod B','b2',80
 r=recommend({step:step({category:'backend'}),models:all,ev});assert.equal(r.status,'moderada');assert.equal(r.leader.variant,'Mod A');assert.equal(r.leader.wins,2);
 // ---- 4. one benchmark only: limitada
 ev=E([M('Mod A','b1',90),M('Mod B','b1',80)],[B('b1')],[TT(cat,['b1'])]);r=recommend({step:step({category:'backend'}),models:all,ev});assert.equal(r.status,'limitada');
-// ---- 5. different reasoning efforts are never compared
-ev=E([M('Mod A','b1',90,'max'),M('Mod B','b1',80,'low')],[B('b1')],[TT(cat,['b1'])]);r=recommend({step:step({category:'backend'}),models:all,ev});
-assert.equal(r.status,'sem-evidencia');assert.equal(r.cells.length,0);assert.equal(r.skipped[0].benchmarkId,'b1');assert.match(r.skipped[0].reason,/esfor\u00e7os/);assert.match(r.headline,/Sem evid\u00eancia suficiente/);assert.match(r.headline,/n\u00e3o significa que alguma seja ruim/);
+// ---- 5. (v1.2) one cell per benchmark: different efforts enter the same cell, labeled; the effort declared in the access wins
+ev=E([M('Mod A','b1',90,'max'),M('Mod A','b1',70,'low'),M('Mod B','b1',80,'low')],[B('b1')],[TT(cat,['b1'])]);r=recommend({step:step({category:'backend'}),models:all,ev});
+assert.equal(r.cells.length,1);assert.equal(r.cells[0].mixedEffort,true);assert.deepEqual(r.cells[0].ranked.map(x=>[x.variant,x.effort]),[['Mod A','max'],['Mod B','low']],'sem esfor\u00e7o declarado: o melhor publicado');assert(r.notes.some(n=>/mesmo esfor\u00e7o de racioc\u00ednio/.test(n)));
+r=recommend({step:step({category:'backend'}),models:[mk('1','Mod A','Dispon\u00edvel',{reasoning:'Baixo'}),mk('2','Mod B')],ev});assert.deepEqual(r.cells[0].ranked.map(x=>[x.variant,x.score,x.declared]),[['Mod B',80,false],['Mod A',70,true]],'esfor\u00e7o declarado no acesso');
 // ---- 6. a benchmark measured in only one of my AIs is not a comparison; the other one is "not measured", never "low"
 ev=E([M('Mod A','b1',90),M('Mod A','b2',55),M('Mod B','b2',50)],[B('b1'),B('b2')],[TT(cat,['b1','b2'])]);r=recommend({step:step({category:'backend'}),models:all,ev});
 assert.equal(r.cells.length,1);assert(r.unmeasured.includes('Mod C'));assert(!r.cells[0].ranked.some(x=>x.variant==='Mod C'));assert(r.skipped.some(x=>x.benchmarkId==='b1'&&/uma das suas IAs/.test(x.reason)));
@@ -51,7 +52,7 @@ ev=E([M('Mod A','b1',90),M('Mod B','b1',80)],[B('b1')],[TT(cat,['b1'])]);r=recom
 // ---- 11. the person chooses the type of work; it replaces the detected one
 ev=E([M('Mod A','b1',90),M('Mod B','b1',80),M('Mod A','g1',10),M('Mod B','g1',20)],[B('b1'),B('g1')],[TT(cat,['b1']),TT('Documentos, arquivos e trabalho de conhecimento',['g1'])]);
 r=recommend({step:step({category:'backend'}),models:all,ev});assert.equal(r.leader.variant,'Mod A');
-r=recommend({step:step({category:'backend',taskCategory:'Documentos, arquivos e trabalho de conhecimento'}),models:all,ev});assert.equal(r.chosen,true);assert.equal(r.leader.variant,'Mod B');assert.equal(r.categories[0].why,'escolhido por voc\u00ea');
+r=recommend({step:step({category:'backend',taskCategory:'Documentos, arquivos e trabalho de conhecimento'}),models:all,ev});assert.equal(r.chosen,true);assert.equal(r.leader.variant,'Mod B');assert.match(r.categories[0].why,/por voc\u00ea/);
 r=recommend({step:step({category:'backend'}),models:all,ev,category:'Documentos, arquivos e trabalho de conhecimento'});assert.equal(r.leader.variant,'Mod B');
 r=recommend({step:step({category:'backend',taskCategory:'tipo que n\u00e3o existe'}),models:all,ev});assert.equal(r.chosen,false,'tipo inv\u00e1lido \u00e9 ignorado');
 // ---- 12. indirect evidence (only from the neighbouring type) is flagged and capped

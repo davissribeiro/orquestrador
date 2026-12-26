@@ -9,7 +9,7 @@ import {suggestIntake,kinds} from './intake.js';
 import {loadWithRev,save,listSnapshots,readSnapshot,ensureSnapshot,StaleError,counts,isEmpty} from './storage.js';
 
 // Must match VERSION in sw.js and the version shown in the sidebar.
-const APP_VERSION='1.1';
+const APP_VERSION='1.2';
 function workerVersion(){const c=navigator.serviceWorker.controller;if(!c)return Promise.resolve(null);return new Promise(res=>{const ch=new MessageChannel();ch.port1.onmessage=e=>res(e.data&&e.data.version||null);c.postMessage({type:'version'},[ch.port2]);setTimeout(()=>res(null),1500)})}
 const $=s=>document.querySelector(s),view=$('#view'),status=$('#status');
 const uid=()=>crypto.randomUUID();
@@ -129,7 +129,7 @@ async function fillSnapshots(){
 function validBackup(d){
   if(!d||d.schema!==1||!['light','dark'].includes(d.theme))return false;
   const rules={demands:['text'],projects:['name','description','state'],models:fields,experiences:['model','task','delivery','friction','notes']};
-  return Object.entries(rules).every(([k,keys])=>Array.isArray(d[k])&&d[k].length<=10000&&new Set(d[k].map(x=>x?.id)).size===d[k].length&&d[k].every(x=>x&&typeof x.id==='string'&&keys.every(f=>typeof x[f]==='string')&&(k!=='models'||(availability.includes(x.availability)&&(x.accessMode===undefined||accessModes.includes(x.accessMode))&&(x.accessLabel===undefined||typeof x.accessLabel==='string')&&(x.tool===undefined||typeof x.tool==='string')) )&&(k!=='demands'||x.kind===undefined||['task','clarify'].includes(x.kind))&&(k!=='projects'||(states.includes(x.state)&&validPlan(x.plan)&&['originalRequest','objective','deliverable','constraints'].every(key=>x[key]===undefined||typeof x[key]==='string')))));
+  return Object.entries(rules).every(([k,keys])=>Array.isArray(d[k])&&d[k].length<=10000&&new Set(d[k].map(x=>x?.id)).size===d[k].length&&d[k].every(x=>x&&typeof x.id==='string'&&keys.every(f=>typeof x[f]==='string')&&(k!=='models'||(availability.includes(x.availability)&&(x.accessMode===undefined||accessModes.includes(x.accessMode))&&(x.accessLabel===undefined||typeof x.accessLabel==='string')&&(x.tool===undefined||typeof x.tool==='string')&&(x.quota===undefined||x.quota===''||['Folgada','Normal','Escassa'].includes(x.quota))) )&&(k!=='demands'||x.kind===undefined||['task','clarify'].includes(x.kind))&&(k!=='projects'||(states.includes(x.state)&&validPlan(x.plan)&&['originalRequest','objective','deliverable','constraints'].every(key=>x[key]===undefined||typeof x[key]==='string')))));
 }
 
 /* ---------- Eventos ---------- */

@@ -17,7 +17,7 @@ let ev=EV([M('Forte','b1',90),M('Medio','b1',86),M('Barato','b1',82),M('Forte','
 let r=recommend({step:st({complexity:'simple'}),models:three,ev});
 assert.equal(r.leader.variant,'Barato');assert.equal(r.strongest.variant,'Forte');assert.equal(r.leaderIsFit,true);assert.match(r.headline,/^Sugest\u00e3o: Barato, suficiente para uma etapa simples/);assert.match(r.headline,/custa cerca de 4,0x mais/);assert.match(r.headline,/guarde a cota/);
 r=recommend({step:st({complexity:'medium'}),models:three,ev});assert.equal(r.leader.variant,'Medio','intermedi\u00e1ria: o mais barato que chega a 6 pontos');assert(!r.alternatives.some(a=>a.variant==='Medio'||a.variant==='Forte'),'a sugerida e a mais forte n\u00e3o se repetem nas alternativas');
-r=recommend({step:st({complexity:'complex'}),models:three,ev});assert.equal(r.leader.variant,'Forte');assert.equal(r.leaderIsFit,undefined);assert.match(r.headline,/Nenhuma IA mais barata chega perto/);
+r=recommend({step:st({complexity:'complex'}),models:three,ev});assert.equal(r.leader.variant,'Forte');assert.equal(r.leaderIsFit,undefined);assert.match(r.headline,/Nenhuma outra IA chega perto/);
 // ---- 2. the strongest is always shown, even when it is not the suggestion
 r=recommend({step:st({complexity:'simple'}),models:three,ev});assert.equal(r.strongest.variant,'Forte');assert(r.notes.some(n=>/at\u00e9 12 pontos da mais forte/.test(n)));assert(r.notes.some(n=>/pre\u00e7o de sa\u00edda por milh\u00e3o de tokens/.test(n)));
 // ---- 3. "enough" needs to be true in 2 of every 3 results; one bad result is tolerated, two are not
@@ -73,6 +73,9 @@ for(const t of ['Documentar e preparar a entrega','Projetar interface e fluxo de
   const r=recommend({step:st({title:t}),models:mine,ev:real});assert(r.headline);
   if(r.leaderIsFit){assert.notEqual(r.leader.key,r.strongest.key);assert(r.leader.price===null||r.strongest.price===null||r.leader.price<=r.strongest.price,'a sugest\u00e3o n\u00e3o \u00e9 mais cara que a mais forte');assert.notEqual(r.complexity.level,'complex','etapa complexa n\u00e3o troca de IA');}
 }
-const ui=recommend({step:st({title:'Projetar interface e fluxo de uso',category:'design'}),models:mine,ev:real});assert.equal(ui.leader.variant,'Gemini Helium','etapa intermedi\u00e1ria de interface: o Helium chega perto do Astra e custa 5x menos');assert.equal(ui.strongest.variant,'GPT-6.3 Astra');
+const ui=recommend({step:st({title:'Projetar interface e fluxo de uso',category:'design'}),models:mine,ev:real});assert.equal(ui.strongest?.variant||ui.leader.variant,'GPT-6.3 Astra');
+// v1.2: Helium was "enough" only against Sonnet, in cells where Astra was absent. Head to head with Astra it is not.
+assert.notEqual(ui.leader.variant,'Gemini Helium','sem confronto direto suficiente com a mais forte, o Helium n\u00e3o basta');
+const hel=ui.fit?.rows.find(r=>r.variant==='Gemini Helium');assert(!hel||!hel.enough);
 const hard=recommend({step:st({title:'Implementar a funcionalidade principal',category:'backend'}),models:mine,ev:real});assert.equal(hard.complexity.level,'complex');
 console.log('OK: pot\u00eancia \u00d7 necessidade \u00d7 cota: dificuldade, margem por escala, custo, cota baixa, pre\u00e7o desconhecido, empate, diverg\u00eancia e dados reais');

@@ -1,5 +1,5 @@
 """v1.0.1 acceptance: analysis only from demands, no Analise on projects, suggestion repeated on the run screen, back button, difficulty and cost-aware choice."""
-import os, sys, json, re
+import re, os, sys, json, re
 from playwright.sync_api import sync_playwright, expect
 
 LOAD = "import('./js/storage.js').then(m=>m.load())"
@@ -50,8 +50,8 @@ with sync_playwright() as p:
         target = card('Projetar interface'); click('Sugest\u00e3o de IA', target); dlg = page.locator('dialog[open]')
         sel = dlg.locator('[name=rec-cx]'); assert 'intermedi\u00e1ria' in sel.locator('option').first.inner_text().lower(), sel.locator('option').first.inner_text()
         auto = dlg.locator('.rec-head').inner_text(); sel.select_option('complex'); expect(dlg.locator('.rec-head')).not_to_have_text(auto)
-        assert 'Nenhuma IA mais barata chega perto' in dlg.locator('.rec-head').inner_text() or 'Sugest\u00e3o:' in dlg.locator('.rec-head').inner_text()
-        sel.select_option('simple'); simple_head = dlg.locator('.rec-head').inner_text(); assert 'Sugest\u00e3o:' in simple_head
+        assert re.search('Nenhuma outra IA chega perto|Outras chegam perto', dlg.locator('.rec-head').inner_text()) or 'Sugest\u00e3o:' in dlg.locator('.rec-head').inner_text()
+        sel.select_option('simple'); simple_head = dlg.locator('.rec-head').inner_text(); assert 'confronto direto' in simple_head or 'Sugest\u00e3o:' in simple_head or 'Outras chegam perto' in simple_head
         before = db(); expect(dlg.get_by_role('button', name='Guardar estas escolhas na etapa')).to_be_visible(); assert db() == before, 'trocar a dificuldade n\u00e3o grava'
         click('Guardar estas escolhas na etapa', dlg); expect(page.locator('#status')).to_have_text('Escolhas guardadas na etapa.'); assert step('Projetar interface')['complexity'] == 'simple'
         click('Sugest\u00e3o de IA', card('Projetar interface')); dlg = page.locator('dialog[open]'); assert dlg.locator('[name=rec-cx]').input_value() == 'simple'; assert 'escolhida por voc\u00ea' in dlg.locator('[name=rec-cx]').inner_text() or dlg.locator('[name=rec-cx]').input_value() == 'simple'

@@ -69,7 +69,7 @@ with sync_playwright() as p:
         before = db(); dlg.locator('[name=rec-cat]').select_option('Revis\u00e3o e escrita de texto'); expect(dlg.locator('.rec-head')).to_contain_text('Sem evid\u00eancia suficiente'); assert db() == before, 'trocar o tipo n\u00e3o grava'
         expect(dlg.get_by_role('button', name='Guardar estas escolhas na etapa', exact=True)).to_be_visible(); click('Guardar estas escolhas na etapa', dlg)
         expect(page.locator('#status')).to_have_text('Escolhas guardadas na etapa.'); assert step('Analisar')['taskCategory'] == 'Revis\u00e3o e escrita de texto'
-        click('Sugest\u00e3o de IA', card('Analisar as partidas')); dlg = page.locator('dialog[open]'); expect(dlg.locator('.rec-head')).to_contain_text('Sem evid\u00eancia'); expect(dlg.get_by_text('Escolhido por voc\u00ea.')).to_be_visible()
+        click('Sugest\u00e3o de IA', card('Analisar as partidas')); dlg = page.locator('dialog[open]'); expect(dlg.locator('.rec-head')).to_contain_text('Sem evid\u00eancia'); expect(dlg.get_by_text('Tipo de trabalho definido na etapa (por voc\u00ea ou pelo plano).')).to_be_visible()
         click('Voltar ao autom\u00e1tico', dlg); expect(page.locator('#status')).to_have_text('Tipo de trabalho e dificuldade autom\u00e1ticos.'); assert step('Analisar')['taskCategory'] == ''
         # use the suggested AI: stored on the step, used by the prompt, and not forced
         click('Sugest\u00e3o de IA', card('Analisar as partidas')); dlg = page.locator('dialog[open]'); assert step('Analisar')['modelId'] == ''

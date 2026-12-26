@@ -87,3 +87,6 @@ Use o ZIP de atualização sobre a v1.0. Feche todas as janelas e abas do aplica
 
 ## 1.1
 Use o ZIP de atualização sobre a v1.0.1. Feche todas as janelas e abas do aplicativo antes de abrir a nova versão. Para a sugestão usar os placares de agentes de código, edite cada acesso em Meus modelos e escolha a Ferramenta de código com que você usa aquela IA.
+
+## 1.2
+Use o ZIP de atualização sobre a v1.1. Feche todas as janelas e abas do aplicativo antes de abrir a nova versão. Para ter um plano específico do projeto: abra o planejamento, Executar na etapa de escopo, use a sua IA mais forte e, ao fechar a etapa, cole o resumo e salve. O aplicativo abre a comparação; confira e use Substituir plano. Em planos criados antes da v1.2, marque na tela Executar a caixa "Pedir o plano do projeto no fechamento desta etapa". Em Meus modelos, informe a Cota de cada acesso (Folgada, Normal ou Escassa) e o Modo de raciocínio que você usa.
