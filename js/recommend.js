@@ -41,6 +41,26 @@ export function detectCategories(step, project) {
   return (ranked.length ? ranked.slice(0, 2) : [[C.general, 0]]).map(([name]) => ({name, why: why.get(name) || 'sem sinais claros no texto; usando a capacidade geral'}));
 }
 
+// ---------- complexity of the step ----------
+// "Power should match need": a heavy AI is not spent on a light step. The need is a rough reading of the step text, never a measurement.
+// The person can set it by hand on the step; the screen says how it was read.
+export const COMPLEXITY = {simple: 'Simples', medium: 'Intermedi\u00e1ria', complex: 'Complexa'};
+const SIMPLE_RE = /\b(documentar|documentacao|readme|preparar a entrega|publicar|formatar|organizar|listar|resumir|resumo|revisar|ortograf\w*|gramatic\w*|traduz\w*|renomear|checklist|configurar|preparar o projeto|ambiente de desenvolvimento|instalar|copiar|converter|pesquisar requisitos|levantar)\b/g;
+const COMPLEX_RE = /\b(arquitetura|arquitetar|funcionalidade principal|integrar|integracao|depurar|depuracao|algoritmo|seguranca|vulnerabilidade\w*|refator\w*|otimiz\w*|desempenho|concorrenc\w*|criptograf\w*|motor|modelagem de dados|validar o fluxo completo)\b/g;
+export function detectComplexity(step) {
+  if (COMPLEXITY[step?.complexity]) return {level: step.complexity, chosen: true, why: 'escolhida por voc\u00ea'};
+  // Only the title and the objective: a deliverable such as "draft for review" says nothing about how hard the step is.
+  const text = fold([step?.title, step?.description].filter(Boolean).join(' '));
+  const cx = [...new Set(text.match(COMPLEX_RE) || [])], sm = [...new Set(text.match(SIMPLE_RE) || [])];
+  if (cx.length) return {level: 'complex', chosen: false, why: `palavras que indicam trabalho dif\u00edcil: ${cx.slice(0, 3).join(', ')}`};
+  if (sm.length) return {level: 'simple', chosen: false, why: `palavras que indicam trabalho leve: ${sm.slice(0, 3).join(', ')}`};
+  return {level: 'medium', chosen: false, why: 'sem sinais claros; assumi intermedi\u00e1ria'};
+}
+// How close to the cell leader still counts as "enough", by the scale of the benchmark. Points are 0-100 scores; ratings are Elo-like.
+export const TOLERANCE = {points: {simple: 12, medium: 6, complex: 1.5}, rating: {simple: 120, medium: 60, complex: 15}};
+export const scaleOfCell = cell => Math.max(...cell.ranked.map(r => Math.abs(Number(r.score)) || 0)) >= 500 ? 'rating' : 'points';
+export const toleranceFor = (cells, level) => { const kinds = new Set(cells.map(scaleOfCell)); return {points: kinds.has('points') ? TOLERANCE.points[level] : null, rating: kinds.has('rating') ? TOLERANCE.rating[level] : null}; };
+
 // ---------- accesses ----------
 const AVAIL = {'Dispon\u00edvel': 'ok', 'Cota baixa': 'low', 'Desconhecida': 'unknown', 'Cota esgotada': 'out', 'Sem acesso': 'none'};
 const AVAIL_RANK = {ok: 0, low: 1, unknown: 2, out: 3, none: 4};
@@ -51,7 +71,7 @@ export function needsOf(step) {
   return NEEDS.filter(([, re]) => re.test(text)).map(([name, , have]) => ({name, have}));
 }
 export function candidatesOf(models, ev, step) {
-  const known = new Set((ev?.capabilities || []).map(c => variantKey(c.variant))), needs = needsOf(step);
+  const known = new Set((ev?.capabilities || []).map(c => variantKey(c.variant))), needs = needsOf(step), price = new Map((ev?.capabilities || []).filter(c => Number.isFinite(c.outputPriceUsd)).map(c => [variantKey(c.variant), c.outputPriceUsd]));
   const groups = new Map(), excluded = [], noVariant = [];
   for (const m of models || []) {
     const state = AVAIL[m.availability] || 'unknown', label = accessText(m);
@@ -61,7 +81,7 @@ export function candidatesOf(models, ev, step) {
     if (state === 'low') warnings.push('Cota baixa.');
     if (state === 'unknown') warnings.push('Disponibilidade desconhecida.');
     if (String(m.tools || '').trim()) for (const n of needs) if (!n.have.test(m.tools)) warnings.push(`As ferramentas cadastradas n\u00e3o citam ${n.name}; confira.`);
-    const key = variantKey(m.name), g = groups.get(key) || {key, variant: m.name, inCatalog: known.has(key), accesses: []};
+    const key = variantKey(m.name), g = groups.get(key) || {key, variant: m.name, inCatalog: known.has(key), price: price.has(key) ? price.get(key) : null, accesses: []};
     g.accesses.push({id: m.id, label, state, warnings}); groups.set(key, g);
   }
   const candidates = [...groups.values()].map(g => ({...g, accesses: g.accesses.sort((a, b) => AVAIL_RANK[a.state] - AVAIL_RANK[b.state])}));
@@ -105,7 +125,7 @@ export function recommend({step, project, models, ev, previous = null, category 
   const chosen = CATEGORY_NAMES.includes(category) ? category : (CATEGORY_NAMES.includes(step?.taskCategory) ? step.taskCategory : '');
   const categories = chosen ? [{name: chosen, why: 'escolhido por voc\u00ea'}] : detected;
   const {candidates, excluded, noVariant} = candidatesOf(models, ev, step);
-  const base = {categories, detected, chosen: !!chosen, excluded, noVariant, candidates, cells: [], skipped: [], notes: [], warnings: [], leader: null, alternatives: [], unmeasured: []};
+  const base = {complexity: detectComplexity(step), categories, detected, chosen: !!chosen, excluded, noVariant, candidates, cells: [], skipped: [], notes: [], warnings: [], leader: null, alternatives: [], unmeasured: []};
   if (!candidates.length) return {...base, status: 'sem-candidatos', headline: 'Nenhuma IA eleg\u00edvel. Cadastre acessos dispon\u00edveis, com a variante, em Meus modelos.'};
   const inCat = candidates.filter(c => c.inCatalog), outCat = candidates.filter(c => !c.inCatalog);
   if (outCat.length) base.notes.push(`Fora do cat\u00e1logo, sem como avaliar: ${outCat.map(c => c.variant).join(', ')}.`);
@@ -161,6 +181,24 @@ export function recommend({step, project, models, ev, previous = null, category 
   }
   out.status = status; out.headline = headlines[status] || headlines.limitada;
   out.leader = status === 'divergente' ? null : top; out.alternatives = order.filter(o => o.key !== top.key || status === 'divergente').slice(0, 4);
+  out.complexity = detectComplexity(step);
+  if (out.leader) {
+    const fit = chooseFit({cells, candidates: inCat.filter(c => measured.has(c.key)), strongest: out.leader, level: out.complexity.level});
+    if (fit) {
+      out.fit = fit; out.strongest = out.leader;
+      const ratio = fit.pick.price !== null && out.leader.price !== null && fit.pick.price > 0 ? out.leader.price / fit.pick.price : null;
+      const lvl = COMPLEXITY[out.complexity.level].toLowerCase();
+      out.evidenceHeadline = out.headline;
+      if (!fit.sameAsStrongest) {
+        out.headline = `Sugest\u00e3o: ${fit.pick.variant}, suficiente para uma etapa ${lvl}. A mais forte \u00e9 ${out.leader.variant}${ratio && ratio >= 1.5 ? ` e custa cerca de ${ratio.toFixed(ratio < 10 ? 1 : 0).replace('.', ',')}x mais por token de sa\u00edda` : ''}: guarde a cota dela para as etapas que pedem mais.`;
+        out.leader = fit.pick; out.leaderIsFit = true;
+        out.alternatives = out.alternatives.filter(x => x.key !== fit.pick.key && x.key !== out.strongest.key);
+      } else out.headline = `${out.headline} Nenhuma IA mais barata chega perto o bastante para uma etapa ${lvl}.`;
+      const gap = [fit.tol.points !== null ? `${fit.tol.points} pontos` : '', fit.tol.rating !== null ? `${fit.tol.rating} pontos de Elo` : ''].filter(Boolean).join(' ou ');
+      out.notes.push(`Etapa lida como ${lvl} (${out.complexity.why}). Considerei suficiente quem fica a at\u00e9 ${gap} da mais forte, em pelo menos 2 de cada 3 resultados em que aparece. O custo \u00e9 o pre\u00e7o de sa\u00edda por milh\u00e3o de tokens publicado pelo fornecedor, uma aproxima\u00e7\u00e3o de quanta cota cada IA consome.`, ...fit.notes);
+      if (out.complexity.level !== 'complex' && candidates.some(c => c.accesses[0]?.state === 'low')) out.notes.push('H\u00e1 acessos com cota baixa; em etapas simples e intermedi\u00e1rias eles ficam por \u00faltimo.');
+    }
+  }
   if (previous?.modelId) {
     const pm = (models || []).find(m => m.id === previous.modelId);
     if (pm?.name) { const pk = variantKey(pm.name), rank = stat.get(pk);
@@ -168,6 +206,32 @@ export function recommend({step, project, models, ev, previous = null, category 
       else if (rank) out.notes.push(`A etapa anterior usa ${pm.name}, que aparece com ${rank.wins} vit\u00f3ria(s) em ${rank.cells} resultado(s) aqui. Trocar de IA exige levar o contexto; o kit da etapa faz isso.`); }
   }
   return out;
+}
+
+// The suggestion that matches the need: among the AIs close enough to the strongest one for this level of difficulty, the one that costs the least
+// quota (published output price per million tokens, a proxy for how much quota each call uses). Complex steps use a very tight margin.
+const QUOTA_ORDER = {ok: 0, unknown: 1, low: 2};
+export function chooseFit({cells, candidates, strongest, level}) {
+  const tol = toleranceFor(cells, level), within = (cell, r) => cell.ranked[0].score - r.score <= (scaleOfCell(cell) === 'rating' ? tol.rating : tol.points) + 1e-9;
+  const need = Math.max(1, Math.ceil(cells.length / 2)), rows = [];
+  for (const c of candidates) {
+    const mine = cells.map(cell => ({cell, r: cell.ranked.find(x => x.key === c.key)})).filter(x => x.r);
+    if (!mine.length) continue;
+    const ok = mine.filter(x => within(x.cell, x.r)).length;
+    const enough = mine.length >= need && ok / mine.length >= 2 / 3;
+    const gaps = mine.map(x => (x.cell.ranked[0].score - x.r.score) / (scaleOfCell(x.cell) === 'rating' ? 100 : 1));
+    rows.push({...c, enough, appears: mine.length, ok, avgGap: gaps.reduce((a, b) => a + b, 0) / gaps.length, access: c.accesses[0]});
+  }
+  const pool = rows.filter(r => r.enough);
+  if (!pool.length) return null;
+  const quota = r => level === 'complex' ? 0 : (QUOTA_ORDER[r.access?.state] ?? 1);
+  const cost = r => r.price === null ? Infinity : r.price;
+  pool.sort((a, b) => quota(a) - quota(b) || cost(a) - cost(b) || a.avgGap - b.avgGap || a.variant.localeCompare(b.variant, 'pt-BR'));
+  const pick = pool[0], notes = [];
+  if (pick.price === null && pool.some(r => r.price !== null)) notes.push(`O pre\u00e7o de sa\u00edda de ${pick.variant} n\u00e3o est\u00e1 no cat\u00e1logo; ela foi escolhida por n\u00e3o haver op\u00e7\u00e3o mais barata que sirva.`);
+  const nopr = pool.filter(r => r.price === null && r.key !== pick.key).map(r => r.variant);
+  if (nopr.length) notes.push(`Sem pre\u00e7o no cat\u00e1logo, n\u00e3o entraram na compara\u00e7\u00e3o de custo: ${nopr.join(', ')}.`);
+  return {pick, pool, rows, tol, notes, sameAsStrongest: !!strongest && pick.key === strongest.key};
 }
 
 // All steps of a plan, in execution order, for the overview.

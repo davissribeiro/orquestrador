@@ -30,3 +30,5 @@ Próximas, sem data:
 - **Ajuste fino de navegabilidade e visual**, com o agente de frontend: cartões com a mesma altura em Meus modelos, Catálogo e Projetos; planejamento; catálogo.
 - **Ferramentas de código com agentes** (Antigravity, Codex, Claude Code e semelhantes): depende da pesquisa em Prompt-pesquisa-helium-v6-ferramentas-de-codigo.md. Hoje o app só avisa que a nota de programação depende do agente.
 - **Banco de dados**, depois da 1.0, como o usuário pediu: guardar os dados dos projetos e, de documentos, só os kits. Precisa de decisão antes: onde guardar (hoje tudo fica no navegador, sem servidor), quem acessa, login e backup. O app hoje funciona sem servidor, sem API e sem custo.
+
+**v1.0.1 entregue** (26/12/2026): ajustes da sugestão (potência × necessidade × cota) e das notas do usuário. Próximos: resultado da pesquisa de ferramentas de código, banco de dados e ajuste fino de visual.

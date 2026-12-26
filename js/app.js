@@ -9,7 +9,7 @@ import {suggestIntake,kinds} from './intake.js';
 import {loadWithRev,save,listSnapshots,readSnapshot,ensureSnapshot,StaleError,counts,isEmpty} from './storage.js';
 
 // Must match VERSION in sw.js and the version shown in the sidebar.
-const APP_VERSION='1.0';
+const APP_VERSION='1.0.1';
 function workerVersion(){const c=navigator.serviceWorker.controller;if(!c)return Promise.resolve(null);return new Promise(res=>{const ch=new MessageChannel();ch.port1.onmessage=e=>res(e.data&&e.data.version||null);c.postMessage({type:'version'},[ch.port2]);setTimeout(()=>res(null),1500)})}
 const $=s=>document.querySelector(s),view=$('#view'),status=$('#status');
 const uid=()=>crypto.randomUUID();
@@ -18,13 +18,13 @@ const H=helpers(esc);
 const normalizeAccessName = v => (v??'').normalize('NFC').trim().replace(/\s+/g,' ').toLocaleLowerCase('pt-BR');
 const accessKey=m=>JSON.stringify(['name','platform','plan','accessMode','reasoning','accessLabel','tools','constraints'].map(k=>(m[k]||(k==='accessMode'?accessModes[0]:'')).trim().replace(/\s+/g,' ').toLowerCase()));
 const fields=['name','platform','plan','reasoning','availability','tools','constraints'];
-const TITLES={home:'Início',analyzer:'Analisar',projects:'Projetos',planner:'Planejamento',models:'Meus modelos',catalog:'Catálogo geral',tools:'Ferramentas',settings:'Configurações'};
+const TITLES={home:'Início',analyzer:'An\u00e1lise',projects:'Projetos',planner:'Planejamento',models:'Meus modelos',catalog:'Catálogo geral',tools:'Ferramentas',settings:'Configurações'};
 
 let data,page='home',busy=false;
 // Estado de interface: formulários só aparecem quando abertos (creating) ou em edição (editing).
 let editing=null,creating=null,draft='',prefill=null,modelsTab='models',projectFilter='',focusPanel=false;
 let formBaseline='';
-let planProject=null,analyzerSeed='',analyzerProject=null,analyzerSeedText='';
+let planProject=null,analyzerSeed='';
 
 const defaults=()=>({schema:1,theme:'light',demands:[],projects:[],models:[],experiences:[]});
 const clone=()=>structuredClone(data);
@@ -77,12 +77,12 @@ function canLeave(){return !busy&&(!hasUnsaved()||confirm('Há dados não salvos
 window.addEventListener('beforeunload',e=>{if(hasUnsaved()){e.preventDefault();e.returnValue=''}});
 function go(p){
   if(p==='demands')p='home';
-  page=p;clearForm();planProject=null;analyzerProject=null;analyzerSeed='';say('');
+  page=p;clearForm();planProject=null;analyzerSeed='';say('');
   render();window.scrollTo(0,0);
 }
 
 function render(){
-  const cur=page==='planner'?'projects':page;
+  const cur=page==='planner'?'projects':page==='analyzer'?'home':page;
   document.querySelectorAll('#nav button').forEach(b=>{const on=b.dataset.page===cur;b.classList.toggle('active',on);b.setAttribute('aria-current',on?'page':'false')});
   document.title=(TITLES[page]||'')+' · Orquestrador';
   const state={editing,creating,draft,prefill,modelsTab,projectFilter};
@@ -92,7 +92,7 @@ function render(){
     return;
   }
   if(page==='planner'){mountPlanner(view,plannerContext());return}
-  if(page==='analyzer'){const seed=analyzerSeed;analyzerSeed='';mountAnalyzer(view,data,esc,seed,analyzerHooks());return}
+  if(page==='analyzer'){const seed=analyzerSeed;analyzerSeed='';mountAnalyzer(view,data,esc,seed,{});return}
   if(page==='tools'){mountKits(view);return}
   if(page==='home')view.innerHTML=homeView(data,state,H);
   if(page==='projects')view.innerHTML=projectsView(data,state,H);
@@ -110,20 +110,6 @@ function openProjectDraft(text,sourceId,kind='project'){
   go('projects');creating='project';prefill={state:'Planejado',...projectFields,originalRequest:text,sourceId,returnTo,kind};focusPanel=true;render();
 }
 const planFor=buildWorkPlan;
-function analyzerHooks(){
-  if(!analyzerProject)return {};
-  return {onPlan:async text=>{
-    if(busy)return;const n=clone();
-    if(analyzerProject&&text===analyzerSeedText){
-      const p=n.projects.find(x=>x.id===analyzerProject);
-      if(p){planProject=p.id;page='planner';if(p.plan){render();return}
-        const r=planFor(projectText(p));
-        if(r.ok){p.plan=r.plan;await commit(n,'Planejamento criado e salvo no projeto.')}else render();
-        return}
-    }
-    say('Para criar outro projeto, use Novo pedido no Início.');
-  }};
-}
 function plannerContext(){
   return {data,esc,projectId:planProject,projectText,setStatus:say,
     savePlan:(id,plan,msg,opts)=>{const n=clone(),p=n.projects.find(x=>x.id===id);if(!p)return;p.plan=plan;return commit(n,msg,opts)},
@@ -244,7 +230,7 @@ view.addEventListener('click',async e=>{
   const nav=e.target.closest('[data-nav]');if(nav){if(canLeave())go(nav.dataset.nav);return}
   const b=e.target.closest('[data-action]');if(!b||busy)return;
   const a=b.dataset.action,id=b.dataset.id;let n=clone(),snap=false;
-  const replacesForm=['open','cancel','tab','filter-projects','edit','edit-demand','analyze-saved','analyze-project','plan-project'];
+  const replacesForm=['open','cancel','tab','filter-projects','edit','edit-demand','analyze-saved','plan-project'];
   if(replacesForm.includes(a)&&!canLeave())return;
   if(a==='open'){if(id==='demand'&&page!=='home')return;creating=id;editing=null;prefill=null;draft='';focusPanel=true;if(id==='experience')modelsTab='experiences';if(id==='model')modelsTab='models';render();return}
   if(a==='intake-back'&&draft?.suggestion){
@@ -262,9 +248,8 @@ view.addEventListener('click',async e=>{
   if(a==='edit'){clearForm();editing=id;focusPanel=true;render();return}
   if(a==='analyze-saved'){
     const text=n.demands.find(d=>d.id===id)?.text||'';clearForm();
-    analyzerProject=null;analyzerSeed=text;page='analyzer';render();return;
+    analyzerSeed=text;page='analyzer';render();return;
   }
-  if(a==='analyze-project'){const p=n.projects.find(x=>x.id===id);if(!p)return;const text=projectText(p);clearForm();analyzerProject=id;analyzerSeed=text;analyzerSeedText=text;page='analyzer';render();return}
   if(a==='plan-project'){
     const p=n.projects.find(x=>x.id===id);if(!p)return;clearForm();planProject=id;page='planner';
     if(p.plan){render();return}

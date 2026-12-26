@@ -111,3 +111,9 @@ Observações do teste do usuário: os dois arquivos marcados como gerados estav
 - **Cobertura de dados:** poucos benchmarks medem tipos como revisão de texto, documentos longos, imagem e vídeo. Nesses casos a resposta é sem evidência suficiente. A cobertura só melhora com mais medições no catalogo.
 - **Aviso de versão nova:** corrigido para comparar versões, mas o gatilho exato que o usuário viu não foi reproduzido. Se voltar a aparecer fora de hora, mande o print.
 - Testar no Brave (PC e Android): janelas `<dialog>`, escolha de arquivos, download do kit, cópia para a área de transferência e a sugestão com as suas IAs reais.
+
+## Após v1.0.1
+- **Unificar a Análise da demanda com a sugestão por etapa:** hoje são dois motores (ranking.json e evidence.json) e podem discordar.
+- **Cota de verdade:** o app não conhece os limites da sua assinatura. Cadastrar um limite por acesso (mensagens por período, por exemplo) permitiria poupar cota de forma mais precisa que o preço por token.
+- **Preço ausente:** Gemini Titanium, Gemini 3.8 Flash, gemini-decision-2, Muse Wonder Full e Amazon Ergo ficam sem preço no catálogo.
+- **Margens e palavras de dificuldade** são heurísticas; vale revisá-las com o uso real.

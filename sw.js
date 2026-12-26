@@ -1,4 +1,4 @@
-const VERSION='1.0';
+const VERSION='1.0.1';
 const CACHE='orquestrador-'+VERSION;
 const FILES=['./','./index.html','./css/app.css','./js/app.js','./js/intake.js','./js/views.js','./js/storage.js','./data/catalog.json','./data/knowledge.json','./js/knowledge.js','./js/evidence.js','./js/catalog-order.js','./js/prompts.js','./js/step-run.js','./js/plan-md.js','./js/plan-merge.js','./js/kit-update.js','./js/kit-ui.js','./js/file-match.js','./js/recommend.js','./js/rec-ui.js','./data/evidence.json','./js/kits.js','./js/analyzer.js','./js/ranking.js','./js/planner.js','./js/planner-ui.js','./data/ranking.json','./vendor/jszip.min.js','./manifest.webmanifest','./assets/icon.svg','./assets/icon-192.png','./assets/icon-512.png'];
 // Instalação: baixa tudo da rede, ignorando o cache HTTP (o GitHub Pages guarda arquivos por cerca de 10 minutos).

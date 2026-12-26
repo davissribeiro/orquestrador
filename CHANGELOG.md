@@ -1,3 +1,18 @@
+## 1.0.1
+**Sugestão que alinha potência, necessidade e cota.** Antes, a sugestão era sempre a IA mais forte. Agora:
+- A etapa ganha uma **dificuldade** (simples, intermediária ou complexa), lida do título e do objetivo e mostrada com o motivo. Você pode trocar na janela de sugestão e guardar na etapa.
+- A **mais forte** continua sendo calculada e aparece em uma seção própria. A **sugestão** passa a ser a IA mais barata que chega perto o bastante da mais forte: até 12 pontos (120 de Elo) em etapa simples, 6 (60) em intermediária e 1,5 (15) em complexa, em pelo menos 2 de cada 3 resultados em que aparece. Quem foi medido em poucos resultados não conta como suficiente.
+- O custo é o **preço de saída por milhão de tokens** publicado nas páginas oficiais (campo `outputPriceUsd`, 23 variantes). É uma aproximação de quanta cota cada chamada consome. Quem não tem preço no catálogo só é escolhida se nenhuma opção com custo conhecido servir, e a tela diz isso.
+- **Cota:** em etapas simples e intermediárias, acessos com cota baixa ficam por último e os de disponibilidade desconhecida ficam depois dos disponíveis. Em etapa complexa a cota não muda a escolha.
+- Exemplo real: na etapa de interface, em vez do GPT-6.3 Astra (o mais forte, 5x mais caro por token), a sugestão é o Gemini Helium; nas etapas complexas continua o mais forte.
+**Notas do usuário.**
+- A Análise saiu do menu (e o grupo Laboratório também): só é acessível pelo botão Análise das demandas. A palavra “experimental” saiu de todo o aplicativo.
+- O botão Análise dos projetos saiu (cartões do Início e da aba Projetos). A análise de projeto é só a sugestão por etapa, dentro do planejamento.
+- A tela **Executar etapa** repete a sugestão da etapa, com os botões Usar e Ver análise. Usar apenas escolhe a IA na tela; ela só é guardada ao Salvar. Nada é escolhido sozinho.
+- Na janela de uma etapa aberta pelas Sugestões de IA do plano, há o botão Voltar às sugestões do plano.
+- A tabela do plano mostra a IA sugerida, a mais forte (quando difere) e a dificuldade.
+**Defeitos pegos pelos testes e corrigidos.** (1) A palavra “revisão” no texto de entrega (“esboço para revisão”) fazia uma etapa de interface parecer simples: agora só o título e o objetivo contam e “revisão” solta saiu da lista. (2) O botão Voltar ao automático não aparecia quando só a dificuldade estava guardada. (3) A IA sugerida aparecia repetida em Alternativas.
+
 ## 1.0
 **Sugestão de IA por etapa (o objetivo da 1.0).**
 - Cada etapa, na visão completa, mostra uma linha com a evidência e a IA à frente. O botão Sugestão de IA abre a análise: tipo de trabalho, quem lidera, de quais benchmarks, o que não foi medido, as IAs fora da análise e o motivo. Um botão Usar escolhe a IA na etapa. O botão Sugestões de IA do plano mostra uma linha por etapa.

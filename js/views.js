@@ -62,7 +62,7 @@ export function homeView(d,s,h){
   const recent=[...d.projects].reverse().slice(0,4);
   return head('O que vamos fazer hoje?','Descreva seu pedido e escolha como cadastrar.',h.button('open','demand','Novo pedido','primary'))+demandPanel(d,s,h)
     + '<div class="section-title"><h2>Demandas registradas</h2></div>'+demandCards(d.demands,h)
-    + (recent.length ? `<div class="section-title"><h2>Projetos recentes</h2><button type="button" data-nav="projects">Ver todos</button></div><div class="cards">${recent.map(p => `<article class="card"><span class="tag">${esc(p.state)}</span><h2>${esc(p.name)}</h2>${planProgress(p)}<div class="row">${button('plan-project', p.id, p.plan ? 'Abrir planejamento' : 'Planejar', 'primary')}${button('analyze-project', p.id, 'Análise')}</div></article>`).join('')}</div>` : '');
+    + (recent.length ? `<div class="section-title"><h2>Projetos recentes</h2><button type="button" data-nav="projects">Ver todos</button></div><div class="cards">${recent.map(p => `<article class="card"><span class="tag">${esc(p.state)}</span><h2>${esc(p.name)}</h2>${planProgress(p)}<div class="row">${button('plan-project', p.id, p.plan ? 'Abrir planejamento' : 'Planejar', 'primary')}</div></article>`).join('')}</div>` : '');
 }
 
 /* ---------- Projetos ---------- */
@@ -80,7 +80,7 @@ export function projectsView(d, s, h) {
   const chips = d.projects.length ? `<div class="seg" role="group" aria-label="Filtrar por situação">${['', ...states].map(st => `<button type="button" data-action="filter-projects" data-id="${esc(st)}" aria-pressed="${filter === st}">${st || 'Todos'}<span class="count">${count(st)}</span></button>`).join('')}</div>` : '';
   return head('Projetos', 'Organize trabalhos sem depender de um chat. Planeje, analise e acompanhe cada projeto.')
     + panel + chips
-    + (list.length ? `<div class="cards" style="margin-top:16px">${list.map(x => `<article class="card"><div class="row"><span class="tag">${esc(x.state)}</span></div><h2>${esc(x.name)}</h2><p class="clamp">${esc(x.objective || (x.description && !x.description.startsWith(x.name) ? x.description : ''))}</p>${x.deliverable?`<p class="meta">Entrega: ${esc(x.deliverable)}</p>`:''}${planProgress(x)}<div class="row">${button('plan-project', x.id, x.plan ? 'Abrir planejamento' : 'Planejar', 'primary')}${button('analyze-project', x.id, 'Análise')}${button('edit', x.id, 'Editar')}${button('delete-project', x.id, 'Excluir', 'danger')}</div></article>`).join('')}</div>`
+    + (list.length ? `<div class="cards" style="margin-top:16px">${list.map(x => `<article class="card"><div class="row"><span class="tag">${esc(x.state)}</span></div><h2>${esc(x.name)}</h2><p class="clamp">${esc(x.objective || (x.description && !x.description.startsWith(x.name) ? x.description : ''))}</p>${x.deliverable?`<p class="meta">Entrega: ${esc(x.deliverable)}</p>`:''}${planProgress(x)}<div class="row">${button('plan-project', x.id, x.plan ? 'Abrir planejamento' : 'Planejar', 'primary')}${button('edit', x.id, 'Editar')}${button('delete-project', x.id, 'Excluir', 'danger')}</div></article>`).join('')}</div>`
       : d.projects.length ? empty('Nenhum projeto com esta situação.') : empty('Você ainda não tem projetos. Para criar um, use Novo pedido no Início.'));
 }
 

@@ -1,4 +1,4 @@
-# Inventário do Orquestrador v1.0
+# Inventário do Orquestrador v1.0.1
 
 - `CHANGELOG.md`
 - `LISTA_ARQUIVOS.md`
@@ -70,6 +70,7 @@
 - `tests/VALIDACAO.md`
 - `tests/access.test.py`
 - `tests/browser.test.py`
+- `tests/build_costs.py`
 - `tests/build_evidence.py`
 - `tests/build_evidence_092.py`
 - `tests/core.test.mjs`
@@ -78,6 +79,8 @@
 - `tests/fichas.test.py`
 - `tests/fichas_lib.py`
 - `tests/file-match.test.mjs`
+- `tests/fit-ui.test.py`
+- `tests/fit.test.mjs`
 - `tests/intake.test.py`
 - `tests/kit-update.test.mjs`
 - `tests/phases.test.mjs`

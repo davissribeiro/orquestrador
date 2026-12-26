@@ -104,7 +104,7 @@ export function recommend(analysis, metrics, models) {
 const ordinal = n => n + '.';
 
 export function mountAnalyzer(view, data, esc, initial = '', hooks = {}) {
-  view.innerHTML = `<div class="page-head"><div><h1>Análise experimental</h1><p>Motor local experimental por palavras-chave e benchmarks. Não é uma IA semântica. Não envia seu texto a terceiros.</p></div></div><div class="card analysis-input"><label>Demanda<textarea id="analysis-text" maxlength="100000">${esc(initial)}</textarea></label><div class="row"><button id="analyze-now" class="primary" type="button">Analisar</button></div></div><div id="analysis-result" aria-live="polite"></div>`;
+  view.innerHTML = `<div class="page-head"><div><h1>Análise</h1><p>An\u00e1lise local por palavras-chave e benchmarks. Não \u00e9 uma IA semântica. Não envia seu texto a terceiros. Para uma sugestão por etapa, com a sua disponibilidade e o custo de cada IA, crie o projeto e use Sugestão de IA no planejamento.</p></div></div><div class="card analysis-input"><label>Demanda<textarea id="analysis-text" maxlength="100000">${esc(initial)}</textarea></label><div class="row"><button id="analyze-now" class="primary" type="button">Analisar</button></div></div><div id="analysis-result" aria-live="polite"></div>`;
   const q = id => view.querySelector('#' + id);
   let metrics, lastText = '';
 

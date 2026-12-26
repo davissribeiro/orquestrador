@@ -5452,7 +5452,8 @@
     "limitacoes": [
      "Corte de conhecimento: março de 2026 (conforme v1/v2; trecho não reexibido nesta consulta). | Limite geral da Gemini API registrado na v1: arquivo de entrada 2 GB e armazenamento 20 GB (não reexibido nos snippets desta revisão)."
     ]
-   }
+   },
+   "outputPriceUsd": 7.5
   },
   {
    "variant": "Gemini 4 Neon",
@@ -5510,7 +5511,8 @@
     "ferramentas": [
      "Demais itens registrados na v2 (File search, Function calling, Grounding Search/Maps, Structured outputs, Tool retrieval preview, URL context, Batch/Flex/Priority, Image generation e Live API não suportados) mantidos por consistência com a v2 (não visíveis nos trechos truncados desta consulta)."
     ]
-   }
+   },
+   "outputPriceUsd": 15.0
   },
   {
    "variant": "Gemini 4 Carbon",
@@ -5565,7 +5567,8 @@
     "limitacoes": [
      "Limites detalhados de arquivo do Google Cloud registrados na v1 (3.000 imagens/PDFs, 6.500 multimodais c/ texto simples, 10 vídeos, 1.000 áudios, inline 256 MB, Cloud Storage 2 GiB - 500 KiB, URL HTTP/S 15 MiB) mantidos sem reexibição no snippet desta consulta."
     ]
-   }
+   },
+   "outputPriceUsd": 20.0
   },
   {
    "variant": "Gemini 4 Hydrogen",
@@ -5605,7 +5608,8 @@
      "url": "https://blog.github.com/changelog/2026-12-15-github-copilot-models-deprecated-on-december-14-2026/"
     }
    ],
-   "gaps": {}
+   "gaps": {},
+   "outputPriceUsd": 7.5
   },
   {
    "variant": "Gemini 4 Argon",
@@ -5636,7 +5640,8 @@
      "url": "https://blog.github.com/changelog/2026-12-15-github-copilot-models-deprecated-on-december-14-2026/"
     }
    ],
-   "gaps": {}
+   "gaps": {},
+   "outputPriceUsd": 20.0
   },
   {
    "variant": "Gemini Titanium",
@@ -5724,7 +5729,8 @@
      "url": "https://deepmind.google/models/model-cards/gemini-3-5-flash-lite/"
     }
    ],
-   "gaps": {}
+   "gaps": {},
+   "outputPriceUsd": 2.5
   },
   {
    "variant": "Gemini 3.8 Flash",
@@ -5880,7 +5886,8 @@
      "data": "2026-12-15"
     }
    ],
-   "gaps": {}
+   "gaps": {},
+   "outputPriceUsd": 40.0
   },
   {
    "variant": "GPT-6.2 Sol",
@@ -5928,7 +5935,8 @@
      "url": "https://techcommunity.microsoft.com/blog/microsoft-copilot-blog/available-today-openais-gpt-6-2-sol-and-gpt-6-2-astra-in-microsoft-copilot/4574229"
     }
    ],
-   "gaps": {}
+   "gaps": {},
+   "outputPriceUsd": 10.0
   },
   {
    "variant": "GPT-6.1 Terra",
@@ -5976,7 +5984,8 @@
      "url": "https://learn.microsoft.com/en-us/microsoft-copilot-studio/agents-experience/authoring-agent-model-availability"
     }
    ],
-   "gaps": {}
+   "gaps": {},
+   "outputPriceUsd": 5.0
   },
   {
    "variant": "GPT-6 Luna",
@@ -6022,7 +6031,8 @@
      "url": "https://learn.microsoft.com/en-us/microsoft-copilot-studio/agents-experience/authoring-agent-model-availability"
     }
    ],
-   "gaps": {}
+   "gaps": {},
+   "outputPriceUsd": 0.5
   },
   {
    "variant": "Claude Fable 5.2",
@@ -6106,7 +6116,8 @@
     "limitacoes": [
      "Não disponível no plano Claude Free."
     ]
-   }
+   },
+   "outputPriceUsd": 40.0
   },
   {
    "variant": "Claude Opus 5.5",
@@ -6164,7 +6175,8 @@
     "Planos exatos do app Claude (Free/Pro/Max/Ultra/Team/Enterprise) para Opus 5.5 não apareceram detalhados linha a linha.",
     "Limite de tamanho de arquivo/PDF e status de marca d'água específico para Opus 5.5 não encontrados nos snippets.",
     "A linha '$8 / $40 | Adaptive (always on) | high' no snippet truncado de comparação da página de overview refere-se a outro modelo da tabela (como Fable 5.2); a especificação e os guias do Opus 5.5 confirmam effort padrão 'medium'."
-   ]
+   ],
+   "outputPriceUsd": 20.0
   },
   {
    "variant": "Claude Sonnet 5.5",
@@ -6232,7 +6244,8 @@
     "Não confirmado nos snippets se o Sonnet 5.5 aparece no plano Free de claude.ai, nem o valor padrão exato de effort no Claude Code/apps.",
     "Versão exata do computer_toolset (20260801) não veio literalmente no snippet do Sonnet 5.5, apenas a rejeição de computer_20251124 e menção ao 'toolset'.",
     "Limite de tamanho de upload de arquivo/PDF não encontrado nos snippets."
-   ]
+   ],
+   "outputPriceUsd": 10.0
   },
   {
    "variant": "Claude Haiku 5.5",
@@ -6296,7 +6309,8 @@
     "Tabela de compatibilidade exata por versão de ferramenta (web_search, web_fetch, code_execution, tool_search, mcp_toolset) não exibida integralmente nos snippets.",
     "Preço de 5m cache write e data de corte de treinamento separada não apareceram no snippet.",
     "Confirmação textual direta de anúncio de substituição em Team e Enterprise não encontrada separadamente do artigo de contexto pago."
-   ]
+   ],
+   "outputPriceUsd": 0.5
   },
   {
    "variant": "Muse Wonder Full",
@@ -6399,7 +6413,8 @@
     "limitacoes": [
      "Saída máxima: não encontrado nos trechos oficiais abertos nesta verificação (v3Parcial em A3_base_restante.json cita 524.288, divergindo de v1/v2, sem confirmação no snippet retornado de dev.meta.ai/docs/muse-wonder). | Corte de conhecimento: não encontrado nos trechos oficiais retornados. | No Google Cloud Marketplace (global), trecho visível confirma Input Cache Read Tokens a US$ 0,20/1M (linhas de entrada e saída vieram truncadas)."
     ]
-   }
+   },
+   "outputPriceUsd": 20.0
   },
   {
    "variant": "Muse Ember 1.1",
@@ -6466,7 +6481,8 @@
     "limitacoes": [
      "Saída máxima: não encontrado nos trechos oficiais retornados nesta verificação (v1 e v2 de A3_base_restante.json citam 524.288 tokens, mas não reapareceu no snippet de dev.meta.ai). | Corte de conhecimento: não encontrado nos trechos oficiais retornados."
     ]
-   }
+   },
+   "outputPriceUsd": 0.35
   },
   {
    "variant": "DeepSeek V4.1 Flash 1214",
@@ -6501,7 +6517,8 @@
     "limitacoes": [
      "Saída máxima: o model card recomenda max_tokens >= 256K, temperature 1.0 e top_p 1.0 (o teto exato de 384K citado em A3_base_restante.json não apareceu nos snippets desta rodada). | Preço confirmado na tabela oficial: saída no pico US$ 1,20 por 1M tokens; comunicado oficial de 10/09/2026 (news260910) estabelece tarifas off-peak como 50% das tarifas de pico (os valores literais de cache hit, cache miss e saída off-peak ficaram truncados no snippet de pricing nesta verificação; v2 em A3_base_restante.json registra US$ 0,006/US$ 0,30/US$ 1,20 pico e US$ 0,003/US$ 0,15/US$ 0,60 off-peak). | Corte de conhecimento e limite de tamanho de arquivo/anexo: não encontrados nos trechos oficiais retornados."
     ]
-   }
+   },
+   "outputPriceUsd": 1.2
   },
   {
    "variant": "Qwen4 Max",
@@ -6533,7 +6550,8 @@
     "limitacoes": [
      "Corte de conhecimento não encontrado nas páginas oficiais consultadas."
     ]
-   }
+   },
+   "outputPriceUsd": 4.5
   },
   {
    "variant": "Kimi K3.1 Pro",
@@ -6585,7 +6603,8 @@
     "limitacoes": [
      "Corte de conhecimento, valores numéricos das faixas de rate limits (RPM/TPM/TPD por recarga acumulada) e timeout exato em segundos não encontrados nos trechos oficiais acessados."
     ]
-   }
+   },
+   "outputPriceUsd": 10.0
   },
   {
    "variant": "GLM-5.4",
@@ -6631,7 +6650,8 @@
      "url": "https://aws.amazon.com/about-aws/whats-new/2026/12/amazon-bedrock-glm-5-4/"
     }
    ],
-   "gaps": {}
+   "gaps": {},
+   "outputPriceUsd": 4.4
   },
   {
    "variant": "MiniMax-M4",
@@ -6666,7 +6686,8 @@
     "limitacoes": [
      "Corte de conhecimento, licença dos pesos e limite de tamanho de arquivo não encontrados nas páginas consultadas."
     ]
-   }
+   },
+   "outputPriceUsd": 3.1
   },
   {
    "variant": "Mistral 5 Flash",
@@ -6700,7 +6721,8 @@
     "limitacoes": [
      "Corte de conhecimento, rate limits e tamanho máximo de arquivo não encontrados nas páginas acessadas."
     ]
-   }
+   },
+   "outputPriceUsd": 0.6
   },
   {
    "variant": "Grok 4.7",
@@ -6766,7 +6788,8 @@
     "ferramentas": [
      "Release notes da plataforma Grok API também listam Remote MCP Tools e Collections Search Tool (sem confirmação isolada por modelo para grok-4.7 no snippet)."
     ]
-   }
+   },
+   "outputPriceUsd": 6.0
   },
   {
    "variant": "Amazon Ergo",

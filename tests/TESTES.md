@@ -61,3 +61,6 @@ build_evidence_092.py aplica a pesquisa sobre a base da v0.9.1. Os testes de evi
 
 ## v1.0
 `node tests/recommend.test.mjs`, `node tests/file-match.test.mjs` e `python tests/rec.test.py URL`.
+
+## v1.0.1
+`node tests/fit.test.mjs`, `python tests/fit-ui.test.py URL`. `python tests/build_costs.py` recria o campo `outputPriceUsd`.

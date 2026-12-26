@@ -47,3 +47,11 @@ Sem quebras de linha, um item novo em ARQUIVOS FINAIS só começa em um espaço 
 **Estado.** O valor guardado continua `Pendente`; o rótulo é Não iniciado. Trocar o valor invalidaria planos e backups e janelas com código anterior.
 **Nomes de arquivo.** Mesmo nome = ignorando só a caixa. Equivalente = sem acentos, caixa e separadores, e sem um “_0” final de versão. Provável = mesma extensão, mesmos números de versão, letras parecidas e um vencedor claro. Versões diferentes e extensões diferentes nunca casam. O kit mantém o nome do arquivo anexado; o registro só muda quando a pessoa pede.
 **Kit.** O kit anterior é lido, não copiado. Arquivos novos sempre entram. A lista (entradas mais arquivos gerados) filtra o kit anterior.
+
+## v1.0.1
+**Potência × necessidade × cota.** A sugestão não é a IA mais forte: é a mais barata que é suficiente. O custo é o preço de saída por milhão de tokens publicado pelo fornecedor (`outputPriceUsd`, gerado por `tests/build_costs.py` a partir das fichas de fonte oficial; 5 variantes ficam sem preço). Ele aproxima o consumo de cota, mas **não é o custo da sua assinatura**: uma assinatura de chat limita por mensagens e o app não conhece esse limite. Por isso o acesso com cota baixa ou desconhecida também pesa na ordem.
+**Dificuldade.** Leitura por palavras do título e do objetivo (não da entrega), com a palavra difícil vencendo a leve e “intermediária” como padrão. É uma heurística e a tela diz como leu; a pessoa pode sobrescrever.
+**Margens.** 12, 6 e 1,5 pontos para escalas de 0 a 100; 120, 60 e 15 para escalas de Elo (nota a partir de 500). São escolhas práticas, sem base estatística: as fontes não publicam margem de erro. Podem ser ajustadas em `TOLERANCE` (js/recommend.js).
+**Suficiente.** Aparecer em pelo menos metade dos resultados da comparação e ficar dentro da margem em 2 de cada 3 dos que aparece.
+**Onde não se aplica.** Evidência divergente, única opção e sem evidência continuam como antes: não há “mais forte” claro para comparar custo.
+**Análise.** A página Análise (por demanda) usa o motor antigo, baseado em `ranking.json`, e pode discordar da sugestão por etapa, que usa `evidence.json`. A página avisa isso. Unificar os dois fica como pendência.

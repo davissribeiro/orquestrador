@@ -33,7 +33,7 @@ with sync_playwright() as p:
         c1 = page.locator('article').filter(has_text='Consolidar esta planilha'); c2 = page.locator('article').filter(has_text='Preciso melhorar')
         for c in (c1, c2): expect(c.get_by_role('button', name='Reavaliar', exact=True)).to_be_visible(); expect(c.get_by_role('button', name='Editar', exact=True)).to_have_count(0); expect(c.get_by_role('button', name='Criar projeto', exact=True)).to_have_count(0)
         expect(c1.get_by_role('button', name='An\u00e1lise', exact=True)).to_be_visible(); expect(c2.get_by_role('button', name='An\u00e1lise', exact=True)).to_have_count(0)
-        expect(page.locator('#view').get_by_role('button', name='An\u00e1lise experimental', exact=True)).to_have_count(0)
+        expect(page.get_by_role('button', name=re.compile('experimental', re.I))).to_have_count(0); expect(page.locator('#nav [data-page="analyzer"]')).to_have_count(0)
         click('Reavaliar', c2); expect(page.get_by_text('Mude ou complemente sua ideia para reavaliar.')).to_be_visible(); expect(page.get_by_role('heading', name='Reavaliar demanda')).to_be_visible()
         page.locator('[name="text"]').fill('Revisar gramaticalmente um documento word de 20 paginas e devolver ele revisado.'); click('Continuar'); expect(page.locator('[data-readonly-text]')).to_contain_text('Revisar gramaticalmente'); click('Continuar')
         assert [d['kind'] for d in db()['demands'] if 'Revisar' in d['text']] == ['task'] and len(db()['demands']) == 2, 'reavaliar substitui, n\u00e3o duplica'
@@ -42,7 +42,7 @@ with sync_playwright() as p:
         click('Reavaliar', page.locator('article').filter(has_text='Revisar gramaticalmente')); page.locator('[name="text"]').fill('Criar um aplicativo para analisar partidas de xadrez em arquivo PGN com Stockfish e mostrar os resultados.')
         click('Continuar'); click('Continuar'); expect(page.get_by_role('heading', name='Projetos', exact=True)).to_be_visible(); page.locator('[name="name"]').fill('Xadrez PGN'); click('Criar projeto', page.locator('form.panel'))
         assert len(db()['demands']) == 1 and len(db()['projects']) == 1
-        nav('home'); card_p = page.locator('article').filter(has_text='Xadrez PGN'); expect(card_p.get_by_role('button', name='Planejar', exact=True)).to_be_visible(); expect(card_p.get_by_role('button', name='An\u00e1lise', exact=True)).to_be_visible()
+        nav('home'); card_p = page.locator('article').filter(has_text='Xadrez PGN'); expect(card_p.get_by_role('button', name='Planejar', exact=True)).to_be_visible(); expect(card_p.get_by_role('button', name='An\u00e1lise', exact=True)).to_have_count(0)
         # ---- suggestion with no accesses
         card_p.get_by_role('button', name='Planejar', exact=True).click(); expect(page.locator('.mini')).to_have_count(5)
         expect(page.get_by_text('N\u00e3o iniciado', exact=True).first).to_be_visible(); expect(page.get_by_text('Pendente', exact=True)).to_have_count(0)
@@ -67,10 +67,10 @@ with sync_playwright() as p:
         assert dlg.locator('table a[href^="https://"]').count() >= 2, 'cada resultado tem link para a fonte'
         # choose the type of work: replaces the detected one, live, without saving until asked
         before = db(); dlg.locator('[name=rec-cat]').select_option('Revis\u00e3o e escrita de texto'); expect(dlg.locator('.rec-head')).to_contain_text('Sem evid\u00eancia suficiente'); assert db() == before, 'trocar o tipo n\u00e3o grava'
-        expect(dlg.get_by_role('button', name='Guardar este tipo de trabalho na etapa', exact=True)).to_be_visible(); click('Guardar este tipo de trabalho na etapa', dlg)
-        expect(page.locator('#status')).to_have_text('Tipo de trabalho guardado na etapa.'); assert step('Analisar')['taskCategory'] == 'Revis\u00e3o e escrita de texto'
+        expect(dlg.get_by_role('button', name='Guardar estas escolhas na etapa', exact=True)).to_be_visible(); click('Guardar estas escolhas na etapa', dlg)
+        expect(page.locator('#status')).to_have_text('Escolhas guardadas na etapa.'); assert step('Analisar')['taskCategory'] == 'Revis\u00e3o e escrita de texto'
         click('Sugest\u00e3o de IA', card('Analisar as partidas')); dlg = page.locator('dialog[open]'); expect(dlg.locator('.rec-head')).to_contain_text('Sem evid\u00eancia'); expect(dlg.get_by_text('Escolhido por voc\u00ea.')).to_be_visible()
-        click('Voltar ao tipo autom\u00e1tico', dlg); expect(page.locator('#status')).to_have_text('Tipo de trabalho autom\u00e1tico.'); assert step('Analisar')['taskCategory'] == ''
+        click('Voltar ao autom\u00e1tico', dlg); expect(page.locator('#status')).to_have_text('Tipo de trabalho e dificuldade autom\u00e1ticos.'); assert step('Analisar')['taskCategory'] == ''
         # use the suggested AI: stored on the step, used by the prompt, and not forced
         click('Sugest\u00e3o de IA', card('Analisar as partidas')); dlg = page.locator('dialog[open]'); assert step('Analisar')['modelId'] == ''
         click('Usar GPT-6.3 Astra / ChatGPT / Dispon\u00edvel'.replace(' / Dispon\u00edvel', ''), dlg) if dlg.get_by_role('button', name='Usar GPT-6.3 Astra / ChatGPT', exact=True).count() else dlg.get_by_role('button', name=re.compile('^Usar GPT-6.3 Astra')).first.click()

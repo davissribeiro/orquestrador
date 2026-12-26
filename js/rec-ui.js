@@ -1,10 +1,10 @@
 // Screens of the AI suggestion (v1.0): the one-line summary on a step card, the analysis dialog and the plan overview.
-import {CATEGORY_NAMES, STATUS_LABEL} from './recommend.js';
+import {CATEGORY_NAMES, STATUS_LABEL, COMPLEXITY} from './recommend.js';
 
 const pct = (a, b) => b ? `${a} de ${b}` : '';
 export const recLine = (rec, esc) => {
   if (!rec) return '';
-  const who = rec.leader ? ` \u00b7 ${esc(rec.leader.variant)}` : '';
+  const who = rec.leader ? ` \u00b7 ${esc(rec.leader.variant)}${rec.leaderIsFit ? ' (suficiente)' : ''}` : '';
   return `<span class="tag rec-${esc(rec.status)}">${esc(STATUS_LABEL[rec.status] || rec.status)}</span>${who}`;
 };
 
@@ -21,9 +21,11 @@ function cellsTable(cells, esc) {
 
 export function recBody({esc, rec, step, models}) {
   const sel = `<label class="rec-type">Tipo de trabalho<select name="rec-cat"><option value="">Autom\u00e1tico (${esc(rec.detected.map(d => d.name).join(' e '))})</option>${CATEGORY_NAMES.map(n => `<option value="${esc(n)}" ${rec.chosen && rec.categories[0].name === n ? 'selected' : ''}>${esc(n)}</option>`).join('')}</select></label>`;
+  const cx = `<label class="rec-type">Dificuldade da etapa<select name="rec-cx"><option value="">Autom\u00e1tica (${esc(COMPLEXITY[rec.complexity.level].toLowerCase())}: ${esc(rec.complexity.why)})</option>${Object.entries(COMPLEXITY).map(([k, v]) => `<option value="${k}" ${step?.complexity === k || (rec.complexity.chosen && rec.complexity.level === k) ? 'selected' : ''}>${esc(v)}</option>`).join('')}</select></label>`;
   const why = rec.chosen ? 'Escolhido por voc\u00ea.' : `Detectado por: ${esc(rec.categories.map(c => `${c.name} (${c.why})`).join('; '))}.`;
   const cur = step?.modelId || '';
-  const lead = rec.leader && rec.status !== 'unica-opcao' ? `<section><h3>${rec.status === 'forte' || rec.status === 'moderada' ? 'Sugest\u00e3o' : 'Op\u00e7\u00e3o \u00e0 frente'}</h3><ul class="rec-list">${candidate(rec.leader, step.id, cur, esc, ` <span class="meta">\u00e0 frente em ${pct(rec.leader.wins, rec.leader.cells)} resultados</span>`)}</ul></section>` : '';
+  const strong = rec.leaderIsFit && rec.strongest ? `<section><h3>Mais forte entre as suas IAs</h3><ul class="rec-list">${candidate(rec.strongest, step.id, cur, esc, ` <span class="meta">${rec.strongest.price !== null ? 'sa\u00edda US$ ' + esc(String(rec.strongest.price).replace('.', ',')) + ' por milh\u00e3o de tokens' : 'pre\u00e7o n\u00e3o dispon\u00edvel no cat\u00e1logo'}; \u00e0 frente em ${pct(rec.strongest.wins, rec.strongest.cells)} resultados</span>`)}</ul></section>` : '';
+  const lead = rec.leader && rec.status !== 'unica-opcao' ? `<section><h3>${rec.leaderIsFit ? 'Sugest\u00e3o (suficiente para a etapa)' : rec.status === 'forte' || rec.status === 'moderada' ? 'Sugest\u00e3o' : 'Op\u00e7\u00e3o \u00e0 frente'}</h3><ul class="rec-list">${candidate(rec.leader, step.id, cur, esc, ` ${rec.leaderIsFit ? `<span class="meta">${rec.leader.price !== null ? 'sa\u00edda US$ ' + esc(String(rec.leader.price).replace('.', ',')) + ' por milh\u00e3o de tokens' : 'pre\u00e7o n\u00e3o dispon\u00edvel no cat\u00e1logo'}</span>` : `<span class="meta">\u00e0 frente em ${pct(rec.leader.wins, rec.leader.cells)} resultados</span>`}`)}</ul></section>${strong}` : '';
   const only = rec.status === 'unica-opcao' ? `<section><h3>\u00danica op\u00e7\u00e3o eleg\u00edvel</h3><ul class="rec-list">${candidate(rec.leader, step.id, cur, esc)}</ul></section>` : '';
   const alt = rec.alternatives.length ? `<section><h3>${rec.status === 'divergente' ? 'Candidatas' : 'Alternativas'}</h3><ul class="rec-list">${rec.alternatives.map(a => candidate(a, step.id, cur, esc, ` <span class="meta">\u00e0 frente em ${pct(a.wins, a.cells)} resultados em que aparece</span>`)).join('')}</ul></section>` : '';
   const ref = rec.reference ? `<section><h3>Refer\u00eancia geral (n\u00e3o mede este tipo de trabalho)</h3><ul class="rec-list">${rec.reference.leader ? candidate(rec.reference.leader, step.id, cur, esc, ` <span class="meta">\u00e0 frente em ${pct(rec.reference.leader.wins, rec.reference.leader.cells)} resultados gerais</span>`) : ''}${rec.reference.alternatives.filter(a => !rec.reference.leader || a.key !== rec.reference.leader.key).slice(0, 3).map(a => candidate(a, step.id, cur, esc, ` <span class="meta">${pct(a.wins, a.cells)} resultados gerais</span>`)).join('')}</ul></section>` : '';
@@ -33,21 +35,31 @@ export function recBody({esc, rec, step, models}) {
   const how = rec.cells.length ? `<details><summary>De onde vem (${rec.cells.length} resultado${rec.cells.length > 1 ? 's' : ''})</summary><p class="meta">Cada linha compara s\u00f3 notas do mesmo benchmark, da mesma vers\u00e3o e do mesmo esfor\u00e7o de racioc\u00ednio. Notas de benchmarks diferentes nunca s\u00e3o somadas.</p>${cellsTable(rec.cells, esc)}</details>` : '';
   const sk = rec.skipped.length ? `<details><summary>N\u00e3o comparados (${rec.skipped.length})</summary><ul>${rec.skipped.map(x => `<li>${esc(x.name)}: ${esc(x.reason)}</li>`).join('')}</ul></details>` : '';
   const notes = rec.notes.length ? `<ul class="rec-notes">${rec.notes.map(n => `<li>${esc(n)}</li>`).join('')}</ul>` : '';
-  return `<p class="meta">${why}</p>${sel}
+  return `<p class="meta">${why}</p>${sel}${cx}
     <p class="rec-head rec-${esc(rec.status)}"><span class="tag">${esc(STATUS_LABEL[rec.status])}</span> ${esc(rec.headline)}</p>${notes}${lead}${only}${alt}${ref}${unm}${how}${sk}${exl}
     <p class="meta">A sugest\u00e3o usa s\u00f3 medi\u00e7\u00f5es independentes e as IAs que voc\u00ea cadastrou. Ela n\u00e3o executa nada e n\u00e3o muda sua escolha: voc\u00ea decide.</p>`;
 }
 
-export function recDialogMarkup({esc, rec, step, models}) {
-  const keep = step.taskCategory ? `<button type="button" data-pl-action="rec-auto" data-id="${esc(step.id)}">Voltar ao tipo autom\u00e1tico</button>` : '';
-  return `<h2>Sugest\u00e3o de IA: ${esc(step.title)}</h2><div id="rec-body">${recBody({esc, rec, step, models})}</div>
-    <div class="row"><button type="button" data-pl-action="rec-keep" data-id="${esc(step.id)}" hidden>Guardar este tipo de trabalho na etapa</button>${keep}<button type="button" data-dlg="cancel">Fechar</button></div>`;
+export function recDialogMarkup({esc, rec, step, models, from = 'card'}) {
+  const keep = step.taskCategory || step.complexity ? `<button type="button" data-pl-action="rec-auto" data-id="${esc(step.id)}">Voltar ao autom\u00e1tico</button>` : '';
+  const back = from === 'plan' ? `<p><button type="button" data-pl-action="rec-back">\u2190 Voltar \u00e0s sugest\u00f5es do plano</button></p>` : '';
+  return `${back}<h2>Sugest\u00e3o de IA: ${esc(step.title)}</h2><div id="rec-body">${recBody({esc, rec, step, models})}</div>
+    <div class="row"><button type="button" data-pl-action="rec-keep" data-id="${esc(step.id)}" hidden>Guardar estas escolhas na etapa</button>${keep}<button type="button" data-dlg="cancel">Fechar</button></div>`;
 }
 
 export function planRecMarkup({esc, rows, models}) {
-  const body = rows.map(({id, step, rec}, i) => `<tr><td>${i + 1}. ${esc(step.title)}</td><td>${esc(rec.categories.map(c => c.name).join(' e '))}</td><td><span class="tag rec-${esc(rec.status)}">${esc(STATUS_LABEL[rec.status])}</span></td><td>${rec.leader ? esc(rec.leader.variant) : rec.status === 'divergente' && rec.alternatives.length ? 'Disputam: ' + esc(rec.alternatives.slice(0, 2).map(x => x.variant).join(', ')) : '\u2014'}</td><td><button type="button" data-pl-action="rec-open" data-id="${esc(id)}">Ver</button></td></tr>`).join('');
+  const body = rows.map(({id, step, rec}, i) => `<tr><td>${i + 1}. ${esc(step.title)}</td><td>${esc(rec.categories.map(c => c.name).join(' e '))}<br><span class="meta">dificuldade: ${esc(COMPLEXITY[rec.complexity.level].toLowerCase())}</span></td><td><span class="tag rec-${esc(rec.status)}">${esc(STATUS_LABEL[rec.status])}</span></td><td>${rec.leader ? esc(rec.leader.variant) + (rec.leaderIsFit && rec.strongest ? '<br><span class="meta">mais forte: ' + esc(rec.strongest.variant) + '</span>' : '') : rec.status === 'divergente' && rec.alternatives.length ? 'Disputam: ' + esc(rec.alternatives.slice(0, 2).map(x => x.variant).join(', ')) : '\u2014'}</td><td><button type="button" data-pl-action="rec-open" data-id="${esc(id)}">Ver</button></td></tr>`).join('');
   return `<h2>Sugest\u00f5es de IA do plano</h2><p>Uma linha por etapa, na ordem de execu\u00e7\u00e3o. Cada sugest\u00e3o usa s\u00f3 as IAs de Meus modelos que est\u00e3o dispon\u00edveis e s\u00f3 benchmarks comparados com o mesmo esfor\u00e7o.</p>
     ${models.length ? '' : '<p class="notice-bad">Voc\u00ea ainda n\u00e3o cadastrou nenhuma IA em Meus modelos.</p>'}
-    <div class="table-wrap"><table><thead><tr><th>Etapa</th><th>Tipo de trabalho</th><th>Evid\u00eancia</th><th>IA \u00e0 frente</th><th></th></tr></thead><tbody>${body}</tbody></table></div>
+    <div class="table-wrap"><table><thead><tr><th>Etapa</th><th>Tipo de trabalho</th><th>Evid\u00eancia</th><th>IA sugerida</th><th></th></tr></thead><tbody>${body}</tbody></table></div>
     <div class="row"><button type="button" data-dlg="cancel">Fechar</button></div>`;
+}
+
+// Block shown on the run screen: repeats the suggestion for this step. It never chooses for the person.
+export function runRecMarkup({esc, rec, step, selected}) {
+  if (!rec) return '';
+  const lead = rec.leader, head = `<strong>Sugest\u00e3o de IA para esta etapa</strong> <span class="tag rec-${esc(rec.status)}">${esc(STATUS_LABEL[rec.status] || rec.status)}</span>`;
+  if (!lead) return `<div class="run-rec">${head}<p>${esc(rec.headline)}</p><button type="button" data-pl-action="rec-run">Ver an\u00e1lise</button></div>`;
+  const a = lead.accesses?.[0], on = a && selected === a.id;
+  return `<div class="run-rec">${head}<p>${esc(rec.headline)}</p>${a ? `<div class="row"><button type="button" data-pl-action="run-use-ai" data-access="${esc(a.id)}" ${on ? 'aria-pressed="true"' : ''}>${on ? 'Selecionada: ' : 'Usar '}${esc(a.label)}</button><button type="button" data-pl-action="rec-run">Ver an\u00e1lise</button></div>` : ''}${a?.warnings?.length ? `<p class="meta">${esc(a.warnings.join(' '))}</p>` : ''}<p class="meta">\u00c9 uma sugest\u00e3o: nada \u00e9 escolhido por voc\u00ea. Escolha a IA abaixo.</p></div>`;
 }

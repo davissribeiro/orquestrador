@@ -7,7 +7,7 @@ import {kitDialogMarkup, attachKit} from './kit-ui.js';
 import {accessLabel, splitNames} from './prompts.js';
 import {getEvidence, cachedEvidence} from './evidence.js';
 import {recommend, recommendPlan} from './recommend.js';
-import {recLine, recDialogMarkup, recBody, planRecMarkup} from './rec-ui.js';
+import {recLine, recDialogMarkup, recBody, planRecMarkup, runRecMarkup} from './rec-ui.js';
 import {planMarkdown, planFromMarkdown} from './plan-md.js';
 import {mergeProgress, progressLoss, describeProgress, renameFiles} from './plan-merge.js';
 
@@ -174,7 +174,7 @@ export function mountPlanner(view, ctx){
     root.dataset.plRunId=runId||'';root.dataset.plPhaseOpen=phaseOpen||'';root.dataset.plFocusId=focusId||'';
     if(!project){root.innerHTML=head('Planejamento','Projeto n\u00e3o encontrado',button('back','Voltar para Projetos'));return}
     if(editor){root.innerHTML=head(editor==='new'?'Adicionar etapa':'Editar etapa',project.name,button('cancel-edit','Fechar sem salvar'))+editorMarkup();return}
-    if(runId&&byId.has(runId)){root.innerHTML=head('Executar etapa',project.name,button('run-close','Fechar'))+runMarkup({esc,project,plan,step:byId.get(runId),models:data.models});return}
+    if(runId&&byId.has(runId)){root.innerHTML=head('Executar etapa',project.name,button('run-close','Fechar'))+runMarkup({esc,project,plan,step:byId.get(runId),models:data.models});withEvidence(()=>fillRunRec());return}
     if(proposal){root.innerHTML=head('Planejamento',project.name,'')+proposalMarkup();updateComparison();return}
     root.innerHTML=head('Planejamento',project.name,button('back','Voltar para Projetos'))+overview();
     withEvidence(fillRecLines);
@@ -185,6 +185,11 @@ export function mountPlanner(view, ctx){
   function fillRecLines(){
     const ev=cachedEvidence();if(!ev)return;
     for(const el of root.querySelectorAll('[data-rec-line]')){const id=el.dataset.recLine;if(byId.has(id))el.innerHTML=recLine(recFor(id),esc)}
+  }
+  function fillRunRec(){
+    const box=root.querySelector('[data-run-rec]');if(!box||!runId||!byId.has(runId))return;
+    const form=root.querySelector('[data-pl-run]'),sel=form?.elements.modelId?.value||byId.get(runId).modelId;
+    box.innerHTML=runRecMarkup({esc,rec:recFor(runId),step:byId.get(runId),selected:sel});
   }
   let evLoading=null;
   function withEvidence(fn){if(cachedEvidence())return fn(cachedEvidence());if(!evLoading)evLoading=getEvidence().catch(()=>null);return evLoading.then(ev=>ev?fn(ev):setStatus('Base de evid\u00eancias indispon\u00edvel. Abra o Cat\u00e1logo geral uma vez com internet.'))}
@@ -223,26 +228,33 @@ export function mountPlanner(view, ctx){
     openDialog(kitDialogMarkup({esc,project,plan,step:byId.get(id),models:data.models}),dlg=>attachKit(dlg,{esc,say:setStatus,state:()=>({project,plan,step:byId.get(id),models:data.models}),close:()=>dlg.close(),rename:async renames=>{const r=renameFiles(plan,renames);if(r.error){setStatus(r.error);return}dlg.close();phaseOpen=sc.phase[id];focusId=id;await apply(r,`Lista de arquivos atualizada em ${r.changed} etapa(s).`)}}));
   }
 
-  function recDialog(id){
+  function recDialog(id,from='card'){
     withEvidence(()=>{
       const step=()=>byId.get(id);
-      const dlg=openDialog(recDialogMarkup({esc,rec:recFor(id),step:step(),models:data.models}),dlg=>{
-        const sel=()=>dlg.querySelector('[name=rec-cat]'),keep=dlg.querySelector('[data-pl-action=rec-keep]');
-        dlg.addEventListener('change',e=>{if(e.target.name==='rec-cat'){const cat=e.target.value,rec=recFor(id,cat);dlg.querySelector('#rec-body').innerHTML=recBody({esc,rec,step:step(),models:data.models});dlg.dataset.cat=cat;keep.hidden=!cat||cat===(step().taskCategory||'');dlg.querySelector('[name=rec-cat]').focus()}});
+      openDialog(recDialogMarkup({esc,rec:recFor(id),step:step(),models:data.models,from}),dlg=>{
+        const catSel=()=>dlg.querySelector('[name=rec-cat]'),cxSel=()=>dlg.querySelector('[name=rec-cx]'),keep=dlg.querySelector('[data-pl-action=rec-keep]');
+        const redrawBody=()=>{const cat=catSel().value,cx=cxSel().value;const st={...step(),complexity:cx};const rec=recommend({step:st,project,models:data.models,ev:cachedEvidence(),previous:prevOf(id),category:cat});
+          const f=dlg.querySelector('#rec-body');f.innerHTML=recBody({esc,rec,step:st,models:data.models});dlg.dataset.cat=cat;dlg.dataset.cx=cx;
+          keep.hidden=(cat===(step().taskCategory||''))&&(cx===(step().complexity||''))};
+        dlg.addEventListener('change',e=>{if(e.target.name==='rec-cat'||e.target.name==='rec-cx'){const n=e.target.name;redrawBody();dlg.querySelector(`[name=${n}]`).focus()}});
         dlg.addEventListener('click',e=>{
           const b=e.target.closest('[data-pl-action]');if(!b)return;e.stopPropagation();
           const a=b.dataset.plAction;
-          if(a==='use-ai'){dlg.close();phaseOpen=sc.phase[id];focusId=id;apply(updateStep(plan,id,{modelId:b.dataset.access,aiOther:''}),'IA escolhida para a etapa.');return}
-          if(a==='rec-keep'){dlg.close();phaseOpen=sc.phase[id];focusId=id;apply(updateStep(plan,id,{taskCategory:dlg.dataset.cat||''}),'Tipo de trabalho guardado na etapa.');return}
-          if(a==='rec-auto'){dlg.close();phaseOpen=sc.phase[id];focusId=id;apply(updateStep(plan,id,{taskCategory:''}),'Tipo de trabalho autom\u00e1tico.');return}
+          if(a==='rec-back'){dlg.close();planRecDialog();return}
+          if(a==='use-ai'){
+            dlg.close();
+            if(from==='run'||runId===id){const f=root.querySelector('[data-pl-run] [name=modelId]');if(f){f.value=b.dataset.access;f.dispatchEvent(new Event('change',{bubbles:true}));fillRunRec();setStatus('IA escolhida nesta tela. Use Salvar para guardar.');return}}
+            phaseOpen=sc.phase[id];focusId=id;apply(updateStep(plan,id,{modelId:b.dataset.access,aiOther:''}),'IA escolhida para a etapa.');return}
+          if(a==='rec-keep'){dlg.close();phaseOpen=sc.phase[id];focusId=id;apply(updateStep(plan,id,{taskCategory:dlg.dataset.cat??step().taskCategory??'',complexity:dlg.dataset.cx??step().complexity??''}),'Escolhas guardadas na etapa.');return}
+          if(a==='rec-auto'){dlg.close();phaseOpen=sc.phase[id];focusId=id;apply(updateStep(plan,id,{taskCategory:'',complexity:''}),'Tipo de trabalho e dificuldade autom\u00e1ticos.');return}
         });
-      });return dlg;
+      });
     });
   }
   function planRecDialog(){
     withEvidence(ev=>{
       const rows=recommendPlan({plan,project,models:data.models,ev,order:sc.order});
-      openDialog(planRecMarkup({esc,rows,models:data.models}),dlg=>dlg.addEventListener('click',e=>{const b=e.target.closest('[data-pl-action=rec-open]');if(!b)return;dlg.close();phaseOpen=sc.phase[b.dataset.id];focusId=b.dataset.id;redraw();recDialog(b.dataset.id)}));
+      openDialog(planRecMarkup({esc,rows,models:data.models}),dlg=>dlg.addEventListener('click',e=>{const b=e.target.closest('[data-pl-action=rec-open]');if(!b)return;dlg.close();phaseOpen=sc.phase[b.dataset.id];focusId=b.dataset.id;redraw();recDialog(b.dataset.id,'plan')}));
     });
   }
 
@@ -266,6 +278,7 @@ export function mountPlanner(view, ctx){
   root.addEventListener('toggle',e=>{if(e.target.matches('[data-pl-compare-phase]'))refreshComparisonToggle(e.target.closest('[data-pl-column]'));},true);
   root.addEventListener('change',async e=>{
     const t=e.target;if(saving)return;
+    if(t.name==='modelId'&&t.closest('[data-pl-run]')){fillRunRec();return}
     if(t.id==='pl-import-file'){
       const file=t.files[0];t.value='';if(!file)return;
       if(!discardEditor())return;
@@ -306,6 +319,8 @@ export function mountPlanner(view, ctx){
     if(a==='phase-prev'||a==='phase-next'){moveDialog(a==='phase-prev'?'prev':'next',id);return;}
     if(a==='kit'){kitDialog(id);return;}
     if(a==='rec'){recDialog(id);return;}
+    if(a==='rec-run'){recDialog(runId,'run');return;}
+    if(a==='run-use-ai'){const f=root.querySelector('[data-pl-run] [name=modelId]');if(f){f.value=b.dataset.access;f.dispatchEvent(new Event('change',{bubbles:true}));fillRunRec()}return;}
     if(a==='rec-plan'){planRecDialog();return;}
     if(a==='compare-toggle'){
       const column=b.closest('[data-pl-column]'), phases=comparisonPhases(column), open=!phases.every(p=>p.open);

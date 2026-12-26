@@ -26,6 +26,7 @@ export function runMarkup({esc, project, plan, step, models}) {
   return `<form class="card run-panel" data-pl-run data-pl-dirty="false" data-step-id="${esc(step.id)}" aria-label="Executar etapa ${n}">
     <h2>Etapa ${n} de ${total}: ${esc(step.title)}</h2>
     <p>Escolha a IA, copie o prompt e cole na IA. A etapa pode levar v\u00e1rias mensagens. Quando terminar, escreva <strong>${CLOSE_WORD}</strong> (ou use o pedido de fechamento abaixo) e cole aqui o resumo final que a IA devolver. O aplicativo n\u00e3o executa a etapa.</p>
+    <div data-run-rec></div>
     <div class="form-grid">
       <label>IA desta etapa (de Meus modelos)<select name="modelId"><option value="">N\u00e3o escolhida</option>${gone}${models.map(opt).join('')}</select></label>
       <label>Outra IA (quando n\u00e3o estiver em Meus modelos)<input name="aiOther" maxlength="200" value="${esc(step.aiOther || '')}"></label>

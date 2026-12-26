@@ -32,7 +32,7 @@ def run(browser,width):
         return page.evaluate('''() => new Promise(resolve=>{const r=indexedDB.open('orquestrador-v01');r.onsuccess=()=>{const db=r.result,t=db.transaction('state'),q=t.objectStore('state').get('main');q.onsuccess=()=>resolve(q.result);t.oncomplete=()=>db.close();};})''')
     nav('projects');expect(page.get_by_role('button',name='Novo projeto',exact=True)).to_have_count(0)
     expect(page.get_by_role('button',name='Criar o primeiro projeto')).to_have_count(0)
-    assert page.locator('#nav').evaluate("e=>{const a=e.querySelector('[data-page=analyzer]');return a.previousElementSibling.textContent==='Laboratório'&&a.nextElementSibling.textContent==='Modelos'&&a.previousElementSibling.previousElementSibling.dataset.page==='projects'}")
+    assert page.locator('#nav [data-page=analyzer]').count()==0 and 'Laborat' not in page.locator('#nav').inner_text() and 'xperimental' not in page.locator('#nav').inner_text(), 'a análise não está no menu'
     for text in REVIEWS:
         decision(text);expect(hint).to_contain_text('Demanda pontual');guard(lambda:panel.get_by_role('button',name='Cancelar').click(),True)
     decision(TASK);expect(hint).to_contain_text('Demanda pontual');advance()
