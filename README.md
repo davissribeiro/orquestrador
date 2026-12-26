@@ -78,3 +78,6 @@ Use o ZIP de atualização sobre a v0.10.1. **Feche todas as janelas e abas do a
 
 ## 0.10.3
 Use o ZIP de atualização sobre a v0.10.2. Feche todas as janelas e abas do aplicativo antes de abrir a nova versão. Etapas já fechadas com a lista de arquivos vazia: abra a etapa, cole o resumo de novo e use Preencher a partir do resumo.
+
+## 1.0
+Use o ZIP de atualização sobre a v0.10.3. Feche todas as janelas e abas do aplicativo antes de abrir a nova versão. Para ver a sugestão de IA: cadastre suas IAs em Meus modelos (com a variante exata do catálogo), abra o planejamento, abra uma fase e use Sugestão de IA no cartão da etapa. A sugestão só usa as IAs que você cadastrou.

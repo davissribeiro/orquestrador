@@ -1,12 +1,15 @@
 // Planning UI (v0.10.2). Overview: phases side by side with one mini card per step, colored by state. Clicking a mini card opens
 // its phase in one row below, with full cards. Run, edit and kit open on their own (full screen or dialog); the plan is only
 // visible again after saving or closing. Replanning keeps every step that already has progress. No ranking, no recommendation.
-import {addStep, buildWorkPlan, emptyWorkPlan, removeStep, schedule, STATES, updateStep, validPlan, phaseMoveInfo, moveToPreviousPhase, moveToNextPhase, phaseState, hasProgress, planCategories} from './planner.js';
+import {stateLabel, addStep, buildWorkPlan, emptyWorkPlan, removeStep, schedule, STATES, updateStep, validPlan, phaseMoveInfo, moveToPreviousPhase, moveToNextPhase, phaseState, hasProgress, planCategories} from './planner.js';
 import {runMarkup, attachRun, download} from './step-run.js';
 import {kitDialogMarkup, attachKit} from './kit-ui.js';
 import {accessLabel, splitNames} from './prompts.js';
+import {getEvidence, cachedEvidence} from './evidence.js';
+import {recommend, recommendPlan} from './recommend.js';
+import {recLine, recDialogMarkup, recBody, planRecMarkup} from './rec-ui.js';
 import {planMarkdown, planFromMarkdown} from './plan-md.js';
-import {mergeProgress, progressLoss, describeProgress} from './plan-merge.js';
+import {mergeProgress, progressLoss, describeProgress, renameFiles} from './plan-merge.js';
 
 const CLS = {'Pendente': 'st-pendente', 'Em andamento': 'st-andamento', 'Conclu\u00edda': 'st-concluida', 'Bloqueada': 'st-bloqueada'};
 const slug = s => String(s || 'projeto').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || 'projeto';
@@ -30,20 +33,20 @@ export function mountPlanner(view, ctx){
   }))]));
   const currentTexts=knownTexts(plan.steps);
   const button=(action,text,id='',disabled=false)=>`<button type="button" data-pl-action="${action}" data-id="${esc(id)}" ${disabled?'disabled':''}>${text}</button>`;
-  const select=(state)=>STATES.map(v=>`<option ${v===state?'selected':''}>${esc(v)}</option>`).join('');
+  const select=(state)=>STATES.map(v=>`<option value="${esc(v)}" ${v===state?'selected':''}>${esc(stateLabel(v))}</option>`).join('');
   const area=(name,label,value)=>`<label>${label}<textarea name="${name}" maxlength="2000">${esc(value??'')}</textarea></label>`;
   const done=plan.steps.filter(s=>s.state==='Conclu\u00edda').length;
 
   /* ---------- overview ---------- */
   const mini=(id)=>{
     const s=byId.get(id), open=phaseOpen===sc.phase[id]&&focusId===id;
-    return `<button type="button" class="mini ${CLS[s.state]}" data-pl-action="open-phase" data-id="${esc(id)}" aria-controls="phase-row" aria-pressed="${open}" title="${esc(s.title)} \u00b7 ${esc(s.state)}"><span>${esc(s.title)}</span><span class="sr-only"> \u2014 situa\u00e7\u00e3o: ${esc(s.state)}</span></button>`;
+    return `<button type="button" class="mini ${CLS[s.state]}" data-pl-action="open-phase" data-id="${esc(id)}" aria-controls="phase-row" aria-pressed="${open}" title="${esc(s.title)} \u00b7 ${esc(stateLabel(s.state))}"><span>${esc(s.title)}</span><span class="sr-only"> \u2014 situa\u00e7\u00e3o: ${esc(stateLabel(s.state))}</span></button>`;
   };
   const board=()=>`<div class="phase-board" style="--cols:${sc.phases.length}">${sc.phases.map((group,i)=>{
     const st=phaseState(group.map(id=>byId.get(id)));
-    return `<section class="phase-col ${CLS[st]}" aria-label="Fase ${i+1}, situa\u00e7\u00e3o: ${esc(st)}"><h2>Fase ${i+1}${group.length>1?' <span class="meta">em paralelo</span>':''}</h2><div class="phase-minis">${group.map(mini).join('')}</div></section>`;
+    return `<section class="phase-col ${CLS[st]}" aria-label="Fase ${i+1}, situa\u00e7\u00e3o: ${esc(stateLabel(st))}"><h2>Fase ${i+1}${group.length>1?' <span class="meta">em paralelo</span>':''}</h2><div class="phase-minis">${group.map(mini).join('')}</div></section>`;
   }).join('')}</div>`;
-  const legend=()=>`<ul class="st-legend" aria-label="Cores das situa\u00e7\u00f5es">${STATES.map(s=>`<li class="${CLS[s]}"><span class="swatch" aria-hidden="true"></span>${esc(s)}</li>`).join('')}</ul>`;
+  const legend=()=>`<ul class="st-legend" aria-label="Cores das situa\u00e7\u00f5es">${STATES.map(s=>`<li class="${CLS[s]}"><span class="swatch" aria-hidden="true"></span>${esc(stateLabel(s))}</li>`).join('')}</ul>`;
   const fullCard=(id)=>{
     const s=byId.get(id), depNames=s.deps.map(d=>byId.get(d)?.title).filter(Boolean), mv=phaseMoveInfo(plan,id);
     const waiting=s.deps.some(d=>byId.get(d)?.state!=='Conclu\u00edda');
@@ -54,7 +57,8 @@ export function mountPlanner(view, ctx){
     return `<article class="card step ${CLS[s.state]}${focusId===id?' focus':''}" data-step="${esc(id)}"><h3>${esc(s.title)}</h3>
       <p class="plan-dep-summary"><strong>Depende de:</strong> ${esc(depNames.join('; ')||'Nenhuma etapa')}</p>
       <label>Situa\u00e7\u00e3o<select data-pl-state="${esc(id)}">${select(s.state)}</select></label>
-      <div class="row">${button('run','Executar',id)}${button('edit','Editar etapa',id)}${s.state!=='Pendente'?button('kit','Kit',id):''}${nav('prev','Fase anterior',mv.prev,prevTip)}${nav('next','Fase seguinte',mv.next,nextTip)}${button('delete','Excluir etapa',id)}</div>
+      <p class="rec-line" data-rec-line="${esc(id)}"></p>
+      <div class="row">${button('run','Executar',id)}${button('rec','Sugest\u00e3o de IA',id)}${button('edit','Editar etapa',id)}${s.state!=='Pendente'?button('kit','Kit',id):''}${nav('prev','Fase anterior',mv.prev,prevTip)}${nav('next','Fase seguinte',mv.next,nextTip)}${button('delete','Excluir etapa',id)}</div>
       ${waiting&&s.state!=='Conclu\u00edda'?'<p class="tag">Aguarda depend\u00eancias</p>':''}
       <dl class="plan-fields">${fields.slice(1).map(([key,label])=>key==='notes'&&!s.notes?'':`<dt>${label}</dt><dd>${esc(s[key]||'A definir')}</dd>`).join('')}${accessLabel(data.models,s)?`<dt>IA escolhida</dt><dd>${esc(accessLabel(data.models,s))}</dd>`:''}${s.result?`<dt>Resumo final</dt><dd>${esc(s.result.length>400?s.result.slice(0,400)+'\u2026':s.result)}</dd>`:''}${splitNames(s.outputFiles).length?`<dt>Arquivos finais</dt><dd>${esc(splitNames(s.outputFiles).join(', '))}</dd>`:''}</dl></article>`;
   };
@@ -63,7 +67,7 @@ export function mountPlanner(view, ctx){
     const group=sc.phases[phaseOpen-1];
     return `<section id="phase-row" class="phase-open ${CLS[phaseState(group.map(id=>byId.get(id)))]}" aria-label="Fase ${phaseOpen} aberta"><div class="row phase-open-head"><h2>Fase ${phaseOpen}</h2>${button('close-phase','Fechar fase')}</div><div class="cards plan-phase-grid">${group.map(fullCard).join('')}</div></section>`;
   };
-  const overview=()=>`<div class="card"><h2>Etapas do projeto</h2><p>As sugest\u00f5es s\u00e3o locais e edit\u00e1veis. Voc\u00ea escolhe a IA de cada etapa; o aplicativo n\u00e3o indica nenhuma.</p>${plan.steps.length?`<p>${done} de ${plan.steps.length} etapas conclu\u00eddas</p><progress max="${plan.steps.length}" value="${done}" aria-label="Progresso das etapas"></progress>${legend()}<p class="meta">Clique em uma etapa para abrir a fase. A cor da fase mostra o andamento das etapas dela.</p>`:'<p>Sem etapas. Adicione uma manualmente, gere uma proposta ou importe um plano; se faltar contexto, complete a ficha em Projetos.</p>'}<div class="row">${button('add','Adicionar etapa')}${button('propose',base?'Propor replanejamento':'Sugerir etapas')}${plan.steps.length?button('export','Exportar plano (.md)'):''}${button('import','Importar plano (.md)')}<input type="file" id="pl-import-file" accept=".md,text/markdown,text/plain" hidden></div><p id="pl-import-msg" role="status"></p></div>${plan.steps.length?board()+phaseRow():''}`;
+  const overview=()=>`<div class="card"><h2>Etapas do projeto</h2><p>As sugest\u00f5es s\u00e3o locais e edit\u00e1veis. Voc\u00ea escolhe a IA de cada etapa; o aplicativo n\u00e3o indica nenhuma.</p>${plan.steps.length?`<p>${done} de ${plan.steps.length} etapas conclu\u00eddas</p><progress max="${plan.steps.length}" value="${done}" aria-label="Progresso das etapas"></progress>${legend()}<p class="meta">Clique em uma etapa para abrir a fase. A cor da fase mostra o andamento das etapas dela.</p>`:'<p>Sem etapas. Adicione uma manualmente, gere uma proposta ou importe um plano; se faltar contexto, complete a ficha em Projetos.</p>'}<div class="row">${button('add','Adicionar etapa')}${button('propose',base?'Propor replanejamento':'Sugerir etapas')}${plan.steps.length?button('rec-plan','Sugest\u00f5es de IA do plano'):''}${plan.steps.length?button('export','Exportar plano (.md)'):''}${button('import','Importar plano (.md)')}<input type="file" id="pl-import-file" accept=".md,text/markdown,text/plain" hidden></div><p id="pl-import-msg" role="status"></p></div>${plan.steps.length?board()+phaseRow():''}`;
 
   /* ---------- editor ---------- */
   function editorMarkup(){
@@ -81,7 +85,7 @@ export function mountPlanner(view, ctx){
     const sourceNotes=plan.steps.filter(x=>normalize(x.notes));
     const oldCard=id=>{
       const step=byId.get(id);
-      return `<article class="card plan-compare-step ${CLS[step.state]}" data-pl-current="${esc(id)}"><p class="meta">Fase ${sc.phase[id]} \u00b7 ${esc(step.state)}</p><dl class="plan-fields">
+      return `<article class="card plan-compare-step ${CLS[step.state]}" data-pl-current="${esc(id)}"><p class="meta">Fase ${sc.phase[id]} \u00b7 ${esc(stateLabel(step.state))}</p><dl class="plan-fields">
         ${fields.map(([key,label])=>`<dt>${label}</dt><dd data-pl-text="${key}">${esc(step[key]||'A definir')}<small data-pl-mark hidden>N\u00e3o est\u00e1 na proposta</small></dd>`).join('')}
         <dt>Depende de</dt><dd>${esc(step.deps.map(d=>byId.get(d)?.title).filter(Boolean).join('; ')||'Nenhuma etapa')}</dd></dl></article>`;
     };
@@ -173,7 +177,17 @@ export function mountPlanner(view, ctx){
     if(runId&&byId.has(runId)){root.innerHTML=head('Executar etapa',project.name,button('run-close','Fechar'))+runMarkup({esc,project,plan,step:byId.get(runId),models:data.models});return}
     if(proposal){root.innerHTML=head('Planejamento',project.name,'')+proposalMarkup();updateComparison();return}
     root.innerHTML=head('Planejamento',project.name,button('back','Voltar para Projetos'))+overview();
+    withEvidence(fillRecLines);
   }
+  /* ---------- AI suggestions ---------- */
+  const prevOf=id=>byId.get(id).deps.map(d=>byId.get(d)).filter(Boolean).find(d=>d.modelId)||null;
+  const recFor=(id,category='')=>recommend({step:byId.get(id),project,models:data.models,ev:cachedEvidence(),previous:prevOf(id),category});
+  function fillRecLines(){
+    const ev=cachedEvidence();if(!ev)return;
+    for(const el of root.querySelectorAll('[data-rec-line]')){const id=el.dataset.recLine;if(byId.has(id))el.innerHTML=recLine(recFor(id),esc)}
+  }
+  let evLoading=null;
+  function withEvidence(fn){if(cachedEvidence())return fn(cachedEvidence());if(!evLoading)evLoading=getEvidence().catch(()=>null);return evLoading.then(ev=>ev?fn(ev):setStatus('Base de evid\u00eancias indispon\u00edvel. Abra o Cat\u00e1logo geral uma vez com internet.'))}
   const hasDraft=()=>!!root.querySelector('[data-pl-editor][data-pl-dirty="true"],[data-pl-run][data-pl-dirty="true"]');
   const discardEditor=()=>!hasDraft()||confirm('Descartar os dados n\u00e3o salvos da etapa?');
   function apply(r,msg,opts){
@@ -206,7 +220,30 @@ export function mountPlanner(view, ctx){
     });
   }
   function kitDialog(id){
-    openDialog(kitDialogMarkup({esc,project,plan,step:byId.get(id),models:data.models}),dlg=>attachKit(dlg,{esc,say:setStatus,state:()=>({project,plan,step:byId.get(id),models:data.models}),close:()=>dlg.close()}));
+    openDialog(kitDialogMarkup({esc,project,plan,step:byId.get(id),models:data.models}),dlg=>attachKit(dlg,{esc,say:setStatus,state:()=>({project,plan,step:byId.get(id),models:data.models}),close:()=>dlg.close(),rename:async renames=>{const r=renameFiles(plan,renames);if(r.error){setStatus(r.error);return}dlg.close();phaseOpen=sc.phase[id];focusId=id;await apply(r,`Lista de arquivos atualizada em ${r.changed} etapa(s).`)}}));
+  }
+
+  function recDialog(id){
+    withEvidence(()=>{
+      const step=()=>byId.get(id);
+      const dlg=openDialog(recDialogMarkup({esc,rec:recFor(id),step:step(),models:data.models}),dlg=>{
+        const sel=()=>dlg.querySelector('[name=rec-cat]'),keep=dlg.querySelector('[data-pl-action=rec-keep]');
+        dlg.addEventListener('change',e=>{if(e.target.name==='rec-cat'){const cat=e.target.value,rec=recFor(id,cat);dlg.querySelector('#rec-body').innerHTML=recBody({esc,rec,step:step(),models:data.models});dlg.dataset.cat=cat;keep.hidden=!cat||cat===(step().taskCategory||'');dlg.querySelector('[name=rec-cat]').focus()}});
+        dlg.addEventListener('click',e=>{
+          const b=e.target.closest('[data-pl-action]');if(!b)return;e.stopPropagation();
+          const a=b.dataset.plAction;
+          if(a==='use-ai'){dlg.close();phaseOpen=sc.phase[id];focusId=id;apply(updateStep(plan,id,{modelId:b.dataset.access,aiOther:''}),'IA escolhida para a etapa.');return}
+          if(a==='rec-keep'){dlg.close();phaseOpen=sc.phase[id];focusId=id;apply(updateStep(plan,id,{taskCategory:dlg.dataset.cat||''}),'Tipo de trabalho guardado na etapa.');return}
+          if(a==='rec-auto'){dlg.close();phaseOpen=sc.phase[id];focusId=id;apply(updateStep(plan,id,{taskCategory:''}),'Tipo de trabalho autom\u00e1tico.');return}
+        });
+      });return dlg;
+    });
+  }
+  function planRecDialog(){
+    withEvidence(ev=>{
+      const rows=recommendPlan({plan,project,models:data.models,ev,order:sc.order});
+      openDialog(planRecMarkup({esc,rows,models:data.models}),dlg=>dlg.addEventListener('click',e=>{const b=e.target.closest('[data-pl-action=rec-open]');if(!b)return;dlg.close();phaseOpen=sc.phase[b.dataset.id];focusId=b.dataset.id;redraw();recDialog(b.dataset.id)}));
+    });
   }
 
   /* ---------- events ---------- */
@@ -268,6 +305,8 @@ export function mountPlanner(view, ctx){
     if(a==='close-phase'){phaseOpen=null;focusId=null;redraw();return;}
     if(a==='phase-prev'||a==='phase-next'){moveDialog(a==='phase-prev'?'prev':'next',id);return;}
     if(a==='kit'){kitDialog(id);return;}
+    if(a==='rec'){recDialog(id);return;}
+    if(a==='rec-plan'){planRecDialog();return;}
     if(a==='compare-toggle'){
       const column=b.closest('[data-pl-column]'), phases=comparisonPhases(column), open=!phases.every(p=>p.open);
       for(const phase of phases)phase.open=open;

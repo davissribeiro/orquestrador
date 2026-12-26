@@ -100,3 +100,14 @@ Observações do teste do usuário: os dois arquivos marcados como gerados estav
 - Testar no Brave (PC e Android): janelas `<dialog>`, escolha de arquivos, cópia para a área de transferência e o texto colado de uma resposta real.
 - Ajuste fino de navegabilidade e visual (catálogo e planejamento), combinado com o usuário.
 - v1.0: recomendação por etapa.
+
+## Após v1.0
+- **Pedido do usuário, não feito:** cartões sempre com a mesma altura (Meus modelos, Catálogo e Projetos). O usuário fará com o agente de frontend, depois da 1.0.
+- **Pedido do usuário, não feito:** banco de dados depois da 1.0 (veja CRONOGRAMA.md). Decisão necessária antes de começar.
+- **Pergunta do usuário (Antigravity, Codex, Claude Code): resposta e pesquisa.** Cabe, mas como uma camada à parte: essas ferramentas executam modelos, e o mesmo modelo rende diferente conforme a ferramenta. Não inventei dados sobre elas. Prompt de pesquisa pronto em `Prompt-pesquisa-helium-v6-ferramentas-de-codigo.md`.
+- **Análise do projeto como um todo:** o botão Análise nos cartões de projeto abre a análise experimental antiga, feita com ranking.json. Com a sugestão por etapa, ela pode virar a visualização Sugestões de IA do plano. Decidir se a análise experimental ainda faz sentido.
+- **Modo de raciocínio do acesso:** o campo existe em Meus modelos e ainda não escolhe a célula de comparação.
+- **Ferramentas do acesso:** texto livre, usado só como aviso. Um cadastro estruturado permitiria filtrar.
+- **Cobertura de dados:** poucos benchmarks medem tipos como revisão de texto, documentos longos, imagem e vídeo. Nesses casos a resposta é sem evidência suficiente. A cobertura só melhora com mais medições no catalogo.
+- **Aviso de versão nova:** corrigido para comparar versões, mas o gatilho exato que o usuário viu não foi reproduzido. Se voltar a aparecer fora de hora, mande o print.
+- Testar no Brave (PC e Android): janelas `<dialog>`, escolha de arquivos, download do kit, cópia para a área de transferência e a sugestão com as suas IAs reais.

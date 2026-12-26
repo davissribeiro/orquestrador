@@ -7,6 +7,10 @@ import { classify, labels } from './analyzer.js';
 import { rank, personalRank, byName, AVAILABLE } from './ranking.js';
 
 export const STATES = ['Pendente', 'Em andamento', 'Concluída', 'Bloqueada'];
+// The stored value stays 'Pendente' so saved plans and backups keep working; the screen and the exported file say 'Não iniciado'.
+export const STATE_LABEL = {'Pendente': 'Não iniciado'};
+export const stateLabel = s => STATE_LABEL[s] || s;
+export const stateFromText = t => { const k = String(t ?? '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/\s+/g, ' ').trim(); if (k === 'nao iniciado' || k === 'nao iniciada') return 'Pendente'; return STATES.find(x => x.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase() === k) || ''; };
 export const PLAN_LIMIT = 200;
 export const planCategories = Object.keys(labels);
 const uid = () => globalThis.crypto.randomUUID();
@@ -170,7 +174,7 @@ function sanitize(step) {
   const description = String(step.description ?? '').slice(0, 2000), notes = String(step.notes ?? '').slice(0, 2000);
   if (!planCategories.includes(step.category)) return { error: 'Categoria inválida.' };
   if (!STATES.includes(step.state)) return { error: 'Situação inválida.' };
-  return { step: { ...step, title, description, notes, inputs: String(step.inputs ?? '').slice(0,2000), deliverable: String(step.deliverable ?? '').slice(0,2000), deps: [...new Set(step.deps || [])], modelId: String(step.modelId || ''), aiOther: String(step.aiOther ?? '').slice(0,200), result: String(step.result ?? '').slice(0,50000), inputFiles: String(step.inputFiles ?? '').slice(0,2000), outputFiles: String(step.outputFiles ?? '').slice(0,2000), promptCustom: String(step.promptCustom ?? '').slice(0,60000) } };
+  return { step: { ...step, title, description, notes, inputs: String(step.inputs ?? '').slice(0,2000), deliverable: String(step.deliverable ?? '').slice(0,2000), deps: [...new Set(step.deps || [])], modelId: String(step.modelId || ''), aiOther: String(step.aiOther ?? '').slice(0,200), result: String(step.result ?? '').slice(0,50000), inputFiles: String(step.inputFiles ?? '').slice(0,2000), outputFiles: String(step.outputFiles ?? '').slice(0,2000), promptCustom: String(step.promptCustom ?? '').slice(0,60000), taskCategory: String(step.taskCategory ?? '').slice(0,120) } };
 }
 
 function commitSteps(plan, steps) {
@@ -362,7 +366,7 @@ export function validPlan(p) {
   if (!p || typeof p !== 'object' || p.schema !== 1 || !Array.isArray(p.steps) || p.steps.length > PLAN_LIMIT) return false;
   const ids = new Set(p.steps.map(s => s?.id));
   if (ids.size !== p.steps.length) return false;
-  const ok = p.steps.every(s => s && typeof s.id === 'string' && typeof s.title === 'string' && s.title && typeof s.category === 'string' && STATES.includes(s.state) && Array.isArray(s.deps) && s.deps.every(d => typeof d === 'string' && ids.has(d) && d !== s.id) && ['description', 'notes', 'modelId', 'inputs', 'deliverable', 'aiOther', 'result', 'inputFiles', 'outputFiles', 'promptCustom'].every(f => s[f] === undefined || typeof s[f] === 'string'));
+  const ok = p.steps.every(s => s && typeof s.id === 'string' && typeof s.title === 'string' && s.title && typeof s.category === 'string' && STATES.includes(s.state) && Array.isArray(s.deps) && s.deps.every(d => typeof d === 'string' && ids.has(d) && d !== s.id) && ['description', 'notes', 'modelId', 'inputs', 'deliverable', 'aiOther', 'result', 'inputFiles', 'outputFiles', 'promptCustom', 'taskCategory'].every(f => s[f] === undefined || typeof s[f] === 'string'));
   if (!ok) return false;
   if (p.overrides !== undefined && !(p.overrides && Array.isArray(p.overrides.unavailable) && p.overrides.unavailable.every(x => typeof x === 'string'))) return false;
   if (p.snapshot !== undefined && p.snapshot !== null && (typeof p.snapshot !== 'object' || Array.isArray(p.snapshot))) return false;

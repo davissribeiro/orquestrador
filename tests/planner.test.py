@@ -36,7 +36,7 @@ with sync_playwright() as p:
         click('Fechar fase'); expect(page.locator('#phase-row .step')).to_have_count(0)
         # 3. colors follow the state; the phase takes the color of its steps
         mini('Importar e interpretar o PGN').click(); full('Importar e interpretar o PGN').locator('select[data-pl-state]').select_option('Em andamento')
-        expect(mini('Importar e interpretar o PGN')).to_have_class(re.compile('st-andamento')); assert 'st-pendente' in mini('Analisar as partidas').get_attribute('class')
+        expect(mini('Importar e interpretar o PGN')).to_have_class(re.compile('st-andamento')); yellow = mini('Importar e interpretar o PGN').evaluate('e=>getComputedStyle(e).borderLeftColor'); ry = [int(x) for x in re.findall(r'\d+', yellow)[:3]]; assert ry[0] > ry[2] + 40 and ry[1] > ry[2] + 20, ('em andamento deve ser amarelo', yellow); blue = mini('Analisar as partidas').evaluate('e=>getComputedStyle(e).borderLeftColor'); rb = [int(x) for x in re.findall(r'\d+', blue)[:3]]; assert rb[2] > rb[0] + 30, ('n\u00e3o iniciado deve ser azul', blue); expect(page.get_by_text('N\u00e3o iniciado', exact=True).first).to_be_visible(); expect(page.get_by_text('Pendente', exact=True)).to_have_count(0); assert 'st-pendente' in mini('Analisar as partidas').get_attribute('class')
         assert 'st-andamento' in page.locator('.phase-col').nth(1).get_attribute('class'), 'fase em andamento'
         assert page.locator('#phase-row').get_attribute('class').count('st-andamento') == 1 and full('Importar e interpretar o PGN').get_attribute('class').count('st-andamento') == 1, 'a fase aberta continua aberta e colorida'
         full('Importar e interpretar o PGN').locator('select[data-pl-state]').select_option('Conclu\u00edda')

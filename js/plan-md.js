@@ -1,6 +1,6 @@
 // Plan <-> Markdown. The export uses fenced blocks for free text, so a result that contains headings or "Situa\u00e7\u00e3o:" lines
 // can be imported back without ambiguity. The parser also accepts plain "Campo: texto" lines, so a plan restructured by an AI imports too.
-import {schedule, STATES, emptyWorkPlan, validPlan, PLAN_LIMIT} from './planner.js';
+import {schedule, STATES, stateLabel, stateFromText, emptyWorkPlan, validPlan, PLAN_LIMIT} from './planner.js';
 import {splitNames, accessLabel} from './prompts.js';
 
 export const MD_LIMIT = 2 * 1024 * 1024;
@@ -23,7 +23,7 @@ export function planMarkdown(project, plan, models = []) {
     p.originalRequest && `- Pedido original: ${one(p.originalRequest)}`, p.objective && `- Objetivo do projeto: ${one(p.objective)}`, p.deliverable && `- Entrega esperada: ${one(p.deliverable)}`, p.constraints && `- Restri\u00e7\u00f5es: ${one(p.constraints)}`].filter(Boolean).join('\n\n');
   const steps = order.map((id, i) => {
     const s = byId.get(id), deps = s.deps.map(d => `etapa ${order.indexOf(d) + 1}`).join(', '), ai = accessLabel(models, s);
-    const meta = [`## Etapa ${i + 1}: ${one(s.title)}`, `- Situa\u00e7\u00e3o: ${s.state}`, `- Depende de: ${deps || 'nenhuma etapa'}`, ai && `- IA escolhida: ${one(ai)}`,
+    const meta = [`## Etapa ${i + 1}: ${one(s.title)}`, `- Situa\u00e7\u00e3o: ${stateLabel(s.state)}`, `- Depende de: ${deps || 'nenhuma etapa'}`, ai && `- IA escolhida: ${one(ai)}`,
       splitNames(s.inputFiles).length && `- Arquivos de entrada: ${splitNames(s.inputFiles).join(', ')}`, splitNames(s.outputFiles).length && `- Arquivos gerados: ${splitNames(s.outputFiles).join(', ')}`].filter(Boolean).join('\n');
     const blocks = TEXT.filter(([k]) => clean(s[k])).map(([k, label]) => { const f = fence(s[k]); return `### ${label}\n${f}\n${clean(s[k])}\n${f}`; });
     return [meta, ...blocks].join('\n\n');
@@ -83,7 +83,7 @@ export function planFromMarkdown(text, models = []) {
   const steps = r.steps.map((s, i) => {
     const me = byNumber.get(s.number)?.i === i ? byNumber.get(s.number).id : uid();
     let state = 'Pendente';
-    if (s.state) { const f = STATES.find(x => norm(x) === norm(s.state)); if (f) state = f; else warnings.push(`Etapa ${s.number}: situa\u00e7\u00e3o "${s.state}" desconhecida; usei Pendente.`); }
+    if (s.state) { const f = stateFromText(s.state); if (f) state = f; else warnings.push(`Etapa ${s.number}: situa\u00e7\u00e3o "${s.state}" desconhecida; usei N\u00e3o iniciado.`); }
     let deps = [];
     if (s.deps && !/^\s*(nenhuma|nenhum|n\u00e3o|nao|-|\u2014)/i.test(s.deps)) {
       for (const n of (s.deps.match(/\d+/g) || []).map(Number)) { const t = byNumber.get(n); if (!t) warnings.push(`Etapa ${s.number}: depende da etapa ${n}, que n\u00e3o existe; removi a depend\u00eancia.`); else if (t.id !== me) deps.push(t.id); }

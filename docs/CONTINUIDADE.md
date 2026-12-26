@@ -60,3 +60,6 @@ Campo novo opcional na etapa: `promptCustom` (até 60.000 caracteres). `result` 
 
 ## Base atual: v0.10.3
 `parseFinalFiles` (js/prompts.js) trabalha sobre o texto inteiro: acha o título ARQUIVOS FINAIS, corta na próxima seção (Observação, Pendências, Decisões, Para as próximas etapas) ou na primeira linha em branco depois dos arquivos, divide em itens (por linha; sem quebras, por “nome.ext:” com um limite forte ou fraco) e acha cada nome pela extensão. `inputStatus` (js/kit-update.js) recebe `{kitName, kitPaths, newNames}` e devolve `state` e `label`. `planKit` ganhou `kitName` e devolve `kitListed`. Próxima: a brincadeira de verdade (uso real do fluxo) e, depois, a v1.0.
+
+## Base atual: v1.0
+Novos módulos: `js/recommend.js` (recomendação: funções puras, sem DOM), `js/rec-ui.js` (linha, janela e visão do plano) e `js/file-match.js` (comparação de nomes de arquivo). Campo novo opcional na etapa: `taskCategory`. O estado `Pendente` é exibido como Não iniciado por `stateLabel` (js/planner.js). A página Demandas foi removida; `go('demands')` leva ao Início. O `APP_VERSION` (js/app.js), o `VERSION` (sw.js) e o texto da barra lateral (index.html) precisam ser alterados juntos. Próximo: ver docs/CRONOGRAMA.md.

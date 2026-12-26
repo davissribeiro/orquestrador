@@ -229,8 +229,8 @@ button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-vis
 .snap-list li:first-child{border-top:0}
 
 /* v0.10.2: states by color, phases side by side, run screen, dialogs */
-.st-pendente{--st:#c98a00}
-:root[data-theme=dark] .st-pendente{--st:#f5c26b}.st-andamento{--st:var(--accent)}.st-concluida{--st:var(--ok)}.st-bloqueada{--st:var(--bad)}
+.st-pendente{--st:var(--accent)}.st-andamento{--st:#c98a00}
+:root[data-theme=dark] .st-andamento{--st:#f5c26b}.st-concluida{--st:var(--ok)}.st-bloqueada{--st:var(--bad)}
 .sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 .st-legend{display:flex;flex-wrap:wrap;gap:6px 16px;list-style:none;margin:8px 0;padding:0;font-size:14px}
 .st-legend .swatch{display:inline-block;width:12px;height:12px;border-radius:3px;background:var(--st);margin-right:6px;vertical-align:-1px}
@@ -265,3 +265,24 @@ button.is-disabled{opacity:.55;cursor:not-allowed}
 .kit-new:empty{display:none}
 .kit-new li{padding:2px 0;overflow-wrap:anywhere}
 .run-state{display:block;margin:14px 0 8px;max-width:320px}
+
+.kit-st.maybe{color:var(--warn)}
+.kit-st.neutral{color:var(--muted)}
+#kit-renames ul{margin:4px 0;padding-inline-start:20px}
+
+.readonly-box{white-space:pre-wrap;overflow-wrap:anywhere;border:1px solid var(--line);border-radius:9px;padding:10px 12px;background:color-mix(in srgb,var(--line) 25%,var(--card));color:var(--muted);user-select:none;pointer-events:none;max-height:240px;overflow:auto}
+.label-text{display:block;font-size:14px;margin-bottom:4px}
+
+/* v1.0: AI suggestion */
+.rec-line{margin:6px 0;font-size:14px;min-height:1.4em}
+.rec-line:empty{display:none}
+.rec-head{margin:10px 0;padding:10px 12px;border-radius:9px;border:1px solid var(--line);background:color-mix(in srgb,var(--line) 20%,var(--card))}
+.rec-forte{--rc:var(--ok)}.rec-moderada{--rc:var(--accent)}.rec-limitada{--rc:#c98a00}.rec-divergente{--rc:#c98a00}.rec-sem-evidencia{--rc:var(--muted)}.rec-unica-opcao{--rc:var(--accent)}.rec-sem-candidatos{--rc:var(--bad)}
+:root[data-theme=dark] .rec-limitada,:root[data-theme=dark] .rec-divergente{--rc:#f5c26b}
+.tag[class*=rec-]{color:var(--rc);border-color:var(--rc)}
+.rec-head[class*=rec-]{border-left:5px solid var(--rc)}
+.rec-list{list-style:none;margin:0;padding:0}.rec-list li{margin:8px 0}
+.rec-access{margin:4px 0 0}.rec-access button{margin:2px 6px 2px 0;text-align:left}
+.rec-access button[aria-pressed=true]{background:color-mix(in srgb,var(--ok) 15%,var(--card));border-color:var(--ok);color:var(--ink)}
+.rec-notes{margin:6px 0;padding-inline-start:20px;font-size:14px}
+.rec-type{display:block;margin:8px 0;max-width:520px}

@@ -43,6 +43,35 @@ assert.deepEqual(pk.missing,[],'o kit anexado n\u00e3o \u00e9 falta');assert(pk.
 pk=planKit({expected:['escopo.docx','etapa-1-kit.docx'],kitFiles:kit,picked:[],kitName:''});assert.deepEqual(pk.missing,['etapa-1-kit.docx'],'sem anexo, o kit listado continua faltando');assert(!pk.kitListed);
 pk=planKit({expected:['escopo.docx'],kitFiles:kit,picked:[],kitName:'etapa-1-kit.docx'});assert(!pk.kitListed,'kit anexado que n\u00e3o est\u00e1 na lista n\u00e3o gera o aviso');
 assert(PROMPT_RE.test('PROMPT_etapa-12.md')&&!PROMPT_RE.test('PROMPT_etapa-x.md')&&!PROMPT_RE.test('docs/PROMPT_etapa-1.md'),'s\u00f3 prompts de etapa na raiz');
+// ---- v1.0: names reported by the AI vs. names of the real files (the user's print) are not an error
+{
+ const registered=['plano_tecnico_hub_projetos_v2.md','especificacao_dados_e_checklist_hub_projetos.md'];
+ const real=[f('especifica_o_de_dados_e_checklist_t_cnico_hub_projetos.md','a'),f('plano_t_cnico_hub_projetos_v2_0.md','b')];
+ const r=planKit({expected:registered,kitFiles:[],picked:real});
+ assert.deepEqual(r.included.sort(),real.map(x=>x.path).sort());assert.deepEqual(r.missing,[],'os dois est\u00e3o presentes, com outro nome');
+ assert.equal(r.renames.length,2);assert.deepEqual(r.renames.map(x=>x.from).sort(),[...registered].sort());assert(r.renames.every(x=>x.kind==='probable'));
+ const st=inputStatus(registered,{newNames:real.map(x=>x.path)});assert(st.every(x=>x.state==='new'&&x.kind==='probable'&&/parece ser/.test(x.label)),JSON.stringify(st));
+ // exact names: no rename
+ const ok=planKit({expected:['a.txt'],picked:[f('a.txt')]});assert.deepEqual(ok.renames,[]);assert.deepEqual(ok.missing,[]);
+ // files picked now always enter, even when no list mentions them; the list only filters the previous kit
+ const un=planKit({expected:['a.txt'],kitFiles:[f('velho.txt')],picked:[f('novo.txt'),f('a.txt')]});assert.deepEqual(un.included.sort(),['a.txt','novo.txt']);assert.deepEqual(un.left,['velho.txt']);
+ // a file of the previous kit with another name for the same registered file counts as listed
+ const kk=planKit({expected:['plano_tecnico_v2.md'],kitFiles:[f('plano_t_cnico_v2_0.md'),f('outro.txt')],picked:[]});assert.deepEqual(kk.included,['plano_t_cnico_v2_0.md']);assert.deepEqual(kk.left,['outro.txt']);
+ // a new file replaces the same file (equivalent name) of the previous kit; a different version does not
+ const rp=planKit({expected:[],kitFiles:[f('plano_v2.md','velho')],picked:[f('plano_v2_0.md','novo')]});assert.deepEqual(rp.included,['plano_v2_0.md']);assert.equal(rp.replaced.length,1);
+ const v3=planKit({expected:[],kitFiles:[f('plano_v2.md','velho')],picked:[f('plano_v3.md','novo')]});assert.deepEqual(v3.included.sort(),['plano_v2.md','plano_v3.md']);assert.deepEqual(v3.replaced,[]);
+}
+// ---- renaming in the plan changes only the exact lines
+{
+ const {emptyWorkPlan,addStep,updateStep,validPlan}=await import('../js/planner.js');const {renameFiles}=await import('../js/plan-merge.js');
+ let p=emptyWorkPlan();const a=addStep(p,{title:'A'});p=a.plan;const b=addStep(p,{title:'B',deps:[a.id]});p=b.plan;
+ p=updateStep(p,a.id,{outputFiles:'plano_tecnico_v2.md\nlog.txt',result:'plano_tecnico_v2.md aparece no texto'}).plan;p=updateStep(p,b.id,{inputFiles:'Plano_Tecnico_V2.md\nplano_tecnico_v2.md.bak'}).plan;
+ const r=renameFiles(p,[{from:'plano_tecnico_v2.md',to:'plano_t_cnico_v2_0.md'}]);assert(!r.error);assert.equal(r.changed,2);
+ const A=r.plan.steps.find(s=>s.id===a.id),B=r.plan.steps.find(s=>s.id===b.id);
+ assert.equal(A.outputFiles,'plano_t_cnico_v2_0.md\nlog.txt');assert.equal(A.result,'plano_tecnico_v2.md aparece no texto','o texto livre n\u00e3o muda');
+ assert.equal(B.inputFiles,'plano_t_cnico_v2_0.md\nplano_tecnico_v2.md.bak','s\u00f3 a linha igual muda, sem diferen\u00e7a de caixa');assert(validPlan(r.plan));
+ assert.equal(renameFiles(p,[{from:'nada.txt',to:'x.txt'}]).changed,0);assert.equal(renameFiles(p,[]).changed,0);
+}
 // ---- a textual DOCX or a damaged kit is refused with a message the screen can show
 const text=await makeKit([f('a.txt','ol\u00e1')],'text');await assert.rejects(()=>unpack(text,'t.docx'),/DOCX sem kit encapsulado/);
 const tampered=await JSZip.loadAsync(first);tampered.file('orquestrador_kit/partidas.json','[adulterado]');const bad=await tampered.generateAsync({type:'uint8array'});await assert.rejects(()=>unpack(bad,'x.docx'),/Hash divergente/);

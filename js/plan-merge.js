@@ -1,12 +1,12 @@
 // Replanning without losing work. A step that already has progress (a final summary, files, a chosen AI, a state other than Pendente)
 // is never dropped silently: it is carried into the proposal with its data, and the screen shows a red notice on it.
-import {hasProgress, schedule} from './planner.js';
+import {hasProgress, schedule, updateStep, stateLabel} from './planner.js';
 
 export const normTitle = s => String(s ?? '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/\s+/g, ' ').trim();
 const splitCount = t => String(t || '').split(/[\n,;]+/).map(x => x.trim()).filter(Boolean).length;
 
 export function describeProgress(s) {
-  const out = [`situa\u00e7\u00e3o ${s.state}`];
+  const out = [`situa\u00e7\u00e3o ${stateLabel(s.state)}`];
   if (String(s.result || '').trim()) out.push(`resumo final (${String(s.result).trim().length.toLocaleString('pt-BR')} caracteres)`);
   if (splitCount(s.outputFiles)) out.push(`${splitCount(s.outputFiles)} arquivo(s) gerado(s)`);
   if (s.modelId || String(s.aiOther || '').trim()) out.push('IA escolhida');
@@ -60,4 +60,21 @@ export function progressLoss(current, candidate) {
     if (['result', 'outputFiles', 'inputFiles', 'modelId', 'aiOther', 'state', 'promptCustom'].some(k => String(n[k] ?? '') !== String(s[k] ?? ''))) changed.push(s.title);
   }
   return {removed, changed};
+}
+
+// Renames file names listed in the plan (generated files and files added by hand) after the person confirms that the real files have other names.
+// Only exact lines are replaced, so no other text changes. Returns the new plan and how many steps changed, or an error.
+export function renameFiles(plan, renames) {
+  const map = new Map((renames || []).map(r => [String(r.from).toLowerCase(), r.to]));
+  let cur = plan, changed = 0;
+  for (const s of plan.steps) {
+    const patch = {};
+    for (const key of ['outputFiles', 'inputFiles']) {
+      const lines = String(s[key] || '').split('\n'); let hit = false;
+      const out = lines.map(l => { const to = map.get(l.trim().toLowerCase()); if (to !== undefined && l.trim() !== to) { hit = true; return to; } return l; });
+      if (hit) patch[key] = [...new Set(out)].join('\n');
+    }
+    if (Object.keys(patch).length) { const r = updateStep(cur, s.id, patch); if (r.error) return r; cur = r.plan; changed++; }
+  }
+  return {plan: cur, changed};
 }

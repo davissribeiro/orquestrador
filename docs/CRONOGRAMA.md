@@ -24,3 +24,9 @@ A v0.6 foi aceita após v0.6.3. A v0.7 foi implementada e aguarda aceite no Brav
 v0.9 entregue: base de evidências, auditoria das cinco fontes e comparação com bloqueio de incomparáveis. Próxima: v0.10.
 
 v0.10 entregue: prompt por etapa, escolha manual da IA, resultado por etapa, kit de transição e exportação do plano. Próxima: v1.0, recomendação por etapa com tipo de trabalho, benchmarks, acessos e ferramentas.
+
+**v1.0 entregue** (26/12/2026): recomendação por etapa e as notas do usuário listadas no CHANGELOG.
+Próximas, sem data:
+- **Ajuste fino de navegabilidade e visual**, com o agente de frontend: cartões com a mesma altura em Meus modelos, Catálogo e Projetos; planejamento; catálogo.
+- **Ferramentas de código com agentes** (Antigravity, Codex, Claude Code e semelhantes): depende da pesquisa em Prompt-pesquisa-helium-v6-ferramentas-de-codigo.md. Hoje o app só avisa que a nota de programação depende do agente.
+- **Banco de dados**, depois da 1.0, como o usuário pediu: guardar os dados dos projetos e, de documentos, só os kits. Precisa de decisão antes: onde guardar (hoje tudo fica no navegador, sem servidor), quem acessa, login e backup. O app hoje funciona sem servidor, sem API e sem custo.

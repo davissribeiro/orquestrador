@@ -4,10 +4,13 @@ import {buildWorkPlan,validPlan} from './planner.js';
 import {mountKits} from './kits.js';
 import {getKnowledge,catalogMarkup,filterCatalog,toggleCatalog} from './knowledge.js';
 import {getEvidence,updateCompare} from './evidence.js';
-import {homeView,demandsView,projectsView,modelsView,settingsView,helpers,availability,states,accessModes,accessSummary} from './views.js';
+import {homeView,projectsView,modelsView,settingsView,helpers,availability,states,accessModes,accessSummary} from './views.js';
 import {suggestIntake,kinds} from './intake.js';
 import {loadWithRev,save,listSnapshots,readSnapshot,ensureSnapshot,StaleError,counts,isEmpty} from './storage.js';
 
+// Must match VERSION in sw.js and the version shown in the sidebar.
+const APP_VERSION='1.0';
+function workerVersion(){const c=navigator.serviceWorker.controller;if(!c)return Promise.resolve(null);return new Promise(res=>{const ch=new MessageChannel();ch.port1.onmessage=e=>res(e.data&&e.data.version||null);c.postMessage({type:'version'},[ch.port2]);setTimeout(()=>res(null),1500)})}
 const $=s=>document.querySelector(s),view=$('#view'),status=$('#status');
 const uid=()=>crypto.randomUUID();
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -15,7 +18,7 @@ const H=helpers(esc);
 const normalizeAccessName = v => (v??'').normalize('NFC').trim().replace(/\s+/g,' ').toLocaleLowerCase('pt-BR');
 const accessKey=m=>JSON.stringify(['name','platform','plan','accessMode','reasoning','accessLabel','tools','constraints'].map(k=>(m[k]||(k==='accessMode'?accessModes[0]:'')).trim().replace(/\s+/g,' ').toLowerCase()));
 const fields=['name','platform','plan','reasoning','availability','tools','constraints'];
-const TITLES={home:'Início',analyzer:'Analisar',demands:'Demandas',projects:'Projetos',planner:'Planejamento',models:'Meus modelos',catalog:'Catálogo geral',tools:'Ferramentas',settings:'Configurações'};
+const TITLES={home:'Início',analyzer:'Analisar',projects:'Projetos',planner:'Planejamento',models:'Meus modelos',catalog:'Catálogo geral',tools:'Ferramentas',settings:'Configurações'};
 
 let data,page='home',busy=false;
 // Estado de interface: formulários só aparecem quando abertos (creating) ou em edição (editing).
@@ -73,6 +76,7 @@ function hasUnsaved(){
 function canLeave(){return !busy&&(!hasUnsaved()||confirm('Há dados não salvos. Descartar e sair do cadastro?'))}
 window.addEventListener('beforeunload',e=>{if(hasUnsaved()){e.preventDefault();e.returnValue=''}});
 function go(p){
+  if(p==='demands')p='home';
   page=p;clearForm();planProject=null;analyzerProject=null;analyzerSeed='';say('');
   render();window.scrollTo(0,0);
 }
@@ -91,7 +95,6 @@ function render(){
   if(page==='analyzer'){const seed=analyzerSeed;analyzerSeed='';mountAnalyzer(view,data,esc,seed,analyzerHooks());return}
   if(page==='tools'){mountKits(view);return}
   if(page==='home')view.innerHTML=homeView(data,state,H);
-  if(page==='demands')view.innerHTML=demandsView(data,state,H);
   if(page==='projects')view.innerHTML=projectsView(data,state,H);
   if(page==='models')view.innerHTML=modelsView(data,state,H);
   if(page==='settings'){view.innerHTML=settingsView(H,data);fillSnapshots()}
@@ -102,7 +105,7 @@ function render(){
 
 const projectText=p=>[p.description,p.objective,p.deliverable,p.originalRequest,p.constraints].filter(Boolean).filter((x,i,a)=>a.indexOf(x)===i).join('\n')||p.name;
 function openProjectDraft(text,sourceId,kind='project'){
-  const returnTo=page==='demands'?'demands':'home';
+  const returnTo='home';
   const projectFields=draft?.projectFields||{};
   go('projects');creating='project';prefill={state:'Planejado',...projectFields,originalRequest:text,sourceId,returnTo,kind};focusPanel=true;render();
 }
@@ -162,7 +165,7 @@ view.addEventListener('submit',e=>{
       if(!f.text)return;
       const text=e.target.elements.text.value;
       const suggestion=suggestIntake(text)??{kind:'clarify',message:'Qual é a entrega esperada?'};
-      const kind=draft?.kind??source?.kind??'auto';
+      const kind=draft?.kind??'auto'; // reevaluating starts from the new suggestion, not from the old type
       draft={...draft,text,kind,suggestion};render();view.querySelector('[name=kind]')?.focus();return;
     }
     const {text,suggestion}=draft;
@@ -179,7 +182,7 @@ view.addEventListener('submit',e=>{
     const i=n.demands.findIndex(d=>d.id===editing);
     const item={id:source?.id??uid(),text,kind};
     if(i>=0)n.demands[i]=item;else n.demands.push(item);
-    return commit(n,kind==='clarify'?'Demanda salva para esclarecer.':'Demanda cadastrada.',{onSaved:()=>{page='demands';clearForm();window.scrollTo(0,0)}});
+    return commit(n,kind==='clarify'?'Demanda salva para esclarecer.':'Demanda cadastrada.',{onSaved:()=>{page='home';clearForm();window.scrollTo(0,0)}});
   }
   if(type==='project'||type==='model'){
     if(type==='project'&&!f.name)return;
@@ -241,7 +244,7 @@ view.addEventListener('click',async e=>{
   const nav=e.target.closest('[data-nav]');if(nav){if(canLeave())go(nav.dataset.nav);return}
   const b=e.target.closest('[data-action]');if(!b||busy)return;
   const a=b.dataset.action,id=b.dataset.id;let n=clone(),snap=false;
-  const replacesForm=['open','cancel','tab','filter-projects','edit','edit-demand','analyze-saved','analyze-project','plan-project','promote'];
+  const replacesForm=['open','cancel','tab','filter-projects','edit','edit-demand','analyze-saved','analyze-project','plan-project'];
   if(replacesForm.includes(a)&&!canLeave())return;
   if(a==='open'){if(id==='demand'&&page!=='home')return;creating=id;editing=null;prefill=null;draft='';focusPanel=true;if(id==='experience')modelsTab='experiences';if(id==='model')modelsTab='models';render();return}
   if(a==='intake-back'&&draft?.suggestion){
@@ -297,10 +300,7 @@ view.addEventListener('click',async e=>{
     for(const [key] of groups)n[key]=[];
     await commit(n,'Cadastros locais apagados.',{snapshot:true});return;
   }
-  if(a==='promote'&&page==='home'){
-    clearForm();const d=n.demands.find(x=>x.id===id);if(!d)return;
-    openProjectDraft(d.text,d.id);return;
-  }else if(a.startsWith('delete-')){
+  if(a.startsWith('delete-')){
     const key={demand:'demands',project:'projects',model:'models',experience:'experiences'}[a.slice(7)];
     if(!key||!canLeave()||!confirm('Excluir este registro?'))return;
     clearForm();
@@ -333,7 +333,8 @@ view.addEventListener('click',async e=>{
     applyTheme();render();
     if('serviceWorker'in navigator){
       const had=!!navigator.serviceWorker.controller;
-      navigator.serviceWorker.addEventListener('controllerchange',()=>{if(had)say('Nova versão instalada. Recarregue a página para usá-la.')});
+      // The new worker takes over as soon as it installs, while this page still runs the old code. Say so only then, and only if the versions differ.
+      navigator.serviceWorker.addEventListener('controllerchange',async()=>{if(!had)return;const v=await workerVersion();if(v&&v!==APP_VERSION)say('Há uma versão nova. Salve o que estiver aberto e recarregue a página.')});
       navigator.serviceWorker.register('./sw.js').then(r=>r.update()).catch(()=>say('Modo offline indisponível neste ambiente.'));
     }
   }catch(e){say('Armazenamento indisponível: '+e.message)}

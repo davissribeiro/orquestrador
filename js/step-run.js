@@ -1,7 +1,7 @@
 // Run screen of one plan step (full screen). Pick the AI, copy the prompt (hidden until asked for, editable only on request), have the
 // conversation in the AI, then paste the final summary the AI writes when asked to close the step. The list of final files is read
 // from that summary. The app never runs the step.
-import {STATES} from './planner.js';
+import {STATES, stateLabel} from './planner.js';
 import {buildStepPrompt, effectivePrompt, promptWarnings, closingRequest, stepNumber, parseFinalFiles, hasFinalFilesSection, splitNames, MAX_RESULT, CLOSE_WORD, FINAL_HEADING} from './prompts.js';
 
 export function download(name, bytes, type) {
@@ -44,7 +44,7 @@ export function runMarkup({esc, project, plan, step, models}) {
     <label>Arquivos finais gerados nesta etapa (um por linha, com a extens\u00e3o)<textarea name="outputFiles" maxlength="2000" rows="3">${esc(step.outputFiles || '')}</textarea></label>
     <p id="run-files-hint" role="status" class="meta">${esc(hint(step.result || '', step.outputFiles || '', false))}</p>
     <div class="row"><button type="button" data-run-action="files-from-summary">Preencher a partir do resumo</button></div>
-    <label class="run-state">Situa\u00e7\u00e3o da etapa<select name="state">${STATES.map(v => `<option ${v === step.state ? 'selected' : ''}>${esc(v)}</option>`).join('')}</select></label>
+    <label class="run-state">Situa\u00e7\u00e3o da etapa<select name="state">${STATES.map(v => `<option value="${esc(v)}" ${v === step.state ? 'selected' : ''}>${esc(stateLabel(v))}</option>`).join('')}</select></label>
     <div class="row"><button type="button" class="primary" data-run-action="save">Salvar</button><button type="button" data-pl-action="run-close">Fechar</button></div>
   </form>`;
 }

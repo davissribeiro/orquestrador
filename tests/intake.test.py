@@ -21,7 +21,7 @@ def run(browser,width):
         assert buttons()==['Continuar','Cancelar'];expect(choice).to_have_count(0);expect(hint).to_have_count(0)
     def decision(text):
         start(text);advance();assert buttons()==['Continuar','Voltar','Cancelar']
-        expect(panel.locator('textarea[readonly]')).to_have_value(text)
+        expect(panel.locator('[data-readonly-text]')).to_have_text(text)
     def guard(click,accept=False):
         seen=[]
         def handle(d):
@@ -36,7 +36,7 @@ def run(browser,width):
     for text in REVIEWS:
         decision(text);expect(hint).to_contain_text('Demanda pontual');guard(lambda:panel.get_by_role('button',name='Cancelar').click(),True)
     decision(TASK);expect(hint).to_contain_text('Demanda pontual');advance()
-    expect(page.get_by_role('heading',name='Demandas',exact=True)).to_be_visible();expect(page.locator('#status')).to_have_text('Demanda cadastrada.')
+    expect(page.get_by_role('heading',name='O que vamos fazer hoje?')).to_be_visible();expect(page.get_by_role('heading',name='Demandas registradas')).to_be_visible();expect(page.locator('#status')).to_have_text('Demanda cadastrada.')
     assert db()['demands'][0]['text']==TASK and db()['demands'][0]['kind']=='task'
     for text in (PARTIAL,VAGUE):
         decision(text);expect(hint).to_contain_text('Precisa esclarecer');expect(page.locator('#intake-pending')).to_be_visible()
@@ -48,7 +48,7 @@ def run(browser,width):
     labels=panel.locator('.form-grid > label').evaluate_all("nodes=>nodes.map(n=>n.firstChild.textContent)")
     assert labels[:6]==['Título','Situação','Pedido original','Objetivos','Entrega esperada','Contexto adicional (se necessário)'],labels
     title=panel.locator('[name="name"]');title.fill('Analisador PGN');panel.locator('[name="objective"]').fill('Analisar partidas')
-    panel.get_by_role('button',name='Voltar e mudar tipo').click();expect(panel.locator('textarea[readonly]')).to_have_value(PROJECT)
+    panel.get_by_role('button',name='Voltar e mudar tipo').click();expect(panel.locator('[data-readonly-text]')).to_have_text(PROJECT)
     choice.select_option('task');choice.select_option('project');advance();expect(title).to_have_value('Analisador PGN')
     panel.locator('[name="deliverable"]').fill('Página com resultados');panel.get_by_role('button',name='Criar projeto',exact=True).click()
     expect(page.locator('#status')).to_have_text('Registro salvo.');assert db()['projects'][0]['originalRequest']==PROJECT

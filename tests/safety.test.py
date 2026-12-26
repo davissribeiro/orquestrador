@@ -62,7 +62,7 @@ with sync_playwright() as p:
     # ---- E. copies: deleting, clearing and importing keep what was there, and restoring is reversible
     ctx = b.new_context(); w = page(ctx); w.on('dialog', lambda d: d.accept())
     add_demand(w, T1); add_demand(w, T2); add_project(w, 'Hub Projetos')
-    nav(w, 'demands'); w.locator('article', has_text='Revisar gramaticalmente').locator('[data-action=delete-demand]').click(); w.wait_for_timeout(400)
+    nav(w, 'home'); w.locator('article', has_text='Revisar gramaticalmente').locator('[data-action=delete-demand]').click(); w.wait_for_timeout(400)
     assert len(demands(w)) == 1
     snaps = w.evaluate(SNAPS); assert snaps and snaps[0]['reason'] == 'before-change' and snaps[0]['counts'] == {'demands': 2, 'projects': 1, 'models': snaps[0]['counts']['models'], 'experiences': 0}, snaps
     nav(w, 'settings'); expect(w.locator('.snap-list li').first).to_contain_text('2 demanda(s), 1 projeto(s)')
@@ -80,7 +80,7 @@ with sync_playwright() as p:
     expect(w.locator('#status')).to_have_text('Dados atualizados.'); assert demands(w) == []
     assert w.evaluate(SNAPS)[0]['counts']['projects'] == 1
     # the rolling list never grows past eight
-    for i in range(10): add_demand(w, T1); nav(w, 'demands'); w.locator('[data-action=delete-demand]').first.click(); w.wait_for_timeout(250)
+    for i in range(10): add_demand(w, T1); nav(w, 'home'); w.locator('[data-action=delete-demand]').first.click(); w.wait_for_timeout(250)
     assert len(w.evaluate(SNAPS)) <= 8, len(w.evaluate(SNAPS))
     ctx.close()
     # ---- F. a copy is made when the app opens, and data saved by an older version (no revision) still works

@@ -1,3 +1,19 @@
+## 1.0
+**Sugestão de IA por etapa (o objetivo da 1.0).**
+- Cada etapa, na visão completa, mostra uma linha com a evidência e a IA à frente. O botão Sugestão de IA abre a análise: tipo de trabalho, quem lidera, de quais benchmarks, o que não foi medido, as IAs fora da análise e o motivo. Um botão Usar escolhe a IA na etapa. O botão Sugestões de IA do plano mostra uma linha por etapa.
+- Regras: só entram as IAs de Meus modelos com variante informada e disponibilidade que permite uso (cota esgotada e sem acesso ficam de fora; cota baixa e desconhecida entram com aviso). Notas de benchmarks diferentes nunca se misturam: só se comparam IAs no mesmo benchmark, na mesma versão e no mesmo esforço de raciocínio. Entram só medições independentes; custo e velocidade nunca ranqueiam. Cada comparação exige pelo menos duas das suas IAs medidas. Não há nota única: a resposta diz em quantos resultados a IA lidera.
+- Níveis: forte, moderada, limitada, benchmarks divergentes, sem evidência suficiente, única opção elegível e sem IA elegível. Falta de medição é dita como falta, nunca como desempenho ruim. Quando o tipo de trabalho não tem benchmark (por exemplo, revisão de texto), a resposta é sem evidência suficiente e a evidência geral aparece só como referência.
+- O tipo de trabalho é detectado pelo título e pelo objetivo da etapa, e você pode escolher outro e guardá-lo na etapa.
+- Notas de programação trazem o aviso de que dependem do agente ou da ferramenta usada.
+**Notas do usuário (Anotações para o futuro).**
+- Novo pedido: ao continuar, o pedido descrito não é mais um campo de texto clicável; para alterar, use Voltar.
+- Cartões de demandas: Editar virou Reavaliar (com o texto “Mude ou complemente sua ideia para reavaliar”); o botão Criar projeto saiu; Reavaliar começa da sugestão nova, não do tipo antigo (corrige um defeito: a demanda herdava o tipo antigo). Análise experimental virou Análise e não aparece para as demandas que precisam de esclarecimento. Os cartões de projetos ganharam Análise ao lado de Abrir planejamento.
+- A aba Demandas saiu: as demandas são geridas no Início.
+- O aviso de versão nova só aparece quando a versão do service worker é diferente da versão da página aberta.
+**Pedidos desta rodada.**
+- Pendente passou a se chamar Não iniciado (o valor guardado continua Pendente, para não invalidar planos e backups; o Markdown aceita os dois nomes). As cores de Não iniciado (azul) e Em andamento (amarelo) foram trocadas.
+- Kit: nome de arquivo diferente do registrado não é mais erro. O aplicativo compara nomes sem acentos, maiúsculas e separadores, e reconhece “provável mesmo arquivo” (“plano_t_cnico_..._v2_0.md” para “plano_tecnico_..._v2.md”), sem nunca juntar versões diferentes. A janela mostra “parece ser”, mantém o nome do arquivo anexado e oferece Atualizar a lista da etapa com estes nomes. Os arquivos gerados pela etapa passam a contar como esperados no kit. Arquivos novos que você escolhe sempre entram; a lista só filtra os do kit anterior. O marcador vermelho deixou de existir para arquivo novo.
+
 ## 0.10.3
 - **Preencher a partir do resumo** lia a seção ARQUIVOS FINAIS só quando o título estava sozinho numa linha. Um resumo copiado do chat costuma perder as quebras de linha, e a lista ficava vazia. O leitor agora acha a seção em qualquer ponto do texto, mesmo numa linha só, separa os arquivos pela extensão e aceita nomes com espaço (`log final.txt`), hífen e pasta.
 - O prompt de fechamento pede o resumo dentro de um único bloco de código (que preserva as quebras ao copiar) e a seção ARQUIVOS FINAIS com um arquivo por linha, só o nome exato com a extensão, sem marcadores nem descrição. O pedido curto de fechamento repete isso.

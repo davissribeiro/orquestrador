@@ -58,3 +58,6 @@ build_evidence_092.py aplica a pesquisa sobre a base da v0.9.1. Os testes de evi
 
 ## v0.10.2
 `node tests/phases.test.mjs`, `node tests/plan-md.test.mjs`, `node tests/kit-update.test.mjs`. Rode os testes de navegador em grupos de até três ao mesmo tempo: oito navegadores juntos fazem o ambiente estourar o tempo.
+
+## v1.0
+`node tests/recommend.test.mjs`, `node tests/file-match.test.mjs` e `python tests/rec.test.py URL`.

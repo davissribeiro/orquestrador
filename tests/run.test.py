@@ -66,11 +66,11 @@ with sync_playwright() as p:
         # 5. saving returns to the plan; the summary keeps its line breaks; the edited prompt is stored
         expect(panel.get_by_role('button', name='Salvar e marcar como conclu\u00edda', exact=True)).to_have_count(0)  # removed: the state is chosen in the selector
         state = panel.locator('[name=state]'); assert state.input_value() == 'Pendente' and state.bounding_box()['y'] < panel.get_by_role('button', name='Salvar', exact=True).bounding_box()['y'], 'seletor acima dos bot\u00f5es de baixo'
-        assert [o for o in state.locator('option').all_text_contents()] == ['Pendente', 'Em andamento', 'Conclu\u00edda', 'Bloqueada']
+        assert [o for o in state.locator('option').all_text_contents()] == ['N\u00e3o iniciado', 'Em andamento', 'Conclu\u00edda', 'Bloqueada']
         state.select_option('Conclu\u00edda'); click('Salvar', panel); expect(page.locator('#status')).to_have_text('Etapa salva.'); expect(panel).to_have_count(0); expect(page.locator('.phase-board')).to_be_visible()
         s2 = step('Importar'); assert s2['result'] == SUMMARY and '\n' in s2['result'] and s2['outputFiles'] == 'partidas.json\nlog final.txt' and s2['state'] == 'Conclu\u00edda' and 'LINHA EXTRA MANUAL' in s2['promptCustom'] and s2['modelId']
         assert 'st-concluida' in mini('Importar e interpretar o PGN').get_attribute('class')
-        amber = mini('Analisar as partidas').evaluate('e=>getComputedStyle(e).borderLeftColor'); rgb = [int(x) for x in re.findall(r'\d+', amber)[:3]]; assert rgb[0] > rgb[2] + 40 and rgb[1] > rgb[2] + 20, ('pendente deve ser \u00e2mbar', amber)
+        blue = mini('Analisar as partidas').evaluate('e=>getComputedStyle(e).borderLeftColor'); rgb = [int(x) for x in re.findall(r'\d+', blue)[:3]]; assert rgb[2] > rgb[0] + 30, ('n\u00e3o iniciado deve ser azul', blue)
         page.reload(); nav('projects'); click('Abrir planejamento'); run('Importar e interpretar o PGN')
         assert panel.locator('[name=result]').input_value() == SUMMARY and panel.locator('details[data-run-prompt]').get_attribute('open') is not None; expect(panel.locator('#run-custom-note')).to_be_visible()
         click('Copiar prompt', panel); assert 'LINHA EXTRA MANUAL' in clip(); click('Restaurar prompt autom\u00e1tico', panel); click('Salvar', panel); expect(page.locator('#status')).to_have_text('Etapa salva.'); assert step('Importar')['promptCustom'] == ''
@@ -117,7 +117,7 @@ with sync_playwright() as p:
         k3 = docx_of(open(d.value.path(), 'rb').read()); assert sorted(k3) == ['PROMPT_etapa-3.md', 'kit-manifest.json', 'log final.txt', 'partidas.json', 'stockfish.exe'], sorted(k3)
         assert 'kit-etapa-2.docx' not in k3, 'o kit anterior n\u00e3o \u00e9 copiado para dentro do kit novo'; assert k3['stockfish.exe'] == bytes([9, 9]), 'o arquivo novo substitui o do kit'; assert b'# Etapa 3 de 5' in k3['PROMPT_etapa-3.md'] and b'RESUMO FINAL DA ETAPA 2' in k3['PROMPT_etapa-3.md']
         msg = dlg.locator('#kit-status').inner_text()
-        for x in ('Kit gerado com o prompt e 3 arquivo(s) (0 do kit anterior, 3 novos)', 'O kit anterior (kit-etapa-2.docx) est\u00e1 na lista de entrada', 'Substitu\u00eddos pelos novos: stockfish.exe', 'Prompts de etapas anteriores removidos: PROMPT_etapa-2.md', 'Fora do kit', 'base.pgn', 'tela.png', 'parecem vazios', 'partidas.json (JSON sem conte\u00fado)'): assert x in msg, (x, msg)
+        for x in ('Kit gerado com o prompt e 3 arquivo(s) (0 do kit anterior, 3 novos)', 'O kit anterior (kit-etapa-2.docx) est\u00e1 na lista de entrada', 'Substitu\u00eddos pelos novos: stockfish.exe', 'Prompts de etapas anteriores removidos: PROMPT_etapa-2.md', 'deixados de fora', 'base.pgn', 'tela.png', 'parecem vazios', 'partidas.json (JSON sem conte\u00fado)'): assert x in msg, (x, msg)
         # without the new stockfish the one from the previous kit is used, and the old prompt can be kept on request
         dlg.locator('[name=kitFiles]').set_input_files([{'name': 'partidas.json', 'mimeType': 'application/json', 'buffer': b'[1]'}, {'name': 'log final.txt', 'mimeType': 'text/plain', 'buffer': b'ok'}]); dlg.locator('[name=kitOldPrompts]').check()
         with page.expect_download() as d: click('Gerar kit', dlg)
