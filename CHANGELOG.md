@@ -1,3 +1,17 @@
+## 0.10.2
+- Planejamento enxuto: as fases ficam lado a lado, cada etapa é um mini cartão só com o nome e a cor da situação. Clicar abre a fase numa única linha abaixo, com os cartões completos. Sem botão de visão simplificada.
+- Cores por situação: Pendente (cinza), Em andamento (azul), Concluída (verde), Bloqueada (vermelho). O traço da fase usa a cor do andamento das etapas dela: tudo concluído = Concluída; qualquer bloqueada = Bloqueada; tudo pendente = Pendente; qualquer outra mistura = Em andamento.
+- Executar, Editar etapa e Adicionar etapa abrem em tela inteira; só se volta às etapas ao salvar ou fechar. A situação fica acima dos botões.
+- Subir e Descer foram substituídos por Fase anterior e Fase seguinte, que mudam as dependências da etapa depois de explicar o que muda. Quando não estão disponíveis, o motivo aparece ao passar o mouse e ao clicar.
+- O prompt vem recolhido (com botões Copiar prompt e Copiar pedido de fechamento sempre à vista) e só é editável depois de Editar prompt. Um prompt editado fica guardado, tem aviso e pode ser restaurado.
+- O campo de resultado virou o resumo final da etapa. O prompt avisa que a etapa pode levar várias mensagens e pede o encerramento quando você escrever FECHAR ETAPA, num formato fixo que termina com a seção ARQUIVOS FINAIS (nome exato e extensão, só os finais). A lista de arquivos gerados é lida dessa seção; uma lista editada à mão não é sobrescrita.
+- Replanejação não perde mais etapas preenchidas (resumo, arquivos, IA, situação ou prompt editado): elas ficam na proposta com um aviso em vermelho, e só saem se você pedir Remover da proposta. A confirmação de substituir lista o que seria perdido.
+- Importar plano (.md): abre a tela de replanejação com o plano importado como o replanejado. O Markdown exportado usa blocos entre cercas (~~~) e reimporta sem ambiguidade; um plano escrito à mão ou por uma IA também é aceito, com avisos.
+- Kit: botão Kit no cartão depois que a etapa sai de Pendente, em uma janela com as listas de arquivos de entrada e gerados, formato padrão DOCX encapsulado e aviso de arquivo vazio.
+- Atualização de kit: envie o kit anterior (ZIP ou DOCX encapsulado) e só os arquivos novos. O kit atualizado tem o prompt da etapa atual, os arquivos do kit anterior que a etapa usa, e os novos substituem os de mesmo nome. Prompts de etapas anteriores saem, a menos que você peça para manter.
+- Corrige um defeito da v0.10: qualquer clique no diálogo do kit poderia marcar a página como alterada e travar a navegação.
+- Dados, catálogo, classificador e armazenamento não mudaram.
+
 ## 0.10.1
 - Corrige a perda de dados entre janelas. Antes, uma janela do app aberta com dados antigos apagava o trabalho mais novo ao fazer qualquer coisa, até trocar o tema. Agora cada gravação confere se os dados salvos mudaram desde que a janela os leu e, se mudaram, recusa gravar e mostra o aviso 'Esta janela está desatualizada. Nada foi gravado.', com os botões Recarregar e Baixar o que está nesta janela.
 - Janelas abertas se atualizam sozinhas quando outra grava, desde que não haja nada sendo digitado nem a tela do planejamento, de análise ou de ferramentas aberta.

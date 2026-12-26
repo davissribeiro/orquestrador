@@ -170,7 +170,7 @@ function sanitize(step) {
   const description = String(step.description ?? '').slice(0, 2000), notes = String(step.notes ?? '').slice(0, 2000);
   if (!planCategories.includes(step.category)) return { error: 'Categoria inválida.' };
   if (!STATES.includes(step.state)) return { error: 'Situação inválida.' };
-  return { step: { ...step, title, description, notes, inputs: String(step.inputs ?? '').slice(0,2000), deliverable: String(step.deliverable ?? '').slice(0,2000), deps: [...new Set(step.deps || [])], modelId: String(step.modelId || ''), aiOther: String(step.aiOther ?? '').slice(0,200), result: String(step.result ?? '').slice(0,50000), inputFiles: String(step.inputFiles ?? '').slice(0,2000), outputFiles: String(step.outputFiles ?? '').slice(0,2000) } };
+  return { step: { ...step, title, description, notes, inputs: String(step.inputs ?? '').slice(0,2000), deliverable: String(step.deliverable ?? '').slice(0,2000), deps: [...new Set(step.deps || [])], modelId: String(step.modelId || ''), aiOther: String(step.aiOther ?? '').slice(0,200), result: String(step.result ?? '').slice(0,50000), inputFiles: String(step.inputFiles ?? '').slice(0,2000), outputFiles: String(step.outputFiles ?? '').slice(0,2000), promptCustom: String(step.promptCustom ?? '').slice(0,60000) } };
 }
 
 function commitSteps(plan, steps) {
@@ -214,6 +214,45 @@ export function moveStep(plan, id, direction) {
   const steps = [...plan.steps], i = steps.findIndex(s => s.id === id), j = steps.findIndex(s => s.id === other);
   [steps[i], steps[j]] = [steps[j], steps[i]];
   return commitSteps(plan, steps);
+}
+
+// ---------- v0.10.2: fases, situação da fase e etapas preenchidas ----------
+// Uma fase é calculada a partir das dependências. Mover uma etapa entre fases significa mudar as dependências dela.
+export const hasProgress = s => !!(String(s.result || '').trim() || String(s.outputFiles || '').trim() || String(s.inputFiles || '').trim() || s.modelId || String(s.aiOther || '').trim() || String(s.promptCustom || '').trim() || ['Em andamento', 'Concluída', 'Bloqueada'].includes(s.state));
+// Bloqueada vence; tudo concluído = Concluída; tudo pendente = Pendente; qualquer mistura = Em andamento.
+export function phaseState(steps) {
+  const st = steps.map(s => s.state);
+  if (st.includes('Bloqueada')) return 'Bloqueada';
+  if (st.length && st.every(x => x === 'Concluída')) return 'Concluída';
+  if (st.every(x => x === 'Pendente')) return 'Pendente';
+  return 'Em andamento';
+}
+export function phaseMoveInfo(plan, id) {
+  const sc = schedule(plan.steps), byId = new Map(plan.steps.map(s => [s.id, s])), s = byId.get(id);
+  const none = reason => ({ ok: false, reason });
+  if (!s || !sc.ok) return { prev: none('O plano tem um erro de dependência. Corrija em Editar etapa.'), next: none('O plano tem um erro de dependência. Corrija em Editar etapa.') };
+  const p = sc.phase[id];
+  let prev;
+  if (p <= 1) prev = none('Já está na primeira fase.');
+  else {
+    const gone = s.deps.filter(d => sc.phase[d] === p - 1), inherited = gone.flatMap(d => byId.get(d).deps);
+    const deps = [...new Set([...s.deps.filter(d => !gone.includes(d)), ...inherited])];
+    prev = { ok: true, removed: gone, added: deps.filter(d => !s.deps.includes(d)), deps };
+  }
+  const siblings = (sc.phases[p - 1] || []).filter(x => x !== id);
+  const next = siblings.length ? { ok: true, options: siblings } : none('Não há outra etapa nesta fase para ela passar a depender. Adicione uma etapa nesta fase ou ajuste as dependências em Editar etapa.');
+  return { prev, next, phase: p };
+}
+export function moveToPreviousPhase(plan, id) {
+  const info = phaseMoveInfo(plan, id).prev;
+  return info.ok ? updateStep(plan, id, { deps: info.deps }) : { error: info.reason };
+}
+export function moveToNextPhase(plan, id, anchor) {
+  const info = phaseMoveInfo(plan, id).next;
+  if (!info.ok) return { error: info.reason };
+  if (!info.options.includes(anchor)) return { error: 'Escolha uma etapa desta fase.' };
+  const cur = plan.steps.find(s => s.id === id);
+  return updateStep(plan, id, { deps: [...new Set([...cur.deps, anchor])] });
 }
 
 /* ---------- Recomendação de modelos por etapa ---------- */
@@ -323,7 +362,7 @@ export function validPlan(p) {
   if (!p || typeof p !== 'object' || p.schema !== 1 || !Array.isArray(p.steps) || p.steps.length > PLAN_LIMIT) return false;
   const ids = new Set(p.steps.map(s => s?.id));
   if (ids.size !== p.steps.length) return false;
-  const ok = p.steps.every(s => s && typeof s.id === 'string' && typeof s.title === 'string' && s.title && typeof s.category === 'string' && STATES.includes(s.state) && Array.isArray(s.deps) && s.deps.every(d => typeof d === 'string' && ids.has(d) && d !== s.id) && ['description', 'notes', 'modelId', 'inputs', 'deliverable', 'aiOther', 'result', 'inputFiles', 'outputFiles'].every(f => s[f] === undefined || typeof s[f] === 'string'));
+  const ok = p.steps.every(s => s && typeof s.id === 'string' && typeof s.title === 'string' && s.title && typeof s.category === 'string' && STATES.includes(s.state) && Array.isArray(s.deps) && s.deps.every(d => typeof d === 'string' && ids.has(d) && d !== s.id) && ['description', 'notes', 'modelId', 'inputs', 'deliverable', 'aiOther', 'result', 'inputFiles', 'outputFiles', 'promptCustom'].every(f => s[f] === undefined || typeof s[f] === 'string'));
   if (!ok) return false;
   if (p.overrides !== undefined && !(p.overrides && Array.isArray(p.overrides.unavailable) && p.overrides.unavailable.every(x => typeof x === 'string'))) return false;
   if (p.snapshot !== undefined && p.snapshot !== null && (typeof p.snapshot !== 'object' || Array.isArray(p.snapshot))) return false;

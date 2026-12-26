@@ -61,7 +61,7 @@ def run(browser,width):
     guard(lambda:card.locator('[data-action="edit"]').click(),True);expect(title).to_have_value('Analisador PGN')
     panel.get_by_role('button',name='Cancelar').click();expect(panel).to_have_count(0)
     nav('home');expect(page.get_by_role('heading',name='Projetos recentes')).to_be_visible();expect(page.get_by_role('heading',name='Demandas registradas')).to_be_visible()
-    card.locator('[data-action="plan-project"]').click();expect(page.locator('.step').first).to_be_visible()
+    card.locator('[data-action="plan-project"]').click();expect(page.locator('.mini').first).to_be_visible()
     before=db();assert before['projects'][0]['plan']['steps']
     nav('settings')
     with page.expect_download() as info:page.locator('[data-action="export"]').click()

@@ -72,3 +72,6 @@ Use o ZIP de atualização sobre a v0.9.4. Em Projetos, abra o planejamento e cl
 
 ## 0.10.1
 Use o ZIP de atualização sobre a v0.10. **Depois de publicar, feche TODAS as janelas e abas do aplicativo (inclusive o app instalado) e abra uma só vez.** Uma janela aberta com a versão anterior ainda grava sem a proteção. Antes de atualizar, use Exportar JSON em Configurações na janela que tem os dados mais novos.
+
+## 0.10.2
+Use o ZIP de atualização sobre a v0.10.1. **Feche todas as janelas e abas do aplicativo antes de abrir a nova versão.** Fluxo de uma etapa: abra a fase, Executar, escolha a IA, Copiar prompt, converse com a IA; quando terminar, envie FECHAR ETAPA (ou use Copiar pedido de fechamento), cole o resumo final no campo e Salvar. Para levar a etapa a outra IA, use Kit; nas etapas seguintes envie o kit anterior e só os arquivos novos.

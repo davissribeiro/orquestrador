@@ -86,3 +86,10 @@ Kit
 - Depois que a etapa sai de Pendente, o card em visão completa ganha um único botão de kit, depois do Executar. Abre um popup com a escolha de arquivos, o formato, a caixa de arquivos de outras etapas, e as listas dos arquivos de entrada e dos gerados.
 - O formato padrão do kit é o DOCX encapsulado, não ZIP.
 Observações do teste do usuário: os dois arquivos marcados como gerados estavam vazios (`{}` e um DOCX sem conteúdo); o popup do kit deve avisar de arquivo vazio. O resultado registrado apareceu sem quebras de linha; verificar se foi ao colar ou ao salvar.
+
+## Após v0.10.2
+- Resolvidos desta lista: execução e edição em tela inteira, situação acima dos botões, prompt recolhido e editável, resumo final com ARQUIVOS FINAIS, cores por situação, visão enxuta por fases, Fase anterior e Fase seguinte, replanejação sem perder etapas preenchidas, importar plano em Markdown, botão e janela do kit, DOCX encapsulado como padrão, aviso de arquivo vazio e atualização de kit.
+- O resultado registrado sem quebras de linha, visto no teste do usuário, não se reproduz no aplicativo: o texto colado é salvo e reaberto com as quebras. Provavelmente o texto já vinha sem elas da cópia feita na tela da IA. O teste cobre isso.
+- Testar no Brave (PC e Android): janelas `<dialog>`, escolha de arquivos, download do kit e cópia para a área de transferência.
+- Ajuste fino de navegabilidade e visual, combinado com o usuário: catálogo e esta tela.
+- v1.0: recomendação por etapa.

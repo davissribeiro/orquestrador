@@ -26,3 +26,6 @@ js/evidence.js carrega data/evidence.json e oferece medições por variante exat
 
 ## Armazenamento seguro (v0.10.1)
 `js/storage.js`: `loadWithRev`, `load`, `save` (gravação atômica com verificação), `listSnapshots`, `readSnapshot`, `ensureSnapshot`, `StaleError`. `js/app.js`: `commit` guarda `rev` e `lastJson`, `showStale`, `refreshFromStorage` (via BroadcastChannel `orquestrador-v01`) e `fillSnapshots`. Teste: `tests/safety.test.py`.
+
+## Tela do planejamento (v0.10.2)
+`mountPlanner` guarda o estado de tela em memória e em atributos do elemento raiz (`data-pl-run-id`, `data-pl-phase-open`, `data-pl-focus-id`) para sobreviver ao redesenho após salvar. Não use `data-pl-run` na raiz: esse nome é o marcador do formulário de execução e a página o usa para saber se há alterações não salvas. As janelas de mover fase e de kit usam `<dialog>`.

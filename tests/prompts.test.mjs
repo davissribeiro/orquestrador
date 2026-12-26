@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import {buildWorkPlan,updateStep,validPlan,addStep,emptyWorkPlan} from '../js/planner.js';
-import {buildStepPrompt,stepInputFiles,missingResults,promptWarnings,planMarkdown,accessLabel,splitNames,sameFile,MAX_RESULT} from '../js/prompts.js';
+import {buildStepPrompt,stepInputFiles,missingResults,promptWarnings,accessLabel,splitNames,sameFile,MAX_RESULT} from '../js/prompts.js';
+import {planMarkdown} from '../js/plan-md.js';
 const project={name:'Xadrez PGN',originalRequest:'Criar um aplicativo para analisar partidas de xadrez em PGN com Stockfish.',objective:'Analisar partidas',deliverable:'P\u00e1gina com resultados',constraints:'Sem enviar dados a servidores',description:'Contexto extra'};
 const models=[{id:'m1',name:'Claude Opus 5.5',platform:'Microsoft Copilot',plan:'Pro',accessLabel:'Trabalho',tools:'Leitura de arquivos',constraints:'Cota baixa'}];
 let plan=buildWorkPlan('Criar um aplicativo para analisar partidas de xadrez em PGN com Stockfish e mostrar os resultados.').plan;
@@ -8,10 +9,10 @@ const [scope,pgn,stock,results,check]=plan.steps;
 // 1. the prompt of a step carries project context, the step's own fields and nothing about ranking
 let t=buildStepPrompt(project,plan,stock.id,models);
 assert.match(t,/^# Etapa 3 de 5: Analisar as partidas com Stockfish/);
-for(const x of ['Projeto: Xadrez PGN','Pedido original: Criar um aplicativo','Objetivo do projeto: Analisar partidas','Entrega esperada do projeto: P\u00e1gina com resultados','Restri\u00e7\u00f5es: Sem enviar dados','O que fazer nesta etapa','Entradas','O que deve ser entregue','Como responder'])assert(t.includes(x),x);
+for(const x of ['Projeto: Xadrez PGN','Pedido original: Criar um aplicativo','Objetivo do projeto: Analisar partidas','Entrega esperada do projeto: P\u00e1gina com resultados','Restri\u00e7\u00f5es: Sem enviar dados','O que fazer nesta etapa','Entradas','O que deve ser entregue','Como trabalhar'])assert(t.includes(x),x);
 assert.doesNotMatch(t,/recomend|ranking|melhor IA|benchmark/i);
 // 2. results of direct dependencies only; a missing result is flagged
-assert(t.includes('### Etapa 2: Importar e interpretar o PGN')&&t.includes('resultado ainda n\u00e3o registrado'));
+assert(t.includes('### Etapa 2: Importar e interpretar o PGN')&&t.includes('resumo final ainda n\u00e3o registrado'));
 assert.equal(missingResults(plan,stock.id).length,1);assert.match(promptWarnings(project,plan,stock.id,models)[0],/Importar e interpretar o PGN/);
 plan=updateStep(plan,pgn.id,{result:'Foram lidas 3 partidas v\u00e1lidas.',outputFiles:'partidas.json\nlog.txt'}).plan;
 plan=updateStep(plan,results.id,{result:'RESULTADO-DE-OUTRA-ETAPA',outputFiles:'tela.png'}).plan;
@@ -42,7 +43,7 @@ assert.deepEqual(promptWarnings(project,plan,stock.id,models),[],'aviso indevido
 assert(validPlan(plan));assert(!validPlan({...plan,steps:plan.steps.map((s,i)=>i?s:{...s,result:42})}));
 // 8. a plan saved before v0.10 (no new fields) still builds a prompt
 const legacy=structuredClone(plan);for(const s of legacy.steps)for(const k of ['aiOther','result','inputFiles','outputFiles'])delete s[k];
-assert(validPlan(legacy));assert(buildStepPrompt(project,legacy,stock.id,models).includes('resultado ainda n\u00e3o registrado'));
+assert(validPlan(legacy));assert(buildStepPrompt(project,legacy,stock.id,models).includes('resumo final ainda n\u00e3o registrado'));
 // 9. markdown export: every step, in order, with results; nothing about recommendations
 const md=planMarkdown(project,plan,models);
 assert(md.startsWith('# Plano: Xadrez PGN')&&md.indexOf('## Etapa 1:')<md.indexOf('## Etapa 5:')&&md.includes('IA escolhida: Claude Opus 5.5')&&md.includes('Foram lidas 3 partidas v\u00e1lidas.')&&md.includes('Depende de: etapa 2'));

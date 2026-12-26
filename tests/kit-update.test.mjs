@@ -1,0 +1,46 @@
+import assert from 'node:assert/strict';
+import {createRequire} from 'node:module';
+const require=createRequire(import.meta.url);globalThis.JSZip=require('../vendor/jszip.min.js');
+const {makeKit,unpack}=await import('../js/kits.js');
+const {planKit,inputStatus,emptyReason,PROMPT_RE}=await import('../js/kit-update.js');
+const enc=new TextEncoder(),f=(path,text='x')=>({path,data:enc.encode(text)});
+const exp=['partidas.json','log.txt'];
+// ---- a previous kit made by the app (step 1) is read back, then updated for step 2
+const first=await makeKit([f('PROMPT_etapa-1.md','prompt 1'),f('Etapa 1 - base.txt','base'),f('partidas.json','[1]'),f('escopo.docx','velho')],'embedded');
+const back=await unpack(first,'kit.docx');assert.deepEqual(back.map(x=>x.path).sort(),['Etapa 1 - base.txt','PROMPT_etapa-1.md','escopo.docx','partidas.json']);
+const r=planKit({expected:['partidas.json','log.txt','escopo.docx'],kitFiles:back,picked:[f('log.txt','novo'),f('escopo.docx','NOVO')],includeUnlisted:false,keepOldPrompts:false});
+assert.deepEqual(r.included.sort(),['escopo.docx','log.txt','partidas.json']);assert.deepEqual(r.replaced,['escopo.docx'],'o arquivo novo substitui o do kit');
+assert.deepEqual(r.left,['Etapa 1 - base.txt'],'o que n\u00e3o \u00e9 entrada da etapa fica de fora');assert.deepEqual(r.droppedPrompts,['PROMPT_etapa-1.md']);assert.deepEqual(r.missing,[]);
+assert.equal(new TextDecoder().decode(r.files.find(x=>x.path==='escopo.docx').data),'NOVO');assert.deepEqual(r.fromKit.sort(),['partidas.json']);assert.deepEqual(r.fromNew.sort(),['escopo.docx','log.txt']);
+// the second kit is itself updatable, and keeps its manifest honest
+const next=await makeKit([...r.files,f('PROMPT_etapa-2.md','prompt 2')],'embedded');const again=await unpack(next,'k2.docx');assert.equal(again.length,4);
+// ZIP kits work the same way
+const zipKit=await makeKit([f('PROMPT_etapa-1.md'),f('partidas.json','[1]')],'zip');const zb=await unpack(zipKit,'k.zip');assert.deepEqual(zb.map(x=>x.path).sort(),['PROMPT_etapa-1.md','partidas.json']);
+// ---- options
+let o=planKit({expected:exp,kitFiles:back,picked:[],includeUnlisted:true,keepOldPrompts:true});assert(o.included.includes('Etapa 1 - base.txt')&&o.included.includes('PROMPT_etapa-1.md')&&!o.droppedPrompts.length);
+o=planKit({expected:exp,kitFiles:back,picked:[],includeUnlisted:true,keepOldPrompts:false});assert(o.included.includes('Etapa 1 - base.txt')&&!o.included.includes('PROMPT_etapa-1.md'));
+// no expected list: everything given is included, as before
+o=planKit({expected:[],kitFiles:[],picked:[f('a.txt'),f('b.txt')]});assert.deepEqual(o.included,['a.txt','b.txt']);
+// secrets never enter, from the kit or from the new files, even when everything is requested
+o=planKit({expected:[],kitFiles:[f('.env','S=1')],picked:[f('id_rsa'),f('credentials.json'),f('ok.txt')],includeUnlisted:true});assert.deepEqual(o.included,['ok.txt']);assert.deepEqual(o.blocked.sort(),['.env','credentials.json','id_rsa']);
+// names compare without case; a duplicate picked twice is reported, not doubled
+o=planKit({expected:exp,kitFiles:[f('Partidas.JSON')],picked:[f('partidas.json','novo'),f('PARTIDAS.json','outro')]});assert.deepEqual(o.included,['partidas.json']);assert.deepEqual(o.replaced,['partidas.json']);assert.deepEqual(o.duplicates,['PARTIDAS.json']);
+// a file in a folder matches the listed base name
+o=planKit({expected:['partidas.json'],kitFiles:[f('saida/partidas.json')],picked:[]});assert.deepEqual(o.included,['saida/partidas.json']);assert.deepEqual(o.missing,[]);
+// what is missing is listed
+o=planKit({expected:['a.txt','b.txt'],kitFiles:[f('a.txt')],picked:[]});assert.deepEqual(o.missing,['b.txt']);
+assert.deepEqual(inputStatus(['a.txt','b.txt'],['pasta/A.TXT']),[{name:'a.txt',present:true},{name:'b.txt',present:false}]);
+assert(PROMPT_RE.test('PROMPT_etapa-12.md')&&!PROMPT_RE.test('PROMPT_etapa-x.md')&&!PROMPT_RE.test('docs/PROMPT_etapa-1.md'),'s\u00f3 prompts de etapa na raiz');
+// ---- a textual DOCX or a damaged kit is refused with a message the screen can show
+const text=await makeKit([f('a.txt','ol\u00e1')],'text');await assert.rejects(()=>unpack(text,'t.docx'),/DOCX sem kit encapsulado/);
+const tampered=await JSZip.loadAsync(first);tampered.file('orquestrador_kit/partidas.json','[adulterado]');const bad=await tampered.generateAsync({type:'uint8array'});await assert.rejects(()=>unpack(bad,'x.docx'),/Hash divergente/);
+const slip=new JSZip();slip.file('orquestrador_kit/../fora.txt','x');const slipBytes=await slip.generateAsync({type:'uint8array'});await assert.rejects(()=>unpack(slipBytes,'s.docx'),/inseguro|encapsulado/i);
+// ---- empty generated files are detected, real ones are not
+assert.match(await emptyReason('a.txt',new Uint8Array(0)),/vazio/);assert.match(await emptyReason('x.json',enc.encode('{}')),/sem conte\u00fado/);assert.match(await emptyReason('x.json',enc.encode(' [] ')),/sem conte\u00fado/);
+assert.equal(await emptyReason('x.json',enc.encode('{"a":1}')),'');assert.equal(await emptyReason('x.json',enc.encode('n\u00e3o \u00e9 json')),'');assert.match(await emptyReason('n.md',enc.encode('  \n ')),/sem texto/);assert.equal(await emptyReason('n.md',enc.encode('# t\u00edtulo')),'');
+const mkDocx=async body=>{const z=new JSZip();z.file('[Content_Types].xml','<Types/>');z.file('word/document.xml',`<w:document><w:body>${body}</w:body></w:document>`);return z.generateAsync({type:'uint8array'})};
+assert.match(await emptyReason('e.docx',await mkDocx('<w:sectPr/>')),/sem texto/);assert.equal(await emptyReason('e.docx',await mkDocx('<w:p><w:r><w:t>Oi</w:t></w:r></w:p>')),'');assert.equal(await emptyReason('e.docx',await mkDocx('<w:p><w:r><w:drawing/></w:r></w:p>')),'');
+assert.equal(await emptyReason('e.docx',enc.encode('nao \u00e9 zip')),'','docx ileg\u00edvel n\u00e3o gera falso alerta');assert.equal(await emptyReason('foto.png',new Uint8Array([1,2,3])),'');
+// the real files from the first user test
+const real=await emptyReason('requisitos_e_criterios_aceite.json',enc.encode('{}'));assert.match(real,/sem conte\u00fado/);
+console.log('OK: kit anterior + arquivos novos, substitui\u00e7\u00e3o, filtro por etapa, segredos, ZIP e DOCX, kit adulterado e arquivos vazios');

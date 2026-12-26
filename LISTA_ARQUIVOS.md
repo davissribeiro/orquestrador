@@ -1,4 +1,4 @@
-# Inventário do Orquestrador v0.10.1
+# Inventário do Orquestrador v0.10.2
 
 - `CHANGELOG.md`
 - `LISTA_ARQUIVOS.md`
@@ -26,8 +26,12 @@
 - `js/catalog-order.js`
 - `js/evidence.js`
 - `js/intake.js`
+- `js/kit-ui.js`
+- `js/kit-update.js`
 - `js/kits.js`
 - `js/knowledge.js`
+- `js/plan-md.js`
+- `js/plan-merge.js`
 - `js/planner-ui.js`
 - `js/planner.js`
 - `js/prompts.js`
@@ -71,6 +75,9 @@
 - `tests/fichas.test.py`
 - `tests/fichas_lib.py`
 - `tests/intake.test.py`
+- `tests/kit-update.test.mjs`
+- `tests/phases.test.mjs`
+- `tests/plan-md.test.mjs`
 - `tests/planner.test.py`
 - `tests/prompts.test.mjs`
 - `tests/reset.test.py`

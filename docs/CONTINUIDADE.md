@@ -54,3 +54,6 @@ Campos novos opcionais na etapa do plano (schema 1 inalterado): `aiOther`, `resu
 
 ## Base atual: v0.10.1
 O estado continua num único registro (`main`) no IndexedDB `orquestrador-v01`, schema 1. Novas chaves no mesmo store: `rev` (número da gravação) e `snap:<ms>` (cópias). `save(data, {rev, json}, {snapshot})` roda numa transação e lança `StaleError` se `rev` ou o JSON salvo não forem os que a janela viu. Dados sem `rev` (de versões anteriores) valem como revisão 0. Os cadastros existentes não são tocados na atualização. A próxima versão é a v0.10.2 (ajustes de tela, veja PENDENCIAS.md).
+
+## Base atual: v0.10.2
+Campo novo opcional na etapa: `promptCustom` (até 60.000 caracteres). `result` agora guarda o resumo final da etapa. Novos módulos: `js/plan-md.js` (exportar e importar o plano em Markdown), `js/plan-merge.js` (preservar etapas preenchidas na replanejação), `js/kit-update.js` (regras do kit atualizado e detecção de arquivo vazio), `js/kit-ui.js` (janela do kit). `js/planner.js` ganhou `hasProgress`, `phaseState`, `phaseMoveInfo`, `moveToPreviousPhase` e `moveToNextPhase`; `moveStep` continua existindo, mas sem botão. Próxima: v1.0 (recomendação por etapa), depois do ajuste fino de navegabilidade e visual combinado.
