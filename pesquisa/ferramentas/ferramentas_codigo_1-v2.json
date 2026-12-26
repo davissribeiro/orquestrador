@@ -1,0 +1,401 @@
+{
+  "consultadoEm": "2026-12-26",
+  "ferramentas": [
+    {
+      "nome": "Google Antigravity",
+      "empresa": "Google",
+      "tipo": "app/editor com agente, agente de terminal (CLI), extensões de IDE, app móvel e agentes remotos na nuvem",
+      "modelosPermitidos": [
+        "Gemini Neon",
+        "Gemini Carbon",
+        "Gemini Helium",
+        "Gemini Hydrogen",
+        "Gemini Argon",
+        "Gemini 3.8 Flash",
+        "Gemini 3.7 Flash",
+        "Gemini 3.6 Flash",
+        "Gemini 3.1 Pro",
+        "Claude Sonnet 5.5 (thinking)",
+        "Claude Opus 5.5 (thinking)",
+        "Orchestrator (planejador: Gemini Neon, Gemini Carbon, Gemini Argon ou Claude Opus 5.5; executor: Gemini Helium, Gemini Hydrogen, Gemini Neon ou Claude Sonnet 5.5)"
+      ],
+      "usuarioEscolheModelo": "sim",
+      "sistemas": [
+        "macOS 13 (Ventura) ou posterior (Apple Silicon ou Intel 64 bits)",
+        "Windows 10 (64 bits) ou Windows 11 (x64 e ARM64)",
+        "Linux (glibc >= 2.28, glibcxx >= 3.4.25)",
+        "ChromeOS / Googlebook OS",
+        "Android 14 ou posterior",
+        "Web (navegador moderno, Remote Agents em antigravity.google.com)",
+        "Extensões: VS Code 1.90+, IDEs IntelliJ 2026.2.1+, Android Studio (ACP), Visual Studio 2026 (17.8+), Zed 0.140.0+, Xcode 27 beta 6+, Eclipse 2026-06+"
+      ],
+      "planos": [
+        {
+          "nome": "Free ($0/mês)",
+          "gratuito": true,
+          "limite": "Basic weekly rate limits (valor numérico não informado no trecho oficial); em docs/models inclui Gemini Helium e Hydrogen; página ?app=antigravity lista outra tabela com Gemini 3.8/3.7/3.6 Flash, 3.1 Pro, Claude Sonnet & Opus 4.6 e gpt-oss-120b",
+          "fonte": "oficial - antigravity.google/pricing?app=antigravity e antigravity.google/docs/models/",
+          "url": "https://antigravity.google/pricing?app=antigravity"
+        },
+        {
+          "nome": "Google AI Plus (preço não exibido nos trechos oficiais)",
+          "gratuito": false,
+          "limite": "Não especificado nos trechos oficiais; em docs/models inclui Gemini Helium e Hydrogen (sem Neon, Carbon ou Claude 5.5)",
+          "fonte": "oficial - antigravity.google/docs/models/",
+          "url": "https://antigravity.google/docs/models/"
+        },
+        {
+          "nome": "Google AI Pro ($19.99/mês)",
+          "gratuito": false,
+          "limite": "Cotas maiores renovadas a cada 5 horas (limite numérico não informado no trecho oficial); inclui Gemini Neon, Carbon, Helium, Hydrogen, Orchestrator e Claude Sonnet/Opus 5.5 (thinking) em planos pagos",
+          "fonte": "oficial - antigravity.google/pricing/ e antigravity.google/docs/models/",
+          "url": "https://antigravity.google/pricing/"
+        },
+        {
+          "nome": "Google AI Ultra (a partir de $99.99/mês)",
+          "gratuito": false,
+          "limite": "Rate limits mais generosos e pool flexível de créditos de IA (cotas numéricas exatas não exibidas nos trechos oficiais)",
+          "fonte": "oficial - antigravity.google/pricing/ e antigravity.google/pricing?app=antigravity",
+          "url": "https://antigravity.google/pricing/"
+        },
+        {
+          "nome": "Gemini Team Standard ($20/assento/mês anual; $25/assento/mês mensal)",
+          "gratuito": false,
+          "limite": "Cotas de equipe (valor numérico não exibido no trecho oficial); modelos de terceiros opcionais como pay-as-you-go via créditos pré-pagos",
+          "fonte": "oficial - antigravity.google/pricing/",
+          "url": "https://antigravity.google/pricing/"
+        },
+        {
+          "nome": "Gemini Team Premium ($100/assento/mês anual; $125/assento/mês mensal)",
+          "gratuito": false,
+          "limite": "5x mais uso que Team Standard; modelos de terceiros opcionais como pay-as-you-go via créditos pré-pagos",
+          "fonte": "oficial - antigravity.google/pricing/",
+          "url": "https://antigravity.google/pricing/"
+        },
+        {
+          "nome": "Pay as you go ($0/assento)",
+          "gratuito": false,
+          "limite": "Cobrança por consumo com créditos pré-pagos (Workspace ou Enterprise)",
+          "fonte": "oficial - antigravity.google/pricing/",
+          "url": "https://antigravity.google/pricing/"
+        },
+        {
+          "nome": "Gemini Enterprise (a partir de $30/assento/mês anual)",
+          "gratuito": false,
+          "limite": "Créditos de assento em pool ou pay-as-you-go; modelos de terceiros habilitados pelo admin e cobrados por token em 4 níveis de thinking",
+          "fonte": "oficial - antigravity.google/pricing/",
+          "url": "https://antigravity.google/pricing/"
+        }
+      ],
+      "acessaArquivosLocais": "sim",
+      "acessaInternet": "sim",
+      "urlOficial": "https://antigravity.google/docs/getting-started/",
+      "urlPrecos": "https://antigravity.google/pricing/",
+      "dataDaFonte": ""
+    },
+    {
+      "nome": "Claude Code",
+      "empresa": "Anthropic",
+      "tipo": "agente de terminal (CLI), extensões de IDE (VS Code e JetBrains), app desktop e app web",
+      "modelosPermitidos": [
+        "Claude Fable 5.2 (claude-fable-5-2; alias fable; requer v2.1.321+)",
+        "Claude Fable 5.1 (requer v2.1.257+)",
+        "Claude Fable 5 (em sessões Claude apps gateway)",
+        "Claude Opus 5.5 (claude-opus-5-5)",
+        "Claude Opus 4.8 (claude-opus-4-8)",
+        "Claude Opus 4.7 (claude-opus-4-7)",
+        "Claude Opus 4.6 (claude-opus-4-6)",
+        "Claude Opus 4.5 (claude-opus-4-5)",
+        "Claude Sonnet 5.5",
+        "Claude Sonnet 5",
+        "Claude Sonnet 4.6 (claude-sonnet-4-6)",
+        "Claude Sonnet 4.5 (claude-sonnet-4-5-20250929)",
+        "Claude Haiku 5.5 (claude-haiku-5-5; requer v2.1.293+)",
+        "Claude Haiku 4.5",
+        "Aliases e modos: opusplan, best, sonnet[1m], opus[1m], advisor tool"
+      ],
+      "usuarioEscolheModelo": "sim",
+      "sistemas": [
+        "macOS 13.0+ (Intel e Apple Silicon)",
+        "Windows 10 1809+ / Windows Server 2019+ (x64 e ARM64; nativo via PowerShell/CMD ou WSL)",
+        "Linux: Ubuntu 20.04+, Debian 10+, Alpine Linux 3.19+ (e pacotes apt/dnf/apk em Debian, Fedora, RHEL e Alpine; app desktop em beta para Ubuntu/Debian)",
+        "Web (navegador, sessões na nuvem)",
+        "Extensões: VS Code e JetBrains"
+      ],
+      "planos": [
+        {
+          "nome": "Free ($0/mês)",
+          "gratuito": true,
+          "limite": "Não inclui acesso ao Claude Code (documentado expressamente em claude.com/pricing e code.claude.com/docs/pt/setup)",
+          "fonte": "oficial - claude.com/pricing e code.claude.com/docs/pt/setup",
+          "url": "https://claude.com/pricing"
+        },
+        {
+          "nome": "Pro ($20/mês mensal; $17/mês anual com $200 cobrados antecipadamente)",
+          "gratuito": false,
+          "limite": "Cota base 1x a cada 5 horas e 1x por semana (volume numérico não publicado); inclui usage credits; Fable via usage credits",
+          "fonte": "oficial - claude.com/pricing",
+          "url": "https://claude.com/pricing"
+        },
+        {
+          "nome": "Max ($100/mês)",
+          "gratuito": false,
+          "limite": "5x uso do Pro a cada 5 horas e por semana; Fable até 50% do limite semanal; $100/mês em créditos de API na Claude Platform",
+          "fonte": "oficial - claude.com/pricing",
+          "url": "https://claude.com/pricing"
+        },
+        {
+          "nome": "Ultra ($200/mês)",
+          "gratuito": false,
+          "limite": "Sem limite de 5 horas (sujeito à nota de rodapé do site); 10x uso do Pro por semana; Fable até 50% do limite semanal; $200/mês em créditos de API",
+          "fonte": "oficial - claude.com/pricing",
+          "url": "https://claude.com/pricing"
+        },
+        {
+          "nome": "Team Standard ($25/assento/mês mensal; $20/assento/mês anual)",
+          "gratuito": false,
+          "limite": "Mais uso que Pro (volume numérico não publicado no trecho)",
+          "fonte": "oficial - claude.com/pricing",
+          "url": "https://claude.com/pricing"
+        },
+        {
+          "nome": "Team Premium ($125/assento/mês mensal; $100/assento/mês anual)",
+          "gratuito": false,
+          "limite": "5x mais uso que assento Standard",
+          "fonte": "oficial - claude.com/pricing",
+          "url": "https://claude.com/pricing"
+        },
+        {
+          "nome": "Enterprise ($20/assento/mês + impostos anual, mín. 20 assentos, mais uso em tarifas API)",
+          "gratuito": false,
+          "limite": "Cobrança de uso por API conforme modelo e tarefa; admins definem limites de gasto por usuário/org",
+          "fonte": "oficial - claude.com/pricing",
+          "url": "https://claude.com/pricing"
+        },
+        {
+          "nome": "Console / APIs de terceiros (Anthropic API, Amazon Bedrock, Google Cloud Agent Platform, Microsoft Foundry)",
+          "gratuito": false,
+          "limite": "Cobrança por tokens no provedor (ex. API Anthropic: Fable 5.2 $8/$40 MTok, Opus 5.5 $4/$20 MTok, Sonnet 5.5 $2/$10 MTok, Haiku 5.5 a partir de $0.10/$0.50 MTok)",
+          "fonte": "oficial - platform.claude.com/docs/en/models/overview e code.claude.com/docs/pt/setup",
+          "url": "https://platform.claude.com/docs/en/models/overview"
+        }
+      ],
+      "acessaArquivosLocais": "sim",
+      "acessaInternet": "sim",
+      "urlOficial": "https://code.claude.com/docs/en/overview",
+      "urlPrecos": "https://claude.com/pricing",
+      "dataDaFonte": ""
+    },
+    {
+      "nome": "OpenAI Codex",
+      "empresa": "OpenAI",
+      "tipo": "agente de terminal (CLI), extensão de IDE, SDK, app desktop e cliente web/nuvem (ChatGPT)",
+      "modelosPermitidos": [],
+      "usuarioEscolheModelo": "nao encontrado",
+      "sistemas": [
+        "macOS",
+        "Linux",
+        "WSL",
+        "Windows nativo"
+      ],
+      "planos": [
+        {
+          "nome": "ChatGPT Plus (US$ 20/mês)",
+          "gratuito": false,
+          "limite": "Cotas exatas por janela de 5h/semana e valor por crédito não encontrados nos trechos oficiais; outras faixas (Free, Go, Pro $200/$500) não confirmadas em página oficial OpenAI",
+          "fonte": "oficial - openai.com/pt-BR/codex/",
+          "url": "https://openai.com/pt-BR/codex/"
+        },
+        {
+          "nome": "ChatGPT Pro (US$ 100/mês)",
+          "gratuito": false,
+          "limite": "Cotas exatas por janela de 5h/semana e valor por crédito não encontrados nos trechos oficiais",
+          "fonte": "oficial - openai.com/pt-BR/codex/",
+          "url": "https://openai.com/pt-BR/codex/"
+        },
+        {
+          "nome": "ChatGPT Business (US$ 20/usuário/mês anual, mín. 2 licenças)",
+          "gratuito": false,
+          "limite": "Cotas exatas por janela de 5h/semana e valor por crédito não encontrados nos trechos oficiais",
+          "fonte": "oficial - openai.com/pt-BR/codex/",
+          "url": "https://openai.com/pt-BR/codex/"
+        },
+        {
+          "nome": "API (CLI, SDK ou extensão de IDE)",
+          "gratuito": false,
+          "limite": "Sem recursos em nuvem (code review GitHub, Slack etc.); disponibilidade de modelos segue a API da conta; tarifas não exibidas nos trechos oficiais",
+          "fonte": "oficial - developers.openai.com/codex/pricing",
+          "url": "https://developers.openai.com/codex/pricing"
+        }
+      ],
+      "acessaArquivosLocais": "sim",
+      "acessaInternet": "sim",
+      "urlOficial": "https://developers.openai.com/codex/models",
+      "urlPrecos": "https://developers.openai.com/codex/pricing",
+      "dataDaFonte": ""
+    },
+    {
+      "nome": "GitHub Copilot",
+      "empresa": "GitHub",
+      "tipo": "extensão de IDE, agente de terminal (CLI), app desktop, SDK e serviço na nuvem (github.com e GitHub Mobile)",
+      "modelosPermitidos": [
+        "GPT-6.3 Astra",
+        "GPT-6.2 Astra",
+        "GPT-6.2 Sol",
+        "GPT-6.1 Terra",
+        "GPT-5 mini",
+        "Claude Fable 5.2",
+        "Claude Fable 5.1",
+        "Haiku 4.5",
+        "Opus (versão exata não exibida no trecho de planos)",
+        "Copilot Fusion (modos Fast, Standard, High, Max — roteamento/seleção de modelo)"
+      ],
+      "usuarioEscolheModelo": "sim",
+      "sistemas": [
+        "Linux",
+        "macOS",
+        "Windows (PowerShell e WSL para CLI; app desktop e IDEs)",
+        "IDEs: VS Code, Visual Studio, JetBrains, Eclipse, Xcode",
+        "Web e Mobile (github.com e GitHub Mobile)"
+      ],
+      "planos": [
+        {
+          "nome": "Free ($0/mês)",
+          "gratuito": true,
+          "limite": "2.000 completions/mês; modelos de entrada (Haiku 4.5, GPT-5 mini e outros) e Fusion Standard; inclui CLI e agent mode",
+          "fonte": "oficial - github.com/features/copilot/plans",
+          "url": "https://github.com/features/copilot/plans"
+        },
+        {
+          "nome": "Pro ($10/usuário/mês)",
+          "gratuito": false,
+          "limite": "Completions e next edit suggestions ilimitados; $15/mês em créditos totais (1 AI credit = $0,01 USD); inclui seleção de modelos e agentes de terceiros (Claude Code e Codex)",
+          "fonte": "oficial - github.com/features/copilot/plans e github.com/features/copilot",
+          "url": "https://github.com/features/copilot/plans"
+        },
+        {
+          "nome": "Pro+ ($39/usuário/mês)",
+          "gratuito": false,
+          "limite": "4x+ uso incluído vs. Pro; $70/mês em créditos totais; inclui modelos premium (como Opus) e Fusion Standard, High e Max",
+          "fonte": "oficial - github.com/features/copilot/plans",
+          "url": "https://github.com/features/copilot/plans"
+        },
+        {
+          "nome": "Max ($100/usuário/mês)",
+          "gratuito": false,
+          "limite": "2,9x+ uso incluído vs. Pro+; $200/mês em créditos totais; acesso prioritário a novos modelos e recursos",
+          "fonte": "oficial - github.com/features/copilot/plans",
+          "url": "https://github.com/features/copilot/plans"
+        },
+        {
+          "nome": "Business / Enterprise (preços não exibidos nos trechos oficiais)",
+          "gratuito": false,
+          "limite": "Administradores definem limites de uso e se uso adicional pago é permitido",
+          "fonte": "oficial - github.com/features/copilot",
+          "url": "https://github.com/features/copilot"
+        }
+      ],
+      "acessaArquivosLocais": "sim",
+      "acessaInternet": "sim",
+      "urlOficial": "https://github.com/features/copilot",
+      "urlPrecos": "https://github.com/features/copilot/plans",
+      "dataDaFonte": ""
+    },
+    {
+      "nome": "Grok Build (anteriormente Cursor)",
+      "empresa": "SpaceXSI",
+      "tipo": "editor/app desktop com agente (Agents Window), agente de terminal (TUI/CLI), SDK, app mobile e agentes na nuvem",
+      "modelosPermitidos": [
+        "Composer 2.5",
+        "Composer 2.5 (Fast)",
+        "Grok 4.5",
+        "Grok 4.5 (Fast)",
+        "Grok 4.6",
+        "Grok 4.6 (Fast)",
+        "Grok 4.7",
+        "Grok 4.7 (Fast)",
+        "Grok 4.7 500k",
+        "Grok 4.7 500k (Fast)",
+        "Claude Fable 5.2",
+        "Claude Haiku 5.5",
+        "Claude Opus 5.5",
+        "Claude Opus 5.6",
+        "Claude Sonnet 5.5",
+        "Claude Sonnet 5.6",
+        "Gemini 3.1 Pro",
+        "Gemini 3.8 Flash",
+        "Gemini 4 Argon",
+        "Gemini 4 Carbon",
+        "Gemini 4 Hydrogen",
+        "Gemini 4 Neon",
+        "Gemini Helium",
+        "GPT-6 Astra",
+        "GPT-6 Luna",
+        "GPT-6 Sol",
+        "GPT-6.1 Sol",
+        "GPT-6.1 Terra",
+        "GPT-6.2 Astra",
+        "GPT-6.2 Sol",
+        "GPT-6.3 Astra",
+        "Muse Ember 1.1",
+        "Muse Wonder"
+      ],
+      "usuarioEscolheModelo": "parcial",
+      "sistemas": [
+        "macOS (Apple Silicon ou Intel)",
+        "Windows (app desktop; CLI via PowerShell ou WSL)",
+        "Linux (x86_64 ou arm64, glibc >= 2.28; Alpine/musl não suportado na CLI; AppImage/apt/dnf no desktop)",
+        "iOS / Mobile"
+      ],
+      "planos": [
+        {
+          "nome": "Free ($0/mês)",
+          "gratuito": true,
+          "limite": "Uso limitado em Agent, Chat e Tab com modelos first-party (Grok e Composer); cota numérica não publicada",
+          "fonte": "oficial - grok.com/pricing e docs.grok.com",
+          "url": "https://grok.com/pricing"
+        },
+        {
+          "nome": "Plus ($8/mês ou $80/ano, sem impostos)",
+          "gratuito": false,
+          "limite": "Pool semanal base para modelos first-party (Grok 4.7/4.6/4.5 e Composer 2.5); modelos de terceiros cobrados separadamente por token",
+          "fonte": "oficial - docs.grok.com/build/agents-window/help/account-and-billing/pricing",
+          "url": "https://docs.grok.com/build/agents-window/help/account-and-billing/pricing"
+        },
+        {
+          "nome": "Premium ($30/mês ou $300/ano, sem impostos)",
+          "gratuito": false,
+          "limite": "4x uso do Plus; inclui cloud agents, automations, AI code review e hosting via Origin; modelos de terceiros cobrados separadamente",
+          "fonte": "oficial - grok.com/pricing e docs.grok.com",
+          "url": "https://grok.com/pricing"
+        },
+        {
+          "nome": "Super ($100/mês ou $1.000/ano, sem impostos)",
+          "gratuito": false,
+          "limite": "15x uso do Plus; modelos de terceiros cobrados separadamente",
+          "fonte": "oficial - grok.com/pricing e docs.grok.com",
+          "url": "https://grok.com/pricing"
+        },
+        {
+          "nome": "Ultra ($200/mês ou $2.000/ano, sem impostos)",
+          "gratuito": false,
+          "limite": "50x uso do Plus; modelos de terceiros cobrados separadamente",
+          "fonte": "oficial - grok.com/pricing e docs.grok.com",
+          "url": "https://grok.com/pricing"
+        },
+        {
+          "nome": "Teams ($30, $100 ou $200/assento/mês)",
+          "gratuito": false,
+          "limite": "Uso conforme tier do assento; modelos de terceiros cobrados por token; planos legados anteriores (Hobby, Start ₹649/mês Índia, Pro $20, Pro+ $60, Ultra $200, Teams Standard $40, Teams Premium $120) seguem ativos apenas para assinantes antigos",
+          "fonte": "oficial - docs.grok.com/build/agents-window/help/account-and-billing/pricing",
+          "url": "https://docs.grok.com/build/agents-window/help/account-and-billing/pricing"
+        }
+      ],
+      "acessaArquivosLocais": "sim",
+      "acessaInternet": "sim",
+      "urlOficial": "https://grok.com/product/build",
+      "urlPrecos": "https://grok.com/pricing",
+      "dataDaFonte": "2026-12-08 (docs CLI overview); 2026-11-23 (docs pricing e models-and-pricing)"
+    }
+  ]
+}

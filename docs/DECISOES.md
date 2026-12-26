@@ -55,3 +55,11 @@ Sem quebras de linha, um item novo em ARQUIVOS FINAIS só começa em um espaço 
 **Suficiente.** Aparecer em pelo menos metade dos resultados da comparação e ficar dentro da margem em 2 de cada 3 dos que aparece.
 **Onde não se aplica.** Evidência divergente, única opção e sem evidência continuam como antes: não há “mais forte” claro para comparar custo.
 **Análise.** A página Análise (por demanda) usa o motor antigo, baseado em `ranking.json`, e pode discordar da sugestão por etapa, que usa `evidence.json`. A página avisa isso. Unificar os dois fica como pendência.
+
+## v1.1
+**Ferramenta no acesso.** A ferramenta é um campo do acesso, não do modelo, porque a mesma IA pode ser usada em ferramentas diferentes. É uma lista fechada (as 11 ferramentas pesquisadas, mais as superfícies Antigravity SDK e Devin CLI), com “Nenhuma ou outra”. Uma lista fechada permite casar com os placares sem adivinhar nomes. Quem usa uma ferramenta que não está na lista deixa em branco.
+**Regra de ouro.** Uma nota medida dentro de uma ferramenta só vale para um acesso que declara essa ferramenta. O app não presume a ferramenta, nem herda notas entre superfícies (Devin CLI não é Devin Desktop; Antigravity SDK não é Antigravity).
+**Famílias de benchmarks.** `family` agrupa benchmarks que compartilham tarefas. A evidência “forte” exige pelo menos duas famílias; uma família só, mesmo com vários benchmarks, é “limitada”. Os votos de cada célula continuam contando, e a tela avisa.
+**Avisos da ficha são suaves.** A lista de modelos de uma ferramenta pode estar cortada ou desatualizada; por isso “não lista este modelo” é só um aviso e nunca tira a IA da análise. Listas marcadas como parciais (GitHub Copilot) e ferramentas sem lista confirmada (Codex, Devin Desktop, Zed, JetBrains Air) não geram aviso.
+**Análise.** Um único motor: a análise da demanda chama o mesmo `recommend` da etapa, com um passo fictício montado a partir do pedido. Se o pedido for um projeto de várias etapas, a prévia usa o mesmo gerador de plano do planejamento. A análise não grava e não tem botões Usar.
+**Do que não foi usado da pesquisa:** veja `docs/PESQUISA_FERRAMENTAS_2026-12-26.md`.

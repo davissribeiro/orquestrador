@@ -4,9 +4,11 @@ const EVIDENCE={'FATO-PRIM':'Fato de fonte primária','NÃO-VERIF':'Não verific
 // Short labels for the model-data filter. Benchmark categories describe measurements, not catalog records, so they are not offered here.
 const LABEL={'FATO-PRIM':'Fonte primária','NÃO-VERIF':'Não verificado'};
 const DESCRIPTION={'FATO-PRIM':'Os dados de raciocínio, ferramentas e limites vêm de uma página oficial do provedor.','NÃO-VERIF':'O nome do modelo vem de pesquisa ou de placar, mas os dados ainda não têm fonte primária registrada.'};
-import {evidenceMarkup,coverage,variantKey} from './evidence.js';
+import {evidenceMarkup,coverage,variantKey,setToolNames} from './evidence.js';
+import {TOOLS} from './tools-list.js';
 import {providerOf,orderModels} from './catalog-order.js';
 export function catalogMarkup(k,esc,owned=new Set(),evidence=null){
+  setToolNames(TOOLS);
   const caps=new Map((evidence?.capabilities||[]).map(c=>[variantKey(c.variant),c]));
   const ownedKeys=new Set([...owned].map(variantKey));
   const counts={};for(const m of k.models)counts[m.evidence]=(counts[m.evidence]||0)+1;

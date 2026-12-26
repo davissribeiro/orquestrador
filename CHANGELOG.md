@@ -1,3 +1,17 @@
+## 1.1
+**Ferramentas de código (pesquisa do Helium de 26/12/2026).**
+- Meus modelos: novo campo opcional **Ferramenta de código** em cada acesso (Claude Code, OpenAI Codex, Google Antigravity e o SDK dele, GitHub Copilot, Grok Build, Devin Desktop e o CLI, OpenCode, Cline, Kiro, Zed, JetBrains Air). A ferramenta aparece no cartão do acesso, nas sugestões e no prompt da etapa. Backups antigos, sem o campo, continuam válidos.
+- Catálogo geral: nova seção **Ferramentas de código**, com a ficha de 11 ferramentas (o que é, se você escolhe o modelo, sistemas, planos com limites, acesso a arquivos e internet, avisos como o fim dos planos do Cline em 15/01/2027 e o fato de o plano gratuito do Claude não incluir o Claude Code), o que ainda não foi confirmado em cada uma e a pergunta **A ferramenta muda o resultado?**, com 7 comparações publicadas.
+- 61 notas de pares modelo + ferramenta entram nas Medições registradas, com a nova coluna Ferramenta (412 medições, 91 benchmarks, 11 fontes). As 3 notas antigas do Android Bench eram do Codex e agora dizem isso.
+- Sugestão de IA: uma nota feita dentro de uma ferramenta só vale para o acesso que declara a mesma ferramenta; nada é presumido. Sem a ferramenta informada, o placar de agentes fica de lado, com o motivo (“Informe em Meus modelos...”). Avisos suaves: a lista de modelos pesquisada da ferramenta não inclui a IA; a ferramenta está encerrando. O aviso de que o placar é mantido por um fabricante (Google no Android Bench, Cognition no FrontierCode) aparece na tabela de resultados.
+- Benchmarks que compartilham tarefas formam uma família e contam como uma fonte só no nível de evidência (o AA Coding Agent Index inclui o FrontierCode-AA e o Terminal-Bench).
+- Comparar duas variantes recusa notas de ferramentas diferentes.
+**Análise da demanda na base nova.**
+- A página Análise usa a mesma base e as mesmas regras da sugestão por etapa: lê o pedido, mostra o diagnóstico, sugere a IA (com a dificuldade, o tipo de trabalho, a mais forte, o custo e de onde vem) e, quando o pedido é um projeto de várias etapas, mostra uma prévia por etapa. Não grava nada.
+- Escolha entre Minhas IAs e Todo o catálogo; sem IAs cadastradas, usa o catálogo inteiro e avisa.
+- O motor antigo (ranking.js) não é mais usado por nenhuma tela. Os dois motores não discordam mais.
+**Dados anteriores.** Nada foi alterado: as medições, as fichas e os benchmarks da v1.0.1 são idênticos, exceto as 3 notas do Android Bench.
+
 ## 1.0.1
 **Sugestão que alinha potência, necessidade e cota.** Antes, a sugestão era sempre a IA mais forte. Agora:
 - A etapa ganha uma **dificuldade** (simples, intermediária ou complexa), lida do título e do objetivo e mostrada com o motivo. Você pode trocar na janela de sugestão e guardar na etapa.

@@ -1,0 +1,103 @@
+{
+  "consultadoEm": "2026-12-26",
+  "evidenciasFerramentaMudaResultado": [
+    {
+      "benchmark": "SWE-bench Verified",
+      "versao": "",
+      "urlPlacar": "https://www.swebench.com/",
+      "placarInformaFerramenta": "sim",
+      "modelo": "Claude 4.5 Opus medium",
+      "ferramentaA": "live-SWE-agent",
+      "notaA": 79.2,
+      "urlA": "https://www.swebench.com/",
+      "ferramentaB": "mini-SWE-agent",
+      "notaB": 74.4,
+      "urlB": "https://www.swebench.com/",
+      "observacao": "Diferenca de 4,80 pontos percentuais (escala 0-100%, taxa de resolucao). Mesmo modelo e mesmo nivel de esforco ('medium') no placar oficial SWE-bench Verified: live-SWE-agent (2025-12-15, rank 2, custo nao informado no trecho) marcou 79,20% contra 74,40% do mini-SWE-agent (2025-11-24, rank 20, custo $0.72 no trecho). Para contexto, Claude 4.5 Opus high com mini-SWE-agent marcou 76,80% (2026-02-17, $0.75) no mesmo placar. Limite: trechos da busca nao exibem intervalo de confianca nem numero de tentativas."
+    },
+    {
+      "benchmark": "SWE-bench Verified",
+      "versao": "",
+      "urlPlacar": "https://www.swebench.com/",
+      "placarInformaFerramenta": "sim",
+      "modelo": "Claude 4 Sonnet",
+      "ferramentaA": "EPAM AI/Run Developer Agent",
+      "notaA": 76.8,
+      "urlA": "https://www.swebench.com/",
+      "ferramentaB": "mini-SWE-agent (v1.0.0)",
+      "notaB": 64.93,
+      "urlB": "https://www.swebench.com/",
+      "observacao": "Diferenca grande de 11,87 pontos percentuais (escala 0-100%). Mesmo nome de modelo ('Claude 4 Sonnet') no placar oficial SWE-bench Verified: EPAM AI/Run Developer Agent (data 2025-08-04 no Results Viewer) marcou 76,80% contra 64,93% do mini-SWE-agent v1.0.0 (2025-07-26, rank 63, custo $0.37 no trecho). Limite: o trecho nao informa nivel de esforco/thinking, numero de tentativas ou se houve diferenca de ambiente/orcamento entre a submissao da EPAM e o scaffold mini-SWE-agent."
+    },
+    {
+      "benchmark": "SWE-bench Pro",
+      "versao": "Public Set (731 tarefas)",
+      "urlPlacar": "https://labs.scale.com/leaderboard/swe_bench_pro",
+      "placarInformaFerramenta": "nao",
+      "modelo": "Claude Opus 4.5 (claude-opus-4-5-20251101)",
+      "ferramentaA": "Auggie CLI (Augment Code)",
+      "notaA": 51.8,
+      "urlA": "https://www.augmentcode.com/blog/auggie-tops-swe-bench-pro",
+      "ferramentaB": "SWE-Agent (scaffold padrao da Scale AI, conforme identificado pela Augment Code)",
+      "notaB": 45.89,
+      "urlB": "https://labs.scale.com/leaderboard/swe_bench_pro",
+      "observacao": "Diferenca de 5,91 pontos percentuais (escala 0-100%), acima do topo do intervalo informado pela Scale AI (45,89 ± 3,60%, topo em 49,49%). SEPARACAO DE FONTE: 45,89% e medicao independente publicada pela Scale AI (tabela oficial nao exibe coluna de ferramenta no trecho; o nome 'SWE-Agent' vem do post da Augment Code). Ja 51,80% e autorreportado pela fornecedora da ferramenta (Augment Code, 2026-02-04, atualizado em 2026-06-18), sem intervalo de confianca no trecho. O mesmo post relata que o Auggie resolveu 15 problemas a mais que o Cursor e 17 a mais que o Claude Code nas mesmas 731 tarefas, mas os percentuais exatos de Cursor e Claude Code nao apareceram nos trechos diretos da pagina oficial (so em terceiros) e nao foram incluidos como nota."
+    },
+    {
+      "benchmark": "Android Bench",
+      "versao": "2.0",
+      "urlPlacar": "https://developer.android.com/bench",
+      "placarInformaFerramenta": "sim",
+      "modelo": "Gemini 4 Neon",
+      "ferramentaA": "antigravity-cli",
+      "notaA": 33.3,
+      "urlA": "https://developer.android.com/bench",
+      "ferramentaB": "antigravity-sdk",
+      "notaB": 26.0,
+      "urlB": "https://developer.android.com/bench/archive",
+      "observacao": "RESSALVA IMPORTANTE (NAO ISOLA A FERRAMENTA): alem de trocar o agente (antigravity-cli no placar atual vs. antigravity-sdk no arquivo de 2026-11-25), mudou tambem o nivel de esforco (xhigh vs. high), e os intervalos de confianca se sobrepoem amplamente (18,0-48,0% com custo medio $1139.2 e latencia 25,6 h vs. 12,0-40,7% com custo $624.0 e latencia 25,3 h). Incluido apenas para registrar que o placar oficial informa o par Modelo - Agente em cada linha; nao serve como prova isolada do efeito da ferramenta. Padrao semelhante ocorre com Gemini 4 Hydrogen: 28,7% (antigravity-cli, xhigh, CI 14,7-43,3%) vs. 21,3% (antigravity-sdk, high, CI 9,3-33,3%)."
+    },
+    {
+      "benchmark": "Artificial Analysis Coding Agent Index",
+      "versao": "v2.1 (composto: FrontierCode-AA 2.0 [132 tarefas], Terminal-Bench 4.1 [66 tarefas], SWE-Atlas-QnA-AA [124 tarefas]; 3 tentativas/tarefa)",
+      "urlPlacar": "https://artificialanalysis.ai/agents/coding-agents",
+      "placarInformaFerramenta": "sim",
+      "modelo": "GLM-5.3-Flash (Max) e GPT-6 Luna (Max)",
+      "ferramentaA": "Claude Code / Codex (comparacao oficial Harness Comparisons)",
+      "notaA": null,
+      "urlA": "https://artificialanalysis.ai/methodology/coding-agents-benchmarking",
+      "ferramentaB": "Demais harnesses testados (ex.: OpenCode, Codex, Claude Code)",
+      "notaB": null,
+      "urlB": "https://artificialanalysis.ai/agents/coding-agents/codex",
+      "observacao": "EVIDENCIA METODOLOGICA CONFIRMADA, MAS SEM NOTAS NUMERICAS NOS TRECHOS OFICIAIS: a Artificial Analysis confirma na pagina oficial e na metodologia (https://artificialanalysis.ai/methodology/coding-agents-benchmarking) que roda exatamente os mesmos modelos (GLM-5.3-Flash e GPT-6 Luna, ambos em esforco maximo) em multiplos harnesses de agente usando configuracoes padrao/publicadas, e documenta qualitativamente em https://artificialanalysis.ai/pt/agents/coding-agents/codex que o GLM-5.3-Flash apresenta raciocinio telegrafico no harness do Codex. Porem, as notas numericas ficam dentro de grafico interativo e nao apareceram nos trechos diretos de artificialanalysis.ai (so em blog de terceiro citando AA em 2026-12-07). Pela regra 1, as notas ficaram null ate abertura direta da pagina oficial."
+    },
+    {
+      "benchmark": "Terminal-Bench",
+      "versao": "2.0",
+      "urlPlacar": "https://www.tbench.ai/leaderboard/terminal-bench/2.0",
+      "placarInformaFerramenta": "sim",
+      "modelo": "Claude Opus 4.5",
+      "ferramentaA": "Letta Code",
+      "notaA": 59.1,
+      "urlA": "https://www.tbench.ai/leaderboard/terminal-bench/2.0",
+      "ferramentaB": "Terminus 2",
+      "notaB": null,
+      "urlB": "https://www.tbench.ai/news/terminus",
+      "observacao": "Placar oficial informa MODEL e AGENT em cada linha (e a pagina https://www.tbench.ai/news/terminus documenta que o Terminus foi criado como agente neutro/agnostico de modelo para avaliar modelos sem agentes especificos de fornecedor como Claude Code). No arquivo do Terminal-Bench 2.0, Claude Opus 4.5 aparece tanto com Letta Code (59,1% ± 2,4%, 2025-11-24) quanto com Terminus 2 (rank 48), mas a nota percentual do Terminus 2 nao veio no trecho da busca e ficou null."
+    },
+    {
+      "benchmark": "Estudo pareado arXiv:2608.26218 (Yuj: controle vs. closed-loop harness) em SWE-bench Verified e outros 2 benchmarks",
+      "versao": "v1 (2026-08-26)",
+      "urlPlacar": "https://arxiv.org/abs/2608.26218",
+      "placarInformaFerramenta": "sim",
+      "modelo": "",
+      "ferramentaA": "Yuj (configuracao de controle: historico crescente em ordem temporal)",
+      "notaA": null,
+      "urlA": "https://arxiv.org/html/2608.26218v1",
+      "ferramentaB": "Yuj (configuracao closed-loop: visao reduzida e intervencao em loops)",
+      "notaB": null,
+      "urlB": "https://arxiv.org/html/2608.26218v1",
+      "observacao": "Artigo academico de Sydney Lewis (2026-08-26, cs.AI/cs.SE, 24 paginas) testando duas configuracoes do mesmo harness com os mesmos pesos de modelo, tarefas, capacidade de contexto e protocolo, usando teste exato bilateral de McNemar em resolucao binaria (incluindo coorte de 169 tarefas do SWE-bench Verified na Tabela 3). O resumo conclui que mudar o harness alterou o que os mesmos pesos conseguiram resolver. As notas exatas da Tabela 3 e o nome do(s) modelo(s) nao apareceram nos trechos diretos de arxiv.org, ficando vazios/null para nao usar slide de terceiro."
+    }
+  ]
+}

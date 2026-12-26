@@ -32,3 +32,5 @@ Próximas, sem data:
 - **Banco de dados**, depois da 1.0, como o usuário pediu: guardar os dados dos projetos e, de documentos, só os kits. Precisa de decisão antes: onde guardar (hoje tudo fica no navegador, sem servidor), quem acessa, login e backup. O app hoje funciona sem servidor, sem API e sem custo.
 
 **v1.0.1 entregue** (26/12/2026): ajustes da sugestão (potência × necessidade × cota) e das notas do usuário. Próximos: resultado da pesquisa de ferramentas de código, banco de dados e ajuste fino de visual.
+
+**v1.1 entregue** (26/12/2026): ferramentas de código (pesquisa do Helium) e análise da demanda na base nova. Próximos: banco de dados (decisão necessária antes) e ajuste fino de visual.

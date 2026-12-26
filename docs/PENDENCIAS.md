@@ -117,3 +117,14 @@ Observações do teste do usuário: os dois arquivos marcados como gerados estav
 - **Cota de verdade:** o app não conhece os limites da sua assinatura. Cadastrar um limite por acesso (mensagens por período, por exemplo) permitiria poupar cota de forma mais precisa que o preço por token.
 - **Preço ausente:** Gemini Titanium, Gemini 3.8 Flash, gemini-decision-2, Muse Wonder Full e Amazon Ergo ficam sem preço no catálogo.
 - **Margens e palavras de dificuldade** são heurísticas; vale revisá-las com o uso real.
+
+## Após v1.1
+- **Limpeza do motor antigo:** `ranking.js`, `data/ranking.json`, `recommend` do `analyzer.js` e `recommendStep`, `recommendPlan`, `replan` e `diffSnapshot` do `planner.js` não são usados por nenhuma tela. Os 30 testes de núcleo ainda os cobrem. Remover exige decidir o que fazer com esses testes e com a trava de hash dos dados.
+- **Ferramenta e plano:** o plano de cada ferramenta (Free, Pro, Max) decide se a IA está incluída e quanto de cota há (por exemplo, o Free do Claude não inclui o Claude Code). Ainda não há campo de plano estruturado: o plano do acesso é texto livre. Estruturar permitiria avisar e filtrar.
+- **Custo e cota por ferramenta:** a sugestão usa o preço de saída do modelo por token. Ferramentas cobram por assinatura, créditos ou janelas de 5 h; o AA Coding Agent Index e o Android Bench trazem custo por tarefa. Usar isso exige decidir como comparar custos de naturezas diferentes.
+- **Campos da modelagem do Helium ainda não criados:** modo de seleção do modelo pela ferramenta (Auto, Copilot Fusion, Orchestrator), plano e se o gratuito inclui o agente, esforço por acesso (hoje texto livre) e suporte a agentes externos.
+- **Modelos que os placares medem e o catálogo não tem:** GPT-6.1 Sol, GPT-6 Sol, Gemini 3.7 Flash, Claude Opus 5 e 4.8, SWE-2 (Devin) e outros. Entrariam como novos modelos, com ficha, numa pesquisa própria.
+- **Lacunas da pesquisa** (41 itens, em `pesquisa/ferramentas/nao_encontrado.json`): faltam a data de várias páginas, a lista de modelos do Codex, do Devin Desktop, do Zed e do JetBrains Air, e as notas numéricas de 3 comparações. As 5 ferramentas sem medição (Cline, Kiro, Zed, JetBrains Air, Devin Desktop) aparecem sem nota, e isso não significa desempenho ruim.
+- **Dados de ferramenta envelhecem rápido** (planos, nomes, fim de serviço do Cline em 15/01/2027): a ficha mostra a data de consulta; vale reconsultar.
+- **Pedido do usuário, não feito:** cartões com a mesma altura (agente de frontend) e banco de dados.
+- Testar no Brave (PC e Android) a nova seção e o campo Ferramenta.

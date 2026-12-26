@@ -1,0 +1,45 @@
+{
+  "consultadoEm": "2026-12-26",
+  "recomendacoes": [
+    {
+      "pergunta": "1. Faz sentido o aplicativo cadastrar, ao lado do modelo, \"com qual ferramenta eu vou usar\"? Por quê?",
+      "resposta": "Sim. Primeiro, os placares atuais de programação com agentes (AA Coding Agent Index v2.1, Android Bench 2.0, FrontierCode 2.0, Terminal-Bench 4.0/4.1 e SWE-bench Verified) medem pares modelo + agente/harness, e não o modelo isolado. Segundo, há evidência publicada com método de que trocar o harness altera a nota do mesmo modelo: no SWE-bench Verified, Claude 4.5 Opus medium marcou 79,2% com live-SWE-agent contra 74,4% com mini-SWE-agent (+4,80 p.p.), e Claude 4 Sonnet marcou 76,8% com EPAM AI/Run Developer Agent contra 64,93% com mini-SWE-agent v1.0.0 (+11,87 p.p., sem controle explícito de esforço/orçamento no trecho). No SWE-bench Pro, Auggie CLI autorreportou 51,8% contra 45,89% ± 3,60% da tabela da Scale AI. O estudo pareado arXiv:2608.26218 e a metodologia Harness Comparisons da Artificial Analysis reforçam esse efeito. Terceiro, a ferramenta define quais modelos ficam acessíveis, como ocorre a cobrança (assinatura, créditos ou BYOK), onde roda (SO, IDE, CLI, nuvem) e recursos como roteamento automático (Auto, Orchestrator, Copilot Fusion e Devin Fusion CLI). Exemplo prático: o plano Free ($0) do Claude Code não libera acesso à ferramenta, e o Cline encerra planos pagos diretos em 15/01/2027.",
+      "baseadoEm": [
+        "ferramentas_codigo_1-v2.json",
+        "ferramentas_codigo_2-v2.json",
+        "ferramenta_muda_resultado-v2.json (SWE-bench Verified, SWE-bench Pro, AA Harness Comparisons, arXiv:2608.26218)",
+        "benchmarks_ferramentas.json (AA v2.1, Android Bench 2.0, FrontierCode 2.0, Terminal-Bench 4.0/4.1)"
+      ]
+    },
+    {
+      "pergunta": "2. Quais campos desse cadastro seriam suficientes (por exemplo: nome da ferramenta, modelo escolhido, plano)?",
+      "resposta": "Um cadastro mínimo funcional deve separar a ferramenta do modelo e registrar estes campos: (a) ferramenta e variante/superfície (ex.: antigravity-cli vs. antigravity-sdk; Devin CLI vs. Devin Fusion CLI vs. Devin Desktop), pois placares distinguem essas superfícies; (b) modoSelecaoModelo (sim, parcial ou roteador automático como Auto, Copilot Fusion, Orchestrator e Devin Fusion CLI) e modeloEscolhido (nome exato ou lista quando híbrido); (c) esforcoRaciocinio (low, medium, high, xhigh, max ou default), já que o mesmo par varia muito conforme o esforço — no AA v2.1, Antigravity CLI com Gemini Helium sobe de 14 (low) para 50 (xhigh); (d) plano, modeloCobranca (assinatura, créditos com multiplicador como no Kiro, janela de 5h/semanal ou BYOK/API por token) e gratuitoIncluiAgente (evita recomendar Claude Code no Free); (e) sistemasSuportados, acessaArquivosLocais, acessaInternet e suporteAgentesExternos (ACP/subagentes em Zed, JetBrains Air e GitHub Copilot Pro); (f) statusComercial (ativo, rebrand ou encerrando — Cursor para Grok Build, Windsurf para Devin Desktop e Cline em transição até 15/01/2027); (g) urlOficial, urlPrecos e dataDaFonte.",
+      "baseadoEm": [
+        "ferramentas_codigo_1-v2.json (Google Antigravity, Claude Code, GitHub Copilot, Grok Build)",
+        "ferramentas_codigo_2-v2.json (Devin Desktop, OpenCode, Cline, Kiro, Zed, JetBrains Air)",
+        "benchmarks_ferramentas.json (AA v2.1 — Gemini Helium low a xhigh; Android Bench 2.0 — antigravity-cli vs antigravity-sdk; Devin CLI vs Devin Fusion CLI)"
+      ]
+    },
+    {
+      "pergunta": "3. Quais dados da pesquisa seriam úteis para o aplicativo mostrar ao usuário, e quais só atrapalham?",
+      "resposta": "Úteis para mostrar: nota com o par explícito ferramenta + modelo + esforço + versão do placar, distinguindo medição independente, autorreporte (Auggie CLI) e potencial conflito de interesse do mantenedor (Android Bench do Google; FrontierCode da Cognition); custo por tarefa, latência e tokens (no AA v2.1, Claude Code / Opus 5.6 (max) e Copilot Fusion (max) empatam em 60, mas custam $10,92 / 1,1 h contra $4,13 / 29,8 min; no Android Bench 2.0, Claude Code / Fable 5.2 custa $2.989,6 contra $9,9 de OpenCode / DeepSeek V4.1 Flash 1017); intervalo de confiança (IC/±) e Flag rate; elegibilidade por plano, SO, acesso local/internet e alertas de transição (rebrands, Cline até 15/01/2027, Free sem Claude Code); e selo \"sem medição oficial\" para Cline, Kiro, Zed, JetBrains Air e Devin Desktop. Só atrapalham: ranking único sem modelo, esforço, custo ou IC; misturar versões (TB 4.0 vs. 4.1) ou scaffolds de pesquisa (mini-SWE-agent, live-SWE-agent) com ferramentas comerciais; confundir o modelo GPT 5.2 Codex com a ferramenta Codex; herdar notas de Devin CLI/Fusion CLI para Devin Desktop; e exibir listas cruas de 33 a 42 IDs de modelos ou planos legados sem filtro.",
+      "baseadoEm": [
+        "ferramentas_codigo_1-v2.json",
+        "ferramentas_codigo_2-v2.json",
+        "ferramenta_muda_resultado-v2.json (Auggie CLI vs Scale AI, Android Bench 2.0)",
+        "benchmarks_ferramentas.json (AA v2.1, Android Bench 2.0, FrontierCode 2.0, Terminal-Bench 4.0/4.1, SWE-bench Verified)"
+      ]
+    },
+    {
+      "pergunta": "4. O que você não conseguiu verificar e que precisaria ser confirmado antes de implementar.",
+      "resposta": "Sem abertura integral de HTML e gráficos interativos, faltam confirmar nas fontes oficiais (41 itens em nao_encontrado.json): (a) Tarefa 1 — modelos, escolha manual e faixas Free/Go/Pro $200/$500/API do Codex; listas nominais de Devin Desktop, Zed (Zed-hosted) e JetBrains Air; supported-models e Business/Enterprise do Copilot; preço de Google AI Plus; cotas numéricas de Antigravity, Claude Code, Grok Build, Devin Desktop e OpenCode Go por modelo; razão social literal e modelos open-weight Free do Kiro; acesso à internet de Devin Desktop e JetBrains Air; e pós-15/01/2027 do Cline. (b) Inconsistências — listas Free divergentes no Antigravity (docs/models vs. pricing?app=antigravity) e TB 4.1 de Antigravity CLI / Gemini 4 Neon (xhigh) na AA (66 vs. 65). (c) Notas ausentes — Harness Comparisons (AA v2.1), Terminus 2 (TB 2.0), Tabela 3 de arXiv:2608.26218, 4 linhas sem % e modelo do rank 1 (71,2%) no TB 4.1, % de Cursor/Claude Code na Augment e swe-rebench.com. (d) Cobertura e datas — zero medições para Cline, Kiro, Zed, JetBrains Air e Devin Desktop; 6 ferramentas e 2 placares sem dataDaFonte.",
+      "baseadoEm": [
+        "ferramentas_codigo_1-v2.json (confirmações tardias já aplicadas para Google AI Ultra, Codex Plus/Pro/Business e internet de Antigravity/Codex)",
+        "ferramentas_codigo_2-v2.json (confirmações tardias já aplicadas para Anomaly, OpenCode Go, Kiro Pro Max/Power/network access e planos do Zed)",
+        "ferramenta_muda_resultado-v2.json (notas null em AA Harness Comparisons, Terminal-Bench 2.0, arXiv:2608.26218; SWE-bench Pro)",
+        "benchmarks_ferramentas.json (TB 4.1 parcial, divergência AA v2.1, ausência de Cline/Kiro/Zed/JetBrains Air/Devin Desktop, dataDaFonte vazia)",
+        "nao_encontrado.json (41 itens)"
+      ]
+    }
+  ]
+}

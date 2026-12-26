@@ -290,3 +290,7 @@ button.is-disabled{opacity:.55;cursor:not-allowed}
 .run-rec{border:1px solid var(--line);border-left:5px solid var(--accent);border-radius:9px;padding:10px 12px;margin:10px 0;background:color-mix(in srgb,var(--accent) 7%,var(--card))}
 .run-rec p{margin:6px 0}
 .run-rec button[aria-pressed=true]{background:color-mix(in srgb,var(--ok) 15%,var(--card));border-color:var(--ok);color:var(--ink)}
+
+.tool-card{border-top:1px solid var(--line);padding:10px 0}
+.tool-card>summary{cursor:pointer}
+.tool-card h4{margin:12px 0 4px;font-size:15px}

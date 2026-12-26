@@ -1,0 +1,169 @@
+{
+  "consultadoEm": "2026-12-26",
+  "naoEncontrado": [
+    {
+      "item": "Google Antigravity: preço mensal do plano Google AI Plus",
+      "ondeProcurou": "https://antigravity.google/pricing/ e https://antigravity.google/pricing?app=antigravity (busca direcionada em 26/12/2026; o plano aparece listado em docs/models/, mas sem preço nos trechos de preços; Google AI Ultra 'From $99.99/month' foi confirmado nesta rodada)"
+    },
+    {
+      "item": "Google Antigravity: limites numéricos exatos de uso/taxa (Free semanal, Pro janela de 5h, Ultra créditos e Team Standard)",
+      "ondeProcurou": "https://antigravity.google/pricing/ e https://antigravity.google/pricing?app=antigravity"
+    },
+    {
+      "item": "Google Antigravity: reconciliação da divergência entre listas de modelos do plano Free em docs/models/ vs. pricing?app=antigravity",
+      "ondeProcurou": "https://antigravity.google/docs/models/ e https://antigravity.google/pricing?app=antigravity (sem abertura integral do HTML)"
+    },
+    {
+      "item": "Google Antigravity: dataDaFonte (data oficial de publicação/atualização das páginas)",
+      "ondeProcurou": "https://antigravity.google/docs/getting-started/, https://antigravity.google/docs/models/ e https://antigravity.google/pricing/"
+    },
+    {
+      "item": "Claude Code: volume numérico exato das cotas base (janelas de 5h/semanal no Pro e valor exato de 'Mais uso que Pro' no Team Standard)",
+      "ondeProcurou": "https://claude.com/pricing e https://code.claude.com/docs/pt/setup"
+    },
+    {
+      "item": "Claude Code: confirmação nominal de Claude Opus 5.6 e Claude Sonnet 5.6 dentro da documentação específica do Claude Code",
+      "ondeProcurou": "https://code.claude.com/docs/en/overview (apareceram em platform.claude.com e nos placares AA v2.1 e FrontierCode 2.0, mas não nos trechos retornados de code.claude.com/docs)"
+    },
+    {
+      "item": "Claude Code: dataDaFonte (data oficial de publicação/atualização das páginas)",
+      "ondeProcurou": "https://code.claude.com/docs/en/overview e https://claude.com/pricing"
+    },
+    {
+      "item": "OpenAI Codex: lista oficial nominal de modelos permitidos (modelosPermitidos)",
+      "ondeProcurou": "https://developers.openai.com/codex/models (trecho não exibiu a tabela; nova busca em site:developers.openai.com/codex/models em 26/12/2026 sem resultados)"
+    },
+    {
+      "item": "OpenAI Codex: confirmação oficial de se o usuário escolhe o modelo manualmente (usuarioEscolheModelo)",
+      "ondeProcurou": "https://developers.openai.com/codex/models e https://openai.com/pt-BR/codex/"
+    },
+    {
+      "item": "OpenAI Codex: planos Free, Go ($8), Pro $200/$500, cotas exatas por janela de 5h/semana, valor por crédito e tarifas de API em página oficial OpenAI",
+      "ondeProcurou": "https://developers.openai.com/codex/pricing (sem resultados na nova busca restrita) e https://openai.com/pt-BR/codex/ (que confirmou apenas Plus US$ 20/mês, Pro US$ 100/mês e Business US$ 20/usuário/mês anual para 2+ licenças; demais faixas e tarifas apareceram só em blogs de terceiros, descartados pela regra 1)"
+    },
+    {
+      "item": "OpenAI Codex: dataDaFonte (data oficial de atualização das páginas)",
+      "ondeProcurou": "https://developers.openai.com/codex/models, https://developers.openai.com/codex/pricing e https://openai.com/pt-BR/codex/"
+    },
+    {
+      "item": "GitHub Copilot: tabela completa supported-models (incluindo versão exata de Opus e modelos além dos 8 nomes retornados)",
+      "ondeProcurou": "https://github.com/features/copilot/plans e https://github.com/features/copilot/plans?locale=pt-br (trecho truncado)"
+    },
+    {
+      "item": "GitHub Copilot: preços oficiais em USD dos planos Business e Enterprise",
+      "ondeProcurou": "https://github.com/features/copilot, https://github.com/features/copilot/plans e https://github.com/features/copilot/plans?locale=pt-br"
+    },
+    {
+      "item": "GitHub Copilot: dataDaFonte (data oficial de atualização das páginas)",
+      "ondeProcurou": "https://github.com/features/copilot e https://github.com/features/copilot/plans"
+    },
+    {
+      "item": "Grok Build (ex-Cursor): cota numérica exata do pool semanal de modelos first-party nos planos Free, Plus, Premium, Super, Ultra e Teams",
+      "ondeProcurou": "https://grok.com/pricing e https://docs.grok.com/build/agents-window/help/account-and-billing/pricing"
+    },
+    {
+      "item": "Devin Desktop (ex-Windsurf): lista nominal exata de modelos permitidos e versão exata do 'Free SWE model' do plano Pro",
+      "ondeProcurou": "https://docs.devin.ai/desktop/models (ref. 2026-11-09; trecho sem tabela; nova busca em site:docs.devin.ai/desktop/models em 26/12/2026 sem resultados) e https://devin.ai/pricing"
+    },
+    {
+      "item": "Devin Desktop (ex-Windsurf): cotas numéricas exatas de uso dos planos Free, Pro e Max e preço oficial do plano Enterprise (sob consulta)",
+      "ondeProcurou": "https://devin.ai/pricing"
+    },
+    {
+      "item": "Devin Desktop (ex-Windsurf): confirmação explícita de acesso à internet pelo agente local (acessaInternet)",
+      "ondeProcurou": "https://docs.devin.ai/desktop/getting-started e https://devin.ai/pricing"
+    },
+    {
+      "item": "OpenCode: tabela completa individualizada de cotas mensais em dólar e estimativa de requisições/5h por modelo do OpenCode Go",
+      "ondeProcurou": "https://opencode.ai/console/go e https://opencode.ai/console (o gráfico de exemplo exibe barras de 12 modelos com valores truncados; a empresa Anomaly e os preços Go $10 / Go Plus $40 / Go Teams $20/membro foram confirmados nesta rodada)"
+    },
+    {
+      "item": "OpenCode: dataDaFonte (data oficial de atualização das páginas)",
+      "ondeProcurou": "https://opencode.ai/, https://opencode.ai/console/models e https://opencode.ai/press"
+    },
+    {
+      "item": "Cline: versões mínimas de sistema operacional (Windows, macOS e Linux)",
+      "ondeProcurou": "https://docs.cline.bot/cline-overview"
+    },
+    {
+      "item": "Cline: condições pós-15/01/2027 para clientes Enterprise e migração definitiva após a integração com a Replit",
+      "ondeProcurou": "https://docs.cline.bot/joining-replit (indica apenas contato separado para Enterprise)"
+    },
+    {
+      "item": "Kiro: razão social/entidade legal formal declarada em termos de serviço (constam AWS Cookie Notice, AWS Privacy Notice e blog oficial da AWS, sem frase legal literal no trecho)",
+      "ondeProcurou": "https://kiro.dev/, https://kiro.dev/web/, https://kiro.dev/pricing/ e https://aws.amazon.com/blogs/migration-and-modernization/agentic-cloud-modernization-accelerating-modernization-with-aws-mcps-and-kiro/"
+    },
+    {
+      "item": "Kiro: nomes exatos dos modelos open-weight incluídos no plano Kiro Free",
+      "ondeProcurou": "https://kiro.dev/pricing/ (os preços cheios Pro Max $100/mês e Power $200/mês e o controle de network access no Kiro Web foram confirmados nesta rodada)"
+    },
+    {
+      "item": "Zed: lista nominal exata dos modelos Zed-hosted incluídos no plano Pro",
+      "ondeProcurou": "https://zed.dev/pricing e https://zed.dev/docs/ai/agent-panel (nomes dos planos Personal, Pro $10/mês e Business $30/assento/mês foram confirmados nesta rodada)"
+    },
+    {
+      "item": "Zed: dataDaFonte (data oficial de atualização das páginas)",
+      "ondeProcurou": "https://zed.dev/docs/ai/agent-panel e https://zed.dev/pricing"
+    },
+    {
+      "item": "JetBrains Air: lista individual de IDs de modelos (a documentação retornada lista agentes/provedores roteados, não modelos individuais)",
+      "ondeProcurou": "https://www.jetbrains.com/air/ides/ e https://www.jetbrains.com/help/air/plans-and-pricing.html"
+    },
+    {
+      "item": "JetBrains Air: preço oficial do plano Enterprise (sob consulta) e confirmação explícita de acesso à internet do agente (acessaInternet)",
+      "ondeProcurou": "https://www.jetbrains.com/help/air/plans-and-pricing.html e https://www.jetbrains.com/air/ides/"
+    },
+    {
+      "item": "SWE-bench Verified: intervalo de confiança, número de tentativas e (para Claude 4 Sonnet) esforço/orçamento nas comparações Claude 4.5 Opus medium e Claude 4 Sonnet",
+      "ondeProcurou": "https://www.swebench.com/"
+    },
+    {
+      "item": "SWE-bench Verified: verificação de linhas abaixo das 68 primeiras (nenhuma das 11 ferramentas da Tarefa 1 apareceu nas 68 primeiras linhas retornadas)",
+      "ondeProcurou": "https://www.swebench.com/ e swebench.com/viewer.html (recorte até 2026-02-26)"
+    },
+    {
+      "item": "SWE-bench Pro: percentuais exatos de Cursor e Claude Code, intervalo de confiança do Auggie CLI e coluna explícita de ferramenta na tabela da Scale AI",
+      "ondeProcurou": "https://www.augmentcode.com/blog/auggie-tops-swe-bench-pro (relata apenas diferença em contagem: 15 e 17 problemas a menos) e https://labs.scale.com/leaderboard/swe_bench_pro"
+    },
+    {
+      "item": "Artificial Analysis Coding Agent Index v2.1: notas numéricas de Harness Comparisons (GLM-5.3-Flash Max e GPT-6 Luna Max entre harnesses distintos)",
+      "ondeProcurou": "https://artificialanalysis.ai/agents/coding-agents, https://artificialanalysis.ai/methodology/coding-agents-benchmarking e https://artificialanalysis.ai/agents/coding-agents/codex (valores em gráfico interativo; apareceram apenas em blog de terceiro, descartado pela regra 1)"
+    },
+    {
+      "item": "Artificial Analysis Coding Agent Index v2.1: explicação da divergência de 1 ponto no sub-placar TB 4.1 de Antigravity CLI / Gemini 4 Neon (xhigh) (66 vs. 65) e dataDaFonte do placar",
+      "ondeProcurou": "https://artificialanalysis.ai/agents/coding-agents, /comparisons/antigravity-cli-vs-grok-build e /comparisons/antigravity-cli-vs-mirror"
+    },
+    {
+      "item": "Android Bench 2.0: dataDaFonte exata da atualização do placar atual",
+      "ondeProcurou": "https://developer.android.com/bench (o arquivo anterior consultado trazia data 2026-11-25)"
+    },
+    {
+      "item": "Terminal-Bench 2.0: nota percentual exata de Claude Opus 4.5 com Terminus 2 (rank 48)",
+      "ondeProcurou": "https://www.tbench.ai/leaderboard/terminal-bench/2.0?ref=implicator.ai (nova busca específica em 26/12/2026 confirmou apenas '48, Claude Opus 4.5, Terminus 2' sem nota)"
+    },
+    {
+      "item": "Terminal-Bench 4.1: nome do modelo do rank 1 GitHub Copilot (71,2% ± 2,9%) e notas percentuais de 4 linhas exibidas sem percentual (Claude Code / Opus 5.6 max rank 2, Codex / GPT-6.3 Astra max rank 4, Codex / GPT-5.6 Terra max rank 43 e Grok Build / Grok 4.6 high rank 44)",
+      "ondeProcurou": "https://www.tbench.ai/ (versão 4.1, lançada em 2026-11-09)"
+    },
+    {
+      "item": "Terminal-Bench 4.0: nome do modelo nas linhas de Antigravity CLI (54,8% ± 3,0%) e Grok Build (20,3% ± 3,1%)",
+      "ondeProcurou": "https://www.tbench.ai/?version=4.0"
+    },
+    {
+      "item": "FrontierCode Leaderboard 2.0: confirmação de eventuais atualizações do changelog após 2026-09-03",
+      "ondeProcurou": "https://cognition.com/frontiercode"
+    },
+    {
+      "item": "Estudo pareado arXiv:2608.26218 (Yuj): valores numéricos da Tabela 3 (coorte de 169 tarefas do SWE-bench Verified, 20.480 tokens, orçamento de 480 s) e nomes exatos dos modelos avaliados",
+      "ondeProcurou": "https://arxiv.org/abs/2608.26218 e https://arxiv.org/html/2608.26218v1 (nova busca em 26/12/2026 confirmou apenas a legenda da Tabela 3)"
+    },
+    {
+      "item": "swe-rebench.com: metodologia e notas oficiais",
+      "ondeProcurou": "swe-rebench.com (trecho retornado veio cortado, sem metodologia ou placar legível)"
+    },
+    {
+      "item": "Medições oficiais em placares públicos para 5 ferramentas da Tarefa 1: Cline, Kiro, Zed, JetBrains Air e Devin Desktop (para Devin apenas Devin CLI e Devin Fusion CLI apareceram medidos)",
+      "ondeProcurou": "https://artificialanalysis.ai/agents/coding-agents, https://developer.android.com/bench, https://cognition.com/frontiercode, https://www.tbench.ai/ (v4.0 e v4.1) e https://www.swebench.com/"
+    }
+  ]
+}

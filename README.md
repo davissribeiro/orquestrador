@@ -84,3 +84,6 @@ Use o ZIP de atualização sobre a v0.10.3. Feche todas as janelas e abas do apl
 
 ## 1.0.1
 Use o ZIP de atualização sobre a v1.0. Feche todas as janelas e abas do aplicativo antes de abrir a nova versão.
+
+## 1.1
+Use o ZIP de atualização sobre a v1.0.1. Feche todas as janelas e abas do aplicativo antes de abrir a nova versão. Para a sugestão usar os placares de agentes de código, edite cada acesso em Meus modelos e escolha a Ferramenta de código com que você usa aquela IA.

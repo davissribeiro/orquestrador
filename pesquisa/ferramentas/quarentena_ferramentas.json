@@ -1,0 +1,122 @@
+[
+ {
+  "benchmark": "Artificial Analysis Coding Agent Index",
+  "linha": "GitHub Copilot — Copilot Fusion (max) [FC 46, TB 71, QnA 63; $4.13/tarefa, 29.8m; URL: /comparisons/claude-cod",
+  "motivo": "o modelo não é um único modelo identificado"
+ },
+ {
+  "benchmark": "Artificial Analysis Coding Agent Index",
+  "linha": "Devin Fusion CLI (familia Devin; modo multi-modelo, distinto de Devin Desktop) — Claude Opus 5.5 Max + GPT-6 L",
+  "motivo": "ferramenta com vários modelos ou roteador (não é um par modelo + ferramenta)"
+ },
+ {
+  "benchmark": "Artificial Analysis Coding Agent Index",
+  "linha": "GitHub Copilot — MAI Code 2.1 (max) [37.2m/tarefa; URL: /agents/coding-agents]",
+  "motivo": "o modelo “MAI Code 2.1” não está no catálogo"
+ },
+ {
+  "benchmark": "Artificial Analysis Coding Agent Index",
+  "linha": "OpenCode — GLM-5.3 (max) [FC 21, TB 40, QnA 59; $5.41/tarefa, 52.8m; URL: /comparisons/grok-build-vs-opencode]",
+  "motivo": "o modelo “GLM-5.3” não está no catálogo"
+ },
+ {
+  "benchmark": "Android Bench",
+  "linha": "OpenAI Codex (codex) — GPT 6.1 Sol (max) [CI 15.3-42.7%, completion 82.8%, 26.6h, $99.5]",
+  "motivo": "o modelo “GPT 6.1 Sol” não está no catálogo"
+ },
+ {
+  "benchmark": "Android Bench",
+  "linha": "Google Antigravity (antigravity-sdk) — Gemini 3.7 Flash (default) [CI 1.3-14.7%, completion 50.1%, 9.9h, $26.0",
+  "motivo": "o modelo “Gemini 3.7 Flash” não está no catálogo"
+ },
+ {
+  "benchmark": "FrontierCode Leaderboard",
+  "linha": "Devin CLI (familia Devin; CLI distinto de Devin Desktop) — SWE-2.1 (max) [pass rate 45.5%, flag 0.0%, $4.44, 2",
+  "motivo": "o modelo “SWE-2.1” não está no catálogo"
+ },
+ {
+  "benchmark": "FrontierCode Leaderboard",
+  "linha": "OpenAI Codex (Codex) — GPT-6.1 Sol (max) [pass rate 43.0%, flag 0.0%, $1.03, 41.5k out]",
+  "motivo": "o modelo “GPT-6.1 Sol” não está no catálogo"
+ },
+ {
+  "benchmark": "FrontierCode Leaderboard",
+  "linha": "OpenAI Codex (Codex) — GPT-6 Sol (max) [pass rate 38.3%, flag 0.0%, $2.35, 54.2k out]",
+  "motivo": "o modelo “GPT-6 Sol” não está no catálogo"
+ },
+ {
+  "benchmark": "FrontierCode Leaderboard",
+  "linha": "OpenAI Codex (Codex) — GPT-5.6 Sol (max) [pass rate 32.3%, flag 0.0%, $5.50, 38.4k out]",
+  "motivo": "o modelo “GPT-5.6 Sol” não está no catálogo"
+ },
+ {
+  "benchmark": "FrontierCode Leaderboard",
+  "linha": "Claude Code — Opus 5 (high) [pass rate 31.4%, flag 0.0%, $8.36, 59.3k out]",
+  "motivo": "o modelo “Claude Opus 5” não está no catálogo"
+ },
+ {
+  "benchmark": "FrontierCode Leaderboard",
+  "linha": "Devin CLI (familia Devin; CLI distinto de Devin Desktop) — SWE-2 (high) [pass rate 27.1%, flag 1.5%, $0.96, 68",
+  "motivo": "o modelo “SWE-2” não está no catálogo"
+ },
+ {
+  "benchmark": "FrontierCode Leaderboard",
+  "linha": "Devin CLI (familia Devin; CLI distinto de Devin Desktop) — SWE-2 Flash (max) [pass rate 27.3%, flag 0.0%, $0.2",
+  "motivo": "o modelo “SWE-2 Flash” não está no catálogo"
+ },
+ {
+  "benchmark": "FrontierCode Leaderboard",
+  "linha": "OpenAI Codex (Codex) — GPT-5.5 (xhigh) [pass rate 26.4%, flag 0.0%, $5.28, 30.9k out]",
+  "motivo": "o modelo “GPT-5.5” não está no catálogo"
+ },
+ {
+  "benchmark": "FrontierCode Leaderboard",
+  "linha": "Devin CLI (familia Devin; CLI distinto de Devin Desktop) — GLM 5.3 (max) [pass rate 22.7%, flag 0.8%, $7.52, 1",
+  "motivo": "o modelo “GLM 5.3” não está no catálogo"
+ },
+ {
+  "benchmark": "FrontierCode Leaderboard",
+  "linha": "Devin CLI (familia Devin; CLI distinto de Devin Desktop) — Kimi K3 (high) [pass rate 21.1%, flag 0.3%, $4.47, ",
+  "motivo": "o modelo “Kimi K3” não está no catálogo"
+ },
+ {
+  "benchmark": "FrontierCode Leaderboard",
+  "linha": "Devin CLI (familia Devin; CLI distinto de Devin Desktop) — SWE-1.7 (na) [pass rate 17.6%, flag 2.3%, $3.52, 89",
+  "motivo": "o modelo “SWE-1.7” não está no catálogo"
+ },
+ {
+  "benchmark": "FrontierCode Leaderboard",
+  "linha": "Claude Code — Opus 4.8 (max) [pass rate 17.1%, flag 0.0%, $12.13, 125.9k out]",
+  "motivo": "o modelo “Claude Opus 4.8” não está no catálogo"
+ },
+ {
+  "benchmark": "FrontierCode Leaderboard",
+  "linha": "Devin CLI (familia Devin; CLI distinto de Devin Desktop) — Muse Spark Open (xhigh) [pass rate 7.3%, flag 0.0%,",
+  "motivo": "o modelo “Muse Spark Open” não está no catálogo"
+ },
+ {
+  "benchmark": "FrontierCode Leaderboard",
+  "linha": "Devin CLI (familia Devin; CLI distinto de Devin Desktop) — Inkling Small (max) [pass rate 4.5%, flag 4.0%, $3.",
+  "motivo": "o modelo “Inkling Small” não está no catálogo"
+ },
+ {
+  "benchmark": "FrontierCode Leaderboard",
+  "linha": "Devin CLI (familia Devin; CLI distinto de Devin Desktop) — SWE-1.6 (na) [pass rate 1.5%, flag 0.0%, $1.36, 24.",
+  "motivo": "o modelo “SWE-1.6” não está no catálogo"
+ },
+ {
+  "benchmark": "Terminal-Bench:4.1",
+  "linha": "GitHub Copilot (rank 1; nome do modelo nao apareceu no trecho oficial) [±2.9%, Nov 17 2026, 3.3B tokens, $2.0k",
+  "motivo": "linha sem o modelo informado (só a ferramenta)"
+ },
+ {
+  "benchmark": "Terminal-Bench:4.0",
+  "linha": "Google Antigravity (Antigravity CLI) — modelo nao exibido no trecho, esforco high [±3.0%, Sep 30 2026, 2.8B to",
+  "motivo": "o modelo não é um único modelo identificado"
+ },
+ {
+  "benchmark": "Terminal-Bench:4.0",
+  "linha": "Grok Build — modelo nao exibido no trecho, esforco high [±3.1%, Aug 12 2026, 4.0B tokens, $3.6k suite]",
+  "motivo": "o modelo não é um único modelo identificado"
+ }
+]

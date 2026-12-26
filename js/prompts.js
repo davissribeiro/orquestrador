@@ -1,6 +1,7 @@
 // Prompt and hand-off text for one plan step. Pure functions: no DOM, no network, no ranking and no model recommendation.
 // The person chooses the AI; this module only writes down what that AI needs to know.
 import {schedule} from './planner.js';
+import {TOOLS} from './tools-list.js';
 
 export const MAX_RESULT = 50000;
 export const CLOSE_WORD = 'FECHAR ETAPA';
@@ -20,7 +21,7 @@ export function stepNumber(plan, id) {
 // Name of the access the person picked for a step, written the way Meus modelos shows it.
 export function accessLabel(models, step) {
   const m = (models || []).find(x => x.id === step.modelId);
-  if (m) return [m.name || 'Variante n\u00e3o informada', m.platform, m.plan, m.accessLabel].filter(Boolean).join(' / ');
+  if (m) return [m.name || 'Variante n\u00e3o informada', m.platform, m.plan, m.accessLabel, (TOOLS.find(t => t[0] === m.tool) || [])[1]].filter(Boolean).join(' / ');
   if (step.modelId) return 'Acesso removido de Meus modelos';
   return clean(step.aiOther);
 }

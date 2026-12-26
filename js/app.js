@@ -1,4 +1,4 @@
-import {mountAnalyzer} from './analyzer.js';
+import {mountAnalysis} from './analysis-ui.js';
 import {mountPlanner} from './planner-ui.js';
 import {buildWorkPlan,validPlan} from './planner.js';
 import {mountKits} from './kits.js';
@@ -9,14 +9,14 @@ import {suggestIntake,kinds} from './intake.js';
 import {loadWithRev,save,listSnapshots,readSnapshot,ensureSnapshot,StaleError,counts,isEmpty} from './storage.js';
 
 // Must match VERSION in sw.js and the version shown in the sidebar.
-const APP_VERSION='1.0.1';
+const APP_VERSION='1.1';
 function workerVersion(){const c=navigator.serviceWorker.controller;if(!c)return Promise.resolve(null);return new Promise(res=>{const ch=new MessageChannel();ch.port1.onmessage=e=>res(e.data&&e.data.version||null);c.postMessage({type:'version'},[ch.port2]);setTimeout(()=>res(null),1500)})}
 const $=s=>document.querySelector(s),view=$('#view'),status=$('#status');
 const uid=()=>crypto.randomUUID();
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const H=helpers(esc);
 const normalizeAccessName = v => (v??'').normalize('NFC').trim().replace(/\s+/g,' ').toLocaleLowerCase('pt-BR');
-const accessKey=m=>JSON.stringify(['name','platform','plan','accessMode','reasoning','accessLabel','tools','constraints'].map(k=>(m[k]||(k==='accessMode'?accessModes[0]:'')).trim().replace(/\s+/g,' ').toLowerCase()));
+const accessKey=m=>JSON.stringify(['name','platform','plan','accessMode','reasoning','accessLabel','tool','tools','constraints'].map(k=>(m[k]||(k==='accessMode'?accessModes[0]:'')).trim().replace(/\s+/g,' ').toLowerCase()));
 const fields=['name','platform','plan','reasoning','availability','tools','constraints'];
 const TITLES={home:'Início',analyzer:'An\u00e1lise',projects:'Projetos',planner:'Planejamento',models:'Meus modelos',catalog:'Catálogo geral',tools:'Ferramentas',settings:'Configurações'};
 
@@ -92,7 +92,7 @@ function render(){
     return;
   }
   if(page==='planner'){mountPlanner(view,plannerContext());return}
-  if(page==='analyzer'){const seed=analyzerSeed;analyzerSeed='';mountAnalyzer(view,data,esc,seed,{});return}
+  if(page==='analyzer'){const seed=analyzerSeed;analyzerSeed='';mountAnalysis(view,data,esc,seed);return}
   if(page==='tools'){mountKits(view);return}
   if(page==='home')view.innerHTML=homeView(data,state,H);
   if(page==='projects')view.innerHTML=projectsView(data,state,H);
@@ -129,7 +129,7 @@ async function fillSnapshots(){
 function validBackup(d){
   if(!d||d.schema!==1||!['light','dark'].includes(d.theme))return false;
   const rules={demands:['text'],projects:['name','description','state'],models:fields,experiences:['model','task','delivery','friction','notes']};
-  return Object.entries(rules).every(([k,keys])=>Array.isArray(d[k])&&d[k].length<=10000&&new Set(d[k].map(x=>x?.id)).size===d[k].length&&d[k].every(x=>x&&typeof x.id==='string'&&keys.every(f=>typeof x[f]==='string')&&(k!=='models'||(availability.includes(x.availability)&&(x.accessMode===undefined||accessModes.includes(x.accessMode))&&(x.accessLabel===undefined||typeof x.accessLabel==='string')) )&&(k!=='demands'||x.kind===undefined||['task','clarify'].includes(x.kind))&&(k!=='projects'||(states.includes(x.state)&&validPlan(x.plan)&&['originalRequest','objective','deliverable','constraints'].every(key=>x[key]===undefined||typeof x[key]==='string')))));
+  return Object.entries(rules).every(([k,keys])=>Array.isArray(d[k])&&d[k].length<=10000&&new Set(d[k].map(x=>x?.id)).size===d[k].length&&d[k].every(x=>x&&typeof x.id==='string'&&keys.every(f=>typeof x[f]==='string')&&(k!=='models'||(availability.includes(x.availability)&&(x.accessMode===undefined||accessModes.includes(x.accessMode))&&(x.accessLabel===undefined||typeof x.accessLabel==='string')&&(x.tool===undefined||typeof x.tool==='string')) )&&(k!=='demands'||x.kind===undefined||['task','clarify'].includes(x.kind))&&(k!=='projects'||(states.includes(x.state)&&validPlan(x.plan)&&['originalRequest','objective','deliverable','constraints'].every(key=>x[key]===undefined||typeof x[key]==='string')))));
 }
 
 /* ---------- Eventos ---------- */

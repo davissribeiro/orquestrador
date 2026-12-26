@@ -7,6 +7,8 @@
 //  5. No single number: the answer shows how many benchmarks agree. Without a valid cell the answer is "sem evidência suficiente".
 //  6. Not measured is not bad: it is listed apart. A single eligible AI is "única opção elegível", not "melhor".
 import {variantKey} from './evidence.js';
+import {TOOLS} from './tools-list.js';
+export const toolName = id => (TOOLS.find(t => t[0] === id) || [])[1] || '';
 
 const fold = s => String(s ?? '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
 export const GENERAL = 'Capacidade geral e alinhamento';
@@ -64,7 +66,7 @@ export const toleranceFor = (cells, level) => { const kinds = new Set(cells.map(
 // ---------- accesses ----------
 const AVAIL = {'Dispon\u00edvel': 'ok', 'Cota baixa': 'low', 'Desconhecida': 'unknown', 'Cota esgotada': 'out', 'Sem acesso': 'none'};
 const AVAIL_RANK = {ok: 0, low: 1, unknown: 2, out: 3, none: 4};
-const accessText = m => [m.name || 'Variante n\u00e3o informada', m.platform, m.plan, m.accessLabel].filter(Boolean).join(' / ');
+const accessText = m => [m.name || 'Variante n\u00e3o informada', m.platform, m.plan, m.accessLabel, toolName(m.tool)].filter(Boolean).join(' / ');
 const NEEDS = [['arquivos', /\b(arquivo|arquivos|docx|xlsx|pdf|planilha|documento|upload|anexo)\w*/, /arquiv|file|document|upload|anex|leitur/i], ['pesquisa na web', /\b(pesquis\w*|web|internet|fontes oficiais|referencias externas)\b/, /web|busca|pesquis|search|navega|browse|internet/i]];
 export function needsOf(step) {
   const text = fold([step?.title, step?.description, step?.deliverable, step?.inputs, step?.inputFiles, step?.outputFiles].filter(Boolean).join(' '));
@@ -82,7 +84,12 @@ export function candidatesOf(models, ev, step) {
     if (state === 'unknown') warnings.push('Disponibilidade desconhecida.');
     if (String(m.tools || '').trim()) for (const n of needs) if (!n.have.test(m.tools)) warnings.push(`As ferramentas cadastradas n\u00e3o citam ${n.name}; confira.`);
     const key = variantKey(m.name), g = groups.get(key) || {key, variant: m.name, inCatalog: known.has(key), price: price.has(key) ? price.get(key) : null, accesses: []};
-    g.accesses.push({id: m.id, label, state, warnings}); groups.set(key, g);
+    const prof = (ev?.tools || []).find(t => t.id === m.tool);
+    if (prof) {
+      if (/encerr/i.test(prof.status || '')) warnings.push(prof.status);
+      if (prof.profile && prof.modelsInCatalog?.length && !prof.modelsPartial && !prof.modelsInCatalog.some(n => variantKey(n) === key)) warnings.push(`A lista de modelos pesquisada para ${prof.name} n\u00e3o inclui ${m.name}; a lista pode estar incompleta. Confira se ela est\u00e1 dispon\u00edvel no seu plano.`);
+    }
+    g.accesses.push({id: m.id, label, state, warnings, tool: m.tool || ''}); groups.set(key, g);
   }
   const candidates = [...groups.values()].map(g => ({...g, accesses: g.accesses.sort((a, b) => AVAIL_RANK[a.state] - AVAIL_RANK[b.state])}));
   return {candidates, excluded, noVariant};
@@ -98,23 +105,32 @@ export function benchmarksFor(ev, category) {
 }
 export function buildCells(ev, candidates, categories) {
   const byId = new Map((ev?.benchmarks || []).map(b => [b.id, b])), src = new Map((ev?.sources || []).map(s => [s.id, s]));
-  const keys = new Set(candidates.map(c => c.key)), cells = [], skipped = [], seen = new Set();
+  const keys = new Set(candidates.map(c => c.key)), toolsOf = new Map(candidates.map(c => [c.key, new Set(c.accesses.map(a => a.tool).filter(Boolean))]));
+  const cells = [], skipped = [], seen = new Set();
   for (const cat of categories) for (const id of benchmarksFor(ev, cat)) {
     if (seen.has(id)) continue; seen.add(id);
     const b = byId.get(id); if (!b) continue;
-    const ms = (ev.measurements || []).filter(m => m.benchmarkId === id && keys.has(variantKey(m.variant)) && isRankable(b, m));
-    if (!ms.length) continue;
+    const all = (ev.measurements || []).filter(m => m.benchmarkId === id && keys.has(variantKey(m.variant)) && isRankable(b, m));
+    if (!all.length) continue;
+    // A measurement made inside a tool counts only for an access that declares that same tool. Nothing is assumed.
+    const ms = all.filter(m => !m.tool || toolsOf.get(variantKey(m.variant)).has(m.tool)), dropped = all.filter(m => m.tool && !toolsOf.get(variantKey(m.variant)).has(m.tool));
     const by = new Map(); for (const m of ms) { const r = String(m.reasoning || 'n\u00e3o informado').toLowerCase(); (by.get(r) || by.set(r, []).get(r)).push(m); }
     let made = false;
     for (const [reasoning, list] of by) {
       const one = new Map(); for (const m of list) { const k = variantKey(m.variant); if (!one.has(k) || m.score > one.get(k).score) one.set(k, m); }
       if (one.size < 2) continue;
       made = true;
-      const ranked = [...one.values()].sort((a, c) => c.score - a.score).map(m => ({key: variantKey(m.variant), variant: m.variant, score: m.score, unit: m.unit, date: m.date, url: m.sourceUrl}));
-      cells.push({benchmarkId: id, name: b.name, version: b.version, source: src.get(b.sourceId)?.name || b.sourceId, category: cat, reasoning, partialEffort: reasoning === 'n\u00e3o informado', ranked,
-        agentDependent: /agente|ambiente/i.test(src.get(b.sourceId)?.comparability || '')});
+      const ranked = [...one.values()].sort((a, c) => c.score - a.score).map(m => ({key: variantKey(m.variant), variant: m.variant, score: m.score, unit: m.unit, date: m.date, url: m.sourceUrl, tool: m.tool || ''}));
+      cells.push({benchmarkId: id, name: b.name, version: b.version, source: src.get(b.sourceId)?.name || b.sourceId, category: cat, reasoning, partialEffort: reasoning === 'n\u00e3o informado', ranked, family: b.family || b.id,
+        conflictNote: b.conflictNote || '', measuresTool: !!ranked.some(r => r.tool), agentDependent: !ranked.some(r => r.tool) && /agente|ambiente/i.test(src.get(b.sourceId)?.comparability || '')});
     }
-    if (!made) skipped.push({benchmarkId: id, name: b.name, version: b.version, reason: by.size > 1 || ms.length > 1 ? 'Os esfor\u00e7os de racioc\u00ednio medidos s\u00e3o diferentes entre as suas IAs; n\u00e3o d\u00e1 para comparar.' : 'S\u00f3 uma das suas IAs foi medida neste benchmark.', variants: [...new Set(ms.map(m => m.variant))]});
+    if (!made) {
+      const list = [...new Set(all.map(m => `${m.variant}${m.tool ? ' (' + toolName(m.tool) + ')' : ''}`))];
+      const needsTool = dropped.length > 0 && new Set(all.map(m => variantKey(m.variant))).size >= 2;
+      skipped.push({benchmarkId: id, name: b.name, version: b.version, needsTool, variants: [...new Set(all.map(m => m.variant))],
+        reason: needsTool ? `Este benchmark mede a IA dentro de uma ferramenta. Entre as suas IAs foram medidas: ${list.slice(0, 6).join('; ')}${list.length > 6 ? '\u2026' : ''}. Informe em Meus modelos a ferramenta com que voc\u00ea usa cada uma para compar\u00e1-las.`
+          : by.size > 1 || ms.length > 1 ? 'Os esfor\u00e7os de racioc\u00ednio medidos s\u00e3o diferentes entre as suas IAs; n\u00e3o d\u00e1 para comparar.' : 'S\u00f3 uma das suas IAs foi medida neste benchmark.'});
+    }
   }
   return {cells, skipped};
 }
@@ -135,7 +151,12 @@ export function recommend({step, project, models, ev, previous = null, category 
   const {cells, skipped} = built;
   const out = {...base, cells, skipped};
   if (usedGeneral) out.notes.push('N\u00e3o h\u00e1 benchmark espec\u00edfico deste tipo de trabalho com duas das suas IAs. Usei a evid\u00eancia geral, que n\u00e3o mede este tipo de tarefa.');
-  if (categories.some(c => [C.code, C.mobile].includes(c.name)) || cells.some(c => c.agentDependent)) out.notes.push('As notas de programa\u00e7\u00e3o costumam depender do agente ou da ferramenta (o app, o Codex, o Claude Code) e n\u00e3o s\u00f3 do modelo. O aplicativo n\u00e3o sabe qual voc\u00ea vai usar.');
+  const toolCells = cells.filter(c => c.measuresTool);
+  if (new Set(cells.map(c => c.benchmarkId)).size > new Set(cells.map(c => c.family || c.benchmarkId)).size) out.notes.push('Alguns benchmarks compartilham tarefas (o AA Coding Agent Index inclui o FrontierCode-AA e o Terminal-Bench). Contei cada fam\u00edlia como uma fonte s\u00f3 para o n\u00edvel de evid\u00eancia.');
+  if (toolCells.length) out.notes.push('Estas notas s\u00e3o da IA dentro da ferramenta que voc\u00ea informou no acesso (por exemplo, Claude Code ou Codex), n\u00e3o do modelo sozinho.');
+  const needTool = skipped.filter(x => x.needsTool);
+  if (needTool.length) out.notes.push(`H\u00e1 placares de agentes de c\u00f3digo com as suas IAs (${needTool.map(x => x.name).slice(0, 3).join(', ')}), mas voc\u00ea n\u00e3o informou a ferramenta de cada acesso. Informe em Meus modelos para us\u00e1-los.`);
+  if (!toolCells.length && (categories.some(c => [C.code, C.mobile].includes(c.name)) || cells.some(c => c.agentDependent))) out.notes.push('As notas de programa\u00e7\u00e3o costumam depender do agente ou da ferramenta (o app, o Codex, o Claude Code) e n\u00e3o s\u00f3 do modelo. O aplicativo n\u00e3o sabe qual voc\u00ea vai usar.');
   const measured = new Set(cells.flatMap(c => c.ranked.map(r => r.key)));
   out.unmeasured = inCat.filter(c => !measured.has(c.key)).map(c => c.variant);
   if (!cells.length) return {...out, status: 'sem-evidencia', headline: 'Sem evid\u00eancia suficiente para este tipo de trabalho: nenhum benchmark mediu, com o mesmo esfor\u00e7o, pelo menos duas das suas IAs. Isso n\u00e3o significa que alguma seja ruim.'};
@@ -145,7 +166,7 @@ export function recommend({step, project, models, ev, previous = null, category 
     if (i === 0) { s.wins++; const gap = (r.score - cell.ranked[1].score) / Math.max(Math.abs(r.score), 1); s.bestGap = s.bestGap === null ? gap : Math.min(s.bestGap, gap); }
   });
   const order = [...stat.values()].sort((a, b) => b.wins / b.cells - a.wins / a.cells || b.wins - a.wins || a.rankSum / a.cells - b.rankSum / b.cells || a.variant.localeCompare(b.variant, 'pt-BR'));
-  const bench = new Set(cells.map(c => c.benchmarkId)).size, top = order[0];
+  const bench = new Set(cells.map(c => c.family || c.benchmarkId)).size, top = order[0];
   const topWins = cells.filter(c => c.ranked[0].key === top.key), smallGaps = topWins.length > 0 && topWins.every(c => (c.ranked[0].score - c.ranked[1].score) / Math.max(Math.abs(c.ranked[0].score), 1) < SMALL_GAP);
   const tie = order.length > 1 && order[1].wins === top.wins && order[1].rankSum / order[1].cells === top.rankSum / top.cells;
   let status;

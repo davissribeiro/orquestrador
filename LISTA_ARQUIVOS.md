@@ -1,4 +1,4 @@
-# Inventário do Orquestrador v1.0.1
+# Inventário do Orquestrador v1.1
 
 - `CHANGELOG.md`
 - `LISTA_ARQUIVOS.md`
@@ -19,8 +19,10 @@
 - `docs/FONTES.md`
 - `docs/PENDENCIAS.md`
 - `docs/PESQUISA_2026-12-24.md`
+- `docs/PESQUISA_FERRAMENTAS_2026-12-26.md`
 - `docs/PROMPT_PESQUISA_HELIUM.md`
 - `index.html`
+- `js/analysis-ui.js`
 - `js/analyzer.js`
 - `js/app.js`
 - `js/catalog-order.js`
@@ -41,6 +43,7 @@
 - `js/recommend.js`
 - `js/step-run.js`
 - `js/storage.js`
+- `js/tools-list.js`
 - `js/views.js`
 - `manifest.webmanifest`
 - `pesquisa/A_capacidades_1_v3.json`
@@ -63,6 +66,15 @@
 - `pesquisa/R4_lacunas_fichas.json`
 - `pesquisa/R4_tipos_de_tarefa.json`
 - `pesquisa/R4_unidades_versoes.json`
+- `pesquisa/ferramentas/RESUMO_final.md`
+- `pesquisa/ferramentas/RESUMO_helium.md`
+- `pesquisa/ferramentas/benchmarks_ferramentas.json`
+- `pesquisa/ferramentas/ferramenta_muda_resultado-v2.json`
+- `pesquisa/ferramentas/ferramentas_codigo_1-v2.json`
+- `pesquisa/ferramentas/ferramentas_codigo_2-v2.json`
+- `pesquisa/ferramentas/nao_encontrado.json`
+- `pesquisa/ferramentas/quarentena_ferramentas.json`
+- `pesquisa/ferramentas/recomendacao_modelagem-v2.json`
 - `pesquisa/notas-placares-2026-12-24.json`
 - `pesquisa/quarentena.json`
 - `sw.js`
@@ -73,6 +85,7 @@
 - `tests/build_costs.py`
 - `tests/build_evidence.py`
 - `tests/build_evidence_092.py`
+- `tests/build_tools.py`
 - `tests/core.test.mjs`
 - `tests/evidence-ui.test.py`
 - `tests/evidence.test.mjs`
@@ -92,6 +105,8 @@
 - `tests/reset.test.py`
 - `tests/run.test.py`
 - `tests/safety.test.py`
+- `tests/tools-ui.test.py`
+- `tests/tools.test.mjs`
 - `tests/upgrade.test.py`
 - `tests/workplan.test.mjs`
 - `vendor/JSZIP-LICENSE.md`

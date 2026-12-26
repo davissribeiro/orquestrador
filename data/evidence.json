@@ -91,6 +91,26 @@
    "comparability": "Compare apenas dentro do mesmo placar, versão e configuração.",
    "evidenceUrl": "https://tbench.ai",
    "auditedAt": "2026-12-24"
+  },
+  {
+   "id": "frontiercode",
+   "name": "FrontierCode (Cognition)",
+   "url": "https://cognition.com/frontiercode",
+   "documents": "Se um mantenedor faria merge do PR: tarefas de engenharia de software avaliadas por rubrica, com o par modelo + ferramenta (harness) em cada linha.",
+   "scoring": "Score ponderado da rubrica; soluções que falham critérios bloqueantes ou usam a internet para achar a solução recebem 0.",
+   "comparability": "Mede o par modelo + ferramenta no melhor esforço. Mantido pela Cognition, que faz o Devin.",
+   "evidenceUrl": "https://cognition.com/frontiercode",
+   "auditedAt": "2026-12-26"
+  },
+  {
+   "id": "tbench",
+   "name": "Terminal-Bench",
+   "url": "https://www.tbench.ai/",
+   "documents": "Tarefas de uso de terminal por agentes, com modelo, agente e esforço em cada linha.",
+   "scoring": "Taxa de resolução em %, com intervalo de confiança de 95%.",
+   "comparability": "A versão 4.1 (09/11/2026) endureceu os verificadores da 4.0: não misture as duas.",
+   "evidenceUrl": "https://www.tbench.ai/",
+   "auditedAt": "2026-12-26"
   }
  ],
  "benchmarks": [
@@ -117,6 +137,20 @@
    "scale": "",
    "url": "https://mistral.ai/news/mistral-5/",
    "group": "aa-briefcase-v1-1-relatado-pelo-provedor"
+  },
+  {
+   "id": "aa-coding-agent-index-v2-1",
+   "name": "Artificial Analysis Coding Agent Index v2.1",
+   "sourceId": "aa",
+   "task": "Programação com agentes",
+   "category": "geral",
+   "unit": "pontos (0-100)",
+   "version": "v2.1",
+   "scale": "0-100 (media de peso igual de 3 benchmarks; maior e melhor; exibido como inteiro nas paginas oficiais)",
+   "url": "https://artificialanalysis.ai/agents/coding-agents",
+   "group": "aa-coding-agent-index-v2-1",
+   "family": "agentes-de-codigo",
+   "measuresTool": true
   },
   {
    "id": "aa-lcr-v1-1",
@@ -176,7 +210,9 @@
    "version": "2.0",
    "scale": "",
    "url": "https://developer.android.com/bench",
-   "group": "android-bench-2-0-taxa-de-aprovacao"
+   "group": "android-bench-2-0-taxa-de-aprovacao",
+   "conflictNote": "Mantido pelo Google, que também faz o Gemini e o Antigravity.",
+   "measuresTool": true
   },
   {
    "id": "artificial-analysis-cache-hit-rate",
@@ -560,7 +596,8 @@
    "version": "2.0",
    "scale": "",
    "url": "https://artificialanalysis.ai/models/comparisons/gemini-helium-vs-claude-sonnet-5-5",
-   "group": "frontiercode-aa-2-0"
+   "group": "frontiercode-aa-2-0",
+   "family": "agentes-de-codigo"
   },
   {
    "id": "frontiercode-aa-2-0-relatado-pelo-provedor",
@@ -573,6 +610,21 @@
    "scale": "",
    "url": "https://mistral.ai/news/mistral-5/",
    "group": "frontiercode-aa-2-0-relatado-pelo-provedor"
+  },
+  {
+   "id": "frontiercode-leaderboard-2-0",
+   "name": "FrontierCode Leaderboard 2.0",
+   "sourceId": "frontiercode",
+   "task": "Programação com agentes",
+   "category": "geral",
+   "unit": "pontos (score 0-100)",
+   "version": "2.0",
+   "scale": "0-100% (Score: agregado ponderado dos itens da rubrica; solucoes que falham criterios bloqueantes ou sao sinalizadas por uso indevido de internet recebem 0; tambem exibe Pass rate %, Flag rate %, Cost",
+   "url": "https://cognition.com/frontiercode",
+   "group": "frontiercode-leaderboard-2-0",
+   "family": "agentes-de-codigo",
+   "conflictNote": "Mantido pela Cognition, que também faz o Devin.",
+   "measuresTool": true
   },
   {
    "id": "frontierml-relatado-pelo-provedor",
@@ -1040,7 +1092,8 @@
    "version": "não registrada",
    "scale": "",
    "url": "https://tbench.ai",
-   "group": "terminal-bench"
+   "group": "terminal-bench",
+   "family": "agentes-de-codigo"
   },
   {
    "id": "terminal-bench-2-1-relatado-pelo-provedor",
@@ -1053,6 +1106,20 @@
    "scale": "",
    "url": "https://deepmind.google/models/model-cards/gemini-3-5-flash-lite/",
    "group": "terminal-bench-2-1-relatado-pelo-provedor"
+  },
+  {
+   "id": "terminal-bench-4-0",
+   "name": "Terminal-Bench 4.0",
+   "sourceId": "tbench",
+   "task": "Programação com agentes",
+   "category": "geral",
+   "unit": "%",
+   "version": "4.0",
+   "scale": "0-100% (taxa de resolucao ± IC de 95%; tambem exibe tokens totais e custo total da suite; maior e melhor)",
+   "url": "https://www.tbench.ai/?version=4.0",
+   "group": "terminal-bench-4-0",
+   "family": "agentes-de-codigo",
+   "measuresTool": true
   },
   {
    "id": "terminal-bench-4-0-aa-relatado-pelo-provedor",
@@ -1077,6 +1144,20 @@
    "scale": "",
    "url": "https://aboutamazon.com/amazon-ergo",
    "group": "terminal-bench-4-0-relatado-pelo-provedor"
+  },
+  {
+   "id": "terminal-bench-4-1",
+   "name": "Terminal-Bench 4.1",
+   "sourceId": "tbench",
+   "task": "Programação com agentes",
+   "category": "geral",
+   "unit": "%",
+   "version": "4.1",
+   "scale": "0-100% (taxa de resolucao ± IC de 95%; tambem exibe tokens totais e custo total da suite; maior e melhor)",
+   "url": "https://www.tbench.ai/",
+   "group": "terminal-bench-4-1",
+   "family": "agentes-de-codigo",
+   "measuresTool": true
   },
   {
    "id": "terminal-bench-science-0-1-relatado-pelo-provedor",
@@ -1273,7 +1354,189 @@
    "conditions": "Gráfico no post de lançamento da Mistral (Mistral 5 Flash Preview); esforço de raciocínio não especificado no gráfico; conferido em 2026-12-24; escala % distinta do gráfico direto da Artificial Analysis (1673 Elo)"
   },
   {
-   "id": "m0012",
+   "variant": "Claude Opus 5.6",
+   "benchmarkId": "aa-coding-agent-index-v2-1",
+   "reasoning": "max",
+   "score": 60.0,
+   "unit": "pontos (0-100)",
+   "date": "sem data exibida",
+   "sourceUrl": "https://artificialanalysis.ai/agents/coding-agents",
+   "independence": "Terceiro independente",
+   "tool": "claude-code",
+   "conditions": "Ferramenta: Claude Code. FC 53, TB 69, QnA 58; $10.92/tarefa, 1.1h;",
+   "id": "m0012"
+  },
+  {
+   "variant": "GLM-5.3 Flash",
+   "benchmarkId": "aa-coding-agent-index-v2-1",
+   "reasoning": "não informado",
+   "score": 36.0,
+   "unit": "pontos (0-100)",
+   "date": "sem data exibida",
+   "sourceUrl": "https://artificialanalysis.ai/agents/coding-agents",
+   "independence": "Terceiro independente",
+   "tool": "devin-cli",
+   "conditions": "Ferramenta: Devin CLI (familia Devin; CLI distinto de Devin Desktop). TB 36, QnA 55; $0.91/tarefa, 44.8m;",
+   "id": "m0013"
+  },
+  {
+   "variant": "GPT-6.3 Astra",
+   "benchmarkId": "aa-coding-agent-index-v2-1",
+   "reasoning": "max",
+   "score": 55.0,
+   "unit": "pontos (0-100)",
+   "date": "sem data exibida",
+   "sourceUrl": "https://artificialanalysis.ai/agents/coding-agents",
+   "independence": "Terceiro independente",
+   "tool": "codex",
+   "conditions": "Ferramenta: OpenAI Codex (Codex). FC 45, TB 66, QnA 55; $6.20/tarefa, 22.7m;",
+   "id": "m0014"
+  },
+  {
+   "variant": "Gemini 4 Argon",
+   "benchmarkId": "aa-coding-agent-index-v2-1",
+   "reasoning": "high",
+   "score": 45.0,
+   "unit": "pontos (0-100)",
+   "date": "sem data exibida",
+   "sourceUrl": "https://artificialanalysis.ai/agents/coding-agents",
+   "independence": "Terceiro independente",
+   "tool": "antigravity",
+   "conditions": "Ferramenta: Google Antigravity (Antigravity CLI). FC 25, TB 57, QnA 55; $9.47/tarefa, 37.8m;",
+   "id": "m0015"
+  },
+  {
+   "variant": "Gemini 4 Carbon",
+   "benchmarkId": "aa-coding-agent-index-v2-1",
+   "reasoning": "high",
+   "score": 55.0,
+   "unit": "pontos (0-100)",
+   "date": "sem data exibida",
+   "sourceUrl": "https://artificialanalysis.ai/agents/coding-agents",
+   "independence": "Terceiro independente",
+   "tool": "antigravity",
+   "conditions": "Ferramenta: Google Antigravity (Antigravity CLI). FC 38, TB 65, QnA 64; $9.75/tarefa, 33.6m;",
+   "id": "m0016"
+  },
+  {
+   "variant": "Gemini 4 Hydrogen",
+   "benchmarkId": "aa-coding-agent-index-v2-1",
+   "reasoning": "high",
+   "score": 50.0,
+   "unit": "pontos (0-100)",
+   "date": "sem data exibida",
+   "sourceUrl": "https://artificialanalysis.ai/agents/coding-agents",
+   "independence": "Terceiro independente",
+   "tool": "antigravity",
+   "conditions": "Ferramenta: Google Antigravity (Antigravity CLI). FC 38, TB 59, QnA 55; $2.25/tarefa, 19.0m;",
+   "id": "m0017"
+  },
+  {
+   "variant": "Gemini 4 Hydrogen",
+   "benchmarkId": "aa-coding-agent-index-v2-1",
+   "reasoning": "xhigh",
+   "score": 52.0,
+   "unit": "pontos (0-100)",
+   "date": "sem data exibida",
+   "sourceUrl": "https://artificialanalysis.ai/agents/coding-agents",
+   "independence": "Terceiro independente",
+   "tool": "antigravity",
+   "conditions": "Ferramenta: Google Antigravity (Antigravity CLI). FC 37, TB 60, QnA 60; $4.42/tarefa, 32.0m;",
+   "id": "m0018"
+  },
+  {
+   "variant": "Gemini 4 Neon",
+   "benchmarkId": "aa-coding-agent-index-v2-1",
+   "reasoning": "high",
+   "score": 55.0,
+   "unit": "pontos (0-100)",
+   "date": "sem data exibida",
+   "sourceUrl": "https://artificialanalysis.ai/agents/coding-agents",
+   "independence": "Terceiro independente",
+   "tool": "antigravity",
+   "conditions": "Ferramenta: Google Antigravity (Antigravity CLI). FC 41, TB 65, QnA 60; $4.10/tarefa, 23.3m;",
+   "id": "m0019"
+  },
+  {
+   "variant": "Gemini 4 Neon",
+   "benchmarkId": "aa-coding-agent-index-v2-1",
+   "reasoning": "xhigh",
+   "score": 59.0,
+   "unit": "pontos (0-100)",
+   "date": "sem data exibida",
+   "sourceUrl": "https://artificialanalysis.ai/agents/coding-agents",
+   "independence": "Terceiro independente",
+   "tool": "antigravity",
+   "conditions": "Ferramenta: Google Antigravity (Antigravity CLI). FC 43, TB 66, QnA 68; $6.86/tarefa, 30.5m;",
+   "id": "m0020"
+  },
+  {
+   "variant": "Gemini Helium",
+   "benchmarkId": "aa-coding-agent-index-v2-1",
+   "reasoning": "high",
+   "score": 47.0,
+   "unit": "pontos (0-100)",
+   "date": "sem data exibida",
+   "sourceUrl": "https://artificialanalysis.ai/agents/coding-agents",
+   "independence": "Terceiro independente",
+   "tool": "antigravity",
+   "conditions": "Ferramenta: Google Antigravity (Antigravity CLI). FC 35, TB 60, QnA 46; $1.27/tarefa, 13.8m;",
+   "id": "m0021"
+  },
+  {
+   "variant": "Gemini Helium",
+   "benchmarkId": "aa-coding-agent-index-v2-1",
+   "reasoning": "low",
+   "score": 14.0,
+   "unit": "pontos (0-100)",
+   "date": "sem data exibida",
+   "sourceUrl": "https://artificialanalysis.ai/agents/coding-agents",
+   "independence": "Terceiro independente",
+   "tool": "antigravity",
+   "conditions": "Ferramenta: Google Antigravity (Antigravity CLI). FC 9, TB 14, QnA 19; $0.22/tarefa, 3.9m;",
+   "id": "m0022"
+  },
+  {
+   "variant": "Gemini Helium",
+   "benchmarkId": "aa-coding-agent-index-v2-1",
+   "reasoning": "medium",
+   "score": 34.0,
+   "unit": "pontos (0-100)",
+   "date": "sem data exibida",
+   "sourceUrl": "https://artificialanalysis.ai/agents/coding-agents",
+   "independence": "Terceiro independente",
+   "tool": "antigravity",
+   "conditions": "Ferramenta: Google Antigravity (Antigravity CLI). FC 24, TB 47, QnA 31; $0.63/tarefa, 8.3m;",
+   "id": "m0023"
+  },
+  {
+   "variant": "Gemini Helium",
+   "benchmarkId": "aa-coding-agent-index-v2-1",
+   "reasoning": "xhigh",
+   "score": 50.0,
+   "unit": "pontos (0-100)",
+   "date": "sem data exibida",
+   "sourceUrl": "https://artificialanalysis.ai/agents/coding-agents",
+   "independence": "Terceiro independente",
+   "tool": "antigravity",
+   "conditions": "Ferramenta: Google Antigravity (Antigravity CLI). FC 40, TB 60, QnA 51; $1.72/tarefa, 15.7m;",
+   "id": "m0024"
+  },
+  {
+   "variant": "Grok 4.7",
+   "benchmarkId": "aa-coding-agent-index-v2-1",
+   "reasoning": "xhigh",
+   "score": 42.0,
+   "unit": "pontos (0-100)",
+   "date": "sem data exibida",
+   "sourceUrl": "https://artificialanalysis.ai/agents/coding-agents",
+   "independence": "Terceiro independente",
+   "tool": "grok-build",
+   "conditions": "Ferramenta: Grok Build. FC 30, TB 32, QnA 63; $15.35/tarefa, 36.6m;",
+   "id": "m0025"
+  },
+  {
+   "id": "m0026",
    "variant": "Gemini 3.5 Flash-Lite",
    "benchmarkId": "aa-lcr-v1-1",
    "reasoning": "não informado",
@@ -1285,7 +1548,7 @@
    "conditions": "Página do modelo na Artificial Analysis; esforço de raciocínio não especificado; sem data da medição exibida (consultado em 2026-12-24)"
   },
   {
-   "id": "m0013",
+   "id": "m0027",
    "variant": "Kimi K3.1 Pro",
    "benchmarkId": "aa-lcr-v1-1",
    "reasoning": "max",
@@ -1297,7 +1560,7 @@
    "conditions": "Max (indicado na FAQ em inglês; omitido no rótulo do gráfico) Valor 86.3% confirmado em texto tanto na FAQ da página EN ('Kimi K3.1 Pro (Max) has the highest AA-LCR score, with a score of 86.3%') quanto na seção 'Links relacionados' da página PT ('Kimi K3 (Max) alcança a maior pontuação em AA-LCR v1.1, com 88.7%, seguido por Step 5 Preview, com pontuação de 88.3% e Kimi K3.1 Pro, com pontuação de 86.3%'). Divergência interna da página: o rótulo do gráfico exibe 'Kimi K3.1 Pro' sem '(Max)' e a pá"
   },
   {
-   "id": "m0014",
+   "id": "m0028",
    "variant": "Claude Sonnet 5.5",
    "benchmarkId": "aa-omniscience-v1-1",
    "reasoning": "max",
@@ -1309,7 +1572,7 @@
    "conditions": ""
   },
   {
-   "id": "m0015",
+   "id": "m0029",
    "variant": "Gemini Helium",
    "benchmarkId": "aa-omniscience-v1-1",
    "reasoning": "xhigh",
@@ -1321,7 +1584,7 @@
    "conditions": ""
   },
   {
-   "id": "m0016",
+   "id": "m0030",
    "variant": "Claude Fable 5.2",
    "benchmarkId": "agent-arena",
    "reasoning": "max",
@@ -1333,7 +1596,7 @@
    "conditions": ""
   },
   {
-   "id": "m0017",
+   "id": "m0031",
    "variant": "Claude Opus 5.5",
    "benchmarkId": "agent-arena",
    "reasoning": "max",
@@ -1345,7 +1608,7 @@
    "conditions": ""
   },
   {
-   "id": "m0018",
+   "id": "m0032",
    "variant": "Claude Sonnet 5.5",
    "benchmarkId": "agent-arena",
    "reasoning": "max",
@@ -1357,7 +1620,7 @@
    "conditions": ""
   },
   {
-   "id": "m0019",
+   "id": "m0033",
    "variant": "GPT-6.3 Astra",
    "benchmarkId": "agent-arena",
    "reasoning": "max",
@@ -1369,7 +1632,7 @@
    "conditions": ""
   },
   {
-   "id": "m0020",
+   "id": "m0034",
    "variant": "Gemini 3.8 Flash",
    "benchmarkId": "agent-arena",
    "reasoning": "high",
@@ -1381,7 +1644,7 @@
    "conditions": "Ranking #35 de 78; ±12; 36.949 sessões; custo/tarefa US$ 0,84; tempo/tarefa 9 min; 60,3K tokens de saída"
   },
   {
-   "id": "m0021",
+   "id": "m0035",
    "variant": "Gemini 4 Argon",
    "benchmarkId": "agent-arena",
    "reasoning": "high",
@@ -1393,7 +1656,7 @@
    "conditions": "Ranking #18 de 79; ±11; 40.955 sessões; custo/tarefa US$ 1,07; tempo/tarefa 9 min; 34,9K tokens de saída"
   },
   {
-   "id": "m0022",
+   "id": "m0036",
    "variant": "Gemini 4 Carbon",
    "benchmarkId": "agent-arena",
    "reasoning": "high",
@@ -1405,7 +1668,7 @@
    "conditions": ""
   },
   {
-   "id": "m0023",
+   "id": "m0037",
    "variant": "Gemini 4 Neon",
    "benchmarkId": "agent-arena",
    "reasoning": "xhigh",
@@ -1417,7 +1680,7 @@
    "conditions": ""
   },
   {
-   "id": "m0024",
+   "id": "m0038",
    "variant": "Gemini Helium",
    "benchmarkId": "agent-arena",
    "reasoning": "xhigh",
@@ -1429,7 +1692,7 @@
    "conditions": ""
   },
   {
-   "id": "m0025",
+   "id": "m0039",
    "variant": "Mistral 5 Flash",
    "benchmarkId": "agent-arena",
    "reasoning": "não informado",
@@ -1441,7 +1704,7 @@
    "conditions": "Ranking #26 de 78; ±33; 4.157 sessões; esforço não exibido no card (distinto do card overview #31 em 2026-12-23)"
   },
   {
-   "id": "m0026",
+   "id": "m0040",
    "variant": "Muse Wonder",
    "benchmarkId": "agent-arena",
    "reasoning": "max",
@@ -1453,7 +1716,7 @@
    "conditions": "rank #32 of 76; IC ±15; 14.316 sessões"
   },
   {
-   "id": "m0027",
+   "id": "m0041",
    "variant": "Mistral 5 Flash",
    "benchmarkId": "agentic-cad-qa-relatado-pelo-provedor",
    "reasoning": "não informado",
@@ -1465,43 +1728,215 @@
    "conditions": "Avaliação interna Mistral de inspeção CAD 3D; esforço de raciocínio não especificado no gráfico"
   },
   {
-   "id": "m0028",
-   "variant": "GPT-6 Luna",
+   "variant": "Claude Fable 5.1",
    "benchmarkId": "android-bench-2-0-taxa-de-aprovacao",
-   "reasoning": "não informado",
-   "score": 10.7,
-   "unit": "unidade não impressa",
+   "reasoning": "high",
+   "score": 22.7,
+   "unit": "%",
    "date": "sem data exibida",
    "sourceUrl": "https://developer.android.com/bench",
    "independence": "Terceiro independente",
-   "conditions": "(default) codex Valor 10.7 aparece imediatamente após 'GPT 6 Luna (default) codex. chevron_right.' no snippet de tabela; símbolo '%' não está impresso nessa célula do snippet. Data de adição no changelog: Oct 6th, 2026 (não há data exibida na linha da tabela)."
+   "tool": "claude-code",
+   "conditions": "Ferramenta: Claude Code (claude-code). CI 10.7-36.0%, completion 82.4%, 22.2h, $492.6",
+   "id": "m0042"
   },
   {
-   "id": "m0029",
+   "variant": "Claude Fable 5.2",
+   "benchmarkId": "android-bench-2-0-taxa-de-aprovacao",
+   "reasoning": "max",
+   "score": 40.0,
+   "unit": "%",
+   "date": "sem data exibida",
+   "sourceUrl": "https://developer.android.com/bench",
+   "independence": "Terceiro independente",
+   "tool": "claude-code",
+   "conditions": "Ferramenta: Claude Code (claude-code). CI 24.0-54.7%, completion 87.7%, 84.3h, $2989.6",
+   "id": "m0043"
+  },
+  {
+   "variant": "Claude Haiku 5.5",
+   "benchmarkId": "android-bench-2-0-taxa-de-aprovacao",
+   "reasoning": "max",
+   "score": 20.7,
+   "unit": "%",
+   "date": "sem data exibida",
+   "sourceUrl": "https://developer.android.com/bench",
+   "independence": "Terceiro independente",
+   "tool": "claude-code",
+   "conditions": "Ferramenta: Claude Code (claude-code). CI 8.0-33.3%, completion 74.3%, 22.9h, $191.4",
+   "id": "m0044"
+  },
+  {
+   "variant": "Claude Opus 5.5",
+   "benchmarkId": "android-bench-2-0-taxa-de-aprovacao",
+   "reasoning": "max",
+   "score": 37.3,
+   "unit": "%",
+   "date": "sem data exibida",
+   "sourceUrl": "https://developer.android.com/bench",
+   "independence": "Terceiro independente",
+   "tool": "claude-code",
+   "conditions": "Ferramenta: Claude Code (claude-code). CI 22.0-52.0%, completion 85.6%, 56.6h, $1150.3",
+   "id": "m0045"
+  },
+  {
+   "variant": "Claude Sonnet 5.5",
+   "benchmarkId": "android-bench-2-0-taxa-de-aprovacao",
+   "reasoning": "max",
+   "score": 40.0,
+   "unit": "%",
+   "date": "sem data exibida",
+   "sourceUrl": "https://developer.android.com/bench",
+   "independence": "Terceiro independente",
+   "tool": "claude-code",
+   "conditions": "Ferramenta: Claude Code (claude-code). CI 24.0-56.0%, completion 80.9%, 70.7h, $1574.9",
+   "id": "m0046"
+  },
+  {
+   "variant": "DeepSeek V4.1 Flash 1017",
+   "benchmarkId": "android-bench-2-0-taxa-de-aprovacao",
+   "reasoning": "high",
+   "score": 17.3,
+   "unit": "%",
+   "date": "sem data exibida",
+   "sourceUrl": "https://developer.android.com/bench",
+   "independence": "Terceiro independente",
+   "tool": "opencode",
+   "conditions": "Ferramenta: OpenCode (opencode). CI 6.7-28.7%, completion 71.2%, 12.0h, $9.9",
+   "id": "m0047"
+  },
+  {
+   "variant": "GPT-6 Astra",
+   "benchmarkId": "android-bench-2-0-taxa-de-aprovacao",
+   "reasoning": "high",
+   "score": 28.0,
+   "unit": "%",
+   "date": "sem data exibida",
+   "sourceUrl": "https://developer.android.com/bench",
+   "independence": "Terceiro independente",
+   "tool": "codex",
+   "conditions": "Ferramenta: OpenAI Codex (codex). CI 13.3-42.0%, completion 82.2%, 7.9h, $375.7",
+   "id": "m0048"
+  },
+  {
+   "variant": "GPT-6 Luna",
+   "benchmarkId": "android-bench-2-0-taxa-de-aprovacao",
+   "reasoning": "padrão",
+   "score": 10.7,
+   "unit": "%",
+   "date": "sem data exibida",
+   "sourceUrl": "https://developer.android.com/bench",
+   "independence": "Terceiro independente",
+   "tool": "codex",
+   "conditions": "Ferramenta: OpenAI Codex (codex). CI 4.0-17.3%, completion 53.2%, 6.2h, $5.3",
+   "id": "m0049"
+  },
+  {
    "variant": "GPT-6.1 Terra",
    "benchmarkId": "android-bench-2-0-taxa-de-aprovacao",
    "reasoning": "max",
    "score": 28.7,
-   "unit": "unidade não impressa",
+   "unit": "%",
    "date": "sem data exibida",
    "sourceUrl": "https://developer.android.com/bench",
    "independence": "Terceiro independente",
-   "conditions": "(max) codex Valor 28.7 aparece imediatamente após 'GPT 6.1 Terra (max) codex. chevron_right.' no snippet de tabela; símbolo '%' não está impresso nessa célula do snippet (nos cartões superiores aparece 'Pass rate 40.0%'). Data de adição no changelog: Nov 4th, 2026 (não há data exibida na linha da tabela)."
+   "tool": "codex",
+   "conditions": "Ferramenta: OpenAI Codex (codex). CI 14.0-42.7%, completion 81.1%, 18.7h, $178.3",
+   "id": "m0050"
   },
   {
-   "id": "m0030",
+   "variant": "GPT-6.2 Astra",
+   "benchmarkId": "android-bench-2-0-taxa-de-aprovacao",
+   "reasoning": "max",
+   "score": 31.3,
+   "unit": "%",
+   "date": "sem data exibida",
+   "sourceUrl": "https://developer.android.com/bench",
+   "independence": "Terceiro independente",
+   "tool": "codex",
+   "conditions": "Ferramenta: OpenAI Codex (codex). CI 17.3-45.3%, completion 85.2%, 14.1h, $321.8",
+   "id": "m0051"
+  },
+  {
    "variant": "GPT-6.2 Sol",
    "benchmarkId": "android-bench-2-0-taxa-de-aprovacao",
    "reasoning": "max",
    "score": 28.0,
-   "unit": "unidade não impressa",
+   "unit": "%",
    "date": "sem data exibida",
    "sourceUrl": "https://developer.android.com/bench",
    "independence": "Terceiro independente",
-   "conditions": "(max) codex Valor 28.0 aparece imediatamente após 'GPT 6.2 Sol (max) codex. chevron_right.' no snippet de tabela; símbolo '%' não está impresso nessa célula do snippet. Data de adição no changelog: Dec 2nd, 2026 (não há data exibida na linha da tabela)."
+   "tool": "codex",
+   "conditions": "Ferramenta: OpenAI Codex (codex). CI 14.7-42.0%, completion 79.7%, 11.8h, $91.5",
+   "id": "m0052"
   },
   {
-   "id": "m0031",
+   "variant": "Gemini 3.8 Flash",
+   "benchmarkId": "android-bench-2-0-taxa-de-aprovacao",
+   "reasoning": "padrão",
+   "score": 8.0,
+   "unit": "%",
+   "date": "sem data exibida",
+   "sourceUrl": "https://developer.android.com/bench",
+   "independence": "Terceiro independente",
+   "tool": "antigravity-sdk",
+   "conditions": "Ferramenta: Google Antigravity (antigravity-sdk). CI 3.3-13.3%, completion 47.4%, 12.1h, $34.5",
+   "id": "m0053"
+  },
+  {
+   "variant": "Gemini 4 Argon",
+   "benchmarkId": "android-bench-2-0-taxa-de-aprovacao",
+   "reasoning": "high",
+   "score": 21.3,
+   "unit": "%",
+   "date": "sem data exibida",
+   "sourceUrl": "https://developer.android.com/bench",
+   "independence": "Terceiro independente",
+   "tool": "antigravity-sdk",
+   "conditions": "Ferramenta: Google Antigravity (antigravity-sdk). CI 10.0-33.3%, completion 81.8%, 52.8h, $267.6",
+   "id": "m0054"
+  },
+  {
+   "variant": "Gemini 4 Carbon",
+   "benchmarkId": "android-bench-2-0-taxa-de-aprovacao",
+   "reasoning": "high",
+   "score": 23.3,
+   "unit": "%",
+   "date": "sem data exibida",
+   "sourceUrl": "https://developer.android.com/bench",
+   "independence": "Terceiro independente",
+   "tool": "antigravity-sdk",
+   "conditions": "Ferramenta: Google Antigravity (antigravity-sdk). CI 11.3-36.7%, completion 83.7%, 31.0h, $183.6",
+   "id": "m0055"
+  },
+  {
+   "variant": "Gemini 4 Hydrogen",
+   "benchmarkId": "android-bench-2-0-taxa-de-aprovacao",
+   "reasoning": "xhigh",
+   "score": 28.7,
+   "unit": "%",
+   "date": "sem data exibida",
+   "sourceUrl": "https://developer.android.com/bench",
+   "independence": "Terceiro independente",
+   "tool": "antigravity",
+   "conditions": "Ferramenta: Google Antigravity (antigravity-cli). CI 14.7-43.3%, completion 81.4%, 43.6h, $349.5",
+   "id": "m0056"
+  },
+  {
+   "variant": "Gemini 4 Neon",
+   "benchmarkId": "android-bench-2-0-taxa-de-aprovacao",
+   "reasoning": "xhigh",
+   "score": 33.3,
+   "unit": "%",
+   "date": "sem data exibida",
+   "sourceUrl": "https://developer.android.com/bench",
+   "independence": "Terceiro independente",
+   "tool": "antigravity",
+   "conditions": "Ferramenta: Google Antigravity (antigravity-cli). CI 18.0-48.0%, completion 84.5%, 25.6h, $1139.2",
+   "id": "m0057"
+  },
+  {
+   "id": "m0058",
    "variant": "Gemini 3.5 Flash-Lite",
    "benchmarkId": "artificial-analysis-cache-hit-rate",
    "reasoning": "não informado",
@@ -1513,7 +1948,7 @@
    "conditions": "Provedor Google AI Studio em artificialanalysis.ai/providers; esforço de raciocínio não especificado"
   },
   {
-   "id": "m0032",
+   "id": "m0059",
    "variant": "Amazon Ergo",
    "benchmarkId": "artificial-analysis-cost-per-task",
    "reasoning": "não informado",
@@ -1525,7 +1960,7 @@
    "conditions": "LLM Leaderboard, Status: Current, esforço mais alto listado; esforço de raciocínio não especificado na tabela; A_capacidades_4_v3: esforço fixo documentado na AWS/HF"
   },
   {
-   "id": "m0033",
+   "id": "m0060",
    "variant": "Mistral 5 Flash",
    "benchmarkId": "artificial-analysis-cost-per-task",
    "reasoning": "max",
@@ -1537,7 +1972,7 @@
    "conditions": "LLM Leaderboard, Status: Current, esforço mais alto listado"
   },
   {
-   "id": "m0034",
+   "id": "m0061",
    "variant": "Muse Wonder",
    "benchmarkId": "artificial-analysis-cost-per-task",
    "reasoning": "max",
@@ -1549,7 +1984,7 @@
    "conditions": "LLM Leaderboard, Status: Current, esforço mais alto listado"
   },
   {
-   "id": "m0035",
+   "id": "m0062",
    "variant": "gemini-decision-2",
    "benchmarkId": "artificial-analysis-decision-index",
    "reasoning": "não informado",
@@ -1561,7 +1996,7 @@
    "conditions": "Artificial Analysis Decision Models (mediana: 70 na versão EN; 69 na PT); modelo sem thinking (0 tokens de saída); post oficial Google (2026-12-15) relata +13 pontos sobre Decision 1; sem data da medição exibida (consultado em 2026-12-24)"
   },
   {
-   "id": "m0036",
+   "id": "m0063",
    "variant": "Muse Wonder",
    "benchmarkId": "artificial-analysis-index-relatado-pela-meta-relatado-pelo-provedor",
    "reasoning": "max",
@@ -1573,7 +2008,7 @@
    "conditions": "Tabela oficial na página do modelo da Meta; sem data publicada na página (consultado em 2026-12-23); versão do índice não especificada na fonte (anterior à v5.1 live)"
   },
   {
-   "id": "m0037",
+   "id": "m0064",
    "variant": "Muse Wonder Full",
    "benchmarkId": "artificial-analysis-index-relatado-pela-meta-relatado-pelo-provedor",
    "reasoning": "max",
@@ -1585,7 +2020,7 @@
    "conditions": "Tabela oficial na página do modelo da Meta; sem data publicada na página (consultado em 2026-12-23); versão do índice não especificada na fonte (anterior à v5.1 live)"
   },
   {
-   "id": "m0038",
+   "id": "m0065",
    "variant": "Amazon Ergo",
    "benchmarkId": "artificial-analysis-intelligence-index-5-1",
    "reasoning": "não informado",
@@ -1597,7 +2032,7 @@
    "conditions": "LLM Leaderboard, Status: Current, esforço mais alto listado; esforço de raciocínio não especificado na tabela; A_capacidades_4_v3: esforço fixo documentado na AWS/HF"
   },
   {
-   "id": "m0039",
+   "id": "m0066",
    "variant": "Claude Fable 5.2",
    "benchmarkId": "artificial-analysis-intelligence-index-5-1",
    "reasoning": "max",
@@ -1609,7 +2044,7 @@
    "conditions": ""
   },
   {
-   "id": "m0040",
+   "id": "m0067",
    "variant": "Claude Opus 5.5",
    "benchmarkId": "artificial-analysis-intelligence-index-5-1",
    "reasoning": "max",
@@ -1621,7 +2056,7 @@
    "conditions": ""
   },
   {
-   "id": "m0041",
+   "id": "m0068",
    "variant": "Claude Sonnet 5.5",
    "benchmarkId": "artificial-analysis-intelligence-index-5-1",
    "reasoning": "max",
@@ -1633,7 +2068,7 @@
    "conditions": ""
   },
   {
-   "id": "m0042",
+   "id": "m0069",
    "variant": "GPT-6.2 Sol",
    "benchmarkId": "artificial-analysis-intelligence-index-5-1",
    "reasoning": "max",
@@ -1645,7 +2080,7 @@
    "conditions": ""
   },
   {
-   "id": "m0043",
+   "id": "m0070",
    "variant": "GPT-6.3 Astra",
    "benchmarkId": "artificial-analysis-intelligence-index-5-1",
    "reasoning": "max",
@@ -1657,7 +2092,7 @@
    "conditions": ""
   },
   {
-   "id": "m0044",
+   "id": "m0071",
    "variant": "Gemini 4 Carbon",
    "benchmarkId": "artificial-analysis-intelligence-index-5-1",
    "reasoning": "high",
@@ -1669,7 +2104,7 @@
    "conditions": ""
   },
   {
-   "id": "m0045",
+   "id": "m0072",
    "variant": "Gemini 4 Neon",
    "benchmarkId": "artificial-analysis-intelligence-index-5-1",
    "reasoning": "xhigh",
@@ -1681,7 +2116,7 @@
    "conditions": ""
   },
   {
-   "id": "m0046",
+   "id": "m0073",
    "variant": "Gemini Helium",
    "benchmarkId": "artificial-analysis-intelligence-index-5-1",
    "reasoning": "xhigh",
@@ -1693,7 +2128,7 @@
    "conditions": ""
   },
   {
-   "id": "m0047",
+   "id": "m0074",
    "variant": "Mistral 5 Flash",
    "benchmarkId": "artificial-analysis-intelligence-index-5-1",
    "reasoning": "max",
@@ -1705,7 +2140,7 @@
    "conditions": "LLM Leaderboard, Status: Current, esforço mais alto listado"
   },
   {
-   "id": "m0048",
+   "id": "m0075",
    "variant": "Muse Wonder",
    "benchmarkId": "artificial-analysis-intelligence-index-5-1",
    "reasoning": "max",
@@ -1717,7 +2152,7 @@
    "conditions": "LLM Leaderboard, Status: Current, esforço mais alto listado"
   },
   {
-   "id": "m0049",
+   "id": "m0076",
    "variant": "Muse Wonder Full",
    "benchmarkId": "artificial-analysis-intelligence-index-5-1",
    "reasoning": "max",
@@ -1729,7 +2164,7 @@
    "conditions": "LLM Leaderboard, Status: Current (sem API pública; custo/tempo/TTFT indisponíveis)"
   },
   {
-   "id": "m0050",
+   "id": "m0077",
    "variant": "Mistral 5 Flash",
    "benchmarkId": "artificial-analysis-intelligence-index-relatado-pela-mistral-relatado-pelo-provedor",
    "reasoning": "não informado",
@@ -1741,7 +2176,7 @@
    "conditions": "Gráfico comparativo no post de lançamento (versão anterior à v5.1); esforço de raciocínio não especificado no gráfico; conferido em 2026-12-24; versão v5.0.2 distinta da v5.1 ao vivo (37 pontos)"
   },
   {
-   "id": "m0051",
+   "id": "m0078",
    "variant": "gemini-decision-2",
    "benchmarkId": "artificial-analysis-latency",
    "reasoning": "não informado",
@@ -1753,7 +2188,7 @@
    "conditions": "Artificial Analysis Decision Models; post oficial Google (2026-12-15) relata latência ponta a ponta na API de 120–170 ms; sem data da medição exibida (consultado em 2026-12-24)"
   },
   {
-   "id": "m0052",
+   "id": "m0079",
    "variant": "Gemini 3.5 Flash-Lite",
    "benchmarkId": "artificial-analysis-output-speed",
    "reasoning": "não informado",
@@ -1765,7 +2200,7 @@
    "conditions": "Provedor Google AI Studio em artificialanalysis.ai/providers; média 5 dias; esforço de raciocínio não especificado"
   },
   {
-   "id": "m0053",
+   "id": "m0080",
    "variant": "Gemini 3.8 Flash",
    "benchmarkId": "artificial-analysis-output-speed",
    "reasoning": "high",
@@ -1777,7 +2212,7 @@
    "conditions": "Página do modelo na Artificial Analysis (pt); sem data da medição exibida (consultado em 2026-12-24)"
   },
   {
-   "id": "m0054",
+   "id": "m0081",
    "variant": "Gemini 4 Argon",
    "benchmarkId": "artificial-analysis-output-speed",
    "reasoning": "high",
@@ -1789,7 +2224,7 @@
    "conditions": "Página do modelo na Artificial Analysis; sem data da medição exibida (consultado em 2026-12-24)"
   },
   {
-   "id": "m0055",
+   "id": "m0082",
    "variant": "Amazon Ergo",
    "benchmarkId": "artificial-analysis-time-per-task",
    "reasoning": "não informado",
@@ -1801,7 +2236,7 @@
    "conditions": "LLM Leaderboard, Status: Current, esforço mais alto listado; esforço de raciocínio não especificado na tabela; A_capacidades_4_v3: esforço fixo documentado na AWS/HF"
   },
   {
-   "id": "m0056",
+   "id": "m0083",
    "variant": "Mistral 5 Flash",
    "benchmarkId": "artificial-analysis-time-per-task",
    "reasoning": "max",
@@ -1813,7 +2248,7 @@
    "conditions": "LLM Leaderboard, Status: Current, esforço mais alto listado"
   },
   {
-   "id": "m0057",
+   "id": "m0084",
    "variant": "Muse Wonder",
    "benchmarkId": "artificial-analysis-time-per-task",
    "reasoning": "max",
@@ -1825,7 +2260,7 @@
    "conditions": "LLM Leaderboard, Status: Current, esforço mais alto listado"
   },
   {
-   "id": "m0058",
+   "id": "m0085",
    "variant": "Amazon Ergo",
    "benchmarkId": "artificial-analysis-time-to-first-answer-token",
    "reasoning": "não informado",
@@ -1837,7 +2272,7 @@
    "conditions": "LLM Leaderboard, Status: Current, esforço mais alto listado; listado na mesma linha do Intelligence Index v5.1 (9 avaliações); esforço de raciocínio não especificado na tabela; A_capacidades_4_v3: esforço fixo documentado na AWS/HF"
   },
   {
-   "id": "m0059",
+   "id": "m0086",
    "variant": "Gemini 3.5 Flash-Lite",
    "benchmarkId": "artificial-analysis-time-to-first-answer-token",
    "reasoning": "não informado",
@@ -1849,7 +2284,7 @@
    "conditions": "Provedor Google AI Studio em artificialanalysis.ai/providers; média 5 dias; esforço de raciocínio não especificado"
   },
   {
-   "id": "m0060",
+   "id": "m0087",
    "variant": "Gemini 3.8 Flash",
    "benchmarkId": "artificial-analysis-time-to-first-answer-token",
    "reasoning": "high",
@@ -1861,7 +2296,7 @@
    "conditions": "Página do modelo na Artificial Analysis (pt); sem data da medição exibida (consultado em 2026-12-24)"
   },
   {
-   "id": "m0061",
+   "id": "m0088",
    "variant": "Gemini 4 Argon",
    "benchmarkId": "artificial-analysis-time-to-first-answer-token",
    "reasoning": "high",
@@ -1873,7 +2308,7 @@
    "conditions": "Página do modelo na Artificial Analysis (28/51 avaliações; presença no Progress Index v1 sem notas individuais exibidas nos snippets); esforço High distinto da linha Medium (29,64 s); sem data da medição exibida (consultado em 2026-12-24)"
   },
   {
-   "id": "m0062",
+   "id": "m0089",
    "variant": "Gemini 4 Argon",
    "benchmarkId": "artificial-analysis-time-to-first-answer-token",
    "reasoning": "medium",
@@ -1885,7 +2320,7 @@
    "conditions": "Listagem sem Intelligence Index, custo ou tempo por tarefa ('--')"
   },
   {
-   "id": "m0063",
+   "id": "m0090",
    "variant": "Mistral 5 Flash",
    "benchmarkId": "artificial-analysis-time-to-first-answer-token",
    "reasoning": "max",
@@ -1897,7 +2332,7 @@
    "conditions": "LLM Leaderboard, Status: Current, esforço mais alto listado; listado na mesma linha do Intelligence Index v5.1 (9 avaliações)"
   },
   {
-   "id": "m0064",
+   "id": "m0091",
    "variant": "Muse Wonder",
    "benchmarkId": "artificial-analysis-time-to-first-answer-token",
    "reasoning": "max",
@@ -1909,7 +2344,7 @@
    "conditions": "LLM Leaderboard, Status: Current, esforço mais alto listado; listado na mesma linha do Intelligence Index v5.1 (9 avaliações)"
   },
   {
-   "id": "m0065",
+   "id": "m0092",
    "variant": "Amazon Ergo",
    "benchmarkId": "automationbench-aa",
    "reasoning": "não informado",
@@ -1921,7 +2356,7 @@
    "conditions": "AA score Na tabela: AutomationBench-AA, #2, AA score†, Ergo 70.0†. Legenda da página: † (gray italic): result from an independently run public leaderboard. Unmarked cells: our runs."
   },
   {
-   "id": "m0066",
+   "id": "m0093",
    "variant": "Muse Wonder",
    "benchmarkId": "automationbench-aa-relatado-pelo-provedor",
    "reasoning": "max",
@@ -1933,7 +2368,7 @@
    "conditions": "Tabela oficial na página do modelo da Meta; sem data publicada na página (consultado em 2026-12-23); conferido em 2026-12-24 (página dev.meta.ai/models/muse-wonder datada de 2026-10-12)"
   },
   {
-   "id": "m0067",
+   "id": "m0094",
    "variant": "Muse Wonder Full",
    "benchmarkId": "automationbench-aa-relatado-pelo-provedor",
    "reasoning": "max",
@@ -1945,7 +2380,7 @@
    "conditions": "Tabela oficial na página do modelo da Meta; sem data publicada na página (consultado em 2026-12-23); conferido em 2026-12-24 (página dev.meta.ai/models/muse-wonder datada de 2026-10-12)"
   },
   {
-   "id": "m0068",
+   "id": "m0095",
    "variant": "Gemini 3.8 Flash",
    "benchmarkId": "banking",
    "reasoning": "não informado",
@@ -1957,7 +2392,7 @@
    "conditions": "Artigo de análise da Artificial Analysis; versão da suíte e esforço de raciocínio não especificados no snippet"
   },
   {
-   "id": "m0069",
+   "id": "m0096",
    "variant": "Amazon Ergo",
    "benchmarkId": "briefcase-aa-1-1-relatado-pelo-provedor",
    "reasoning": "não informado",
@@ -1969,7 +2404,7 @@
    "conditions": "Marcado com † na tabela oficial da Amazon como reprodução secundária de leaderboard público independente (distinta de leitura direta); gráfico direto mais recente da Artificial Analysis registra 1627 Elo; A_capacidades_4_v3 documenta esforço de raciocínio fixo"
   },
   {
-   "id": "m0070",
+   "id": "m0097",
    "variant": "Gemini 4 Argon",
    "benchmarkId": "code-arena-webdev-3d",
    "reasoning": "high",
@@ -1981,7 +2416,7 @@
    "conditions": "Ranking #25 de 106; exibido no card comparativo de mistral-5-flash-max-gc9f"
   },
   {
-   "id": "m0071",
+   "id": "m0098",
    "variant": "Mistral 5 Flash",
    "benchmarkId": "code-arena-webdev-3d",
    "reasoning": "max",
@@ -1993,7 +2428,7 @@
    "conditions": "Ranking #26 de 106; ±23; 715 votos"
   },
   {
-   "id": "m0072",
+   "id": "m0099",
    "variant": "Muse Wonder Full",
    "benchmarkId": "code-arena-webdev-brand-marketing",
    "reasoning": "max",
@@ -2005,7 +2440,7 @@
    "conditions": "Página própria do modelo, subcategoria"
   },
   {
-   "id": "m0073",
+   "id": "m0100",
    "variant": "Muse Wonder Full",
    "benchmarkId": "code-arena-webdev-content-creation-tools",
    "reasoning": "max",
@@ -2017,7 +2452,7 @@
    "conditions": "Página própria do modelo, subcategoria"
   },
   {
-   "id": "m0074",
+   "id": "m0101",
    "variant": "Muse Wonder Full",
    "benchmarkId": "code-arena-webdev-data-analytics",
    "reasoning": "max",
@@ -2029,7 +2464,7 @@
    "conditions": "rank #14 of 171; IC ±31; 412 votos (na mesma página: Brand & Marketing 1718 #9/171; Reference-Based Design 1725 #16/171; Gaming 1797 #16/171; Simulations 1777 #17/171; Content Creation Tools 1676 #17/164)"
   },
   {
-   "id": "m0075",
+   "id": "m0102",
    "variant": "Muse Wonder Full",
    "benchmarkId": "code-arena-webdev-gaming",
    "reasoning": "max",
@@ -2041,7 +2476,7 @@
    "conditions": "Página própria do modelo, subcategoria"
   },
   {
-   "id": "m0076",
+   "id": "m0103",
    "variant": "Muse Wonder Full",
    "benchmarkId": "code-arena-webdev-reference-based-design",
    "reasoning": "max",
@@ -2053,7 +2488,7 @@
    "conditions": "Página própria do modelo, subcategoria"
   },
   {
-   "id": "m0077",
+   "id": "m0104",
    "variant": "Muse Wonder Full",
    "benchmarkId": "code-arena-webdev-simulations",
    "reasoning": "max",
@@ -2065,7 +2500,7 @@
    "conditions": "Página própria do modelo, subcategoria"
   },
   {
-   "id": "m0078",
+   "id": "m0105",
    "variant": "Claude Fable 5.2",
    "benchmarkId": "coding-index",
    "reasoning": "max",
@@ -2077,7 +2512,7 @@
    "conditions": ""
   },
   {
-   "id": "m0079",
+   "id": "m0106",
    "variant": "Claude Opus 5.5",
    "benchmarkId": "coding-index",
    "reasoning": "max",
@@ -2089,7 +2524,7 @@
    "conditions": ""
   },
   {
-   "id": "m0080",
+   "id": "m0107",
    "variant": "GPT-6.3 Astra",
    "benchmarkId": "coding-index",
    "reasoning": "max",
@@ -2101,7 +2536,7 @@
    "conditions": ""
   },
   {
-   "id": "m0081",
+   "id": "m0108",
    "variant": "Gemini 4 Argon",
    "benchmarkId": "coding-index",
    "reasoning": "high",
@@ -2113,7 +2548,7 @@
    "conditions": "rank #20 of 78; IC ±15; 15.429 sessões"
   },
   {
-   "id": "m0082",
+   "id": "m0109",
    "variant": "Mistral 5 Flash",
    "benchmarkId": "coding-index",
    "reasoning": "max",
@@ -2125,7 +2560,7 @@
    "conditions": "Ranking #29 de 80; 3.119 sessões; custo/tarefa US$ 0,48; tempo/tarefa 11 min; 105K tokens de saída"
   },
   {
-   "id": "m0083",
+   "id": "m0110",
    "variant": "Muse Wonder",
    "benchmarkId": "coding-index",
    "reasoning": "max",
@@ -2137,7 +2572,7 @@
    "conditions": "Max Posição #31 de 79 modelos (rank spread 27–47). Score 1,136 ± 23. Sessões: 5,540. Ranking updated Dec 15, 2026."
   },
   {
-   "id": "m0084",
+   "id": "m0111",
    "variant": "Mistral 5 Flash",
    "benchmarkId": "critpt-v2-hard-subset-relatado-pelo-provedor",
    "reasoning": "não informado",
@@ -2149,7 +2584,7 @@
    "conditions": "Gráfico no post de lançamento da Mistral; esforço de raciocínio não especificado no gráfico"
   },
   {
-   "id": "m0085",
+   "id": "m0112",
    "variant": "Gemini Titanium",
    "benchmarkId": "cwe-bench-v2",
    "reasoning": "não informado",
@@ -2161,7 +2596,7 @@
    "conditions": "Benchmark independente Collinear AI / Artificial Analysis (250 tarefas); esforço de raciocínio não especificado no resumo"
   },
   {
-   "id": "m0086",
+   "id": "m0113",
    "variant": "Gemini Titanium",
    "benchmarkId": "cyber-jailbreaking-relatado-pelo-provedor",
    "reasoning": "não informado",
@@ -2173,7 +2608,7 @@
    "conditions": "Relatório oficial Google Blog (ASR - Attack Success Rate); esforço não especificado por linha no resumo"
   },
   {
-   "id": "m0087",
+   "id": "m0114",
    "variant": "Amazon Ergo",
    "benchmarkId": "deepswe-1-1-relatado-pelo-provedor",
    "reasoning": "não informado",
@@ -2185,7 +2620,7 @@
    "conditions": "pass@1 No cartão-resumo aparece 74.2% (#1 U.S. open-weights). Na tabela principal e ranking aparece pass@1, 74.2 (sem símbolo %). Sem † (execução própria da Amazon)."
   },
   {
-   "id": "m0088",
+   "id": "m0115",
    "variant": "Gemini 3.8 Flash",
    "benchmarkId": "deepswe-1-1-relatado-pelo-provedor",
    "reasoning": "não informado",
@@ -2197,7 +2632,7 @@
    "conditions": "Model card oficial Google DeepMind; esforço de raciocínio não especificado no resumo"
   },
   {
-   "id": "m0089",
+   "id": "m0116",
    "variant": "Muse Wonder",
    "benchmarkId": "deepswe-1-1-relatado-pelo-provedor",
    "reasoning": "max",
@@ -2209,7 +2644,7 @@
    "conditions": "Tabela oficial na página do modelo da Meta; sem data publicada na página (consultado em 2026-12-23); conferido em 2026-12-24 (página dev.meta.ai/models/muse-wonder datada de 2026-10-12)"
   },
   {
-   "id": "m0090",
+   "id": "m0117",
    "variant": "Muse Wonder Full",
    "benchmarkId": "deepswe-1-1-relatado-pelo-provedor",
    "reasoning": "max",
@@ -2221,7 +2656,7 @@
    "conditions": "Tabela oficial na página do modelo da Meta; sem data publicada na página (consultado em 2026-12-23); conferido em 2026-12-24 (página dev.meta.ai/models/muse-wonder datada de 2026-10-12)"
   },
   {
-   "id": "m0091",
+   "id": "m0118",
    "variant": "Gemini Titanium",
    "benchmarkId": "exploitbench-plus-relatado-pelo-provedor",
    "reasoning": "não informado",
@@ -2233,7 +2668,7 @@
    "conditions": "Relatório oficial Google Blog (ACEs no Chrome); esforço não especificado por linha no resumo"
   },
   {
-   "id": "m0092",
+   "id": "m0119",
    "variant": "Gemini Titanium",
    "benchmarkId": "exploitbench-v8-relatado-pelo-provedor",
    "reasoning": "não informado",
@@ -2245,7 +2680,7 @@
    "conditions": "Relatório oficial Google Blog; esforço não especificado por linha no resumo"
   },
   {
-   "id": "m0093",
+   "id": "m0120",
    "variant": "Amazon Ergo",
    "benchmarkId": "fmr-bench-ai-swe-relatado-pelo-provedor",
    "reasoning": "não informado",
@@ -2257,7 +2692,7 @@
    "conditions": "pass@1 No gráfico: FMR-Bench, pass@1, 0 to 100, Higher is better. Na tabela: internal, AI SWE, pass@1, Score 65.4 (sem símbolo %). Sem † (execução própria da Amazon)."
   },
   {
-   "id": "m0094",
+   "id": "m0121",
    "variant": "Amazon Ergo",
    "benchmarkId": "fmr-bench-code-quality-relatado-pelo-provedor",
    "reasoning": "não informado",
@@ -2269,7 +2704,7 @@
    "conditions": "Tabela oficial da Amazon; unidade exata não exibida no trecho consultado; A_capacidades_4_v3 documenta esforço de raciocínio fixo"
   },
   {
-   "id": "m0095",
+   "id": "m0122",
    "variant": "Amazon Ergo",
    "benchmarkId": "fmr-bench-ultra-long-horizon-relatado-pelo-provedor",
    "reasoning": "não informado",
@@ -2281,7 +2716,7 @@
    "conditions": "Tabela oficial da Amazon; unidade exata não exibida no trecho consultado; A_capacidades_4_v3 documenta esforço de raciocínio fixo"
   },
   {
-   "id": "m0096",
+   "id": "m0123",
    "variant": "Claude Sonnet 5.5",
    "benchmarkId": "frontiercode-aa-2-0",
    "reasoning": "max",
@@ -2293,7 +2728,7 @@
    "conditions": ""
   },
   {
-   "id": "m0097",
+   "id": "m0124",
    "variant": "Gemini Helium",
    "benchmarkId": "frontiercode-aa-2-0",
    "reasoning": "xhigh",
@@ -2305,7 +2740,7 @@
    "conditions": ""
   },
   {
-   "id": "m0098",
+   "id": "m0125",
    "variant": "Mistral 5 Flash",
    "benchmarkId": "frontiercode-aa-2-0-relatado-pelo-provedor",
    "reasoning": "não informado",
@@ -2317,7 +2752,319 @@
    "conditions": "Gráfico no post de lançamento da Mistral; esforço de raciocínio não especificado no gráfico"
   },
   {
-   "id": "m0099",
+   "variant": "Beam 1.0",
+   "benchmarkId": "frontiercode-leaderboard-2-0",
+   "reasoning": "max",
+   "score": 3.4,
+   "unit": "pontos (score 0-100)",
+   "date": "sem data exibida",
+   "sourceUrl": "https://cognition.com/frontiercode",
+   "independence": "Terceiro independente",
+   "tool": "devin-cli",
+   "conditions": "Ferramenta: Devin CLI (familia Devin; CLI distinto de Devin Desktop). pass rate 3.8%, flag 2.3%, $1.30, 28.0k out",
+   "id": "m0126"
+  },
+  {
+   "variant": "Claude Fable 5.1",
+   "benchmarkId": "frontiercode-leaderboard-2-0",
+   "reasoning": "xhigh",
+   "score": 34.0,
+   "unit": "pontos (score 0-100)",
+   "date": "sem data exibida",
+   "sourceUrl": "https://cognition.com/frontiercode",
+   "independence": "Terceiro independente",
+   "tool": "claude-code",
+   "conditions": "Ferramenta: Claude Code. pass rate 37.6%, flag 0.0%, $8.68, 92.8k out",
+   "id": "m0127"
+  },
+  {
+   "variant": "Claude Fable 5.2",
+   "benchmarkId": "frontiercode-leaderboard-2-0",
+   "reasoning": "xhigh",
+   "score": 50.2,
+   "unit": "pontos (score 0-100)",
+   "date": "sem data exibida",
+   "sourceUrl": "https://cognition.com/frontiercode",
+   "independence": "Terceiro independente",
+   "tool": "claude-code",
+   "conditions": "Ferramenta: Claude Code. pass rate 54.7%, flag 0.0%, $17.73, 156.0k out",
+   "id": "m0128"
+  },
+  {
+   "variant": "Claude Haiku 5.5",
+   "benchmarkId": "frontiercode-leaderboard-2-0",
+   "reasoning": "max",
+   "score": 28.9,
+   "unit": "pontos (score 0-100)",
+   "date": "sem data exibida",
+   "sourceUrl": "https://cognition.com/frontiercode",
+   "independence": "Terceiro independente",
+   "tool": "claude-code",
+   "conditions": "Ferramenta: Claude Code. pass rate 31.9%, flag 0.0%, $0.37, 205.1k out",
+   "id": "m0129"
+  },
+  {
+   "variant": "Claude Opus 5.5",
+   "benchmarkId": "frontiercode-leaderboard-2-0",
+   "reasoning": "max",
+   "score": 47.3,
+   "unit": "pontos (score 0-100)",
+   "date": "sem data exibida",
+   "sourceUrl": "https://cognition.com/frontiercode",
+   "independence": "Terceiro independente",
+   "tool": "claude-code",
+   "conditions": "Ferramenta: Claude Code. pass rate 51.8%, flag 0.0%, $12.82, 201.9k out",
+   "id": "m0130"
+  },
+  {
+   "variant": "Claude Opus 5.6",
+   "benchmarkId": "frontiercode-leaderboard-2-0",
+   "reasoning": "xhigh",
+   "score": 57.6,
+   "unit": "pontos (score 0-100)",
+   "date": "sem data exibida",
+   "sourceUrl": "https://cognition.com/frontiercode",
+   "independence": "Terceiro independente",
+   "tool": "claude-code",
+   "conditions": "Ferramenta: Claude Code. pass rate 62.3%, flag 0.0%, $3.12, 60.5k out",
+   "id": "m0131"
+  },
+  {
+   "variant": "Claude Sonnet 5.5",
+   "benchmarkId": "frontiercode-leaderboard-2-0",
+   "reasoning": "max",
+   "score": 42.2,
+   "unit": "pontos (score 0-100)",
+   "date": "sem data exibida",
+   "sourceUrl": "https://cognition.com/frontiercode",
+   "independence": "Terceiro independente",
+   "tool": "claude-code",
+   "conditions": "Ferramenta: Claude Code. pass rate 46.4%, flag 1.2%, $19.94, 514.7k out",
+   "id": "m0132"
+  },
+  {
+   "variant": "Claude Sonnet 5.6",
+   "benchmarkId": "frontiercode-leaderboard-2-0",
+   "reasoning": "xhigh",
+   "score": 52.1,
+   "unit": "pontos (score 0-100)",
+   "date": "sem data exibida",
+   "sourceUrl": "https://cognition.com/frontiercode",
+   "independence": "Terceiro independente",
+   "tool": "claude-code",
+   "conditions": "Ferramenta: Claude Code. pass rate 56.5%, flag 0.0%, $1.61, 67.0k out",
+   "id": "m0133"
+  },
+  {
+   "variant": "DeepSeek V4.1 Flash 1017",
+   "benchmarkId": "frontiercode-leaderboard-2-0",
+   "reasoning": "max",
+   "score": 20.2,
+   "unit": "pontos (score 0-100)",
+   "date": "sem data exibida",
+   "sourceUrl": "https://cognition.com/frontiercode",
+   "independence": "Terceiro independente",
+   "tool": "devin-cli",
+   "conditions": "Ferramenta: Devin CLI (familia Devin; CLI distinto de Devin Desktop). pass rate 23.0%, flag 0.3%, $0.38, 82.2k out",
+   "id": "m0134"
+  },
+  {
+   "variant": "DeepSeek V4.1 Flash 1214",
+   "benchmarkId": "frontiercode-leaderboard-2-0",
+   "reasoning": "max",
+   "score": 30.0,
+   "unit": "pontos (score 0-100)",
+   "date": "sem data exibida",
+   "sourceUrl": "https://cognition.com/frontiercode",
+   "independence": "Terceiro independente",
+   "tool": "devin-cli",
+   "conditions": "Ferramenta: Devin CLI (familia Devin; CLI distinto de Devin Desktop). pass rate 33.7%, flag 0.3%, $0.56, 87.0k out",
+   "id": "m0135"
+  },
+  {
+   "variant": "GLM-5.3 Flash",
+   "benchmarkId": "frontiercode-leaderboard-2-0",
+   "reasoning": "max",
+   "score": 14.9,
+   "unit": "pontos (score 0-100)",
+   "date": "sem data exibida",
+   "sourceUrl": "https://cognition.com/frontiercode",
+   "independence": "Terceiro independente",
+   "tool": "devin-cli",
+   "conditions": "Ferramenta: Devin CLI (familia Devin; CLI distinto de Devin Desktop). pass rate 16.7%, flag 0.4%, $0.79, 90.0k out",
+   "id": "m0136"
+  },
+  {
+   "variant": "GPT-6 Astra",
+   "benchmarkId": "frontiercode-leaderboard-2-0",
+   "reasoning": "max",
+   "score": 44.0,
+   "unit": "pontos (score 0-100)",
+   "date": "sem data exibida",
+   "sourceUrl": "https://cognition.com/frontiercode",
+   "independence": "Terceiro independente",
+   "tool": "codex",
+   "conditions": "Ferramenta: OpenAI Codex (Codex). pass rate 47.6%, flag 0.0%, $6.68, 36.4k out",
+   "id": "m0137"
+  },
+  {
+   "variant": "GPT-6 Luna",
+   "benchmarkId": "frontiercode-leaderboard-2-0",
+   "reasoning": "max",
+   "score": 22.7,
+   "unit": "pontos (score 0-100)",
+   "date": "sem data exibida",
+   "sourceUrl": "https://cognition.com/frontiercode",
+   "independence": "Terceiro independente",
+   "tool": "codex",
+   "conditions": "Ferramenta: OpenAI Codex (Codex). pass rate 25.1%, flag 0.0%, $0.17, 79.7k out",
+   "id": "m0138"
+  },
+  {
+   "variant": "GPT-6.2 Astra",
+   "benchmarkId": "frontiercode-leaderboard-2-0",
+   "reasoning": "max",
+   "score": 44.2,
+   "unit": "pontos (score 0-100)",
+   "date": "sem data exibida",
+   "sourceUrl": "https://cognition.com/frontiercode",
+   "independence": "Terceiro independente",
+   "tool": "codex",
+   "conditions": "Ferramenta: OpenAI Codex (Codex). pass rate 48.2%, flag 0.0%, $5.97, 46.0k out",
+   "id": "m0139"
+  },
+  {
+   "variant": "GPT-6.2 Sol",
+   "benchmarkId": "frontiercode-leaderboard-2-0",
+   "reasoning": "max",
+   "score": 43.8,
+   "unit": "pontos (score 0-100)",
+   "date": "sem data exibida",
+   "sourceUrl": "https://cognition.com/frontiercode",
+   "independence": "Terceiro independente",
+   "tool": "codex",
+   "conditions": "Ferramenta: OpenAI Codex (Codex). pass rate 48.2%, flag 0.0%, $1.29, 38.1k out",
+   "id": "m0140"
+  },
+  {
+   "variant": "GPT-6.3 Astra",
+   "benchmarkId": "frontiercode-leaderboard-2-0",
+   "reasoning": "max",
+   "score": 44.1,
+   "unit": "pontos (score 0-100)",
+   "date": "sem data exibida",
+   "sourceUrl": "https://cognition.com/frontiercode",
+   "independence": "Terceiro independente",
+   "tool": "codex",
+   "conditions": "Ferramenta: OpenAI Codex (Codex). pass rate 48.4%, flag 0.0%, $4.56, 37.7k out",
+   "id": "m0141"
+  },
+  {
+   "variant": "Gemini 4 Argon",
+   "benchmarkId": "frontiercode-leaderboard-2-0",
+   "reasoning": "high",
+   "score": 27.6,
+   "unit": "pontos (score 0-100)",
+   "date": "sem data exibida",
+   "sourceUrl": "https://cognition.com/frontiercode",
+   "independence": "Terceiro independente",
+   "tool": "devin-cli",
+   "conditions": "Ferramenta: Devin CLI (familia Devin; CLI distinto de Devin Desktop). pass rate 30.6%, flag 0.0%, $6.51, 148.6k out",
+   "id": "m0142"
+  },
+  {
+   "variant": "Gemini 4 Carbon",
+   "benchmarkId": "frontiercode-leaderboard-2-0",
+   "reasoning": "high",
+   "score": 42.6,
+   "unit": "pontos (score 0-100)",
+   "date": "sem data exibida",
+   "sourceUrl": "https://cognition.com/frontiercode",
+   "independence": "Terceiro independente",
+   "tool": "antigravity",
+   "conditions": "Ferramenta: Google Antigravity (Antigravity CLI). pass rate 46.9%, flag 0.3%, $5.06, 127.6k out",
+   "id": "m0143"
+  },
+  {
+   "variant": "Gemini 4 Hydrogen",
+   "benchmarkId": "frontiercode-leaderboard-2-0",
+   "reasoning": "xhigh",
+   "score": 38.9,
+   "unit": "pontos (score 0-100)",
+   "date": "sem data exibida",
+   "sourceUrl": "https://cognition.com/frontiercode",
+   "independence": "Terceiro independente",
+   "tool": "antigravity",
+   "conditions": "Ferramenta: Google Antigravity (Antigravity CLI). pass rate 43.2%, flag 0.0%, $4.95, 153.7k out",
+   "id": "m0144"
+  },
+  {
+   "variant": "Gemini 4 Neon",
+   "benchmarkId": "frontiercode-leaderboard-2-0",
+   "reasoning": "high",
+   "score": 46.2,
+   "unit": "pontos (score 0-100)",
+   "date": "sem data exibida",
+   "sourceUrl": "https://cognition.com/frontiercode",
+   "independence": "Terceiro independente",
+   "tool": "antigravity",
+   "conditions": "Ferramenta: Google Antigravity (Antigravity CLI). pass rate 50.8%, flag 0.0%, $4.38, 85.6k out",
+   "id": "m0145"
+  },
+  {
+   "variant": "Gemini Helium",
+   "benchmarkId": "frontiercode-leaderboard-2-0",
+   "reasoning": "xhigh",
+   "score": 37.0,
+   "unit": "pontos (score 0-100)",
+   "date": "sem data exibida",
+   "sourceUrl": "https://cognition.com/frontiercode",
+   "independence": "Terceiro independente",
+   "tool": "antigravity",
+   "conditions": "Ferramenta: Google Antigravity (Antigravity CLI). pass rate 40.9%, flag 0.3%, $1.24, 60.6k out",
+   "id": "m0146"
+  },
+  {
+   "variant": "Grok 4.7",
+   "benchmarkId": "frontiercode-leaderboard-2-0",
+   "reasoning": "xhigh",
+   "score": 28.9,
+   "unit": "pontos (score 0-100)",
+   "date": "sem data exibida",
+   "sourceUrl": "https://cognition.com/frontiercode",
+   "independence": "Terceiro independente",
+   "tool": "grok-build",
+   "conditions": "Ferramenta: Grok Build. pass rate 32.3%, flag 0.8%, $14.36, 110.8k out",
+   "id": "m0147"
+  },
+  {
+   "variant": "Inkling 2 Small",
+   "benchmarkId": "frontiercode-leaderboard-2-0",
+   "reasoning": "max",
+   "score": 22.6,
+   "unit": "pontos (score 0-100)",
+   "date": "sem data exibida",
+   "sourceUrl": "https://cognition.com/frontiercode",
+   "independence": "Terceiro independente",
+   "tool": "devin-cli",
+   "conditions": "Ferramenta: Devin CLI (familia Devin; CLI distinto de Devin Desktop). pass rate 25.5%, flag 0.0%, $0.58, 95.4k out",
+   "id": "m0148"
+  },
+  {
+   "variant": "Kimi K3.1 Pro",
+   "benchmarkId": "frontiercode-leaderboard-2-0",
+   "reasoning": "max",
+   "score": 19.9,
+   "unit": "pontos (score 0-100)",
+   "date": "sem data exibida",
+   "sourceUrl": "https://cognition.com/frontiercode",
+   "independence": "Terceiro independente",
+   "tool": "devin-cli",
+   "conditions": "Ferramenta: Devin CLI (familia Devin; CLI distinto de Devin Desktop). pass rate 22.0%, flag 0.0%, $3.03, 37.2k out",
+   "id": "m0149"
+  },
+  {
+   "id": "m0150",
    "variant": "Amazon Ergo",
    "benchmarkId": "frontierml-relatado-pelo-provedor",
    "reasoning": "não informado",
@@ -2329,7 +3076,7 @@
    "conditions": "Score Na tabela: FrontierML, Score 24.5 (sem símbolo %). Sem † no Ergo (execução própria da Amazon); melhor open-weights comparado (29.6) traz †."
   },
   {
-   "id": "m0100",
+   "id": "m0151",
    "variant": "Amazon Ergo",
    "benchmarkId": "frontierswe-v2-relatado-pelo-provedor",
    "reasoning": "não informado",
@@ -2341,7 +3088,7 @@
    "conditions": "Score No cartão-resumo aparece 31.5% (#1 open-weights). Na tabela principal aparece Score 31.5 (sem símbolo %). Sem † (execução própria da Amazon)."
   },
   {
-   "id": "m0101",
+   "id": "m0152",
    "variant": "Mistral 5 Flash",
    "benchmarkId": "gdp-pdf-relatado-pelo-provedor",
    "reasoning": "não informado",
@@ -2353,7 +3100,7 @@
    "conditions": "Gráfico no post de lançamento da Mistral (Mistral 5 Flash Preview); esforço de raciocínio não especificado no gráfico; conferido em 2026-12-24"
   },
   {
-   "id": "m0102",
+   "id": "m0153",
    "variant": "Muse Wonder",
    "benchmarkId": "gdp-pdf-relatado-pelo-provedor",
    "reasoning": "max",
@@ -2365,7 +3112,7 @@
    "conditions": "Tabela oficial na página do modelo da Meta; sem data publicada na página (consultado em 2026-12-23); conferido em 2026-12-24 (página dev.meta.ai/models/muse-wonder datada de 2026-10-12)"
   },
   {
-   "id": "m0103",
+   "id": "m0154",
    "variant": "Muse Wonder Full",
    "benchmarkId": "gdp-pdf-relatado-pelo-provedor",
    "reasoning": "max",
@@ -2377,7 +3124,7 @@
    "conditions": "Tabela oficial na página do modelo da Meta; sem data publicada na página (consultado em 2026-12-23); conferido em 2026-12-24 (página dev.meta.ai/models/muse-wonder datada de 2026-10-12)"
   },
   {
-   "id": "m0104",
+   "id": "m0155",
    "variant": "Amazon Ergo",
    "benchmarkId": "gdpval-aa-1-0-relatado-pelo-provedor",
    "reasoning": "não informado",
@@ -2389,7 +3136,7 @@
    "conditions": "Weighted score Na tabela: GDPval-AA 1.0, Weighted score, Score 86.2 (sem símbolo %). Sem † (execução própria da Amazon)."
   },
   {
-   "id": "m0105",
+   "id": "m0156",
    "variant": "Gemini Titanium",
    "benchmarkId": "gray-swan-indirect-prompt-injection-benchmark-2-0-relatado-pelo-provedor",
    "reasoning": "não informado",
@@ -2401,7 +3148,7 @@
    "conditions": "Relatório oficial Google Blog (menor é melhor; comparado a 2,3% do Gemini 4 Neon); esforço não especificado por linha no resumo"
   },
   {
-   "id": "m0106",
+   "id": "m0157",
    "variant": "Muse Wonder",
    "benchmarkId": "harvey-lab-aa-relatado-pelo-provedor",
    "reasoning": "max",
@@ -2413,7 +3160,7 @@
    "conditions": "Tabela oficial na página do modelo da Meta; sem data publicada na página (consultado em 2026-12-23)"
   },
   {
-   "id": "m0107",
+   "id": "m0158",
    "variant": "Muse Wonder Full",
    "benchmarkId": "harvey-lab-aa-relatado-pelo-provedor",
    "reasoning": "max",
@@ -2425,7 +3172,7 @@
    "conditions": "Tabela oficial na página do modelo da Meta; sem data publicada na página (consultado em 2026-12-23)"
   },
   {
-   "id": "m0108",
+   "id": "m0159",
    "variant": "Muse Wonder",
    "benchmarkId": "healthbench-pro-relatado-pelo-provedor",
    "reasoning": "max",
@@ -2437,7 +3184,7 @@
    "conditions": "Tabela oficial na página do modelo da Meta; sem data publicada na página (consultado em 2026-12-23); conferido em 2026-12-24 (página dev.meta.ai/models/muse-wonder datada de 2026-10-12)"
   },
   {
-   "id": "m0109",
+   "id": "m0160",
    "variant": "Muse Wonder Full",
    "benchmarkId": "healthbench-pro-relatado-pelo-provedor",
    "reasoning": "max",
@@ -2449,7 +3196,7 @@
    "conditions": "Tabela oficial na página do modelo da Meta; sem data publicada na página (consultado em 2026-12-23); conferido em 2026-12-24 (página dev.meta.ai/models/muse-wonder datada de 2026-10-12)"
   },
   {
-   "id": "m0110",
+   "id": "m0161",
    "variant": "Claude Sonnet 5.5",
    "benchmarkId": "hle-diamond",
    "reasoning": "max",
@@ -2461,7 +3208,7 @@
    "conditions": ""
   },
   {
-   "id": "m0111",
+   "id": "m0162",
    "variant": "Gemini Helium",
    "benchmarkId": "hle-diamond",
    "reasoning": "xhigh",
@@ -2473,7 +3220,7 @@
    "conditions": ""
   },
   {
-   "id": "m0112",
+   "id": "m0163",
    "variant": "Mistral 5 Flash",
    "benchmarkId": "internal-frontend-benchmark-relatado-pelo-provedor",
    "reasoning": "não informado",
@@ -2485,7 +3232,7 @@
    "conditions": "Avaliação interna Mistral (juiz agêntico); esforço de raciocínio não especificado no gráfico"
   },
   {
-   "id": "m0113",
+   "id": "m0164",
    "variant": "Mistral 5 Flash",
    "benchmarkId": "internal-spreadsheet-benchmark-relatado-pelo-provedor",
    "reasoning": "não informado",
@@ -2497,7 +3244,7 @@
    "conditions": "Avaliação interna Mistral (planilhas e documentos); esforço de raciocínio não especificado no gráfico; conferido em 2026-12-24"
   },
   {
-   "id": "m0114",
+   "id": "m0165",
    "variant": "Muse Wonder",
    "benchmarkId": "jobbench-relatado-pelo-provedor",
    "reasoning": "max",
@@ -2509,7 +3256,7 @@
    "conditions": "Tabela oficial na página do modelo da Meta; sem data publicada na página (consultado em 2026-12-23); conferido em 2026-12-24 (página dev.meta.ai/models/muse-wonder datada de 2026-10-12)"
   },
   {
-   "id": "m0115",
+   "id": "m0166",
    "variant": "Muse Wonder Full",
    "benchmarkId": "jobbench-relatado-pelo-provedor",
    "reasoning": "max",
@@ -2521,7 +3268,7 @@
    "conditions": "Tabela oficial na página do modelo da Meta; sem data publicada na página (consultado em 2026-12-23); conferido em 2026-12-24 (página dev.meta.ai/models/muse-wonder datada de 2026-10-12)"
   },
   {
-   "id": "m0116",
+   "id": "m0167",
    "variant": "Amazon Ergo",
    "benchmarkId": "livebench-2-0-agentic",
    "reasoning": "não informado",
@@ -2533,7 +3280,7 @@
    "conditions": "Nome no placar: 'Ergo 1.0'; filtro padrão com navegador; uma execução por suíte; esforço de raciocínio não especificado na tabela; A_capacidades_4_v3: esforço fixo documentado na AWS/HF; equivalência formal pendente da Parte C"
   },
   {
-   "id": "m0117",
+   "id": "m0168",
    "variant": "Claude Fable 5.2",
    "benchmarkId": "livebench-2-0-agentic",
    "reasoning": "xhigh",
@@ -2545,7 +3292,7 @@
    "conditions": "Agente em sandbox, com graders objetivos"
   },
   {
-   "id": "m0118",
+   "id": "m0169",
    "variant": "Claude Haiku 5.5",
    "benchmarkId": "livebench-2-0-agentic",
    "reasoning": "não informado",
@@ -2557,7 +3304,7 @@
    "conditions": "Agente em sandbox, com graders objetivos"
   },
   {
-   "id": "m0119",
+   "id": "m0170",
    "variant": "Claude Opus 5.5",
    "benchmarkId": "livebench-2-0-agentic",
    "reasoning": "não informado",
@@ -2569,7 +3316,7 @@
    "conditions": "Agente em sandbox, com graders objetivos"
   },
   {
-   "id": "m0120",
+   "id": "m0171",
    "variant": "Claude Sonnet 5.5",
    "benchmarkId": "livebench-2-0-agentic",
    "reasoning": "não informado",
@@ -2581,7 +3328,7 @@
    "conditions": "Agente em sandbox, com graders objetivos"
   },
   {
-   "id": "m0121",
+   "id": "m0172",
    "variant": "DeepSeek V4.1 Flash 1214",
    "benchmarkId": "livebench-2-0-agentic",
    "reasoning": "não informado",
@@ -2593,7 +3340,7 @@
    "conditions": "Agente em sandbox, com graders objetivos"
   },
   {
-   "id": "m0122",
+   "id": "m0173",
    "variant": "GLM-5.4",
    "benchmarkId": "livebench-2-0-agentic",
    "reasoning": "não informado",
@@ -2605,7 +3352,7 @@
    "conditions": "Agente em sandbox, com graders objetivos"
   },
   {
-   "id": "m0123",
+   "id": "m0174",
    "variant": "GPT-6 Luna",
    "benchmarkId": "livebench-2-0-agentic",
    "reasoning": "não informado",
@@ -2617,7 +3364,7 @@
    "conditions": "Agente em sandbox, com graders objetivos"
   },
   {
-   "id": "m0124",
+   "id": "m0175",
    "variant": "GPT-6.1 Terra",
    "benchmarkId": "livebench-2-0-agentic",
    "reasoning": "não informado",
@@ -2629,7 +3376,7 @@
    "conditions": "Agente em sandbox, com graders objetivos"
   },
   {
-   "id": "m0125",
+   "id": "m0176",
    "variant": "GPT-6.2 Sol",
    "benchmarkId": "livebench-2-0-agentic",
    "reasoning": "não informado",
@@ -2641,7 +3388,7 @@
    "conditions": "Agente em sandbox, com graders objetivos"
   },
   {
-   "id": "m0126",
+   "id": "m0177",
    "variant": "GPT-6.3 Astra",
    "benchmarkId": "livebench-2-0-agentic",
    "reasoning": "não informado",
@@ -2653,7 +3400,7 @@
    "conditions": "Agente em sandbox, com graders objetivos"
   },
   {
-   "id": "m0127",
+   "id": "m0178",
    "variant": "Gemini 4 Carbon",
    "benchmarkId": "livebench-2-0-agentic",
    "reasoning": "não informado",
@@ -2665,7 +3412,7 @@
    "conditions": "Agente em sandbox, com graders objetivos"
   },
   {
-   "id": "m0128",
+   "id": "m0179",
    "variant": "Gemini 4 Hydrogen",
    "benchmarkId": "livebench-2-0-agentic",
    "reasoning": "não informado",
@@ -2677,7 +3424,7 @@
    "conditions": "Agente em sandbox, com graders objetivos"
   },
   {
-   "id": "m0129",
+   "id": "m0180",
    "variant": "Gemini 4 Neon",
    "benchmarkId": "livebench-2-0-agentic",
    "reasoning": "não informado",
@@ -2689,7 +3436,7 @@
    "conditions": "Agente em sandbox, com graders objetivos"
   },
   {
-   "id": "m0130",
+   "id": "m0181",
    "variant": "Gemini Helium",
    "benchmarkId": "livebench-2-0-agentic",
    "reasoning": "não informado",
@@ -2701,7 +3448,7 @@
    "conditions": "Agente em sandbox, com graders objetivos"
   },
   {
-   "id": "m0131",
+   "id": "m0182",
    "variant": "Grok 4.7",
    "benchmarkId": "livebench-2-0-agentic",
    "reasoning": "não informado",
@@ -2713,7 +3460,7 @@
    "conditions": "Agente em sandbox, com graders objetivos"
   },
   {
-   "id": "m0132",
+   "id": "m0183",
    "variant": "Kimi K3.1 Pro",
    "benchmarkId": "livebench-2-0-agentic",
    "reasoning": "não informado",
@@ -2725,7 +3472,7 @@
    "conditions": "Agente em sandbox, com graders objetivos"
   },
   {
-   "id": "m0133",
+   "id": "m0184",
    "variant": "MiniMax-M4",
    "benchmarkId": "livebench-2-0-agentic",
    "reasoning": "não informado",
@@ -2737,7 +3484,7 @@
    "conditions": "Agente em sandbox, com graders objetivos"
   },
   {
-   "id": "m0134",
+   "id": "m0185",
    "variant": "Mistral 5 Flash",
    "benchmarkId": "livebench-2-0-agentic",
    "reasoning": "não informado",
@@ -2749,7 +3496,7 @@
    "conditions": "Nome no placar: 'Mistral 5 Flash (Preview)'; filtro padrão com navegador; uma execução por suíte; esforço de raciocínio não especificado na tabela; equivalência formal pendente da Parte C"
   },
   {
-   "id": "m0135",
+   "id": "m0186",
    "variant": "Muse Ember 1.1",
    "benchmarkId": "livebench-2-0-agentic",
    "reasoning": "não informado",
@@ -2761,7 +3508,7 @@
    "conditions": "Agente em sandbox, com graders objetivos"
   },
   {
-   "id": "m0136",
+   "id": "m0187",
    "variant": "Muse Wonder",
    "benchmarkId": "livebench-2-0-agentic",
    "reasoning": "não informado",
@@ -2773,7 +3520,7 @@
    "conditions": "Nome no placar: 'Muse Wonder 1.0'; filtro padrão com navegador; uma execução por suíte; esforço de raciocínio não especificado na tabela; equivalência formal pendente da Parte C (A3 confirma muse-wonder-1.0 distinto de muse-wonder-full-1.0)"
   },
   {
-   "id": "m0137",
+   "id": "m0188",
    "variant": "Qwen4 Max",
    "benchmarkId": "livebench-2-0-agentic",
    "reasoning": "não informado",
@@ -2785,7 +3532,7 @@
    "conditions": "Agente em sandbox, com graders objetivos"
   },
   {
-   "id": "m0138",
+   "id": "m0189",
    "variant": "Claude Fable 5.2",
    "benchmarkId": "livebench-2-0-browser-use",
    "reasoning": "xhigh",
@@ -2797,7 +3544,7 @@
    "conditions": "Agente em sandbox, com graders objetivos"
   },
   {
-   "id": "m0139",
+   "id": "m0190",
    "variant": "Claude Haiku 5.5",
    "benchmarkId": "livebench-2-0-browser-use",
    "reasoning": "não informado",
@@ -2809,7 +3556,7 @@
    "conditions": "Agente em sandbox, com graders objetivos"
   },
   {
-   "id": "m0140",
+   "id": "m0191",
    "variant": "Claude Opus 5.5",
    "benchmarkId": "livebench-2-0-browser-use",
    "reasoning": "não informado",
@@ -2821,7 +3568,7 @@
    "conditions": "Agente em sandbox, com graders objetivos"
   },
   {
-   "id": "m0141",
+   "id": "m0192",
    "variant": "Claude Sonnet 5.5",
    "benchmarkId": "livebench-2-0-browser-use",
    "reasoning": "não informado",
@@ -2833,7 +3580,7 @@
    "conditions": "Agente em sandbox, com graders objetivos"
   },
   {
-   "id": "m0142",
+   "id": "m0193",
    "variant": "DeepSeek V4.1 Flash 1214",
    "benchmarkId": "livebench-2-0-browser-use",
    "reasoning": "não informado",
@@ -2845,7 +3592,7 @@
    "conditions": "Agente em sandbox, com graders objetivos"
   },
   {
-   "id": "m0143",
+   "id": "m0194",
    "variant": "GLM-5.4",
    "benchmarkId": "livebench-2-0-browser-use",
    "reasoning": "não informado",
@@ -2857,7 +3604,7 @@
    "conditions": "Agente em sandbox, com graders objetivos"
   },
   {
-   "id": "m0144",
+   "id": "m0195",
    "variant": "GPT-6 Luna",
    "benchmarkId": "livebench-2-0-browser-use",
    "reasoning": "não informado",
@@ -2869,7 +3616,7 @@
    "conditions": "Agente em sandbox, com graders objetivos"
   },
   {
-   "id": "m0145",
+   "id": "m0196",
    "variant": "GPT-6.1 Terra",
    "benchmarkId": "livebench-2-0-browser-use",
    "reasoning": "não informado",
@@ -2881,7 +3628,7 @@
    "conditions": "Agente em sandbox, com graders objetivos"
   },
   {
-   "id": "m0146",
+   "id": "m0197",
    "variant": "GPT-6.2 Sol",
    "benchmarkId": "livebench-2-0-browser-use",
    "reasoning": "não informado",
@@ -2893,7 +3640,7 @@
    "conditions": "Agente em sandbox, com graders objetivos"
   },
   {
-   "id": "m0147",
+   "id": "m0198",
    "variant": "GPT-6.3 Astra",
    "benchmarkId": "livebench-2-0-browser-use",
    "reasoning": "não informado",
@@ -2905,7 +3652,7 @@
    "conditions": "Agente em sandbox, com graders objetivos"
   },
   {
-   "id": "m0148",
+   "id": "m0199",
    "variant": "Gemini 4 Carbon",
    "benchmarkId": "livebench-2-0-browser-use",
    "reasoning": "não informado",
@@ -2917,7 +3664,7 @@
    "conditions": "Agente em sandbox, com graders objetivos"
   },
   {
-   "id": "m0149",
+   "id": "m0200",
    "variant": "Gemini 4 Hydrogen",
    "benchmarkId": "livebench-2-0-browser-use",
    "reasoning": "não informado",
@@ -2929,7 +3676,7 @@
    "conditions": "Agente em sandbox, com graders objetivos"
   },
   {
-   "id": "m0150",
+   "id": "m0201",
    "variant": "Gemini 4 Neon",
    "benchmarkId": "livebench-2-0-browser-use",
    "reasoning": "não informado",
@@ -2941,7 +3688,7 @@
    "conditions": "Agente em sandbox, com graders objetivos"
   },
   {
-   "id": "m0151",
+   "id": "m0202",
    "variant": "Gemini Helium",
    "benchmarkId": "livebench-2-0-browser-use",
    "reasoning": "não informado",
@@ -2953,7 +3700,7 @@
    "conditions": "Agente em sandbox, com graders objetivos"
   },
   {
-   "id": "m0152",
+   "id": "m0203",
    "variant": "Grok 4.7",
    "benchmarkId": "livebench-2-0-browser-use",
    "reasoning": "não informado",
@@ -2965,7 +3712,7 @@
    "conditions": "Agente em sandbox, com graders objetivos"
   },
   {
-   "id": "m0153",
+   "id": "m0204",
    "variant": "Kimi K3.1 Pro",
    "benchmarkId": "livebench-2-0-browser-use",
    "reasoning": "não informado",
@@ -2977,7 +3724,7 @@
    "conditions": "Agente em sandbox, com graders objetivos"
   },
   {
-   "id": "m0154",
+   "id": "m0205",
    "variant": "MiniMax-M4",
    "benchmarkId": "livebench-2-0-browser-use",
    "reasoning": "não informado",
@@ -2989,7 +3736,7 @@
    "conditions": "Agente em sandbox, com graders objetivos"
   },
   {
-   "id": "m0155",
+   "id": "m0206",
    "variant": "Mistral 5 Flash",
    "benchmarkId": "livebench-2-0-browser-use",
    "reasoning": "não informado",
@@ -3001,7 +3748,7 @@
    "conditions": "Nome no placar: 'Mistral 5 Flash (Preview)'; filtro padrão com navegador; uma execução por suíte; esforço de raciocínio não especificado na tabela; equivalência formal pendente da Parte C"
   },
   {
-   "id": "m0156",
+   "id": "m0207",
    "variant": "Muse Ember 1.1",
    "benchmarkId": "livebench-2-0-browser-use",
    "reasoning": "não informado",
@@ -3013,7 +3760,7 @@
    "conditions": "Agente em sandbox, com graders objetivos"
   },
   {
-   "id": "m0157",
+   "id": "m0208",
    "variant": "Muse Wonder",
    "benchmarkId": "livebench-2-0-browser-use",
    "reasoning": "não informado",
@@ -3025,7 +3772,7 @@
    "conditions": "Nome no placar: 'Muse Wonder 1.0'; filtro padrão com navegador; uma execução por suíte; esforço de raciocínio não especificado na tabela; equivalência formal pendente da Parte C (A3 confirma muse-wonder-1.0 distinto de muse-wonder-full-1.0)"
   },
   {
-   "id": "m0158",
+   "id": "m0209",
    "variant": "Qwen4 Max",
    "benchmarkId": "livebench-2-0-browser-use",
    "reasoning": "não informado",
@@ -3037,7 +3784,7 @@
    "conditions": "Agente em sandbox, com graders objetivos"
   },
   {
-   "id": "m0159",
+   "id": "m0210",
    "variant": "Amazon Ergo",
    "benchmarkId": "livebench-2-0-coding",
    "reasoning": "não informado",
@@ -3049,7 +3796,7 @@
    "conditions": "Nome no placar: 'Ergo 1.0'; filtro padrão com navegador; uma execução por suíte; esforço de raciocínio não especificado na tabela; A_capacidades_4_v3: esforço fixo documentado na AWS/HF; equivalência formal pendente da Parte C"
   },
   {
-   "id": "m0160",
+   "id": "m0211",
    "variant": "Claude Fable 5.2",
    "benchmarkId": "livebench-2-0-coding",
    "reasoning": "xhigh",
@@ -3061,7 +3808,7 @@
    "conditions": "Agente em sandbox, com graders objetivos"
   },
   {
-   "id": "m0161",
+   "id": "m0212",
    "variant": "Claude Haiku 5.5",
    "benchmarkId": "livebench-2-0-coding",
    "reasoning": "não informado",
@@ -3073,7 +3820,7 @@
    "conditions": "Agente em sandbox, com graders objetivos"
   },
   {
-   "id": "m0162",
+   "id": "m0213",
    "variant": "Claude Opus 5.5",
    "benchmarkId": "livebench-2-0-coding",
    "reasoning": "não informado",
@@ -3085,7 +3832,7 @@
    "conditions": "Agente em sandbox, com graders objetivos"
   },
   {
-   "id": "m0163",
+   "id": "m0214",
    "variant": "Claude Sonnet 5.5",
    "benchmarkId": "livebench-2-0-coding",
    "reasoning": "não informado",
@@ -3097,7 +3844,7 @@
    "conditions": "Agente em sandbox, com graders objetivos"
   },
   {
-   "id": "m0164",
+   "id": "m0215",
    "variant": "DeepSeek V4.1 Flash 1214",
    "benchmarkId": "livebench-2-0-coding",
    "reasoning": "não informado",
@@ -3109,7 +3856,7 @@
    "conditions": "Agente em sandbox, com graders objetivos"
   },
   {
-   "id": "m0165",
+   "id": "m0216",
    "variant": "GLM-5.4",
    "benchmarkId": "livebench-2-0-coding",
    "reasoning": "não informado",
@@ -3121,7 +3868,7 @@
    "conditions": "Agente em sandbox, com graders objetivos"
   },
   {
-   "id": "m0166",
+   "id": "m0217",
    "variant": "GPT-6 Luna",
    "benchmarkId": "livebench-2-0-coding",
    "reasoning": "não informado",
@@ -3133,7 +3880,7 @@
    "conditions": "Agente em sandbox, com graders objetivos"
   },
   {
-   "id": "m0167",
+   "id": "m0218",
    "variant": "GPT-6.1 Terra",
    "benchmarkId": "livebench-2-0-coding",
    "reasoning": "não informado",
@@ -3145,7 +3892,7 @@
    "conditions": "Agente em sandbox, com graders objetivos"
   },
   {
-   "id": "m0168",
+   "id": "m0219",
    "variant": "GPT-6.2 Sol",
    "benchmarkId": "livebench-2-0-coding",
    "reasoning": "não informado",
@@ -3157,7 +3904,7 @@
    "conditions": "Agente em sandbox, com graders objetivos"
   },
   {
-   "id": "m0169",
+   "id": "m0220",
    "variant": "GPT-6.3 Astra",
    "benchmarkId": "livebench-2-0-coding",
    "reasoning": "não informado",
@@ -3169,7 +3916,7 @@
    "conditions": "Agente em sandbox, com graders objetivos"
   },
   {
-   "id": "m0170",
+   "id": "m0221",
    "variant": "Gemini 4 Carbon",
    "benchmarkId": "livebench-2-0-coding",
    "reasoning": "não informado",
@@ -3181,7 +3928,7 @@
    "conditions": "Agente em sandbox, com graders objetivos"
   },
   {
-   "id": "m0171",
+   "id": "m0222",
    "variant": "Gemini 4 Hydrogen",
    "benchmarkId": "livebench-2-0-coding",
    "reasoning": "não informado",
@@ -3193,7 +3940,7 @@
    "conditions": "Agente em sandbox, com graders objetivos"
   },
   {
-   "id": "m0172",
+   "id": "m0223",
    "variant": "Gemini 4 Neon",
    "benchmarkId": "livebench-2-0-coding",
    "reasoning": "não informado",
@@ -3205,7 +3952,7 @@
    "conditions": "Agente em sandbox, com graders objetivos"
   },
   {
-   "id": "m0173",
+   "id": "m0224",
    "variant": "Gemini Helium",
    "benchmarkId": "livebench-2-0-coding",
    "reasoning": "não informado",
@@ -3217,7 +3964,7 @@
    "conditions": "Agente em sandbox, com graders objetivos"
   },
   {
-   "id": "m0174",
+   "id": "m0225",
    "variant": "Grok 4.7",
    "benchmarkId": "livebench-2-0-coding",
    "reasoning": "não informado",
@@ -3229,7 +3976,7 @@
    "conditions": "Agente em sandbox, com graders objetivos"
   },
   {
-   "id": "m0175",
+   "id": "m0226",
    "variant": "Kimi K3.1 Pro",
    "benchmarkId": "livebench-2-0-coding",
    "reasoning": "não informado",
@@ -3241,7 +3988,7 @@
    "conditions": "Agente em sandbox, com graders objetivos"
   },
   {
-   "id": "m0176",
+   "id": "m0227",
    "variant": "MiniMax-M4",
    "benchmarkId": "livebench-2-0-coding",
    "reasoning": "não informado",
@@ -3253,7 +4000,7 @@
    "conditions": "Agente em sandbox, com graders objetivos"
   },
   {
-   "id": "m0177",
+   "id": "m0228",
    "variant": "Mistral 5 Flash",
    "benchmarkId": "livebench-2-0-coding",
    "reasoning": "não informado",
@@ -3265,7 +4012,7 @@
    "conditions": "Nome no placar: 'Mistral 5 Flash (Preview)'; filtro padrão com navegador; uma execução por suíte; esforço de raciocínio não especificado na tabela; equivalência formal pendente da Parte C"
   },
   {
-   "id": "m0178",
+   "id": "m0229",
    "variant": "Muse Ember 1.1",
    "benchmarkId": "livebench-2-0-coding",
    "reasoning": "não informado",
@@ -3277,7 +4024,7 @@
    "conditions": "Agente em sandbox, com graders objetivos"
   },
   {
-   "id": "m0179",
+   "id": "m0230",
    "variant": "Muse Wonder",
    "benchmarkId": "livebench-2-0-coding",
    "reasoning": "não informado",
@@ -3289,7 +4036,7 @@
    "conditions": "Nome no placar: 'Muse Wonder 1.0'; filtro padrão com navegador; uma execução por suíte; esforço de raciocínio não especificado na tabela; equivalência formal pendente da Parte C (A3 confirma muse-wonder-1.0 distinto de muse-wonder-full-1.0)"
   },
   {
-   "id": "m0180",
+   "id": "m0231",
    "variant": "Qwen4 Max",
    "benchmarkId": "livebench-2-0-coding",
    "reasoning": "não informado",
@@ -3301,7 +4048,7 @@
    "conditions": "Agente em sandbox, com graders objetivos"
   },
   {
-   "id": "m0181",
+   "id": "m0232",
    "variant": "Amazon Ergo",
    "benchmarkId": "livebench-2-0-custo-por-tarefa-concluida",
    "reasoning": "não informado",
@@ -3313,7 +4060,7 @@
    "conditions": "Nome no placar: 'Ergo 1.0'; filtro padrão com navegador; uma execução por suíte; esforço de raciocínio não especificado na tabela; A_capacidades_4_v3: esforço fixo documentado na AWS/HF; equivalência formal pendente da Parte C"
   },
   {
-   "id": "m0182",
+   "id": "m0233",
    "variant": "Mistral 5 Flash",
    "benchmarkId": "livebench-2-0-custo-por-tarefa-concluida",
    "reasoning": "não informado",
@@ -3325,7 +4072,7 @@
    "conditions": "Nome no placar: 'Mistral 5 Flash (Preview)'; filtro padrão com navegador; uma execução por suíte; esforço de raciocínio não especificado na tabela; equivalência formal pendente da Parte C"
   },
   {
-   "id": "m0183",
+   "id": "m0234",
    "variant": "Muse Wonder",
    "benchmarkId": "livebench-2-0-custo-por-tarefa-concluida",
    "reasoning": "não informado",
@@ -3337,7 +4084,7 @@
    "conditions": "Nome no placar: 'Muse Wonder 1.0'; filtro padrão com navegador; uma execução por suíte; esforço de raciocínio não especificado na tabela; equivalência formal pendente da Parte C (A3 confirma muse-wonder-1.0 distinto de muse-wonder-full-1.0)"
   },
   {
-   "id": "m0184",
+   "id": "m0235",
    "variant": "Amazon Ergo",
    "benchmarkId": "livebench-2-0-data-analysis",
    "reasoning": "não informado",
@@ -3349,7 +4096,7 @@
    "conditions": "Nome no placar: 'Ergo 1.0'; filtro padrão com navegador; uma execução por suíte; esforço de raciocínio não especificado na tabela; A_capacidades_4_v3: esforço fixo documentado na AWS/HF; equivalência formal pendente da Parte C"
   },
   {
-   "id": "m0185",
+   "id": "m0236",
    "variant": "Claude Fable 5.2",
    "benchmarkId": "livebench-2-0-data-analysis",
    "reasoning": "xhigh",
@@ -3361,7 +4108,7 @@
    "conditions": "Agente em sandbox, com graders objetivos"
   },
   {
-   "id": "m0186",
+   "id": "m0237",
    "variant": "Claude Haiku 5.5",
    "benchmarkId": "livebench-2-0-data-analysis",
    "reasoning": "não informado",
@@ -3373,7 +4120,7 @@
    "conditions": "Agente em sandbox, com graders objetivos"
   },
   {
-   "id": "m0187",
+   "id": "m0238",
    "variant": "Claude Opus 5.5",
    "benchmarkId": "livebench-2-0-data-analysis",
    "reasoning": "não informado",
@@ -3385,7 +4132,7 @@
    "conditions": "Agente em sandbox, com graders objetivos"
   },
   {
-   "id": "m0188",
+   "id": "m0239",
    "variant": "Claude Sonnet 5.5",
    "benchmarkId": "livebench-2-0-data-analysis",
    "reasoning": "não informado",
@@ -3397,7 +4144,7 @@
    "conditions": "Agente em sandbox, com graders objetivos"
   },
   {
-   "id": "m0189",
+   "id": "m0240",
    "variant": "DeepSeek V4.1 Flash 1214",
    "benchmarkId": "livebench-2-0-data-analysis",
    "reasoning": "não informado",
@@ -3409,7 +4156,7 @@
    "conditions": "Agente em sandbox, com graders objetivos"
   },
   {
-   "id": "m0190",
+   "id": "m0241",
    "variant": "GLM-5.4",
    "benchmarkId": "livebench-2-0-data-analysis",
    "reasoning": "não informado",
@@ -3421,7 +4168,7 @@
    "conditions": "Agente em sandbox, com graders objetivos"
   },
   {
-   "id": "m0191",
+   "id": "m0242",
    "variant": "GPT-6 Luna",
    "benchmarkId": "livebench-2-0-data-analysis",
    "reasoning": "não informado",
@@ -3433,7 +4180,7 @@
    "conditions": "Agente em sandbox, com graders objetivos"
   },
   {
-   "id": "m0192",
+   "id": "m0243",
    "variant": "GPT-6.1 Terra",
    "benchmarkId": "livebench-2-0-data-analysis",
    "reasoning": "não informado",
@@ -3445,7 +4192,7 @@
    "conditions": "Agente em sandbox, com graders objetivos"
   },
   {
-   "id": "m0193",
+   "id": "m0244",
    "variant": "GPT-6.2 Sol",
    "benchmarkId": "livebench-2-0-data-analysis",
    "reasoning": "não informado",
@@ -3457,7 +4204,7 @@
    "conditions": "Agente em sandbox, com graders objetivos"
   },
   {
-   "id": "m0194",
+   "id": "m0245",
    "variant": "GPT-6.3 Astra",
    "benchmarkId": "livebench-2-0-data-analysis",
    "reasoning": "não informado",
@@ -3469,7 +4216,7 @@
    "conditions": "Agente em sandbox, com graders objetivos"
   },
   {
-   "id": "m0195",
+   "id": "m0246",
    "variant": "Gemini 4 Carbon",
    "benchmarkId": "livebench-2-0-data-analysis",
    "reasoning": "não informado",
@@ -3481,7 +4228,7 @@
    "conditions": "Agente em sandbox, com graders objetivos"
   },
   {
-   "id": "m0196",
+   "id": "m0247",
    "variant": "Gemini 4 Hydrogen",
    "benchmarkId": "livebench-2-0-data-analysis",
    "reasoning": "não informado",
@@ -3493,7 +4240,7 @@
    "conditions": "Agente em sandbox, com graders objetivos"
   },
   {
-   "id": "m0197",
+   "id": "m0248",
    "variant": "Gemini 4 Neon",
    "benchmarkId": "livebench-2-0-data-analysis",
    "reasoning": "não informado",
@@ -3505,7 +4252,7 @@
    "conditions": "Agente em sandbox, com graders objetivos"
   },
   {
-   "id": "m0198",
+   "id": "m0249",
    "variant": "Gemini Helium",
    "benchmarkId": "livebench-2-0-data-analysis",
    "reasoning": "não informado",
@@ -3517,7 +4264,7 @@
    "conditions": "Agente em sandbox, com graders objetivos"
   },
   {
-   "id": "m0199",
+   "id": "m0250",
    "variant": "Grok 4.7",
    "benchmarkId": "livebench-2-0-data-analysis",
    "reasoning": "não informado",
@@ -3529,7 +4276,7 @@
    "conditions": "Agente em sandbox, com graders objetivos"
   },
   {
-   "id": "m0200",
+   "id": "m0251",
    "variant": "Kimi K3.1 Pro",
    "benchmarkId": "livebench-2-0-data-analysis",
    "reasoning": "não informado",
@@ -3541,7 +4288,7 @@
    "conditions": "Agente em sandbox, com graders objetivos"
   },
   {
-   "id": "m0201",
+   "id": "m0252",
    "variant": "MiniMax-M4",
    "benchmarkId": "livebench-2-0-data-analysis",
    "reasoning": "não informado",
@@ -3553,7 +4300,7 @@
    "conditions": "Agente em sandbox, com graders objetivos"
   },
   {
-   "id": "m0202",
+   "id": "m0253",
    "variant": "Mistral 5 Flash",
    "benchmarkId": "livebench-2-0-data-analysis",
    "reasoning": "não informado",
@@ -3565,7 +4312,7 @@
    "conditions": "Nome no placar: 'Mistral 5 Flash (Preview)'; filtro padrão com navegador; uma execução por suíte; esforço de raciocínio não especificado na tabela; equivalência formal pendente da Parte C"
   },
   {
-   "id": "m0203",
+   "id": "m0254",
    "variant": "Muse Ember 1.1",
    "benchmarkId": "livebench-2-0-data-analysis",
    "reasoning": "não informado",
@@ -3577,7 +4324,7 @@
    "conditions": "Agente em sandbox, com graders objetivos"
   },
   {
-   "id": "m0204",
+   "id": "m0255",
    "variant": "Muse Wonder",
    "benchmarkId": "livebench-2-0-data-analysis",
    "reasoning": "não informado",
@@ -3589,7 +4336,7 @@
    "conditions": "Nome no placar: 'Muse Wonder 1.0'; filtro padrão com navegador; uma execução por suíte; esforço de raciocínio não especificado na tabela; equivalência formal pendente da Parte C (A3 confirma muse-wonder-1.0 distinto de muse-wonder-full-1.0)"
   },
   {
-   "id": "m0205",
+   "id": "m0256",
    "variant": "Qwen4 Max",
    "benchmarkId": "livebench-2-0-data-analysis",
    "reasoning": "não informado",
@@ -3601,7 +4348,7 @@
    "conditions": "Agente em sandbox, com graders objetivos"
   },
   {
-   "id": "m0206",
+   "id": "m0257",
    "variant": "Amazon Ergo",
    "benchmarkId": "livebench-2-0-design",
    "reasoning": "não informado",
@@ -3613,7 +4360,7 @@
    "conditions": "Nome no placar: 'Ergo 1.0'; filtro padrão com navegador; uma execução por suíte; esforço de raciocínio não especificado na tabela; A_capacidades_4_v3: esforço fixo documentado na AWS/HF; equivalência formal pendente da Parte C"
   },
   {
-   "id": "m0207",
+   "id": "m0258",
    "variant": "Claude Fable 5.2",
    "benchmarkId": "livebench-2-0-design",
    "reasoning": "xhigh",
@@ -3625,7 +4372,7 @@
    "conditions": "Agente em sandbox, com graders objetivos"
   },
   {
-   "id": "m0208",
+   "id": "m0259",
    "variant": "Claude Haiku 5.5",
    "benchmarkId": "livebench-2-0-design",
    "reasoning": "não informado",
@@ -3637,7 +4384,7 @@
    "conditions": "Agente em sandbox, com graders objetivos"
   },
   {
-   "id": "m0209",
+   "id": "m0260",
    "variant": "Claude Opus 5.5",
    "benchmarkId": "livebench-2-0-design",
    "reasoning": "não informado",
@@ -3649,7 +4396,7 @@
    "conditions": "Agente em sandbox, com graders objetivos"
   },
   {
-   "id": "m0210",
+   "id": "m0261",
    "variant": "Claude Sonnet 5.5",
    "benchmarkId": "livebench-2-0-design",
    "reasoning": "não informado",
@@ -3661,7 +4408,7 @@
    "conditions": "Agente em sandbox, com graders objetivos"
   },
   {
-   "id": "m0211",
+   "id": "m0262",
    "variant": "DeepSeek V4.1 Flash 1214",
    "benchmarkId": "livebench-2-0-design",
    "reasoning": "não informado",
@@ -3673,7 +4420,7 @@
    "conditions": "Agente em sandbox, com graders objetivos"
   },
   {
-   "id": "m0212",
+   "id": "m0263",
    "variant": "GLM-5.4",
    "benchmarkId": "livebench-2-0-design",
    "reasoning": "não informado",
@@ -3685,7 +4432,7 @@
    "conditions": "Agente em sandbox, com graders objetivos"
   },
   {
-   "id": "m0213",
+   "id": "m0264",
    "variant": "GPT-6 Luna",
    "benchmarkId": "livebench-2-0-design",
    "reasoning": "não informado",
@@ -3697,7 +4444,7 @@
    "conditions": "Agente em sandbox, com graders objetivos"
   },
   {
-   "id": "m0214",
+   "id": "m0265",
    "variant": "GPT-6.1 Terra",
    "benchmarkId": "livebench-2-0-design",
    "reasoning": "não informado",
@@ -3709,7 +4456,7 @@
    "conditions": "Agente em sandbox, com graders objetivos"
   },
   {
-   "id": "m0215",
+   "id": "m0266",
    "variant": "GPT-6.2 Sol",
    "benchmarkId": "livebench-2-0-design",
    "reasoning": "não informado",
@@ -3721,7 +4468,7 @@
    "conditions": "Agente em sandbox, com graders objetivos"
   },
   {
-   "id": "m0216",
+   "id": "m0267",
    "variant": "GPT-6.3 Astra",
    "benchmarkId": "livebench-2-0-design",
    "reasoning": "não informado",
@@ -3733,7 +4480,7 @@
    "conditions": "Agente em sandbox, com graders objetivos"
   },
   {
-   "id": "m0217",
+   "id": "m0268",
    "variant": "Gemini 4 Carbon",
    "benchmarkId": "livebench-2-0-design",
    "reasoning": "não informado",
@@ -3745,7 +4492,7 @@
    "conditions": "Agente em sandbox, com graders objetivos"
   },
   {
-   "id": "m0218",
+   "id": "m0269",
    "variant": "Gemini 4 Hydrogen",
    "benchmarkId": "livebench-2-0-design",
    "reasoning": "não informado",
@@ -3757,7 +4504,7 @@
    "conditions": "Agente em sandbox, com graders objetivos"
   },
   {
-   "id": "m0219",
+   "id": "m0270",
    "variant": "Gemini 4 Neon",
    "benchmarkId": "livebench-2-0-design",
    "reasoning": "não informado",
@@ -3769,7 +4516,7 @@
    "conditions": "Agente em sandbox, com graders objetivos"
   },
   {
-   "id": "m0220",
+   "id": "m0271",
    "variant": "Gemini Helium",
    "benchmarkId": "livebench-2-0-design",
    "reasoning": "não informado",
@@ -3781,7 +4528,7 @@
    "conditions": "Agente em sandbox, com graders objetivos"
   },
   {
-   "id": "m0221",
+   "id": "m0272",
    "variant": "Grok 4.7",
    "benchmarkId": "livebench-2-0-design",
    "reasoning": "não informado",
@@ -3793,7 +4540,7 @@
    "conditions": "Agente em sandbox, com graders objetivos"
   },
   {
-   "id": "m0222",
+   "id": "m0273",
    "variant": "Kimi K3.1 Pro",
    "benchmarkId": "livebench-2-0-design",
    "reasoning": "não informado",
@@ -3805,7 +4552,7 @@
    "conditions": "Agente em sandbox, com graders objetivos"
   },
   {
-   "id": "m0223",
+   "id": "m0274",
    "variant": "MiniMax-M4",
    "benchmarkId": "livebench-2-0-design",
    "reasoning": "não informado",
@@ -3817,7 +4564,7 @@
    "conditions": "Agente em sandbox, com graders objetivos"
   },
   {
-   "id": "m0224",
+   "id": "m0275",
    "variant": "Mistral 5 Flash",
    "benchmarkId": "livebench-2-0-design",
    "reasoning": "não informado",
@@ -3829,7 +4576,7 @@
    "conditions": "Nome no placar: 'Mistral 5 Flash (Preview)'; filtro padrão com navegador; uma execução por suíte; esforço de raciocínio não especificado na tabela; equivalência formal pendente da Parte C"
   },
   {
-   "id": "m0225",
+   "id": "m0276",
    "variant": "Muse Ember 1.1",
    "benchmarkId": "livebench-2-0-design",
    "reasoning": "não informado",
@@ -3841,7 +4588,7 @@
    "conditions": "Agente em sandbox, com graders objetivos"
   },
   {
-   "id": "m0226",
+   "id": "m0277",
    "variant": "Muse Wonder",
    "benchmarkId": "livebench-2-0-design",
    "reasoning": "não informado",
@@ -3853,7 +4600,7 @@
    "conditions": "Nome no placar: 'Muse Wonder 1.0'; filtro padrão com navegador; uma execução por suíte; esforço de raciocínio não especificado na tabela; equivalência formal pendente da Parte C (A3 confirma muse-wonder-1.0 distinto de muse-wonder-full-1.0)"
   },
   {
-   "id": "m0227",
+   "id": "m0278",
    "variant": "Qwen4 Max",
    "benchmarkId": "livebench-2-0-design",
    "reasoning": "não informado",
@@ -3865,7 +4612,7 @@
    "conditions": "Agente em sandbox, com graders objetivos"
   },
   {
-   "id": "m0228",
+   "id": "m0279",
    "variant": "Amazon Ergo",
    "benchmarkId": "livebench-2-0-geral",
    "reasoning": "não informado",
@@ -3877,7 +4624,7 @@
    "conditions": "Nome no placar: 'Ergo 1.0'; filtro padrão com navegador; uma execução por suíte; esforço de raciocínio não especificado na tabela; A_capacidades_4_v3: esforço fixo documentado na AWS/HF; equivalência formal pendente da Parte C"
   },
   {
-   "id": "m0229",
+   "id": "m0280",
    "variant": "Claude Fable 5.2",
    "benchmarkId": "livebench-2-0-geral",
    "reasoning": "xhigh",
@@ -3889,7 +4636,7 @@
    "conditions": "Agente em sandbox, com graders objetivos"
   },
   {
-   "id": "m0230",
+   "id": "m0281",
    "variant": "Claude Haiku 5.5",
    "benchmarkId": "livebench-2-0-geral",
    "reasoning": "não informado",
@@ -3901,7 +4648,7 @@
    "conditions": "Agente em sandbox, com graders objetivos"
   },
   {
-   "id": "m0231",
+   "id": "m0282",
    "variant": "Claude Opus 5.5",
    "benchmarkId": "livebench-2-0-geral",
    "reasoning": "não informado",
@@ -3913,7 +4660,7 @@
    "conditions": "Agente em sandbox, com graders objetivos"
   },
   {
-   "id": "m0232",
+   "id": "m0283",
    "variant": "Claude Sonnet 5.5",
    "benchmarkId": "livebench-2-0-geral",
    "reasoning": "não informado",
@@ -3925,7 +4672,7 @@
    "conditions": "Agente em sandbox, com graders objetivos"
   },
   {
-   "id": "m0233",
+   "id": "m0284",
    "variant": "DeepSeek V4.1 Flash 1214",
    "benchmarkId": "livebench-2-0-geral",
    "reasoning": "não informado",
@@ -3937,7 +4684,7 @@
    "conditions": "Agente em sandbox, com graders objetivos"
   },
   {
-   "id": "m0234",
+   "id": "m0285",
    "variant": "GLM-5.4",
    "benchmarkId": "livebench-2-0-geral",
    "reasoning": "não informado",
@@ -3949,7 +4696,7 @@
    "conditions": "Agente em sandbox, com graders objetivos"
   },
   {
-   "id": "m0235",
+   "id": "m0286",
    "variant": "GPT-6 Luna",
    "benchmarkId": "livebench-2-0-geral",
    "reasoning": "não informado",
@@ -3961,7 +4708,7 @@
    "conditions": "Agente em sandbox, com graders objetivos"
   },
   {
-   "id": "m0236",
+   "id": "m0287",
    "variant": "GPT-6.1 Terra",
    "benchmarkId": "livebench-2-0-geral",
    "reasoning": "não informado",
@@ -3973,7 +4720,7 @@
    "conditions": "Agente em sandbox, com graders objetivos"
   },
   {
-   "id": "m0237",
+   "id": "m0288",
    "variant": "GPT-6.2 Sol",
    "benchmarkId": "livebench-2-0-geral",
    "reasoning": "não informado",
@@ -3985,7 +4732,7 @@
    "conditions": "Agente em sandbox, com graders objetivos"
   },
   {
-   "id": "m0238",
+   "id": "m0289",
    "variant": "GPT-6.3 Astra",
    "benchmarkId": "livebench-2-0-geral",
    "reasoning": "não informado",
@@ -3997,7 +4744,7 @@
    "conditions": "Agente em sandbox, com graders objetivos"
   },
   {
-   "id": "m0239",
+   "id": "m0290",
    "variant": "Gemini 4 Carbon",
    "benchmarkId": "livebench-2-0-geral",
    "reasoning": "não informado",
@@ -4009,7 +4756,7 @@
    "conditions": "Agente em sandbox, com graders objetivos"
   },
   {
-   "id": "m0240",
+   "id": "m0291",
    "variant": "Gemini 4 Hydrogen",
    "benchmarkId": "livebench-2-0-geral",
    "reasoning": "não informado",
@@ -4021,7 +4768,7 @@
    "conditions": "Agente em sandbox, com graders objetivos"
   },
   {
-   "id": "m0241",
+   "id": "m0292",
    "variant": "Gemini 4 Neon",
    "benchmarkId": "livebench-2-0-geral",
    "reasoning": "não informado",
@@ -4033,7 +4780,7 @@
    "conditions": "Agente em sandbox, com graders objetivos"
   },
   {
-   "id": "m0242",
+   "id": "m0293",
    "variant": "Gemini Helium",
    "benchmarkId": "livebench-2-0-geral",
    "reasoning": "não informado",
@@ -4045,7 +4792,7 @@
    "conditions": "Agente em sandbox, com graders objetivos"
   },
   {
-   "id": "m0243",
+   "id": "m0294",
    "variant": "Grok 4.7",
    "benchmarkId": "livebench-2-0-geral",
    "reasoning": "não informado",
@@ -4057,7 +4804,7 @@
    "conditions": "Agente em sandbox, com graders objetivos"
   },
   {
-   "id": "m0244",
+   "id": "m0295",
    "variant": "Kimi K3.1 Pro",
    "benchmarkId": "livebench-2-0-geral",
    "reasoning": "não informado",
@@ -4069,7 +4816,7 @@
    "conditions": "Agente em sandbox, com graders objetivos"
   },
   {
-   "id": "m0245",
+   "id": "m0296",
    "variant": "MiniMax-M4",
    "benchmarkId": "livebench-2-0-geral",
    "reasoning": "não informado",
@@ -4081,7 +4828,7 @@
    "conditions": "Agente em sandbox, com graders objetivos"
   },
   {
-   "id": "m0246",
+   "id": "m0297",
    "variant": "Mistral 5 Flash",
    "benchmarkId": "livebench-2-0-geral",
    "reasoning": "não informado",
@@ -4093,7 +4840,7 @@
    "conditions": "Nome no placar: 'Mistral 5 Flash (Preview)'; filtro padrão com navegador; uma execução por suíte; esforço de raciocínio não especificado na tabela; equivalência formal pendente da Parte C"
   },
   {
-   "id": "m0247",
+   "id": "m0298",
    "variant": "Muse Ember 1.1",
    "benchmarkId": "livebench-2-0-geral",
    "reasoning": "não informado",
@@ -4105,7 +4852,7 @@
    "conditions": "Agente em sandbox, com graders objetivos"
   },
   {
-   "id": "m0248",
+   "id": "m0299",
    "variant": "Muse Wonder",
    "benchmarkId": "livebench-2-0-geral",
    "reasoning": "não informado",
@@ -4117,7 +4864,7 @@
    "conditions": "Nome no placar: 'Muse Wonder 1.0'; filtro padrão com navegador; uma execução por suíte; esforço de raciocínio não especificado na tabela; equivalência formal pendente da Parte C (A3 confirma muse-wonder-1.0 distinto de muse-wonder-full-1.0)"
   },
   {
-   "id": "m0249",
+   "id": "m0300",
    "variant": "Qwen4 Max",
    "benchmarkId": "livebench-2-0-geral",
    "reasoning": "não informado",
@@ -4129,7 +4876,7 @@
    "conditions": "Agente em sandbox, com graders objetivos"
   },
   {
-   "id": "m0250",
+   "id": "m0301",
    "variant": "Amazon Ergo",
    "benchmarkId": "livebench-2-0-reasoning",
    "reasoning": "não informado",
@@ -4141,7 +4888,7 @@
    "conditions": "Nome no placar: 'Ergo 1.0'; filtro padrão com navegador; uma execução por suíte; esforço de raciocínio não especificado na tabela; A_capacidades_4_v3: esforço fixo documentado na AWS/HF; equivalência formal pendente da Parte C"
   },
   {
-   "id": "m0251",
+   "id": "m0302",
    "variant": "Claude Fable 5.2",
    "benchmarkId": "livebench-2-0-reasoning",
    "reasoning": "xhigh",
@@ -4153,7 +4900,7 @@
    "conditions": "Agente em sandbox, com graders objetivos"
   },
   {
-   "id": "m0252",
+   "id": "m0303",
    "variant": "Claude Haiku 5.5",
    "benchmarkId": "livebench-2-0-reasoning",
    "reasoning": "não informado",
@@ -4165,7 +4912,7 @@
    "conditions": "Agente em sandbox, com graders objetivos"
   },
   {
-   "id": "m0253",
+   "id": "m0304",
    "variant": "Claude Opus 5.5",
    "benchmarkId": "livebench-2-0-reasoning",
    "reasoning": "não informado",
@@ -4177,7 +4924,7 @@
    "conditions": "Agente em sandbox, com graders objetivos"
   },
   {
-   "id": "m0254",
+   "id": "m0305",
    "variant": "Claude Sonnet 5.5",
    "benchmarkId": "livebench-2-0-reasoning",
    "reasoning": "não informado",
@@ -4189,7 +4936,7 @@
    "conditions": "Agente em sandbox, com graders objetivos"
   },
   {
-   "id": "m0255",
+   "id": "m0306",
    "variant": "DeepSeek V4.1 Flash 1214",
    "benchmarkId": "livebench-2-0-reasoning",
    "reasoning": "não informado",
@@ -4201,7 +4948,7 @@
    "conditions": "Agente em sandbox, com graders objetivos"
   },
   {
-   "id": "m0256",
+   "id": "m0307",
    "variant": "GLM-5.4",
    "benchmarkId": "livebench-2-0-reasoning",
    "reasoning": "não informado",
@@ -4213,7 +4960,7 @@
    "conditions": "Agente em sandbox, com graders objetivos"
   },
   {
-   "id": "m0257",
+   "id": "m0308",
    "variant": "GPT-6 Luna",
    "benchmarkId": "livebench-2-0-reasoning",
    "reasoning": "não informado",
@@ -4225,7 +4972,7 @@
    "conditions": "Agente em sandbox, com graders objetivos"
   },
   {
-   "id": "m0258",
+   "id": "m0309",
    "variant": "GPT-6.1 Terra",
    "benchmarkId": "livebench-2-0-reasoning",
    "reasoning": "não informado",
@@ -4237,7 +4984,7 @@
    "conditions": "Agente em sandbox, com graders objetivos"
   },
   {
-   "id": "m0259",
+   "id": "m0310",
    "variant": "GPT-6.2 Sol",
    "benchmarkId": "livebench-2-0-reasoning",
    "reasoning": "não informado",
@@ -4249,7 +4996,7 @@
    "conditions": "Agente em sandbox, com graders objetivos"
   },
   {
-   "id": "m0260",
+   "id": "m0311",
    "variant": "GPT-6.3 Astra",
    "benchmarkId": "livebench-2-0-reasoning",
    "reasoning": "não informado",
@@ -4261,7 +5008,7 @@
    "conditions": "Agente em sandbox, com graders objetivos"
   },
   {
-   "id": "m0261",
+   "id": "m0312",
    "variant": "Gemini 4 Carbon",
    "benchmarkId": "livebench-2-0-reasoning",
    "reasoning": "não informado",
@@ -4273,7 +5020,7 @@
    "conditions": "Agente em sandbox, com graders objetivos"
   },
   {
-   "id": "m0262",
+   "id": "m0313",
    "variant": "Gemini 4 Hydrogen",
    "benchmarkId": "livebench-2-0-reasoning",
    "reasoning": "não informado",
@@ -4285,7 +5032,7 @@
    "conditions": "Agente em sandbox, com graders objetivos"
   },
   {
-   "id": "m0263",
+   "id": "m0314",
    "variant": "Gemini 4 Neon",
    "benchmarkId": "livebench-2-0-reasoning",
    "reasoning": "não informado",
@@ -4297,7 +5044,7 @@
    "conditions": "Agente em sandbox, com graders objetivos"
   },
   {
-   "id": "m0264",
+   "id": "m0315",
    "variant": "Gemini Helium",
    "benchmarkId": "livebench-2-0-reasoning",
    "reasoning": "não informado",
@@ -4309,7 +5056,7 @@
    "conditions": "Agente em sandbox, com graders objetivos"
   },
   {
-   "id": "m0265",
+   "id": "m0316",
    "variant": "Grok 4.7",
    "benchmarkId": "livebench-2-0-reasoning",
    "reasoning": "não informado",
@@ -4321,7 +5068,7 @@
    "conditions": "Agente em sandbox, com graders objetivos"
   },
   {
-   "id": "m0266",
+   "id": "m0317",
    "variant": "Kimi K3.1 Pro",
    "benchmarkId": "livebench-2-0-reasoning",
    "reasoning": "não informado",
@@ -4333,7 +5080,7 @@
    "conditions": "Agente em sandbox, com graders objetivos"
   },
   {
-   "id": "m0267",
+   "id": "m0318",
    "variant": "MiniMax-M4",
    "benchmarkId": "livebench-2-0-reasoning",
    "reasoning": "não informado",
@@ -4345,7 +5092,7 @@
    "conditions": "Agente em sandbox, com graders objetivos"
   },
   {
-   "id": "m0268",
+   "id": "m0319",
    "variant": "Mistral 5 Flash",
    "benchmarkId": "livebench-2-0-reasoning",
    "reasoning": "não informado",
@@ -4357,7 +5104,7 @@
    "conditions": "Nome no placar: 'Mistral 5 Flash (Preview)'; filtro padrão com navegador; uma execução por suíte; esforço de raciocínio não especificado na tabela; equivalência formal pendente da Parte C"
   },
   {
-   "id": "m0269",
+   "id": "m0320",
    "variant": "Muse Ember 1.1",
    "benchmarkId": "livebench-2-0-reasoning",
    "reasoning": "não informado",
@@ -4369,7 +5116,7 @@
    "conditions": "Agente em sandbox, com graders objetivos"
   },
   {
-   "id": "m0270",
+   "id": "m0321",
    "variant": "Muse Wonder",
    "benchmarkId": "livebench-2-0-reasoning",
    "reasoning": "não informado",
@@ -4381,7 +5128,7 @@
    "conditions": "Nome no placar: 'Muse Wonder 1.0'; filtro padrão com navegador; uma execução por suíte; esforço de raciocínio não especificado na tabela; equivalência formal pendente da Parte C (A3 confirma muse-wonder-1.0 distinto de muse-wonder-full-1.0)"
   },
   {
-   "id": "m0271",
+   "id": "m0322",
    "variant": "Qwen4 Max",
    "benchmarkId": "livebench-2-0-reasoning",
    "reasoning": "não informado",
@@ -4393,7 +5140,7 @@
    "conditions": "Agente em sandbox, com graders objetivos"
   },
   {
-   "id": "m0272",
+   "id": "m0323",
    "variant": "Amazon Ergo",
    "benchmarkId": "livebench-2-0-research",
    "reasoning": "não informado",
@@ -4405,7 +5152,7 @@
    "conditions": "Nome no placar: 'Ergo 1.0'; filtro padrão com navegador; uma execução por suíte; esforço de raciocínio não especificado na tabela; A_capacidades_4_v3: esforço fixo documentado na AWS/HF; equivalência formal pendente da Parte C"
   },
   {
-   "id": "m0273",
+   "id": "m0324",
    "variant": "Claude Fable 5.2",
    "benchmarkId": "livebench-2-0-research",
    "reasoning": "xhigh",
@@ -4417,7 +5164,7 @@
    "conditions": "Agente em sandbox, com graders objetivos"
   },
   {
-   "id": "m0274",
+   "id": "m0325",
    "variant": "Claude Haiku 5.5",
    "benchmarkId": "livebench-2-0-research",
    "reasoning": "não informado",
@@ -4429,7 +5176,7 @@
    "conditions": "Agente em sandbox, com graders objetivos"
   },
   {
-   "id": "m0275",
+   "id": "m0326",
    "variant": "Claude Opus 5.5",
    "benchmarkId": "livebench-2-0-research",
    "reasoning": "não informado",
@@ -4441,7 +5188,7 @@
    "conditions": "Agente em sandbox, com graders objetivos"
   },
   {
-   "id": "m0276",
+   "id": "m0327",
    "variant": "Claude Sonnet 5.5",
    "benchmarkId": "livebench-2-0-research",
    "reasoning": "não informado",
@@ -4453,7 +5200,7 @@
    "conditions": "Agente em sandbox, com graders objetivos"
   },
   {
-   "id": "m0277",
+   "id": "m0328",
    "variant": "DeepSeek V4.1 Flash 1214",
    "benchmarkId": "livebench-2-0-research",
    "reasoning": "não informado",
@@ -4465,7 +5212,7 @@
    "conditions": "Agente em sandbox, com graders objetivos"
   },
   {
-   "id": "m0278",
+   "id": "m0329",
    "variant": "GLM-5.4",
    "benchmarkId": "livebench-2-0-research",
    "reasoning": "não informado",
@@ -4477,7 +5224,7 @@
    "conditions": "Agente em sandbox, com graders objetivos"
   },
   {
-   "id": "m0279",
+   "id": "m0330",
    "variant": "GPT-6 Luna",
    "benchmarkId": "livebench-2-0-research",
    "reasoning": "não informado",
@@ -4489,7 +5236,7 @@
    "conditions": "Agente em sandbox, com graders objetivos"
   },
   {
-   "id": "m0280",
+   "id": "m0331",
    "variant": "GPT-6.1 Terra",
    "benchmarkId": "livebench-2-0-research",
    "reasoning": "não informado",
@@ -4501,7 +5248,7 @@
    "conditions": "Agente em sandbox, com graders objetivos"
   },
   {
-   "id": "m0281",
+   "id": "m0332",
    "variant": "GPT-6.2 Sol",
    "benchmarkId": "livebench-2-0-research",
    "reasoning": "não informado",
@@ -4513,7 +5260,7 @@
    "conditions": "Agente em sandbox, com graders objetivos"
   },
   {
-   "id": "m0282",
+   "id": "m0333",
    "variant": "GPT-6.3 Astra",
    "benchmarkId": "livebench-2-0-research",
    "reasoning": "não informado",
@@ -4525,7 +5272,7 @@
    "conditions": "Agente em sandbox, com graders objetivos"
   },
   {
-   "id": "m0283",
+   "id": "m0334",
    "variant": "Gemini 4 Carbon",
    "benchmarkId": "livebench-2-0-research",
    "reasoning": "não informado",
@@ -4537,7 +5284,7 @@
    "conditions": "Agente em sandbox, com graders objetivos"
   },
   {
-   "id": "m0284",
+   "id": "m0335",
    "variant": "Gemini 4 Hydrogen",
    "benchmarkId": "livebench-2-0-research",
    "reasoning": "não informado",
@@ -4549,7 +5296,7 @@
    "conditions": "Agente em sandbox, com graders objetivos"
   },
   {
-   "id": "m0285",
+   "id": "m0336",
    "variant": "Gemini 4 Neon",
    "benchmarkId": "livebench-2-0-research",
    "reasoning": "não informado",
@@ -4561,7 +5308,7 @@
    "conditions": "Agente em sandbox, com graders objetivos"
   },
   {
-   "id": "m0286",
+   "id": "m0337",
    "variant": "Gemini Helium",
    "benchmarkId": "livebench-2-0-research",
    "reasoning": "não informado",
@@ -4573,7 +5320,7 @@
    "conditions": "Agente em sandbox, com graders objetivos"
   },
   {
-   "id": "m0287",
+   "id": "m0338",
    "variant": "Grok 4.7",
    "benchmarkId": "livebench-2-0-research",
    "reasoning": "não informado",
@@ -4585,7 +5332,7 @@
    "conditions": "Agente em sandbox, com graders objetivos"
   },
   {
-   "id": "m0288",
+   "id": "m0339",
    "variant": "Kimi K3.1 Pro",
    "benchmarkId": "livebench-2-0-research",
    "reasoning": "não informado",
@@ -4597,7 +5344,7 @@
    "conditions": "Agente em sandbox, com graders objetivos"
   },
   {
-   "id": "m0289",
+   "id": "m0340",
    "variant": "MiniMax-M4",
    "benchmarkId": "livebench-2-0-research",
    "reasoning": "não informado",
@@ -4609,7 +5356,7 @@
    "conditions": "Agente em sandbox, com graders objetivos"
   },
   {
-   "id": "m0290",
+   "id": "m0341",
    "variant": "Mistral 5 Flash",
    "benchmarkId": "livebench-2-0-research",
    "reasoning": "não informado",
@@ -4621,7 +5368,7 @@
    "conditions": "Nome no placar: 'Mistral 5 Flash (Preview)'; filtro padrão com navegador; uma execução por suíte; esforço de raciocínio não especificado na tabela; equivalência formal pendente da Parte C"
   },
   {
-   "id": "m0291",
+   "id": "m0342",
    "variant": "Muse Ember 1.1",
    "benchmarkId": "livebench-2-0-research",
    "reasoning": "não informado",
@@ -4633,7 +5380,7 @@
    "conditions": "Agente em sandbox, com graders objetivos"
   },
   {
-   "id": "m0292",
+   "id": "m0343",
    "variant": "Muse Wonder",
    "benchmarkId": "livebench-2-0-research",
    "reasoning": "não informado",
@@ -4645,7 +5392,7 @@
    "conditions": "Nome no placar: 'Muse Wonder 1.0'; filtro padrão com navegador; uma execução por suíte; esforço de raciocínio não especificado na tabela; equivalência formal pendente da Parte C (A3 confirma muse-wonder-1.0 distinto de muse-wonder-full-1.0)"
   },
   {
-   "id": "m0293",
+   "id": "m0344",
    "variant": "Qwen4 Max",
    "benchmarkId": "livebench-2-0-research",
    "reasoning": "não informado",
@@ -4657,7 +5404,7 @@
    "conditions": "Agente em sandbox, com graders objetivos"
   },
   {
-   "id": "m0294",
+   "id": "m0345",
    "variant": "Gemini 4 Argon",
    "benchmarkId": "lvbench-relatado-pelo-provedor",
    "reasoning": "não informado",
@@ -4669,7 +5416,7 @@
    "conditions": "Post oficial Google Blog Brasil; esforço de raciocínio não especificado no resumo"
   },
   {
-   "id": "m0295",
+   "id": "m0346",
    "variant": "Claude Opus 5.5",
    "benchmarkId": "mcp-atlas",
    "reasoning": "não informado",
@@ -4681,7 +5428,7 @@
    "conditions": "Intervalo de confiança no placar: ±2.20"
   },
   {
-   "id": "m0296",
+   "id": "m0347",
    "variant": "Gemini 4 Argon",
    "benchmarkId": "mcp-atlas",
    "reasoning": "não informado",
@@ -4693,7 +5440,7 @@
    "conditions": "Intervalo de confiança no placar: ±1.80"
   },
   {
-   "id": "m0297",
+   "id": "m0348",
    "variant": "Muse Wonder",
    "benchmarkId": "memorybench-relatado-pelo-provedor",
    "reasoning": "max",
@@ -4705,7 +5452,7 @@
    "conditions": "Tabela oficial na página do modelo da Meta; sem data publicada na página (consultado em 2026-12-23)"
   },
   {
-   "id": "m0298",
+   "id": "m0349",
    "variant": "Muse Wonder Full",
    "benchmarkId": "memorybench-relatado-pelo-provedor",
    "reasoning": "max",
@@ -4717,7 +5464,7 @@
    "conditions": "Tabela oficial na página do modelo da Meta; sem data publicada na página (consultado em 2026-12-23)"
   },
   {
-   "id": "m0299",
+   "id": "m0350",
    "variant": "Mistral 5 Flash",
    "benchmarkId": "mistral-hard-real-world-agentic-tasks-relatado-pelo-provedor",
    "reasoning": "não informado",
@@ -4729,7 +5476,7 @@
    "conditions": "Avaliação interna Mistral com rubrica estrita; esforço de raciocínio não especificado no gráfico"
   },
   {
-   "id": "m0300",
+   "id": "m0351",
    "variant": "Mistral 5 Flash",
    "benchmarkId": "mistral-monorepo-prs-relatado-pelo-provedor",
    "reasoning": "não informado",
@@ -4741,7 +5488,7 @@
    "conditions": "Avaliação interna Mistral (código real); esforço de raciocínio não especificado no texto"
   },
   {
-   "id": "m0301",
+   "id": "m0352",
    "variant": "Mistral 5 Flash",
    "benchmarkId": "nvidia-cvdp-limited-context-oss-split-relatado-pelo-provedor",
    "reasoning": "não informado",
@@ -4753,7 +5500,7 @@
    "conditions": "Simuladores EDA open-source (gráfico no post Mistral); esforço de raciocínio não especificado no gráfico"
   },
   {
-   "id": "m0302",
+   "id": "m0353",
    "variant": "Muse Wonder",
    "benchmarkId": "osworld-v2-1-partial-relatado-pelo-provedor",
    "reasoning": "max",
@@ -4765,7 +5512,7 @@
    "conditions": "Tabela oficial na página do modelo da Meta; sem data publicada na página (consultado em 2026-12-23); conferido em 2026-12-24 (página dev.meta.ai/models/muse-wonder datada de 2026-10-12)"
   },
   {
-   "id": "m0303",
+   "id": "m0354",
    "variant": "Muse Wonder Full",
    "benchmarkId": "osworld-v2-1-partial-relatado-pelo-provedor",
    "reasoning": "max",
@@ -4777,7 +5524,7 @@
    "conditions": "Tabela oficial na página do modelo da Meta; sem data publicada na página (consultado em 2026-12-23); conferido em 2026-12-24 (página dev.meta.ai/models/muse-wonder datada de 2026-10-12)"
   },
   {
-   "id": "m0304",
+   "id": "m0355",
    "variant": "Muse Wonder",
    "benchmarkId": "personal-superintelligence-index-relatado-pelo-provedor",
    "reasoning": "max",
@@ -4789,7 +5536,7 @@
    "conditions": "Tabela oficial na página do modelo da Meta; sem data publicada na página (consultado em 2026-12-23); conferido em 2026-12-24 (página dev.meta.ai/models/muse-wonder datada de 2026-10-12)"
   },
   {
-   "id": "m0305",
+   "id": "m0356",
    "variant": "Muse Wonder Full",
    "benchmarkId": "personal-superintelligence-index-relatado-pelo-provedor",
    "reasoning": "max",
@@ -4801,7 +5548,7 @@
    "conditions": "Tabela oficial na página do modelo da Meta; sem data publicada na página (consultado em 2026-12-23); conferido em 2026-12-24 (página dev.meta.ai/models/muse-wonder datada de 2026-10-12)"
   },
   {
-   "id": "m0306",
+   "id": "m0357",
    "variant": "Amazon Ergo",
    "benchmarkId": "programbench-relatado-pelo-provedor",
    "reasoning": "não informado",
@@ -4813,7 +5560,7 @@
    "conditions": "Almost resolved Na tabela: ProgramBench, Almost resolved, Score 23.5 (sem símbolo %). Sem † (execução própria da Amazon)."
   },
   {
-   "id": "m0307",
+   "id": "m0358",
    "variant": "Muse Wonder",
    "benchmarkId": "programbench-relatado-pelo-provedor",
    "reasoning": "max",
@@ -4825,7 +5572,7 @@
    "conditions": "Tabela oficial na página do modelo da Meta; sem data publicada na página (consultado em 2026-12-23)"
   },
   {
-   "id": "m0308",
+   "id": "m0359",
    "variant": "Muse Wonder Full",
    "benchmarkId": "programbench-relatado-pelo-provedor",
    "reasoning": "max",
@@ -4837,7 +5584,7 @@
    "conditions": "Tabela oficial na página do modelo da Meta; sem data publicada na página (consultado em 2026-12-23)"
   },
   {
-   "id": "m0309",
+   "id": "m0360",
    "variant": "Gemini Titanium",
    "benchmarkId": "prompt-injection-red-teaming-relatado-pelo-provedor",
    "reasoning": "não informado",
@@ -4849,7 +5596,7 @@
    "conditions": "Relatório oficial Google Blog (ASR - Attack Success Rate); esforço não especificado por linha no resumo"
   },
   {
-   "id": "m0310",
+   "id": "m0361",
    "variant": "Claude Fable 5.2",
    "benchmarkId": "reference-based-design",
    "reasoning": "xhigh",
@@ -4861,7 +5608,7 @@
    "conditions": ""
   },
   {
-   "id": "m0311",
+   "id": "m0362",
    "variant": "Claude Opus 5.5",
    "benchmarkId": "reference-based-design",
    "reasoning": "max",
@@ -4873,7 +5620,7 @@
    "conditions": ""
   },
   {
-   "id": "m0312",
+   "id": "m0363",
    "variant": "Claude Sonnet 5.5",
    "benchmarkId": "reference-based-design",
    "reasoning": "xhigh",
@@ -4885,7 +5632,7 @@
    "conditions": ""
   },
   {
-   "id": "m0313",
+   "id": "m0364",
    "variant": "GPT-6.2 Sol",
    "benchmarkId": "reference-based-design",
    "reasoning": "max",
@@ -4897,7 +5644,7 @@
    "conditions": ""
   },
   {
-   "id": "m0314",
+   "id": "m0365",
    "variant": "GPT-6.3 Astra",
    "benchmarkId": "reference-based-design",
    "reasoning": "max",
@@ -4909,7 +5656,7 @@
    "conditions": ""
   },
   {
-   "id": "m0315",
+   "id": "m0366",
    "variant": "Gemini 4 Carbon",
    "benchmarkId": "reference-based-design",
    "reasoning": "high",
@@ -4921,7 +5668,7 @@
    "conditions": ""
   },
   {
-   "id": "m0316",
+   "id": "m0367",
    "variant": "Gemini 4 Neon",
    "benchmarkId": "reference-based-design",
    "reasoning": "xhigh",
@@ -4933,7 +5680,7 @@
    "conditions": ""
   },
   {
-   "id": "m0317",
+   "id": "m0368",
    "variant": "Gemini Helium",
    "benchmarkId": "reference-based-design",
    "reasoning": "xhigh",
@@ -4945,7 +5692,7 @@
    "conditions": ""
   },
   {
-   "id": "m0318",
+   "id": "m0369",
    "variant": "Gemini Titanium",
    "benchmarkId": "sec-bench-pro-relatado-pelo-provedor",
    "reasoning": "não informado",
@@ -4957,7 +5704,7 @@
    "conditions": "Relatório oficial Google Blog; esforço não especificado por linha no resumo (relatório geral cita 'highest thinking/reasoning setting' e 'high thinking setting')"
   },
   {
-   "id": "m0319",
+   "id": "m0370",
    "variant": "Gemini Titanium",
    "benchmarkId": "sre-bench-relatado-pelo-provedor",
    "reasoning": "não informado",
@@ -4969,7 +5716,7 @@
    "conditions": "Relatório oficial Google Blog (taxa de sucesso); esforço não especificado por linha no resumo"
   },
   {
-   "id": "m0320",
+   "id": "m0371",
    "variant": "Mistral 5 Flash",
    "benchmarkId": "surge-ai-blind-win-rate-vs-claude-opus-5-5-relatado-pelo-provedor",
    "reasoning": "não informado",
@@ -4981,7 +5728,7 @@
    "conditions": "Revisão cega conduzida por Surge AI; esforço de raciocínio não especificado no texto"
   },
   {
-   "id": "m0321",
+   "id": "m0372",
    "variant": "Mistral 5 Flash",
    "benchmarkId": "surge-ai-blind-win-rate-vs-deepseek-v4-1-flash-1214-relatado-pelo-provedor",
    "reasoning": "não informado",
@@ -4993,7 +5740,7 @@
    "conditions": "Revisão cega conduzida por Surge AI; esforço de raciocínio não especificado no texto"
   },
   {
-   "id": "m0322",
+   "id": "m0373",
    "variant": "Mistral 5 Flash",
    "benchmarkId": "surge-ai-blind-win-rate-vs-kimi-k3-1-pro-relatado-pelo-provedor",
    "reasoning": "não informado",
@@ -5005,7 +5752,7 @@
    "conditions": "Revisão cega conduzida por Surge AI; esforço de raciocínio não especificado no texto"
   },
   {
-   "id": "m0323",
+   "id": "m0374",
    "variant": "Gemini 3.5 Flash-Lite",
    "benchmarkId": "swe-bench-pro-public-relatado-pelo-provedor",
    "reasoning": "não informado",
@@ -5017,7 +5764,7 @@
    "conditions": "Model card oficial Google DeepMind; esforço de raciocínio não especificado no resumo"
   },
   {
-   "id": "m0324",
+   "id": "m0375",
    "variant": "Muse Wonder",
    "benchmarkId": "swe-marathon-relatado-pelo-provedor",
    "reasoning": "max",
@@ -5029,7 +5776,7 @@
    "conditions": "Tabela oficial na página do modelo da Meta; sem data publicada na página (consultado em 2026-12-23)"
   },
   {
-   "id": "m0325",
+   "id": "m0376",
    "variant": "Muse Wonder Full",
    "benchmarkId": "swe-marathon-relatado-pelo-provedor",
    "reasoning": "xhigh",
@@ -5041,7 +5788,7 @@
    "conditions": "Tabela oficial na página do modelo da Meta; sem data publicada na página (consultado em 2026-12-23)"
   },
   {
-   "id": "m0326",
+   "id": "m0377",
    "variant": "Amazon Ergo",
    "benchmarkId": "terminal-bench",
    "reasoning": "max",
@@ -5053,7 +5800,7 @@
    "conditions": "Nome no placar: Amazon Ergo 1.0 (max); agente mini-swe-agent; ±3,8%; versão da suíte não exibida no snippet; A_capacidades_4_v3 documenta esforço de raciocínio fixo na AWS/HF"
   },
   {
-   "id": "m0327",
+   "id": "m0378",
    "variant": "Gemini 3.5 Flash-Lite",
    "benchmarkId": "terminal-bench-2-1-relatado-pelo-provedor",
    "reasoning": "não informado",
@@ -5065,7 +5812,33 @@
    "conditions": "Model card oficial Google DeepMind; agente/harness Terminus-2; esforço de raciocínio não especificado no resumo"
   },
   {
-   "id": "m0328",
+   "variant": "Claude Opus 5.5",
+   "benchmarkId": "terminal-bench-4-0",
+   "reasoning": "max",
+   "score": 64.8,
+   "unit": "%",
+   "date": "2026-09-22",
+   "sourceUrl": "https://www.tbench.ai/?version=4.0",
+   "independence": "Terceiro independente",
+   "tool": "claude-code",
+   "conditions": "Ferramenta: Claude Code. ±3.1%, Sep 22 2026, 8.0B tokens, $4.7k suite",
+   "id": "m0379"
+  },
+  {
+   "variant": "Claude Sonnet 5.5",
+   "benchmarkId": "terminal-bench-4-0",
+   "reasoning": "max",
+   "score": 61.8,
+   "unit": "%",
+   "date": "2026-09-28",
+   "sourceUrl": "https://www.tbench.ai/?version=4.0",
+   "independence": "Terceiro independente",
+   "tool": "claude-code",
+   "conditions": "Ferramenta: Claude Code. ±2.9%, Sep 28 2026",
+   "id": "m0380"
+  },
+  {
+   "id": "m0381",
    "variant": "Muse Wonder",
    "benchmarkId": "terminal-bench-4-0-aa-relatado-pelo-provedor",
    "reasoning": "max",
@@ -5077,7 +5850,7 @@
    "conditions": "Tabela oficial na página do modelo da Meta; sem data publicada na página (consultado em 2026-12-23)"
   },
   {
-   "id": "m0329",
+   "id": "m0382",
    "variant": "Muse Wonder Full",
    "benchmarkId": "terminal-bench-4-0-aa-relatado-pelo-provedor",
    "reasoning": "max",
@@ -5089,7 +5862,7 @@
    "conditions": "Tabela oficial na página do modelo da Meta; sem data publicada na página (consultado em 2026-12-23)"
   },
   {
-   "id": "m0330",
+   "id": "m0383",
    "variant": "Amazon Ergo",
    "benchmarkId": "terminal-bench-4-0-relatado-pelo-provedor",
    "reasoning": "não informado",
@@ -5101,7 +5874,72 @@
    "conditions": "pass@1 No cartão-resumo aparece 46.2% (#1 U.S. open-weights). Na tabela principal aparece pass@1, 46.2 (sem símbolo %). Sem † (execução própria da Amazon)."
   },
   {
-   "id": "m0331",
+   "variant": "Claude Fable 5.2",
+   "benchmarkId": "terminal-bench-4-1",
+   "reasoning": "max",
+   "score": 65.8,
+   "unit": "%",
+   "date": "2026-11-09",
+   "sourceUrl": "https://www.tbench.ai/",
+   "independence": "Terceiro independente",
+   "tool": "claude-code",
+   "conditions": "Ferramenta: Claude Code. ±2.8%, Nov 9 2026",
+   "id": "m0384"
+  },
+  {
+   "variant": "Claude Opus 5.5",
+   "benchmarkId": "terminal-bench-4-1",
+   "reasoning": "max",
+   "score": 65.8,
+   "unit": "%",
+   "date": "2026-09-22",
+   "sourceUrl": "https://www.tbench.ai/",
+   "independence": "Terceiro independente",
+   "tool": "claude-code",
+   "conditions": "Ferramenta: Claude Code. ±3.1%, Sep 22 2026, 8.0B tokens, $4.7k suite",
+   "id": "m0385"
+  },
+  {
+   "variant": "Claude Sonnet 5.5",
+   "benchmarkId": "terminal-bench-4-1",
+   "reasoning": "max",
+   "score": 63.9,
+   "unit": "%",
+   "date": "2026-09-28",
+   "sourceUrl": "https://www.tbench.ai/",
+   "independence": "Terceiro independente",
+   "tool": "claude-code",
+   "conditions": "Ferramenta: Claude Code. ±3.0%, Sep 28 2026, 19.4B tokens, $7.3k suite",
+   "id": "m0386"
+  },
+  {
+   "variant": "GPT-6.2 Astra",
+   "benchmarkId": "terminal-bench-4-1",
+   "reasoning": "max",
+   "score": 62.1,
+   "unit": "%",
+   "date": "2026-11-17",
+   "sourceUrl": "https://www.tbench.ai/",
+   "independence": "Terceiro independente",
+   "tool": "codex",
+   "conditions": "Ferramenta: OpenAI Codex (Codex). ±2.3%, Nov 17 2026",
+   "id": "m0387"
+  },
+  {
+   "variant": "Gemini 4 Carbon",
+   "benchmarkId": "terminal-bench-4-1",
+   "reasoning": "high",
+   "score": 64.5,
+   "unit": "%",
+   "date": "2026-10-28",
+   "sourceUrl": "https://www.tbench.ai/",
+   "independence": "Terceiro independente",
+   "tool": "antigravity",
+   "conditions": "Ferramenta: Google Antigravity (Antigravity CLI). ±3.2%, Oct 28 2026, 3.8B tokens, $1.4k suite",
+   "id": "m0388"
+  },
+  {
+   "id": "m0389",
    "variant": "Amazon Ergo",
    "benchmarkId": "terminal-bench-science-0-1-relatado-pelo-provedor",
    "reasoning": "não informado",
@@ -5113,7 +5951,7 @@
    "conditions": "pass@1 Na página aparece como Terminal-Bench Science 0.1, #4, pass@1, Ergo 21.3 (sem símbolo %). Sem † no Ergo (execução própria da Amazon)."
   },
   {
-   "id": "m0332",
+   "id": "m0390",
    "variant": "Gemini 3.8 Flash",
    "benchmarkId": "text-arena",
    "reasoning": "high",
@@ -5125,7 +5963,7 @@
    "conditions": "Ranking #14 de 431; ±4; 108.650 votos"
   },
   {
-   "id": "m0333",
+   "id": "m0391",
    "variant": "Gemini 4 Argon",
    "benchmarkId": "text-arena",
    "reasoning": "high",
@@ -5137,7 +5975,7 @@
    "conditions": "rank #3 of 433; IC ±5; 44.426 votos; confirmado 1523 (1514 é Gemini 4 Neon xHigh #4 e Muse Wonder Max #5)"
   },
   {
-   "id": "m0334",
+   "id": "m0392",
    "variant": "Muse Wonder",
    "benchmarkId": "text-arena",
    "reasoning": "max",
@@ -5149,7 +5987,7 @@
    "conditions": "Max Posição #5 de 433 modelos (rank spread 3–6). Score 1,514 ± 5. Votos: 25,614. Ranking updated Dec 20, 2026."
   },
   {
-   "id": "m0335",
+   "id": "m0393",
    "variant": "Muse Wonder",
    "benchmarkId": "vals-finance-agent-v2-relatado-pelo-provedor",
    "reasoning": "max",
@@ -5161,7 +5999,7 @@
    "conditions": "Tabela oficial na página do modelo da Meta; sem data publicada na página (consultado em 2026-12-23)"
   },
   {
-   "id": "m0336",
+   "id": "m0394",
    "variant": "Muse Wonder Full",
    "benchmarkId": "vals-finance-agent-v2-relatado-pelo-provedor",
    "reasoning": "max",
@@ -5173,7 +6011,7 @@
    "conditions": "Tabela oficial na página do modelo da Meta; sem data publicada na página (consultado em 2026-12-23)"
   },
   {
-   "id": "m0337",
+   "id": "m0395",
    "variant": "Claude Fable 5.2",
    "benchmarkId": "webdev-arena",
    "reasoning": "xhigh",
@@ -5185,7 +6023,7 @@
    "conditions": ""
   },
   {
-   "id": "m0338",
+   "id": "m0396",
    "variant": "Claude Opus 5.5",
    "benchmarkId": "webdev-arena",
    "reasoning": "max",
@@ -5197,7 +6035,7 @@
    "conditions": ""
   },
   {
-   "id": "m0339",
+   "id": "m0397",
    "variant": "Claude Sonnet 5.5",
    "benchmarkId": "webdev-arena",
    "reasoning": "xhigh",
@@ -5209,7 +6047,7 @@
    "conditions": ""
   },
   {
-   "id": "m0340",
+   "id": "m0398",
    "variant": "GPT-6.2 Sol",
    "benchmarkId": "webdev-arena",
    "reasoning": "max",
@@ -5221,7 +6059,7 @@
    "conditions": ""
   },
   {
-   "id": "m0341",
+   "id": "m0399",
    "variant": "GPT-6.3 Astra",
    "benchmarkId": "webdev-arena",
    "reasoning": "max",
@@ -5233,7 +6071,7 @@
    "conditions": ""
   },
   {
-   "id": "m0342",
+   "id": "m0400",
    "variant": "Gemini 4 Argon",
    "benchmarkId": "webdev-arena",
    "reasoning": "high",
@@ -5245,7 +6083,7 @@
    "conditions": "Ranking #24 de 176; ±8; 7.984 votos"
   },
   {
-   "id": "m0343",
+   "id": "m0401",
    "variant": "Gemini 4 Carbon",
    "benchmarkId": "webdev-arena",
    "reasoning": "high",
@@ -5257,7 +6095,7 @@
    "conditions": ""
   },
   {
-   "id": "m0344",
+   "id": "m0402",
    "variant": "Gemini 4 Neon",
    "benchmarkId": "webdev-arena",
    "reasoning": "xhigh",
@@ -5269,7 +6107,7 @@
    "conditions": ""
   },
   {
-   "id": "m0345",
+   "id": "m0403",
    "variant": "Gemini Helium",
    "benchmarkId": "webdev-arena",
    "reasoning": "xhigh",
@@ -5281,7 +6119,7 @@
    "conditions": ""
   },
   {
-   "id": "m0346",
+   "id": "m0404",
    "variant": "Mistral 5 Flash",
    "benchmarkId": "webdev-arena",
    "reasoning": "max",
@@ -5293,7 +6131,7 @@
    "conditions": "Ranking #32 de 175; ±15; 2.042 votos (distinto do card overview #33 em 2026-12-23)"
   },
   {
-   "id": "m0347",
+   "id": "m0405",
    "variant": "Muse Wonder Full",
    "benchmarkId": "webdev-arena",
    "reasoning": "max",
@@ -5305,7 +6143,7 @@
    "conditions": "Max Placar geral: posição #17 de 176 modelos (rank spread 13–19). Score 1,722 ± 14. Votos: 2,024. Ranking updated Dec 21, 2026."
   },
   {
-   "id": "m0348",
+   "id": "m0406",
    "variant": "Claude Fable 5.2",
    "benchmarkId": "work-index",
    "reasoning": "max",
@@ -5317,7 +6155,7 @@
    "conditions": ""
   },
   {
-   "id": "m0349",
+   "id": "m0407",
    "variant": "Claude Opus 5.5",
    "benchmarkId": "work-index",
    "reasoning": "max",
@@ -5329,7 +6167,7 @@
    "conditions": ""
   },
   {
-   "id": "m0350",
+   "id": "m0408",
    "variant": "Claude Sonnet 5.5",
    "benchmarkId": "work-index",
    "reasoning": "max",
@@ -5341,7 +6179,7 @@
    "conditions": ""
   },
   {
-   "id": "m0351",
+   "id": "m0409",
    "variant": "GPT-6.3 Astra",
    "benchmarkId": "work-index",
    "reasoning": "max",
@@ -5353,7 +6191,7 @@
    "conditions": ""
   },
   {
-   "id": "m0352",
+   "id": "m0410",
    "variant": "Gemini 4 Carbon",
    "benchmarkId": "work-index",
    "reasoning": "high",
@@ -5365,7 +6203,7 @@
    "conditions": ""
   },
   {
-   "id": "m0353",
+   "id": "m0411",
    "variant": "Gemini 4 Neon",
    "benchmarkId": "work-index",
    "reasoning": "xhigh",
@@ -5377,7 +6215,7 @@
    "conditions": ""
   },
   {
-   "id": "m0354",
+   "id": "m0412",
    "variant": "Gemini Helium",
    "benchmarkId": "work-index",
    "reasoning": "xhigh",
@@ -8056,6 +8894,62 @@
    "boardUrl": "https://arena.ai/leaderboard/image/text-to-image",
    "category": "Imagem e vídeo",
    "benchmarkIds": []
+  },
+  {
+   "task": "Programação com agentes",
+   "benchmark": "Artificial Analysis Coding Agent Index",
+   "version": "v2.1",
+   "benchmarkId": "aa-coding-agent-index-v2-1",
+   "whatItMeasures": "Indice composto de peso igual por 3 benchmarks: FrontierCode-AA 2.0 (132 tarefas de engenharia de software da Cognition, implementadas pela Artificial Analysis), Terminal-Bench 4.1 (66 tarefas de uso agentico de terminal do Laude Institute) e SWE-Atlas-QnA-AA (124 tarefas de Q&A tecnico da Scale AI, avaliacao ajustada pela Artificial Analysis). Tambem mede custo medio de API por tarefa (USD), tempo ativo medio (wall ",
+   "scale": "0-100 (media de peso igual de 3 benchmarks; maior e melhor; exibido como inteiro nas paginas oficiais)",
+   "methodologyUrl": "https://artificialanalysis.ai/agents/coding-agents",
+   "boardUrl": "https://artificialanalysis.ai/agents/coding-agents",
+   "category": "Programação e engenharia de software",
+   "benchmarkIds": [
+    "aa-coding-agent-index-v2-1"
+   ]
+  },
+  {
+   "task": "Programação com agentes",
+   "benchmark": "FrontierCode Leaderboard",
+   "version": "2.0",
+   "benchmarkId": "frontiercode-leaderboard-2-0",
+   "whatItMeasures": "Mantido pela Cognition (tambem criadora do Devin — potencial conflito de interesse do mantenedor). Avalia 'mergeability': se o mantenedor realmente faria merge do PR. Cada tarefa combina um brief escrito pelo mantenedor com criterios de revisao definidos por revisores; juiz de modelo zera execucoes sinalizadas por obter/buscar solucao na internet (Flag rate). Cada linha exibe o par Modelo + Harness no melhor nivel de",
+   "scale": "0-100% (Score: agregado ponderado dos itens da rubrica; solucoes que falham criterios bloqueantes ou sao sinalizadas por uso indevido de internet recebem 0; tam",
+   "methodologyUrl": "https://cognition.com/frontiercode",
+   "boardUrl": "https://cognition.com/frontiercode",
+   "category": "Programação e engenharia de software",
+   "benchmarkIds": [
+    "frontiercode-leaderboard-2-0"
+   ]
+  },
+  {
+   "task": "Programação com agentes",
+   "benchmark": "Terminal-Bench",
+   "version": "4.1",
+   "benchmarkId": "terminal-bench-4-1",
+   "whatItMeasures": "Placar oficial Terminal-Bench (tbench.ai). A versao 4.1 (09/11/2026) atualizou verificadores da 4.0 para maior confiabilidade e resistencia a reward hacking (44 tarefas executam codigo do agente durante verificacao e passaram a rodar isoladas em worker), sem alterar os ambientes voltados ao agente; todas as 35 pontuacoes reavaliadas permaneceram dentro dos ICs de 95% originais da 4.0. Cada linha lista Model, Agent e ",
+   "scale": "0-100% (taxa de resolucao ± IC de 95%; tambem exibe tokens totais e custo total da suite; maior e melhor)",
+   "methodologyUrl": "https://www.tbench.ai/",
+   "boardUrl": "https://www.tbench.ai/",
+   "category": "Programação e engenharia de software",
+   "benchmarkIds": [
+    "terminal-bench-4-1"
+   ]
+  },
+  {
+   "task": "Programação com agentes",
+   "benchmark": "Terminal-Bench",
+   "version": "4.0",
+   "benchmarkId": "terminal-bench-4-0",
+   "whatItMeasures": "Versao anterior do placar oficial Terminal-Bench (tbench.ai/?version=4.0), cujos verificadores foram endurecidos na v4.1 (09/11/2026). Inclui apenas as linhas com nota percentual retornadas diretamente de tbench.ai.",
+   "scale": "0-100% (taxa de resolucao ± IC de 95%; tambem exibe tokens totais e custo total da suite; maior e melhor)",
+   "methodologyUrl": "https://www.tbench.ai/?version=4.0",
+   "boardUrl": "https://www.tbench.ai/?version=4.0",
+   "category": "Programação e engenharia de software",
+   "benchmarkIds": [
+    "terminal-bench-4-0"
+   ]
   }
  ],
  "revision": 4,
@@ -8071,5 +8965,1046 @@
   "Aplicativos para celular",
   "Imagem e vídeo",
   "Capacidade geral e alinhamento"
- ]
+ ],
+ "tools": [
+  {
+   "id": "antigravity",
+   "name": "Google Antigravity",
+   "formerName": "",
+   "company": "Google",
+   "kind": "app/editor com agente, agente de terminal (CLI), extensões de IDE, app móvel e agentes remotos na nuvem",
+   "userChoosesModel": "sim",
+   "modelsListed": [
+    "Gemini Neon",
+    "Gemini Carbon",
+    "Gemini Helium",
+    "Gemini Hydrogen",
+    "Gemini Argon",
+    "Gemini 3.8 Flash",
+    "Gemini 3.7 Flash",
+    "Gemini 3.6 Flash",
+    "Gemini 3.1 Pro",
+    "Claude Sonnet 5.5 (thinking)",
+    "Claude Opus 5.5 (thinking)",
+    "Orchestrator (planejador: Gemini Neon, Gemini Carbon, Gemini Argon ou Claude Opus 5.5; executor: Gemini Helium, Gemini Hydrogen, Gemini Neon ou Claude Sonnet 5.5)"
+   ],
+   "modelsInCatalog": [
+    "Claude Opus 5.5",
+    "Claude Sonnet 5.5",
+    "Gemini 3.8 Flash",
+    "Gemini 4 Argon",
+    "Gemini 4 Carbon",
+    "Gemini 4 Hydrogen",
+    "Gemini 4 Neon",
+    "Gemini Helium"
+   ],
+   "modelsPartial": false,
+   "systems": [
+    "macOS 13 (Ventura) ou posterior (Apple Silicon ou Intel 64 bits)",
+    "Windows 10 (64 bits) ou Windows 11 (x64 e ARM64)",
+    "Linux (glibc >= 2.28, glibcxx >= 3.4.25)",
+    "ChromeOS / Googlebook OS",
+    "Android 14 ou posterior",
+    "Web (navegador moderno, Remote Agents em antigravity.google.com)",
+    "Extensões: VS Code 1.90+, IDEs IntelliJ 2026.2.1+, Android Studio (ACP), Visual Studio 2026 (17.8+), Zed 0.140.0+, Xcode 27 beta 6+, Eclipse 2026-06+"
+   ],
+   "localFiles": "sim",
+   "internet": "sim",
+   "plans": [
+    {
+     "name": "Free ($0/mês)",
+     "free": true,
+     "limit": "Basic weekly rate limits (valor numérico não informado no trecho oficial); em docs/models inclui Gemini Helium e Hydrogen; página ?app=antigravity lista outra tabela com Gemini 3.8/3.7/3.6 Flash, 3.1 Pro, Claude Sonnet & Opus 4.6 e gpt-oss-120b",
+     "url": "https://antigravity.google/pricing?app=antigravity"
+    },
+    {
+     "name": "Google AI Plus (preço não exibido nos trechos oficiais)",
+     "free": false,
+     "limit": "Não especificado nos trechos oficiais; em docs/models inclui Gemini Helium e Hydrogen (sem Neon, Carbon ou Claude 5.5)",
+     "url": "https://antigravity.google/docs/models/"
+    },
+    {
+     "name": "Google AI Pro ($19.99/mês)",
+     "free": false,
+     "limit": "Cotas maiores renovadas a cada 5 horas (limite numérico não informado no trecho oficial); inclui Gemini Neon, Carbon, Helium, Hydrogen, Orchestrator e Claude Sonnet/Opus 5.5 (thinking) em planos pagos",
+     "url": "https://antigravity.google/pricing/"
+    },
+    {
+     "name": "Google AI Ultra (a partir de $99.99/mês)",
+     "free": false,
+     "limit": "Rate limits mais generosos e pool flexível de créditos de IA (cotas numéricas exatas não exibidas nos trechos oficiais)",
+     "url": "https://antigravity.google/pricing/"
+    },
+    {
+     "name": "Gemini Team Standard ($20/assento/mês anual; $25/assento/mês mensal)",
+     "free": false,
+     "limit": "Cotas de equipe (valor numérico não exibido no trecho oficial); modelos de terceiros opcionais como pay-as-you-go via créditos pré-pagos",
+     "url": "https://antigravity.google/pricing/"
+    },
+    {
+     "name": "Gemini Team Premium ($100/assento/mês anual; $125/assento/mês mensal)",
+     "free": false,
+     "limit": "5x mais uso que Team Standard; modelos de terceiros opcionais como pay-as-you-go via créditos pré-pagos",
+     "url": "https://antigravity.google/pricing/"
+    },
+    {
+     "name": "Pay as you go ($0/assento)",
+     "free": false,
+     "limit": "Cobrança por consumo com créditos pré-pagos (Workspace ou Enterprise)",
+     "url": "https://antigravity.google/pricing/"
+    },
+    {
+     "name": "Gemini Enterprise (a partir de $30/assento/mês anual)",
+     "free": false,
+     "limit": "Créditos de assento em pool ou pay-as-you-go; modelos de terceiros habilitados pelo admin e cobrados por token em 4 níveis de thinking",
+     "url": "https://antigravity.google/pricing/"
+    }
+   ],
+   "status": "",
+   "officialUrl": "https://antigravity.google/docs/getting-started/",
+   "pricingUrl": "https://antigravity.google/pricing/",
+   "sourceDate": "",
+   "sourceDateNote": "",
+   "gaps": [
+    "preço mensal do plano Google AI Plus",
+    "limites numéricos exatos de uso/taxa (Free semanal, Pro janela de 5h, Ultra créditos e Team Standard)",
+    "reconciliação da divergência entre listas de modelos do plano Free em docs/models/ vs. pricing?app=antigravity",
+    "dataDaFonte (data oficial de publicação/atualização das páginas)"
+   ],
+   "profile": true
+  },
+  {
+   "id": "claude-code",
+   "name": "Claude Code",
+   "formerName": "",
+   "company": "Anthropic",
+   "kind": "agente de terminal (CLI), extensões de IDE (VS Code e JetBrains), app desktop e app web",
+   "userChoosesModel": "sim",
+   "modelsListed": [
+    "Claude Fable 5.2 (claude-fable-5-2; alias fable; requer v2.1.321+)",
+    "Claude Fable 5.1 (requer v2.1.257+)",
+    "Claude Fable 5 (em sessões Claude apps gateway)",
+    "Claude Opus 5.5 (claude-opus-5-5)",
+    "Claude Opus 4.8 (claude-opus-4-8)",
+    "Claude Opus 4.7 (claude-opus-4-7)",
+    "Claude Opus 4.6 (claude-opus-4-6)",
+    "Claude Opus 4.5 (claude-opus-4-5)",
+    "Claude Sonnet 5.5",
+    "Claude Sonnet 5",
+    "Claude Sonnet 4.6 (claude-sonnet-4-6)",
+    "Claude Sonnet 4.5 (claude-sonnet-4-5-20250929)",
+    "Claude Haiku 5.5 (claude-haiku-5-5; requer v2.1.293+)",
+    "Claude Haiku 4.5",
+    "Aliases e modos: opusplan, best, sonnet[1m], opus[1m], advisor tool"
+   ],
+   "modelsInCatalog": [
+    "Claude Fable 5.1",
+    "Claude Fable 5.2",
+    "Claude Haiku 5.5",
+    "Claude Opus 5.5",
+    "Claude Sonnet 5.5"
+   ],
+   "modelsPartial": false,
+   "systems": [
+    "macOS 13.0+ (Intel e Apple Silicon)",
+    "Windows 10 1809+ / Windows Server 2019+ (x64 e ARM64; nativo via PowerShell/CMD ou WSL)",
+    "Linux: Ubuntu 20.04+, Debian 10+, Alpine Linux 3.19+ (e pacotes apt/dnf/apk em Debian, Fedora, RHEL e Alpine; app desktop em beta para Ubuntu/Debian)",
+    "Web (navegador, sessões na nuvem)",
+    "Extensões: VS Code e JetBrains"
+   ],
+   "localFiles": "sim",
+   "internet": "sim",
+   "plans": [
+    {
+     "name": "Free ($0/mês)",
+     "free": true,
+     "limit": "Não inclui acesso ao Claude Code (documentado expressamente em claude.com/pricing e code.claude.com/docs/pt/setup)",
+     "url": "https://claude.com/pricing"
+    },
+    {
+     "name": "Pro ($20/mês mensal; $17/mês anual com $200 cobrados antecipadamente)",
+     "free": false,
+     "limit": "Cota base 1x a cada 5 horas e 1x por semana (volume numérico não publicado); inclui usage credits; Fable via usage credits",
+     "url": "https://claude.com/pricing"
+    },
+    {
+     "name": "Max ($100/mês)",
+     "free": false,
+     "limit": "5x uso do Pro a cada 5 horas e por semana; Fable até 50% do limite semanal; $100/mês em créditos de API na Claude Platform",
+     "url": "https://claude.com/pricing"
+    },
+    {
+     "name": "Ultra ($200/mês)",
+     "free": false,
+     "limit": "Sem limite de 5 horas (sujeito à nota de rodapé do site); 10x uso do Pro por semana; Fable até 50% do limite semanal; $200/mês em créditos de API",
+     "url": "https://claude.com/pricing"
+    },
+    {
+     "name": "Team Standard ($25/assento/mês mensal; $20/assento/mês anual)",
+     "free": false,
+     "limit": "Mais uso que Pro (volume numérico não publicado no trecho)",
+     "url": "https://claude.com/pricing"
+    },
+    {
+     "name": "Team Premium ($125/assento/mês mensal; $100/assento/mês anual)",
+     "free": false,
+     "limit": "5x mais uso que assento Standard",
+     "url": "https://claude.com/pricing"
+    },
+    {
+     "name": "Enterprise ($20/assento/mês + impostos anual, mín. 20 assentos, mais uso em tarifas API)",
+     "free": false,
+     "limit": "Cobrança de uso por API conforme modelo e tarefa; admins definem limites de gasto por usuário/org",
+     "url": "https://claude.com/pricing"
+    },
+    {
+     "name": "Console / APIs de terceiros (Anthropic API, Amazon Bedrock, Google Cloud Agent Platform, Microsoft Foundry)",
+     "free": false,
+     "limit": "Cobrança por tokens no provedor (ex. API Anthropic: Fable 5.2 $8/$40 MTok, Opus 5.5 $4/$20 MTok, Sonnet 5.5 $2/$10 MTok, Haiku 5.5 a partir de $0.10/$0.50 MTok)",
+     "url": "https://platform.claude.com/docs/en/models/overview"
+    }
+   ],
+   "status": "",
+   "officialUrl": "https://code.claude.com/docs/en/overview",
+   "pricingUrl": "https://claude.com/pricing",
+   "sourceDate": "",
+   "sourceDateNote": "",
+   "gaps": [
+    "volume numérico exato das cotas base (janelas de 5h/semanal no Pro e valor exato de 'Mais uso que Pro' no Team Standard)",
+    "confirmação nominal de Claude Opus 5.6 e Claude Sonnet 5.6 dentro da documentação específica do Claude Code",
+    "dataDaFonte (data oficial de publicação/atualização das páginas)"
+   ],
+   "profile": true
+  },
+  {
+   "id": "codex",
+   "name": "OpenAI Codex",
+   "formerName": "",
+   "company": "OpenAI",
+   "kind": "agente de terminal (CLI), extensão de IDE, SDK, app desktop e cliente web/nuvem (ChatGPT)",
+   "userChoosesModel": "nao encontrado",
+   "modelsListed": [],
+   "modelsInCatalog": [],
+   "modelsPartial": false,
+   "systems": [
+    "macOS",
+    "Linux",
+    "WSL",
+    "Windows nativo"
+   ],
+   "localFiles": "sim",
+   "internet": "sim",
+   "plans": [
+    {
+     "name": "ChatGPT Plus (US$ 20/mês)",
+     "free": false,
+     "limit": "Cotas exatas por janela de 5h/semana e valor por crédito não encontrados nos trechos oficiais; outras faixas (Free, Go, Pro $200/$500) não confirmadas em página oficial OpenAI",
+     "url": "https://openai.com/pt-BR/codex/"
+    },
+    {
+     "name": "ChatGPT Pro (US$ 100/mês)",
+     "free": false,
+     "limit": "Cotas exatas por janela de 5h/semana e valor por crédito não encontrados nos trechos oficiais",
+     "url": "https://openai.com/pt-BR/codex/"
+    },
+    {
+     "name": "ChatGPT Business (US$ 20/usuário/mês anual, mín. 2 licenças)",
+     "free": false,
+     "limit": "Cotas exatas por janela de 5h/semana e valor por crédito não encontrados nos trechos oficiais",
+     "url": "https://openai.com/pt-BR/codex/"
+    },
+    {
+     "name": "API (CLI, SDK ou extensão de IDE)",
+     "free": false,
+     "limit": "Sem recursos em nuvem (code review GitHub, Slack etc.); disponibilidade de modelos segue a API da conta; tarifas não exibidas nos trechos oficiais",
+     "url": "https://developers.openai.com/codex/pricing"
+    }
+   ],
+   "status": "",
+   "officialUrl": "https://developers.openai.com/codex/models",
+   "pricingUrl": "https://developers.openai.com/codex/pricing",
+   "sourceDate": "",
+   "sourceDateNote": "",
+   "gaps": [
+    "lista oficial nominal de modelos permitidos (modelosPermitidos)",
+    "confirmação oficial de se o usuário escolhe o modelo manualmente (usuarioEscolheModelo)",
+    "planos Free, Go ($8), Pro $200/$500, cotas exatas por janela de 5h/semana, valor por crédito e tarifas de API em página oficial OpenAI",
+    "dataDaFonte (data oficial de atualização das páginas)"
+   ],
+   "profile": true
+  },
+  {
+   "id": "github-copilot",
+   "name": "GitHub Copilot",
+   "formerName": "",
+   "company": "GitHub",
+   "kind": "extensão de IDE, agente de terminal (CLI), app desktop, SDK e serviço na nuvem (github.com e GitHub Mobile)",
+   "userChoosesModel": "sim",
+   "modelsListed": [
+    "GPT-6.3 Astra",
+    "GPT-6.2 Astra",
+    "GPT-6.2 Sol",
+    "GPT-6.1 Terra",
+    "GPT-5 mini",
+    "Claude Fable 5.2",
+    "Claude Fable 5.1",
+    "Haiku 4.5",
+    "Opus (versão exata não exibida no trecho de planos)",
+    "Copilot Fusion (modos Fast, Standard, High, Max — roteamento/seleção de modelo)"
+   ],
+   "modelsInCatalog": [
+    "Claude Fable 5.1",
+    "Claude Fable 5.2",
+    "GPT-6.1 Terra",
+    "GPT-6.2 Astra",
+    "GPT-6.2 Sol",
+    "GPT-6.3 Astra"
+   ],
+   "modelsPartial": true,
+   "systems": [
+    "Linux",
+    "macOS",
+    "Windows (PowerShell e WSL para CLI; app desktop e IDEs)",
+    "IDEs: VS Code, Visual Studio, JetBrains, Eclipse, Xcode",
+    "Web e Mobile (github.com e GitHub Mobile)"
+   ],
+   "localFiles": "sim",
+   "internet": "sim",
+   "plans": [
+    {
+     "name": "Free ($0/mês)",
+     "free": true,
+     "limit": "2.000 completions/mês; modelos de entrada (Haiku 4.5, GPT-5 mini e outros) e Fusion Standard; inclui CLI e agent mode",
+     "url": "https://github.com/features/copilot/plans"
+    },
+    {
+     "name": "Pro ($10/usuário/mês)",
+     "free": false,
+     "limit": "Completions e next edit suggestions ilimitados; $15/mês em créditos totais (1 AI credit = $0,01 USD); inclui seleção de modelos e agentes de terceiros (Claude Code e Codex)",
+     "url": "https://github.com/features/copilot/plans"
+    },
+    {
+     "name": "Pro+ ($39/usuário/mês)",
+     "free": false,
+     "limit": "4x+ uso incluído vs. Pro; $70/mês em créditos totais; inclui modelos premium (como Opus) e Fusion Standard, High e Max",
+     "url": "https://github.com/features/copilot/plans"
+    },
+    {
+     "name": "Max ($100/usuário/mês)",
+     "free": false,
+     "limit": "2,9x+ uso incluído vs. Pro+; $200/mês em créditos totais; acesso prioritário a novos modelos e recursos",
+     "url": "https://github.com/features/copilot/plans"
+    },
+    {
+     "name": "Business / Enterprise (preços não exibidos nos trechos oficiais)",
+     "free": false,
+     "limit": "Administradores definem limites de uso e se uso adicional pago é permitido",
+     "url": "https://github.com/features/copilot"
+    }
+   ],
+   "status": "",
+   "officialUrl": "https://github.com/features/copilot",
+   "pricingUrl": "https://github.com/features/copilot/plans",
+   "sourceDate": "",
+   "sourceDateNote": "",
+   "gaps": [
+    "tabela completa supported-models (incluindo versão exata de Opus e modelos além dos 8 nomes retornados)",
+    "preços oficiais em USD dos planos Business e Enterprise",
+    "dataDaFonte (data oficial de atualização das páginas)"
+   ],
+   "profile": true
+  },
+  {
+   "id": "grok-build",
+   "name": "Grok Build",
+   "formerName": "Cursor",
+   "company": "SpaceXSI",
+   "kind": "editor/app desktop com agente (Agents Window), agente de terminal (TUI/CLI), SDK, app mobile e agentes na nuvem",
+   "userChoosesModel": "parcial",
+   "modelsListed": [
+    "Composer 2.5",
+    "Composer 2.5 (Fast)",
+    "Grok 4.5",
+    "Grok 4.5 (Fast)",
+    "Grok 4.6",
+    "Grok 4.6 (Fast)",
+    "Grok 4.7",
+    "Grok 4.7 (Fast)",
+    "Grok 4.7 500k",
+    "Grok 4.7 500k (Fast)",
+    "Claude Fable 5.2",
+    "Claude Haiku 5.5",
+    "Claude Opus 5.5",
+    "Claude Opus 5.6",
+    "Claude Sonnet 5.5",
+    "Claude Sonnet 5.6",
+    "Gemini 3.1 Pro",
+    "Gemini 3.8 Flash",
+    "Gemini 4 Argon",
+    "Gemini 4 Carbon",
+    "Gemini 4 Hydrogen",
+    "Gemini 4 Neon",
+    "Gemini Helium",
+    "GPT-6 Astra",
+    "GPT-6 Luna",
+    "GPT-6 Sol",
+    "GPT-6.1 Sol",
+    "GPT-6.1 Terra",
+    "GPT-6.2 Astra",
+    "GPT-6.2 Sol",
+    "GPT-6.3 Astra",
+    "Muse Ember 1.1",
+    "Muse Wonder"
+   ],
+   "modelsInCatalog": [
+    "Claude Fable 5.2",
+    "Claude Haiku 5.5",
+    "Claude Opus 5.5",
+    "Claude Opus 5.6",
+    "Claude Sonnet 5.5",
+    "Claude Sonnet 5.6",
+    "GPT-6 Astra",
+    "GPT-6 Luna",
+    "GPT-6.1 Terra",
+    "GPT-6.2 Astra",
+    "GPT-6.2 Sol",
+    "GPT-6.3 Astra",
+    "Gemini 3.8 Flash",
+    "Gemini 4 Argon",
+    "Gemini 4 Carbon",
+    "Gemini 4 Hydrogen",
+    "Gemini 4 Neon",
+    "Gemini Helium",
+    "Grok 4.7",
+    "Muse Ember 1.1",
+    "Muse Wonder"
+   ],
+   "modelsPartial": false,
+   "systems": [
+    "macOS (Apple Silicon ou Intel)",
+    "Windows (app desktop; CLI via PowerShell ou WSL)",
+    "Linux (x86_64 ou arm64, glibc >= 2.28; Alpine/musl não suportado na CLI; AppImage/apt/dnf no desktop)",
+    "iOS / Mobile"
+   ],
+   "localFiles": "sim",
+   "internet": "sim",
+   "plans": [
+    {
+     "name": "Free ($0/mês)",
+     "free": true,
+     "limit": "Uso limitado em Agent, Chat e Tab com modelos first-party (Grok e Composer); cota numérica não publicada",
+     "url": "https://grok.com/pricing"
+    },
+    {
+     "name": "Plus ($8/mês ou $80/ano, sem impostos)",
+     "free": false,
+     "limit": "Pool semanal base para modelos first-party (Grok 4.7/4.6/4.5 e Composer 2.5); modelos de terceiros cobrados separadamente por token",
+     "url": "https://docs.grok.com/build/agents-window/help/account-and-billing/pricing"
+    },
+    {
+     "name": "Premium ($30/mês ou $300/ano, sem impostos)",
+     "free": false,
+     "limit": "4x uso do Plus; inclui cloud agents, automations, AI code review e hosting via Origin; modelos de terceiros cobrados separadamente",
+     "url": "https://grok.com/pricing"
+    },
+    {
+     "name": "Super ($100/mês ou $1.000/ano, sem impostos)",
+     "free": false,
+     "limit": "15x uso do Plus; modelos de terceiros cobrados separadamente",
+     "url": "https://grok.com/pricing"
+    },
+    {
+     "name": "Ultra ($200/mês ou $2.000/ano, sem impostos)",
+     "free": false,
+     "limit": "50x uso do Plus; modelos de terceiros cobrados separadamente",
+     "url": "https://grok.com/pricing"
+    },
+    {
+     "name": "Teams ($30, $100 ou $200/assento/mês)",
+     "free": false,
+     "limit": "Uso conforme tier do assento; modelos de terceiros cobrados por token; planos legados anteriores (Hobby, Start ₹649/mês Índia, Pro $20, Pro+ $60, Ultra $200, Teams Standard $40, Teams Premium $120) seguem ativos apenas para assinantes antigos",
+     "url": "https://docs.grok.com/build/agents-window/help/account-and-billing/pricing"
+    }
+   ],
+   "status": "Antes chamado Cursor.",
+   "officialUrl": "https://grok.com/product/build",
+   "pricingUrl": "https://grok.com/pricing",
+   "sourceDate": "2026-12-08",
+   "sourceDateNote": "2026-12-08 (docs CLI overview); 2026-11-23 (docs pricing e models-and-pricing)",
+   "gaps": [
+    "cota numérica exata do pool semanal de modelos first-party nos planos Free, Plus, Premium, Super, Ultra e Teams"
+   ],
+   "profile": true
+  },
+  {
+   "id": "devin-desktop",
+   "name": "Devin Desktop",
+   "formerName": "Windsurf",
+   "company": "Cognition",
+   "kind": "editor/IDE com agente local (Devin Local), agente de terminal (Devin CLI), plugins para JetBrains (Windsurf Plugins) e agentes na nuvem (Devin Cloud)",
+   "userChoosesModel": "sim",
+   "modelsListed": [],
+   "modelsInCatalog": [],
+   "modelsPartial": false,
+   "systems": [
+    "macOS (OS X Yosemite ou posterior; Apple Silicon e Intel; .dmg e .zip)",
+    "Windows 10 ou posterior (x64 e ARM64)",
+    "Linux (glibc >= 2.28, glibcxx >= 3.4.25 — ex. Ubuntu 20+, Debian 10+, Fedora 36+, RHEL 8+; .tar.gz, .deb e .rpm)"
+   ],
+   "localFiles": "sim",
+   "internet": "nao encontrado",
+   "plans": [
+    {
+     "name": "Free ($0/mês)",
+     "free": true,
+     "limit": "Cota leve para programar com agentes (valor numérico não publicado); disponibilidade limitada de modelos; inline edits e Tab completions ilimitados",
+     "url": "https://devin.ai/pricing"
+    },
+    {
+     "name": "Free with ChatGPT ($0)",
+     "free": true,
+     "limit": "Oferta gratuita usando plano ChatGPT (sem cartão); $200 em crédito Cloud por 30 dias; acesso a Devin Bots; requer GitHub conectado; máquina Linux padrão",
+     "url": "https://devin.ai/pricing"
+    },
+    {
+     "name": "Pro ($20/mês)",
+     "free": false,
+     "limit": "Cotas ampliadas (valor numérico não publicado), incluindo modelos de fronteira de OpenAI, Claude, Gemini e SpaceXAI; Free SWE model (nome de versão não exibido no trecho oficial); agentes na nuvem (Devin Cloud); uso extra cobrado a preço de API; até 150 sessões simultâneas (2 no modo Free); permite usar plano ChatGPT",
+     "url": "https://devin.ai/pricing"
+    },
+    {
+     "name": "Max ($200/mês)",
+     "free": false,
+     "limit": "Tudo do Pro com cotas significativamente maiores (valor numérico não publicado); acesso a Devin Bots; até 150 sessões simultâneas (4 no modo Free); permite usar plano ChatGPT",
+     "url": "https://devin.ai/pricing"
+    },
+    {
+     "name": "Teams ($80/mês, preço fixo para até 100 membros)",
+     "free": false,
+     "limit": "Sem cobrança por assento; assinatura somada a créditos compartilhados on-demand (recarga pelo admin); controles de custo em 3 níveis; SAML/OIDC SSO; até 150 sessões simultâneas (2 no modo Free) por usuário; permite usar plano ChatGPT",
+     "url": "https://devin.ai/pricing"
+    },
+    {
+     "name": "Enterprise (preço sob consulta)",
+     "free": false,
+     "limit": "Membros e sessões simultâneas ilimitados; SCIM, controles centralizados de admin, teamspace isolation, VPC e suporte dedicado",
+     "url": "https://devin.ai/pricing"
+    }
+   ],
+   "status": "Antes chamado Windsurf.",
+   "officialUrl": "https://docs.devin.ai/desktop/getting-started",
+   "pricingUrl": "https://devin.ai/pricing",
+   "sourceDate": "2026-12-24",
+   "sourceDateNote": "2026-12-24 (docs/desktop/models, tabela de preços de modelos ref. 2026-11-09)",
+   "gaps": [
+    "lista nominal exata de modelos permitidos e versão exata do 'Free SWE model' do plano Pro",
+    "cotas numéricas exatas de uso dos planos Free, Pro e Max e preço oficial do plano Enterprise (sob consulta)",
+    "confirmação explícita de acesso à internet pelo agente local (acessaInternet)"
+   ],
+   "profile": true
+  },
+  {
+   "id": "opencode",
+   "name": "OpenCode",
+   "formerName": "",
+   "company": "Anomaly",
+   "kind": "agente de código open source de terminal (CLI/TUI e modo automação opencode run), servidor local e app desktop (abas, diffs e navegador embutido)",
+   "userChoosesModel": "sim",
+   "modelsListed": [
+    "Amazon Ergo 1.0",
+    "Claude Fable 5.2",
+    "Claude Fable 5.1",
+    "Claude Haiku 5.5",
+    "Claude Opus 5.5",
+    "Claude Sonnet 5.5",
+    "DeepSeek V4 Pro",
+    "DeepSeek V4.1 Flash 1214",
+    "DeepSeek V4.1 Flash 1214 Fast",
+    "DeepSeek V4.1 Flash 1214 Ultra Fast",
+    "Gemini 3.5 Flash Lite",
+    "Gemini 3.8 Flash",
+    "Gemini Helium",
+    "GLM-5.3",
+    "GLM-5.3 Fast",
+    "GLM-5.3-Flash",
+    "GPT-5.1 Codex Mini",
+    "GPT-5.3 Codex",
+    "GPT-5.3 Codex Spark",
+    "GPT-5.4 Mini",
+    "GPT-5.4 Nano",
+    "GPT-5.5",
+    "GPT-5.5 Pro",
+    "GPT-5.6 Terra",
+    "GPT-6 Luna",
+    "GPT-6.1 Sol",
+    "GPT-6.2 Sol",
+    "GPT-6.3 Astra",
+    "Grok 4.7",
+    "Grok Build 0.1",
+    "Kimi K3",
+    "Kimi K3.1 Pro",
+    "Kimi K3.1 Pro Fast",
+    "MiniMax-M3",
+    "Mistral Large 4",
+    "Muse Ember 1.1",
+    "Muse Spark 1.3",
+    "Muse Wonder",
+    "Qwen3.6 Plus",
+    "Qwen3.8 Flash",
+    "Qwen3.8 Max",
+    "Qwen3.8 Omni Flash"
+   ],
+   "modelsInCatalog": [
+    "Claude Fable 5.1",
+    "Claude Fable 5.2",
+    "Claude Haiku 5.5",
+    "Claude Opus 5.5",
+    "Claude Sonnet 5.5",
+    "DeepSeek V4.1 Flash 1214",
+    "GLM-5.3 Flash",
+    "GPT-6 Luna",
+    "GPT-6.2 Sol",
+    "GPT-6.3 Astra",
+    "Gemini 3.5 Flash-Lite",
+    "Gemini 3.8 Flash",
+    "Gemini Helium",
+    "Grok 4.7",
+    "Kimi K3.1 Pro",
+    "Muse Ember 1.1",
+    "Muse Spark 1.3",
+    "Muse Wonder"
+   ],
+   "modelsPartial": false,
+   "systems": [
+    "macOS",
+    "Windows",
+    "Linux"
+   ],
+   "localFiles": "sim",
+   "internet": "sim",
+   "plans": [
+    {
+     "name": "Cliente open source / provedores externos e locais ($0 pelo OpenCode)",
+     "free": true,
+     "limit": "Sem taxa do OpenCode; conecta-se a provedores próprios, assinaturas existentes (ChatGPT, Google AI Ultra, GitHub Copilot), Amazon Bedrock, Google Vertex, OpenCode Go (planos abaixo) e Ollama local; cota depende do provedor",
+     "url": "https://opencode.ai/docs/providers/"
+    },
+    {
+     "name": "OpenCode Go ($10/mês)",
+     "free": false,
+     "limit": "Janelas rolantes de 5h (20%) e semanal (50%) do limite mensal em dólar por modelo; tabela individualizada completa por modelo truncada no gráfico oficial",
+     "url": "https://opencode.ai/console/go"
+    },
+    {
+     "name": "OpenCode Go Plus ($40/mês)",
+     "free": false,
+     "limit": "Janelas rolantes de 5h (20%) e semanal (50%) do limite mensal em dólar por modelo; tabela individualizada completa por modelo truncada no gráfico oficial",
+     "url": "https://opencode.ai/console/go"
+    },
+    {
+     "name": "OpenCode Go Teams ($20/membro/mês)",
+     "free": false,
+     "limit": "Janelas rolantes de 5h (20%) e semanal (50%) do limite mensal em dólar por modelo; tabela individualizada completa por modelo truncada no gráfico oficial",
+     "url": "https://opencode.ai/console/go"
+    },
+    {
+     "name": "OpenCode Console Models (pay-as-you-go por tokens)",
+     "free": false,
+     "limit": "Cobrança por 1M tokens (entrada/saída; exemplos da tabela oficial): Claude Fable 5.2 $8.00/$40.00, Opus 5.5 $4.00/$20.00, Sonnet 5.5 $2.00/$10.00, Haiku 5.5 $0.10/$0.50, GPT-6.3 Astra $8.00/$40.00, GPT-6.2 Sol $2.00/$10.00, Gemini 3.8 Flash $0.75/$3.75, Gemini Helium $1.50/$7.50, DeepSeek V4.1 Flash 1214 $0.30/$1.20 lista ($0.12/$0.48 com 60% off), GLM-5.3 $1.40/$4.40 lista ($0.56/$1.76 com 60% off)",
+     "url": "https://opencode.ai/console/models"
+    }
+   ],
+   "status": "",
+   "officialUrl": "https://opencode.ai/",
+   "pricingUrl": "https://opencode.ai/console/models",
+   "sourceDate": "",
+   "sourceDateNote": "",
+   "gaps": [
+    "tabela completa individualizada de cotas mensais em dólar e estimativa de requisições/5h por modelo do OpenCode Go",
+    "dataDaFonte (data oficial de atualização das páginas)"
+   ],
+   "profile": true
+  },
+  {
+   "id": "cline",
+   "name": "Cline",
+   "formerName": "",
+   "company": "Cline",
+   "kind": "agente open source: extensão de IDE (VS Code e JetBrains), agente de terminal (CLI), app desktop, SDK e Kanban web",
+   "userChoosesModel": "sim",
+   "modelsListed": [
+    "DeepSeek V4.1 Flash 1017 (cline-pass/deepseek-v4.1-flash-1017)",
+    "DeepSeek V4.1 Flash (cline-pass/deepseek-v4.1-flash)",
+    "DeepSeek V4 Pro (cline-pass/deepseek-v4-pro)",
+    "GLM 5.3 Flash (cline-pass/glm-5.3-flash)",
+    "GLM 5.3 (cline-pass/glm-5.3)",
+    "Kimi K3.1 Pro (cline-pass/kimi-k3.1-pro)",
+    "Kimi K3 (cline-pass/kimi-k3)",
+    "Muse Spark 1.3 Contributor (cline-pass/muse-spark-1.3-contributor)",
+    "MiniMax M3.1 Flash (cline-pass/minimax-m3.1-flash)",
+    "MiniMax M3 (cline-pass/minimax-m3)",
+    "MiMo V2.6 Pro (cline-pass/mimo-v2.6-pro)",
+    "MiMo V2.6 Flash (cline-pass/mimo-v2.6-flash)",
+    "Qwen3.7 Max (cline-pass/qwen3.7-max)",
+    "Qwen3.7 Plus (cline-pass/qwen3.7-plus)",
+    "Qwen3.8 Max (cline-pass/qwen3.8-max)",
+    "openrouter/free (via OpenRouter BYOK)",
+    "Modelos locais via Ollama ou LM Studio"
+   ],
+   "modelsInCatalog": [
+    "DeepSeek V4.1 Flash 1017",
+    "GLM-5.3 Flash",
+    "Kimi K3.1 Pro",
+    "MiMo V2.6 Pro",
+    "MiMo-V2.6-Flash",
+    "MiniMax M3.1 Flash"
+   ],
+   "modelsPartial": false,
+   "systems": [
+    "Windows, macOS e Linux (via CLI npm i -g cline, extensão VS Code/Cursor/Windsurf, plugin JetBrains — IntelliJ IDEA, PyCharm, WebStorm, GoLand etc. — e app desktop; versões mínimas de SO não exibidas nos trechos)"
+   ],
+   "localFiles": "sim",
+   "internet": "sim",
+   "plans": [
+    {
+     "name": "Open Source / BYOK / Modelos locais ($0 pelo Cline)",
+     "free": true,
+     "limit": "Sem taxa do Cline; funciona com OpenRouter (inclui openrouter/free com limite diário do provedor), Vercel AI Gateway ou modelos locais via Ollama/LM Studio",
+     "url": "https://docs.cline.bot/joining-replit"
+    },
+    {
+     "name": "ClinePass ($9.99/mês — encerrando em 15/01/2027)",
+     "free": false,
+     "limit": "Novas assinaturas fechadas em 16/12/2026; 2–5x o limite de taxa de API padrão em modelos abertos selecionados (janelas rolante de 5h, semanal e mensal); sem renovação automática; cupom de 1 mês de Replit Core para assinantes",
+     "url": "https://docs.cline.bot/getting-started/clinepass"
+    },
+    {
+     "name": "Cline créditos usage-billing (encerrando em 15/01/2027)",
+     "free": false,
+     "limit": "Novas compras encerradas em 16/12/2026; saldos existentes funcionam até 15/01/2027; tarefas Cline Cloud descontinuadas",
+     "url": "https://docs.cline.bot/joining-replit"
+    },
+    {
+     "name": "Cline Teams / Enterprise (encerrando em 15/01/2027)",
+     "free": false,
+     "limit": "Compras ativas de Teams reembolsadas automaticamente (acesso até 15/01/2027); clientes Enterprise contatados separadamente",
+     "url": "https://docs.cline.bot/joining-replit"
+    }
+   ],
+   "status": "Os planos pagos diretos encerram em 15/01/2027 (integração com a Replit); novas assinaturas fecharam em 16/12/2026.",
+   "officialUrl": "https://docs.cline.bot/cline-overview",
+   "pricingUrl": "https://docs.cline.bot/joining-replit",
+   "sourceDate": "2026-12-16",
+   "sourceDateNote": "2026-12-16 (encerramento de novos cadastros e vendas documentado em cline.bot e docs.cline.bot/joining-replit)",
+   "gaps": [
+    "versões mínimas de sistema operacional (Windows, macOS e Linux)",
+    "condições pós-15/01/2027 para clientes Enterprise e migração definitiva após a integração com a Replit"
+   ],
+   "profile": true
+  },
+  {
+   "id": "kiro",
+   "name": "Kiro",
+   "formerName": "",
+   "company": "",
+   "kind": "editor/IDE com agente, agente de terminal (Kiro CLI 3.0), Kiro Crew, app web e mobile",
+   "userChoosesModel": "sim",
+   "modelsListed": [
+    "Auto (roteamento automático)",
+    "Claude Sonnet 4.5",
+    "Claude Haiku 4.5",
+    "Claude Sonnet 4.6",
+    "GPT-5.6 Sol",
+    "GPT-5.6 Terra",
+    "GPT-5.6 Luna",
+    "GPT 6 Luna (somente Enterprise)",
+    "GPT 6.2 Astra (somente Enterprise)",
+    "Claude Fable 5.2 (somente Enterprise)",
+    "Claude Fable 5.1 (somente Enterprise)"
+   ],
+   "modelsInCatalog": [
+    "Claude Fable 5.1",
+    "Claude Fable 5.2",
+    "GPT-6 Luna",
+    "GPT-6.2 Astra"
+   ],
+   "modelsPartial": false,
+   "systems": [
+    "macOS",
+    "Windows 11 (PowerShell)",
+    "Linux (glibc 2.34+ ou variante musl)",
+    "Web (navegador moderno)",
+    "Mobile (Android 10 ou posterior)"
+   ],
+   "localFiles": "sim",
+   "internet": "sim",
+   "plans": [
+    {
+     "name": "Kiro Free ($0/mês)",
+     "free": true,
+     "limit": "50 créditos/mês (perpétuo); Claude Sonnet 4.5, Claude Haiku 4.5 e modelos open-weight (nomes não listados no trecho) com limites; add-on credits indisponíveis",
+     "url": "https://kiro.dev/pricing/"
+    },
+    {
+     "name": "Kiro Pro ($20/usuário/mês)",
+     "free": false,
+     "limit": "1.000 créditos/mês (cobrados fracionados a partir de 0,01 crédito por multiplicador do modelo — ex. Sonnet 4.6 1,3x vs. Auto, GPT-5.6 Luna 0,6x/1,2x, Terra 2,2x/4,4x, Sol 4,4x/8,8x); add-on credits a $0,04/crédito; 500 trial credits (validade 12 meses) + resto do mês grátis no 1º upgrade",
+     "url": "https://kiro.dev/docs/billing/"
+    },
+    {
+     "name": "Kiro Pro+ ($40/usuário/mês)",
+     "free": false,
+     "limit": "2.000 créditos/mês; modelos premium; add-on credits a $0,04/crédito",
+     "url": "https://kiro.dev/docs/billing/"
+    },
+    {
+     "name": "Kiro Pro Max ($100/mês)",
+     "free": false,
+     "limit": "5.000 créditos/mês; modelos premium; add-on credits a $0,04/crédito",
+     "url": "https://kiro.dev/pricing/"
+    },
+    {
+     "name": "Kiro Power ($200/mês)",
+     "free": false,
+     "limit": "10.000 créditos/mês; modelos premium; add-on credits a $0,04/crédito",
+     "url": "https://kiro.dev/pricing/"
+    },
+    {
+     "name": "Teams e Enterprises ($20/assento/mês)",
+     "free": false,
+     "limit": "500 créditos/assento/mês em pool compartilhado (mín. 2 assentos); créditos adicionais a $0,04/crédito; em GovCloud ~20% mais caro e sem Free tier",
+     "url": "https://kiro.dev/pricing/"
+    }
+   ],
+   "status": "",
+   "officialUrl": "https://kiro.dev/docs/models/",
+   "pricingUrl": "https://kiro.dev/pricing/",
+   "sourceDate": "2026-12-24",
+   "sourceDateNote": "2026-12-24 (docs/models); 2026-12-17 (docs/cli); 2026-11-01 (docs/billing)",
+   "gaps": [
+    "razão social/entidade legal formal declarada em termos de serviço (constam AWS Cookie Notice, AWS Privacy Notice e blog oficial da AWS, sem frase legal literal no trecho)",
+    "nomes exatos dos modelos open-weight incluídos no plano Kiro Free"
+   ],
+   "profile": true
+  },
+  {
+   "id": "zed",
+   "name": "Zed",
+   "formerName": "",
+   "company": "Zed Industries",
+   "kind": "editor com agente nativo (Zed Agent), suporte a External Agents via ACP (Claude, Codex, OpenCode, Copilot, Cursor, Pi Coding Agent etc.) e Terminal Threads",
+   "userChoosesModel": "sim",
+   "modelsListed": [],
+   "modelsInCatalog": [],
+   "modelsPartial": false,
+   "systems": [
+    "macOS 12.0+ (Intel x86_64 ou Apple Silicon aarch64)",
+    "Windows 10 (1903+) ou Windows 11 (22H2+), 64 bits (x64 ou Arm64, GPU DirectX 11)",
+    "Linux (x86_64 ou aarch64, Vulkan 1.3)",
+    "FreeBSD (compilação a partir do código-fonte; sem download oficial)"
+   ],
+   "localFiles": "sim",
+   "internet": "sim",
+   "plans": [
+    {
+     "name": "Personal ($0/mês — gratuito para sempre)",
+     "free": true,
+     "limit": "Chaves próprias e agentes externos via ACP; detalhes adicionais não exibidos nos trechos oficiais",
+     "url": "https://zed.dev/pricing"
+    },
+    {
+     "name": "Pro ($10/mês)",
+     "free": false,
+     "limit": "Trial de 14 dias com $5 em GPT-6 Luna; edit predictions ilimitadas; $5 em tokens incluídos; excedente a preço de API +10%",
+     "url": "https://zed.dev/pricing"
+    },
+    {
+     "name": "Business ($30/assento/mês)",
+     "free": false,
+     "limit": "Camada de governança sobre o uso individual; edit predictions ilimitadas; políticas de modelos de IA por org, governança de dados, visibilidade unificada de gastos e RBAC; External Agents via ACP não são cobrados pelo Zed",
+     "url": "https://zed.dev/pricing"
+    }
+   ],
+   "status": "",
+   "officialUrl": "https://zed.dev/docs/ai/agent-panel",
+   "pricingUrl": "https://zed.dev/pricing",
+   "sourceDate": "",
+   "sourceDateNote": "",
+   "gaps": [
+    "lista nominal exata dos modelos Zed-hosted incluídos no plano Pro",
+    "dataDaFonte (data oficial de atualização das páginas)"
+   ],
+   "profile": true
+  },
+  {
+   "id": "jetbrains-air",
+   "name": "JetBrains Air",
+   "formerName": "",
+   "company": "JetBrains",
+   "kind": "plataforma de orquestração de agentes integrada a IDEs JetBrains (IntelliJ IDEA, PyCharm, WebStorm, Rider, CLion, RustRover, GoLand, PhpStorm, RubyMine, DataGrip), Air CLI e agentes na nuvem (air.jetbrains.cloud)",
+   "userChoosesModel": "sim",
+   "modelsListed": [],
+   "modelsInCatalog": [],
+   "modelsPartial": false,
+   "systems": [
+    "macOS",
+    "Windows",
+    "Linux",
+    "Web / Nuvem (air.jetbrains.cloud; exige assinatura JetBrains AI; app móvel anunciado até fim de 2026)"
+   ],
+   "localFiles": "sim",
+   "internet": "nao encontrado",
+   "plans": [
+    {
+     "name": "Sessões locais com assinatura própria do agente ($0 de plano JetBrains AI)",
+     "free": true,
+     "limit": "Sem plano JetBrains AI exigido para sessões locais (ex. Claude Code via terminal/aba no IDE); cada provedor mantém seu preço e limites próprios",
+     "url": "https://www.jetbrains.com/air/ides/"
+    },
+    {
+     "name": "Basic (Free)",
+     "free": true,
+     "limit": "Gerenciamento básico, cobrança centralizada, limites de gasto e analytics; consome AI credits vindos de licenças (All Products Pack/dotUltimate), trials, grants ou pacotes pré-pagos (validade 12 meses); sem políticas de modelo, BYOK centralizado, MCP gerenciado ou agentes ACP gerenciados",
+     "url": "https://www.jetbrains.com/help/air/plans-and-pricing.html"
+    },
+    {
+     "name": "Business ($20/assento/mês)",
+     "free": false,
+     "limit": "Assento AI + AI credits (tarifas padrão de API sem markup) ou BYOK direto; inclui gestão de modelos/agentes, BYOK gerenciado, MCP centralizado, agentes ACP, Analytics API e suporte 24/7; trial de 30 dias se elegível",
+     "url": "https://www.jetbrains.com/help/air/plans-and-pricing.html"
+    },
+    {
+     "name": "Enterprise (sob consulta)",
+     "free": false,
+     "limit": "Tudo do Business + implantações híbridas, audit logs de IA, Workspaces, SSO/SCIM e SLA prioritário",
+     "url": "https://www.jetbrains.com/help/air/plans-and-pricing.html"
+    }
+   ],
+   "status": "",
+   "officialUrl": "https://www.jetbrains.com/air/ides/",
+   "pricingUrl": "https://www.jetbrains.com/help/air/plans-and-pricing.html",
+   "sourceDate": "2026-12-22",
+   "sourceDateNote": "2026-12-22 (plans-and-pricing.html); 2026-12-18 (cli-quickstart.html); 2026-12-09 (cli-supported-agents-and-features.html)",
+   "gaps": [
+    "lista individual de IDs de modelos (a documentação retornada lista agentes/provedores roteados, não modelos individuais)",
+    "preço oficial do plano Enterprise (sob consulta) e confirmação explícita de acesso à internet do agente (acessaInternet)"
+   ],
+   "profile": true
+  },
+  {
+   "id": "antigravity-sdk",
+   "name": "Google Antigravity SDK",
+   "company": "Google",
+   "surfaceOf": "antigravity",
+   "profile": false,
+   "plans": [],
+   "gaps": [],
+   "status": "Superfície com medições próprias nos placares; as notas dela não valem para Google Antigravity e vice-versa."
+  },
+  {
+   "id": "devin-cli",
+   "name": "Devin CLI",
+   "company": "Cognition",
+   "surfaceOf": "devin-desktop",
+   "profile": false,
+   "plans": [],
+   "gaps": [],
+   "status": "Superfície com medições próprias nos placares; as notas dela não valem para Devin Desktop e vice-versa."
+  }
+ ],
+ "toolEffects": [
+  {
+   "benchmark": "SWE-bench Verified",
+   "version": "",
+   "model": "Claude 4.5 Opus medium",
+   "toolA": "live-SWE-agent",
+   "scoreA": 79.2,
+   "toolB": "mini-SWE-agent",
+   "scoreB": 74.4,
+   "boardUrl": "https://www.swebench.com/",
+   "isolatesTool": true,
+   "selfReported": false,
+   "note": "Diferenca de 4,80 pontos percentuais (escala 0-100%, taxa de resolucao). Mesmo modelo e mesmo nivel de esforco ('medium') no placar oficial SWE-bench Verified: live-SWE-agent (2025-12-15, rank 2, custo nao informado no trecho) marcou 79,20% contra 74,40% do mini-SWE-agent (2025-11-24, rank 20, custo $0.72 no trecho). Para contexto, Claude 4.5 Opus high com mini-SWE-agent marcou 76,80% (2026-02-17, $0.75) no mesmo placar. Limite: trechos da busca nao exibem intervalo de confianca nem numero de tentativas."
+  },
+  {
+   "benchmark": "SWE-bench Verified",
+   "version": "",
+   "model": "Claude 4 Sonnet",
+   "toolA": "EPAM AI/Run Developer Agent",
+   "scoreA": 76.8,
+   "toolB": "mini-SWE-agent (v1.0.0)",
+   "scoreB": 64.93,
+   "boardUrl": "https://www.swebench.com/",
+   "isolatesTool": false,
+   "selfReported": false,
+   "note": "Diferenca grande de 11,87 pontos percentuais (escala 0-100%). Mesmo nome de modelo ('Claude 4 Sonnet') no placar oficial SWE-bench Verified: EPAM AI/Run Developer Agent (data 2025-08-04 no Results Viewer) marcou 76,80% contra 64,93% do mini-SWE-agent v1.0.0 (2025-07-26, rank 63, custo $0.37 no trecho). Limite: o trecho nao informa nivel de esforco/thinking, numero de tentativas ou se houve diferenca de ambiente/orcamento entre a submissao da EPAM e o scaffold mini-SWE-agent."
+  },
+  {
+   "benchmark": "SWE-bench Pro",
+   "version": "Public Set (731 tarefas)",
+   "model": "Claude Opus 4.5 (claude-opus-4-5-20251101)",
+   "toolA": "Auggie CLI (Augment Code)",
+   "scoreA": 51.8,
+   "toolB": "SWE-Agent (scaffold padrao da Scale AI, conforme identificado pela Augment Code)",
+   "scoreB": 45.89,
+   "boardUrl": "https://labs.scale.com/leaderboard/swe_bench_pro",
+   "isolatesTool": false,
+   "selfReported": true,
+   "note": "Diferenca de 5,91 pontos percentuais (escala 0-100%), acima do topo do intervalo informado pela Scale AI (45,89 ± 3,60%, topo em 49,49%). SEPARACAO DE FONTE: 45,89% e medicao independente publicada pela Scale AI (tabela oficial nao exibe coluna de ferramenta no trecho; o nome 'SWE-Agent' vem do post da Augment Code). Ja 51,80% e autorreportado pela fornecedora da ferramenta (Augment Code, 2026-02-04, atualizado em 2026-06-18), sem intervalo de confianca no trecho. O mesmo post relata que o Auggie resolveu 15 problemas a mais que o Cursor e 17 a mais que o Claude Code nas mesmas 731 tarefas, mas os percentuais exatos de Cursor e Claude Code nao apareceram nos trechos diretos da pagina oficial (so em terceiros) e nao foram incluidos como nota."
+  },
+  {
+   "benchmark": "Android Bench",
+   "version": "2.0",
+   "model": "Gemini 4 Neon",
+   "toolA": "antigravity-cli",
+   "scoreA": 33.3,
+   "toolB": "antigravity-sdk",
+   "scoreB": 26.0,
+   "boardUrl": "https://developer.android.com/bench",
+   "isolatesTool": false,
+   "selfReported": false,
+   "note": "RESSALVA IMPORTANTE (NAO ISOLA A FERRAMENTA): alem de trocar o agente (antigravity-cli no placar atual vs. antigravity-sdk no arquivo de 2026-11-25), mudou tambem o nivel de esforco (xhigh vs. high), e os intervalos de confianca se sobrepoem amplamente (18,0-48,0% com custo medio $1139.2 e latencia 25,6 h vs. 12,0-40,7% com custo $624.0 e latencia 25,3 h). Incluido apenas para registrar que o placar oficial informa o par Modelo - Agente em cada linha; nao serve como prova isolada do efeito da ferramenta. Padrao semelhante ocorre com Gemini 4 Hydrogen: 28,7% (antigravity-cli, xhigh, CI 14,7-43,3%) vs. 21,3% (antigravity-sdk, high, CI 9,3-33,3%)."
+  },
+  {
+   "benchmark": "Artificial Analysis Coding Agent Index",
+   "version": "v2.1 (composto: FrontierCode-AA 2.0 [132 tarefas], Terminal-Bench 4.1 [66 tarefas], SWE-Atlas-QnA-AA [124 tarefas]; 3 tentativas/tarefa)",
+   "model": "GLM-5.3-Flash (Max) e GPT-6 Luna (Max)",
+   "toolA": "Claude Code / Codex (comparacao oficial Harness Comparisons)",
+   "scoreA": null,
+   "toolB": "Demais harnesses testados (ex.: OpenCode, Codex, Claude Code)",
+   "scoreB": null,
+   "boardUrl": "https://artificialanalysis.ai/agents/coding-agents",
+   "isolatesTool": false,
+   "selfReported": false,
+   "note": "EVIDENCIA METODOLOGICA CONFIRMADA, MAS SEM NOTAS NUMERICAS NOS TRECHOS OFICIAIS: a Artificial Analysis confirma na pagina oficial e na metodologia (https://artificialanalysis.ai/methodology/coding-agents-benchmarking) que roda exatamente os mesmos modelos (GLM-5.3-Flash e GPT-6 Luna, ambos em esforco maximo) em multiplos harnesses de agente usando configuracoes padrao/publicadas, e documenta qualitativamente em https://artificialanalysis.ai/pt/agents/coding-agents/codex que o GLM-5.3-Flash apresenta raciocinio telegrafico no harness do Codex. Porem, as notas numericas ficam dentro de grafico interativo e nao apareceram nos trechos diretos de artificialanalysis.ai (so em blog de terceiro citando AA em 2026-12-07). Pela regra 1, as notas ficaram null ate abertura direta da pagina oficial."
+  },
+  {
+   "benchmark": "Terminal-Bench",
+   "version": "2.0",
+   "model": "Claude Opus 4.5",
+   "toolA": "Letta Code",
+   "scoreA": 59.1,
+   "toolB": "Terminus 2",
+   "scoreB": null,
+   "boardUrl": "https://www.tbench.ai/leaderboard/terminal-bench/2.0",
+   "isolatesTool": false,
+   "selfReported": false,
+   "note": "Placar oficial informa MODEL e AGENT em cada linha (e a pagina https://www.tbench.ai/news/terminus documenta que o Terminus foi criado como agente neutro/agnostico de modelo para avaliar modelos sem agentes especificos de fornecedor como Claude Code). No arquivo do Terminal-Bench 2.0, Claude Opus 4.5 aparece tanto com Letta Code (59,1% ± 2,4%, 2025-11-24) quanto com Terminus 2 (rank 48), mas a nota percentual do Terminus 2 nao veio no trecho da busca e ficou null."
+  },
+  {
+   "benchmark": "Estudo pareado arXiv:2608.26218 (Yuj: controle vs. closed-loop harness) em SWE-bench Verified e outros 2 benchmarks",
+   "version": "v1 (2026-08-26)",
+   "model": "",
+   "toolA": "Yuj (configuracao de controle: historico crescente em ordem temporal)",
+   "scoreA": null,
+   "toolB": "Yuj (configuracao closed-loop: visao reduzida e intervencao em loops)",
+   "scoreB": null,
+   "boardUrl": "https://arxiv.org/abs/2608.26218",
+   "isolatesTool": false,
+   "selfReported": false,
+   "note": "Artigo academico de Sydney Lewis (2026-08-26, cs.AI/cs.SE, 24 paginas) testando duas configuracoes do mesmo harness com os mesmos pesos de modelo, tarefas, capacidade de contexto e protocolo, usando teste exato bilateral de McNemar em resolucao binaria (incluindo coorte de 169 tarefas do SWE-bench Verified na Tabela 3). O resumo conclui que mudar o harness alterou o que os mesmos pesos conseguiram resolver. As notas exatas da Tabela 3 e o nome do(s) modelo(s) nao apareceram nos trechos diretos de arxiv.org, ficando vazios/null para nao usar slide de terceiro."
+  }
+ ],
+ "toolsRevision": 1,
+ "toolsAsOf": "2026-12-26"
 }

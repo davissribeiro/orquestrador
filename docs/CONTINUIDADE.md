@@ -63,3 +63,6 @@ Campo novo opcional na etapa: `promptCustom` (até 60.000 caracteres). `result` 
 
 ## Base atual: v1.0
 Novos módulos: `js/recommend.js` (recomendação: funções puras, sem DOM), `js/rec-ui.js` (linha, janela e visão do plano) e `js/file-match.js` (comparação de nomes de arquivo). Campo novo opcional na etapa: `taskCategory`. O estado `Pendente` é exibido como Não iniciado por `stateLabel` (js/planner.js). A página Demandas foi removida; `go('demands')` leva ao Início. O `APP_VERSION` (js/app.js), o `VERSION` (sw.js) e o texto da barra lateral (index.html) precisam ser alterados juntos. Próximo: ver docs/CRONOGRAMA.md.
+
+## Base atual: v1.1
+Módulos novos: `js/analysis-ui.js` (página de Análise) e `js/tools-list.js` (lista de ferramentas do formulário, GERADA por `tests/build_tools.py`: não edite à mão). `data/evidence.json` ganhou `tools` (fichas), `toolEffects`, `toolsRevision`, medições com `tool`, benchmarks com `family`, `conflictNote` e `measuresTool`. Campo novo opcional no acesso: `tool` (id da ferramenta). O `analyzer.js` mantém `classify`, `labels` e o `recommend` antigo (legado, usado só pelo planejador antigo e pelos testes de núcleo); `ranking.js` e `data/ranking.json` também são legado. Próximo: banco de dados (veja CRONOGRAMA.md).

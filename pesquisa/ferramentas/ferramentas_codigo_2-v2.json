@@ -1,0 +1,390 @@
+{
+  "consultadoEm": "2026-12-26",
+  "ferramentas": [
+    {
+      "nome": "Devin Desktop (anteriormente Windsurf)",
+      "empresa": "Cognition",
+      "tipo": "editor/IDE com agente local (Devin Local), agente de terminal (Devin CLI), plugins para JetBrains (Windsurf Plugins) e agentes na nuvem (Devin Cloud)",
+      "modelosPermitidos": [],
+      "usuarioEscolheModelo": "sim",
+      "sistemas": [
+        "macOS (OS X Yosemite ou posterior; Apple Silicon e Intel; .dmg e .zip)",
+        "Windows 10 ou posterior (x64 e ARM64)",
+        "Linux (glibc >= 2.28, glibcxx >= 3.4.25 — ex. Ubuntu 20+, Debian 10+, Fedora 36+, RHEL 8+; .tar.gz, .deb e .rpm)"
+      ],
+      "planos": [
+        {
+          "nome": "Free ($0/mês)",
+          "gratuito": true,
+          "limite": "Cota leve para programar com agentes (valor numérico não publicado); disponibilidade limitada de modelos; inline edits e Tab completions ilimitados",
+          "fonte": "oficial - devin.ai/pricing",
+          "url": "https://devin.ai/pricing"
+        },
+        {
+          "nome": "Free with ChatGPT ($0)",
+          "gratuito": true,
+          "limite": "Oferta gratuita usando plano ChatGPT (sem cartão); $200 em crédito Cloud por 30 dias; acesso a Devin Bots; requer GitHub conectado; máquina Linux padrão",
+          "fonte": "oficial - devin.ai/pricing",
+          "url": "https://devin.ai/pricing"
+        },
+        {
+          "nome": "Pro ($20/mês)",
+          "gratuito": false,
+          "limite": "Cotas ampliadas (valor numérico não publicado), incluindo modelos de fronteira de OpenAI, Claude, Gemini e SpaceXAI; Free SWE model (nome de versão não exibido no trecho oficial); agentes na nuvem (Devin Cloud); uso extra cobrado a preço de API; até 150 sessões simultâneas (2 no modo Free); permite usar plano ChatGPT",
+          "fonte": "oficial - devin.ai/pricing",
+          "url": "https://devin.ai/pricing"
+        },
+        {
+          "nome": "Max ($200/mês)",
+          "gratuito": false,
+          "limite": "Tudo do Pro com cotas significativamente maiores (valor numérico não publicado); acesso a Devin Bots; até 150 sessões simultâneas (4 no modo Free); permite usar plano ChatGPT",
+          "fonte": "oficial - devin.ai/pricing",
+          "url": "https://devin.ai/pricing"
+        },
+        {
+          "nome": "Teams ($80/mês, preço fixo para até 100 membros)",
+          "gratuito": false,
+          "limite": "Sem cobrança por assento; assinatura somada a créditos compartilhados on-demand (recarga pelo admin); controles de custo em 3 níveis; SAML/OIDC SSO; até 150 sessões simultâneas (2 no modo Free) por usuário; permite usar plano ChatGPT",
+          "fonte": "oficial - devin.ai/pricing",
+          "url": "https://devin.ai/pricing"
+        },
+        {
+          "nome": "Enterprise (preço sob consulta)",
+          "gratuito": false,
+          "limite": "Membros e sessões simultâneas ilimitados; SCIM, controles centralizados de admin, teamspace isolation, VPC e suporte dedicado",
+          "fonte": "oficial - devin.ai/pricing",
+          "url": "https://devin.ai/pricing"
+        }
+      ],
+      "acessaArquivosLocais": "sim",
+      "acessaInternet": "nao encontrado",
+      "urlOficial": "https://docs.devin.ai/desktop/getting-started",
+      "urlPrecos": "https://devin.ai/pricing",
+      "dataDaFonte": "2026-12-24 (docs/desktop/models, tabela de preços de modelos ref. 2026-11-09)"
+    },
+    {
+      "nome": "OpenCode",
+      "empresa": "Anomaly",
+      "tipo": "agente de código open source de terminal (CLI/TUI e modo automação opencode run), servidor local e app desktop (abas, diffs e navegador embutido)",
+      "modelosPermitidos": [
+        "Amazon Ergo 1.0",
+        "Claude Fable 5.2",
+        "Claude Fable 5.1",
+        "Claude Haiku 5.5",
+        "Claude Opus 5.5",
+        "Claude Sonnet 5.5",
+        "DeepSeek V4 Pro",
+        "DeepSeek V4.1 Flash 1214",
+        "DeepSeek V4.1 Flash 1214 Fast",
+        "DeepSeek V4.1 Flash 1214 Ultra Fast",
+        "Gemini 3.5 Flash Lite",
+        "Gemini 3.8 Flash",
+        "Gemini Helium",
+        "GLM-5.3",
+        "GLM-5.3 Fast",
+        "GLM-5.3-Flash",
+        "GPT-5.1 Codex Mini",
+        "GPT-5.3 Codex",
+        "GPT-5.3 Codex Spark",
+        "GPT-5.4 Mini",
+        "GPT-5.4 Nano",
+        "GPT-5.5",
+        "GPT-5.5 Pro",
+        "GPT-5.6 Terra",
+        "GPT-6 Luna",
+        "GPT-6.1 Sol",
+        "GPT-6.2 Sol",
+        "GPT-6.3 Astra",
+        "Grok 4.7",
+        "Grok Build 0.1",
+        "Kimi K3",
+        "Kimi K3.1 Pro",
+        "Kimi K3.1 Pro Fast",
+        "MiniMax-M3",
+        "Mistral Large 4",
+        "Muse Ember 1.1",
+        "Muse Spark 1.3",
+        "Muse Wonder",
+        "Qwen3.6 Plus",
+        "Qwen3.8 Flash",
+        "Qwen3.8 Max",
+        "Qwen3.8 Omni Flash"
+      ],
+      "usuarioEscolheModelo": "sim",
+      "sistemas": [
+        "macOS",
+        "Windows",
+        "Linux"
+      ],
+      "planos": [
+        {
+          "nome": "Cliente open source / provedores externos e locais ($0 pelo OpenCode)",
+          "gratuito": true,
+          "limite": "Sem taxa do OpenCode; conecta-se a provedores próprios, assinaturas existentes (ChatGPT, Google AI Ultra, GitHub Copilot), Amazon Bedrock, Google Vertex, OpenCode Go (planos abaixo) e Ollama local; cota depende do provedor",
+          "fonte": "oficial - opencode.ai/ e opencode.ai/docs/providers/",
+          "url": "https://opencode.ai/docs/providers/"
+        },
+        {
+          "nome": "OpenCode Go ($10/mês)",
+          "gratuito": false,
+          "limite": "Janelas rolantes de 5h (20%) e semanal (50%) do limite mensal em dólar por modelo; tabela individualizada completa por modelo truncada no gráfico oficial",
+          "fonte": "oficial - opencode.ai/console/go",
+          "url": "https://opencode.ai/console/go"
+        },
+        {
+          "nome": "OpenCode Go Plus ($40/mês)",
+          "gratuito": false,
+          "limite": "Janelas rolantes de 5h (20%) e semanal (50%) do limite mensal em dólar por modelo; tabela individualizada completa por modelo truncada no gráfico oficial",
+          "fonte": "oficial - opencode.ai/console/go",
+          "url": "https://opencode.ai/console/go"
+        },
+        {
+          "nome": "OpenCode Go Teams ($20/membro/mês)",
+          "gratuito": false,
+          "limite": "Janelas rolantes de 5h (20%) e semanal (50%) do limite mensal em dólar por modelo; tabela individualizada completa por modelo truncada no gráfico oficial",
+          "fonte": "oficial - opencode.ai/console/go",
+          "url": "https://opencode.ai/console/go"
+        },
+        {
+          "nome": "OpenCode Console Models (pay-as-you-go por tokens)",
+          "gratuito": false,
+          "limite": "Cobrança por 1M tokens (entrada/saída; exemplos da tabela oficial): Claude Fable 5.2 $8.00/$40.00, Opus 5.5 $4.00/$20.00, Sonnet 5.5 $2.00/$10.00, Haiku 5.5 $0.10/$0.50, GPT-6.3 Astra $8.00/$40.00, GPT-6.2 Sol $2.00/$10.00, Gemini 3.8 Flash $0.75/$3.75, Gemini Helium $1.50/$7.50, DeepSeek V4.1 Flash 1214 $0.30/$1.20 lista ($0.12/$0.48 com 60% off), GLM-5.3 $1.40/$4.40 lista ($0.56/$1.76 com 60% off)",
+          "fonte": "oficial - opencode.ai/console/models",
+          "url": "https://opencode.ai/console/models"
+        }
+      ],
+      "acessaArquivosLocais": "sim",
+      "acessaInternet": "sim",
+      "urlOficial": "https://opencode.ai/",
+      "urlPrecos": "https://opencode.ai/console/models",
+      "dataDaFonte": ""
+    },
+    {
+      "nome": "Cline",
+      "empresa": "Cline (em integração com a Replit desde dez/2026)",
+      "tipo": "agente open source: extensão de IDE (VS Code e JetBrains), agente de terminal (CLI), app desktop, SDK e Kanban web",
+      "modelosPermitidos": [
+        "DeepSeek V4.1 Flash 1017 (cline-pass/deepseek-v4.1-flash-1017)",
+        "DeepSeek V4.1 Flash (cline-pass/deepseek-v4.1-flash)",
+        "DeepSeek V4 Pro (cline-pass/deepseek-v4-pro)",
+        "GLM 5.3 Flash (cline-pass/glm-5.3-flash)",
+        "GLM 5.3 (cline-pass/glm-5.3)",
+        "Kimi K3.1 Pro (cline-pass/kimi-k3.1-pro)",
+        "Kimi K3 (cline-pass/kimi-k3)",
+        "Muse Spark 1.3 Contributor (cline-pass/muse-spark-1.3-contributor)",
+        "MiniMax M3.1 Flash (cline-pass/minimax-m3.1-flash)",
+        "MiniMax M3 (cline-pass/minimax-m3)",
+        "MiMo V2.6 Pro (cline-pass/mimo-v2.6-pro)",
+        "MiMo V2.6 Flash (cline-pass/mimo-v2.6-flash)",
+        "Qwen3.7 Max (cline-pass/qwen3.7-max)",
+        "Qwen3.7 Plus (cline-pass/qwen3.7-plus)",
+        "Qwen3.8 Max (cline-pass/qwen3.8-max)",
+        "openrouter/free (via OpenRouter BYOK)",
+        "Modelos locais via Ollama ou LM Studio"
+      ],
+      "usuarioEscolheModelo": "sim",
+      "sistemas": [
+        "Windows, macOS e Linux (via CLI npm i -g cline, extensão VS Code/Cursor/Windsurf, plugin JetBrains — IntelliJ IDEA, PyCharm, WebStorm, GoLand etc. — e app desktop; versões mínimas de SO não exibidas nos trechos)"
+      ],
+      "planos": [
+        {
+          "nome": "Open Source / BYOK / Modelos locais ($0 pelo Cline)",
+          "gratuito": true,
+          "limite": "Sem taxa do Cline; funciona com OpenRouter (inclui openrouter/free com limite diário do provedor), Vercel AI Gateway ou modelos locais via Ollama/LM Studio",
+          "fonte": "oficial - docs.cline.bot/joining-replit",
+          "url": "https://docs.cline.bot/joining-replit"
+        },
+        {
+          "nome": "ClinePass ($9.99/mês — encerrando em 15/01/2027)",
+          "gratuito": false,
+          "limite": "Novas assinaturas fechadas em 16/12/2026; 2–5x o limite de taxa de API padrão em modelos abertos selecionados (janelas rolante de 5h, semanal e mensal); sem renovação automática; cupom de 1 mês de Replit Core para assinantes",
+          "fonte": "oficial - docs.cline.bot/getting-started/clinepass e docs.cline.bot/joining-replit",
+          "url": "https://docs.cline.bot/getting-started/clinepass"
+        },
+        {
+          "nome": "Cline créditos usage-billing (encerrando em 15/01/2027)",
+          "gratuito": false,
+          "limite": "Novas compras encerradas em 16/12/2026; saldos existentes funcionam até 15/01/2027; tarefas Cline Cloud descontinuadas",
+          "fonte": "oficial - docs.cline.bot/joining-replit",
+          "url": "https://docs.cline.bot/joining-replit"
+        },
+        {
+          "nome": "Cline Teams / Enterprise (encerrando em 15/01/2027)",
+          "gratuito": false,
+          "limite": "Compras ativas de Teams reembolsadas automaticamente (acesso até 15/01/2027); clientes Enterprise contatados separadamente",
+          "fonte": "oficial - docs.cline.bot/joining-replit",
+          "url": "https://docs.cline.bot/joining-replit"
+        }
+      ],
+      "acessaArquivosLocais": "sim",
+      "acessaInternet": "sim",
+      "urlOficial": "https://docs.cline.bot/cline-overview",
+      "urlPrecos": "https://docs.cline.bot/joining-replit",
+      "dataDaFonte": "2026-12-16 (encerramento de novos cadastros e vendas documentado em cline.bot e docs.cline.bot/joining-replit)"
+    },
+    {
+      "nome": "Kiro",
+      "empresa": "",
+      "tipo": "editor/IDE com agente, agente de terminal (Kiro CLI 3.0), Kiro Crew, app web e mobile",
+      "modelosPermitidos": [
+        "Auto (roteamento automático)",
+        "Claude Sonnet 4.5",
+        "Claude Haiku 4.5",
+        "Claude Sonnet 4.6",
+        "GPT-5.6 Sol",
+        "GPT-5.6 Terra",
+        "GPT-5.6 Luna",
+        "GPT 6 Luna (somente Enterprise)",
+        "GPT 6.2 Astra (somente Enterprise)",
+        "Claude Fable 5.2 (somente Enterprise)",
+        "Claude Fable 5.1 (somente Enterprise)"
+      ],
+      "usuarioEscolheModelo": "sim",
+      "sistemas": [
+        "macOS",
+        "Windows 11 (PowerShell)",
+        "Linux (glibc 2.34+ ou variante musl)",
+        "Web (navegador moderno)",
+        "Mobile (Android 10 ou posterior)"
+      ],
+      "planos": [
+        {
+          "nome": "Kiro Free ($0/mês)",
+          "gratuito": true,
+          "limite": "50 créditos/mês (perpétuo); Claude Sonnet 4.5, Claude Haiku 4.5 e modelos open-weight (nomes não listados no trecho) com limites; add-on credits indisponíveis",
+          "fonte": "oficial - kiro.dev/pricing/",
+          "url": "https://kiro.dev/pricing/"
+        },
+        {
+          "nome": "Kiro Pro ($20/usuário/mês)",
+          "gratuito": false,
+          "limite": "1.000 créditos/mês (cobrados fracionados a partir de 0,01 crédito por multiplicador do modelo — ex. Sonnet 4.6 1,3x vs. Auto, GPT-5.6 Luna 0,6x/1,2x, Terra 2,2x/4,4x, Sol 4,4x/8,8x); add-on credits a $0,04/crédito; 500 trial credits (validade 12 meses) + resto do mês grátis no 1º upgrade",
+          "fonte": "oficial - kiro.dev/pricing/ e kiro.dev/docs/billing/",
+          "url": "https://kiro.dev/docs/billing/"
+        },
+        {
+          "nome": "Kiro Pro+ ($40/usuário/mês)",
+          "gratuito": false,
+          "limite": "2.000 créditos/mês; modelos premium; add-on credits a $0,04/crédito",
+          "fonte": "oficial - kiro.dev/pricing/ e kiro.dev/docs/billing/",
+          "url": "https://kiro.dev/docs/billing/"
+        },
+        {
+          "nome": "Kiro Pro Max ($100/mês)",
+          "gratuito": false,
+          "limite": "5.000 créditos/mês; modelos premium; add-on credits a $0,04/crédito",
+          "fonte": "oficial - kiro.dev/pricing/ e kiro.dev/docs/billing/",
+          "url": "https://kiro.dev/pricing/"
+        },
+        {
+          "nome": "Kiro Power ($200/mês)",
+          "gratuito": false,
+          "limite": "10.000 créditos/mês; modelos premium; add-on credits a $0,04/crédito",
+          "fonte": "oficial - kiro.dev/pricing/ e kiro.dev/docs/billing/",
+          "url": "https://kiro.dev/pricing/"
+        },
+        {
+          "nome": "Teams e Enterprises ($20/assento/mês)",
+          "gratuito": false,
+          "limite": "500 créditos/assento/mês em pool compartilhado (mín. 2 assentos); créditos adicionais a $0,04/crédito; em GovCloud ~20% mais caro e sem Free tier",
+          "fonte": "oficial - kiro.dev/pricing/",
+          "url": "https://kiro.dev/pricing/"
+        }
+      ],
+      "acessaArquivosLocais": "sim",
+      "acessaInternet": "sim",
+      "urlOficial": "https://kiro.dev/docs/models/",
+      "urlPrecos": "https://kiro.dev/pricing/",
+      "dataDaFonte": "2026-12-24 (docs/models); 2026-12-17 (docs/cli); 2026-11-01 (docs/billing)"
+    },
+    {
+      "nome": "Zed",
+      "empresa": "Zed Industries",
+      "tipo": "editor com agente nativo (Zed Agent), suporte a External Agents via ACP (Claude, Codex, OpenCode, Copilot, Cursor, Pi Coding Agent etc.) e Terminal Threads",
+      "modelosPermitidos": [],
+      "usuarioEscolheModelo": "sim",
+      "sistemas": [
+        "macOS 12.0+ (Intel x86_64 ou Apple Silicon aarch64)",
+        "Windows 10 (1903+) ou Windows 11 (22H2+), 64 bits (x64 ou Arm64, GPU DirectX 11)",
+        "Linux (x86_64 ou aarch64, Vulkan 1.3)",
+        "FreeBSD (compilação a partir do código-fonte; sem download oficial)"
+      ],
+      "planos": [
+        {
+          "nome": "Personal ($0/mês — gratuito para sempre)",
+          "gratuito": true,
+          "limite": "Chaves próprias e agentes externos via ACP; detalhes adicionais não exibidos nos trechos oficiais",
+          "fonte": "oficial - zed.dev/pricing e zed.dev/docs/ai/tools",
+          "url": "https://zed.dev/pricing"
+        },
+        {
+          "nome": "Pro ($10/mês)",
+          "gratuito": false,
+          "limite": "Trial de 14 dias com $5 em GPT-6 Luna; edit predictions ilimitadas; $5 em tokens incluídos; excedente a preço de API +10%",
+          "fonte": "oficial - zed.dev/pricing",
+          "url": "https://zed.dev/pricing"
+        },
+        {
+          "nome": "Business ($30/assento/mês)",
+          "gratuito": false,
+          "limite": "Camada de governança sobre o uso individual; edit predictions ilimitadas; políticas de modelos de IA por org, governança de dados, visibilidade unificada de gastos e RBAC; External Agents via ACP não são cobrados pelo Zed",
+          "fonte": "oficial - zed.dev/pricing e zed.dev/docs/ai/external-agents",
+          "url": "https://zed.dev/pricing"
+        }
+      ],
+      "acessaArquivosLocais": "sim",
+      "acessaInternet": "sim",
+      "urlOficial": "https://zed.dev/docs/ai/agent-panel",
+      "urlPrecos": "https://zed.dev/pricing",
+      "dataDaFonte": ""
+    },
+    {
+      "nome": "JetBrains Air",
+      "empresa": "JetBrains",
+      "tipo": "plataforma de orquestração de agentes integrada a IDEs JetBrains (IntelliJ IDEA, PyCharm, WebStorm, Rider, CLion, RustRover, GoLand, PhpStorm, RubyMine, DataGrip), Air CLI e agentes na nuvem (air.jetbrains.cloud)",
+      "modelosPermitidos": [],
+      "usuarioEscolheModelo": "sim",
+      "sistemas": [
+        "macOS",
+        "Windows",
+        "Linux",
+        "Web / Nuvem (air.jetbrains.cloud; exige assinatura JetBrains AI; app móvel anunciado até fim de 2026)"
+      ],
+      "planos": [
+        {
+          "nome": "Sessões locais com assinatura própria do agente ($0 de plano JetBrains AI)",
+          "gratuito": true,
+          "limite": "Sem plano JetBrains AI exigido para sessões locais (ex. Claude Code via terminal/aba no IDE); cada provedor mantém seu preço e limites próprios",
+          "fonte": "oficial - jetbrains.com/air/ides/",
+          "url": "https://www.jetbrains.com/air/ides/"
+        },
+        {
+          "nome": "Basic (Free)",
+          "gratuito": true,
+          "limite": "Gerenciamento básico, cobrança centralizada, limites de gasto e analytics; consome AI credits vindos de licenças (All Products Pack/dotUltimate), trials, grants ou pacotes pré-pagos (validade 12 meses); sem políticas de modelo, BYOK centralizado, MCP gerenciado ou agentes ACP gerenciados",
+          "fonte": "oficial - jetbrains.com/help/air/plans-and-pricing.html",
+          "url": "https://www.jetbrains.com/help/air/plans-and-pricing.html"
+        },
+        {
+          "nome": "Business ($20/assento/mês)",
+          "gratuito": false,
+          "limite": "Assento AI + AI credits (tarifas padrão de API sem markup) ou BYOK direto; inclui gestão de modelos/agentes, BYOK gerenciado, MCP centralizado, agentes ACP, Analytics API e suporte 24/7; trial de 30 dias se elegível",
+          "fonte": "oficial - jetbrains.com/help/air/plans-and-pricing.html",
+          "url": "https://www.jetbrains.com/help/air/plans-and-pricing.html"
+        },
+        {
+          "nome": "Enterprise (sob consulta)",
+          "gratuito": false,
+          "limite": "Tudo do Business + implantações híbridas, audit logs de IA, Workspaces, SSO/SCIM e SLA prioritário",
+          "fonte": "oficial - jetbrains.com/help/air/plans-and-pricing.html",
+          "url": "https://www.jetbrains.com/help/air/plans-and-pricing.html"
+        }
+      ],
+      "acessaArquivosLocais": "sim",
+      "acessaInternet": "nao encontrado",
+      "urlOficial": "https://www.jetbrains.com/air/ides/",
+      "urlPrecos": "https://www.jetbrains.com/help/air/plans-and-pricing.html",
+      "dataDaFonte": "2026-12-22 (plans-and-pricing.html); 2026-12-18 (cli-quickstart.html); 2026-12-09 (cli-supported-agents-and-features.html)"
+    }
+  ]
+}

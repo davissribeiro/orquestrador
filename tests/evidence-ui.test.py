@@ -17,7 +17,7 @@ with sync_playwright() as p:
         # Evidence filter: only categories that exist for models, with counts; it never empties the benchmark table.
         labels=page.locator('#catalog-filter option').all_text_contents();assert labels==['Todos (58)','Fonte primária (28)','Não verificado (30)'],labels
         page.locator('#catalog-filter').select_option('FATO-PRIM');assert cards.locator('visible=true').count()==28
-        assert page.locator('tr[data-bench]:not([hidden])').count()==354
+        assert page.locator('tr[data-bench]:not([hidden])').count()==412
         page.locator('#catalog-filter').select_option('NÃO-VERIF');assert cards.locator('visible=true').count()==30
         page.locator('#catalog-filter').select_option('')
         # v0.9.4: grouped by company, ordered inside each group, expanded card spans the whole group
@@ -28,7 +28,7 @@ with sync_playwright() as p:
         grid=wide.locator('xpath=..');assert abs(wide.bounding_box()['width']-grid.bounding_box()['width'])<3 and 'expanded' in wide.get_attribute('class')
         expect(wide.get_by_text('US$').first).to_be_visible();wide.get_by_role('button',name='Recolher',exact=True).click()
         page.locator('details[data-section=tasks] summary').click();assert page.locator('details[data-section=tasks] h3').count()<=12
-        expect(page.locator('details[data-section=tasks] li').filter(has_text='Android Bench').first).to_contain_text('3 variantes')
+        expect(page.locator('details[data-section=tasks] li').filter(has_text='Android Bench').first).to_contain_text('16 variantes')
         # Per-card and global expansion.
         helium=cards.filter(has=page.get_by_role('heading',name='Gemini Helium',exact=True))
         helium.get_by_role('button',name='Ver detalhes').click();expect(helium.get_by_text('xhigh').first).to_be_visible()
@@ -48,12 +48,25 @@ with sync_playwright() as p:
         expect(page.get_by_text('Dados confirmados').first).to_have_count(0) if False else None
         # Sections open on demand.
         src=page.locator('details[data-section=sources]');src.locator('summary').click()
-        assert src.locator('article h3').count()==9
+        assert src.locator('article h3').count()==11
         expect(src.get_by_text('Sem medições de variantes do catálogo')).to_have_count(2)
         expect(src.get_by_text('Nenhuma variante do catálogo com medição registrada')).to_have_count(2)
         assert src.locator('article h3').all_text_contents()[-2:]==['SWE-bench','HELM'],src.locator('article h3').all_text_contents()
+        # v1.1: coding tools. The section opens on demand and shows facts, not rankings.
+        tools=page.locator('details[data-section=tools]');assert tools.get_attribute('open') is None;tools.locator('> summary').click()
+        assert tools.locator('.tool-card').count()==11,tools.locator('.tool-card').count()
+        cc=tools.locator('.tool-card[data-tool=claude-code]');cc.locator('> summary').click();expect(cc).to_contain_text('N\u00e3o inclui acesso ao Claude Code');expect(cc).to_contain_text('Escolhe o modelo');expect(cc.locator('a[href^="https://"]').first).to_be_visible()
+        cl=tools.locator('.tool-card[data-tool=cline]');cl.locator('> summary').click();expect(cl.locator('.notice-bad')).to_contain_text('15/01/2027')
+        gr=tools.locator('.tool-card[data-tool=grok-build]');expect(gr.locator('> summary')).to_contain_text('antes Cursor')
+        dv=tools.locator('.tool-card[data-tool=devin-desktop]');dv.locator('> summary').click();expect(dv).to_contain_text('Sem medi\u00e7\u00e3o oficial nos placares consultados')
+        ag=tools.locator('.tool-card[data-tool=antigravity]');ag.locator('> summary').click();expect(ag).to_contain_text('Google Antigravity SDK');expect(ag).to_contain_text('separadas')
+        expect(tools.get_by_role('heading',name='A ferramenta muda o resultado?')).to_be_visible();expect(tools.get_by_text('n\u00e3o isola a ferramenta').first).to_be_visible();expect(tools.get_by_text('autorrelatada').first).to_be_visible()
+        expect(tools.get_by_text('O que ainda n\u00e3o foi confirmado').first).to_be_visible()
         mea=page.locator('details[data-section=measurements]');mea.locator('summary').click()
-        rows=page.locator('tr[data-bench]');total=rows.count();assert total==354,total
+        rows=page.locator('tr[data-bench]');total=rows.count();assert total==412,total
+        expect(page.locator('details[data-section=measurements] thead')).to_contain_text('Ferramenta');assert page.locator('tr[data-bench]',has_text='Claude Code').count()>=10
+        page.locator('#bench-filter').select_option('android-bench-2-0-taxa-de-aprovacao');assert rows.locator('visible=true').count()==16;assert all(t for t in page.locator('tr[data-bench]:visible td:nth-child(2)').all_inner_texts()),'toda nota do Android Bench tem a ferramenta'
+        page.locator('#bench-filter').select_option('')
         page.locator('#bench-filter').select_option('webdev-arena');visible=rows.locator('visible=true').count();assert 0<visible<total
         for link in page.locator('tr[data-bench]:visible a').all()[:5]:assert link.get_attribute('href').startswith('https://')
         page.locator('details[data-section=compare] summary').click()

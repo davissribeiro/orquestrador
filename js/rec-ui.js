@@ -1,5 +1,5 @@
 // Screens of the AI suggestion (v1.0): the one-line summary on a step card, the analysis dialog and the plan overview.
-import {CATEGORY_NAMES, STATUS_LABEL, COMPLEXITY} from './recommend.js';
+import {CATEGORY_NAMES, STATUS_LABEL, COMPLEXITY, toolName} from './recommend.js';
 
 const pct = (a, b) => b ? `${a} de ${b}` : '';
 export const recLine = (rec, esc) => {
@@ -8,18 +8,20 @@ export const recLine = (rec, esc) => {
   return `<span class="tag rec-${esc(rec.status)}">${esc(STATUS_LABEL[rec.status] || rec.status)}</span>${who}`;
 };
 
-const accessButtons = (c, stepId, current, esc) => c.accesses.slice(0, 3).map(a =>
+const accessButtons = (c, stepId, current, esc, actions = true) => !actions ? c.accesses.slice(0, 3).map(a => `<span class="meta">${esc(a.label)}${a.warnings.length ? ' \u00b7 ' + esc(a.warnings.join(' ')) : ''}</span>`).join('<br>') : c.accesses.slice(0, 3).map(a =>
   `<button type="button" data-pl-action="use-ai" data-id="${esc(stepId)}" data-access="${esc(a.id)}" ${current === a.id ? 'aria-pressed="true"' : ''}>${current === a.id ? 'Em uso nesta etapa: ' : 'Usar '}${esc(a.label)}</button>${a.warnings.length ? `<span class="meta"> ${esc(a.warnings.join(' '))}</span>` : ''}`).join('<br>');
 
+let ACTIONS = true;
 function candidate(c, stepId, current, esc, extra = '') {
-  return `<li><strong>${esc(c.variant)}</strong>${extra}<div class="rec-access">${accessButtons(c, stepId, current, esc)}</div></li>`;
+  return `<li><strong>${esc(c.variant)}</strong>${extra}<div class="rec-access">${accessButtons(c, stepId, current, esc, ACTIONS)}</div></li>`;
 }
 
 function cellsTable(cells, esc) {
-  return `<div class="table-wrap"><table><thead><tr><th>Benchmark</th><th>Esfor\u00e7o</th><th>Ordem e notas</th><th>Fonte</th></tr></thead><tbody>${cells.map(c => `<tr><td>${esc(c.name)}${c.version && !/^n\u00e3o/.test(c.version) && !c.name.includes(c.version) ? ' ' + esc(c.version) : ''}<br><span class="meta">${esc(c.category)}</span></td><td>${c.partialEffort ? 'n\u00e3o informado pela fonte' : esc(c.reasoning)}</td><td>${c.ranked.map((r, i) => `${i + 1}. ${esc(r.variant)} <strong>${esc(r.score)}</strong>${r.unit && !/n\u00e3o impressa/.test(r.unit) ? ' ' + esc(r.unit) : ''}`).join('<br>')}${c.agentDependent ? '<br><span class="meta">depende do agente usado</span>' : ''}</td><td>${esc(c.source)}${c.ranked[0].date && c.ranked[0].date !== 'sem data exibida' ? '<br><span class="meta">' + esc(c.ranked[0].date) + '</span>' : ''}<br><a href="${esc(c.ranked[0].url)}" target="_blank" rel="noopener noreferrer">fonte</a></td></tr>`).join('')}</tbody></table></div>`;
+  return `<div class="table-wrap"><table><thead><tr><th>Benchmark</th><th>Esfor\u00e7o</th><th>Ordem e notas</th><th>Fonte</th></tr></thead><tbody>${cells.map(c => `<tr><td>${esc(c.name)}${c.version && !/^n\u00e3o/.test(c.version) && !c.name.includes(c.version) ? ' ' + esc(c.version) : ''}<br><span class="meta">${esc(c.category)}</span></td><td>${c.partialEffort ? 'n\u00e3o informado pela fonte' : esc(c.reasoning)}</td><td>${c.ranked.map((r, i) => `${i + 1}. ${esc(r.variant)}${r.tool ? ' <span class="meta">(' + esc(toolName(r.tool)) + ')</span>' : ''} <strong>${esc(r.score)}</strong>${r.unit && !/n\u00e3o impressa/.test(r.unit) ? ' ' + esc(r.unit) : ''}`).join('<br>')}${c.agentDependent ? '<br><span class="meta">depende do agente usado</span>' : ''}${c.conflictNote ? '<br><span class="meta">' + esc(c.conflictNote) + '</span>' : ''}</td><td>${esc(c.source)}${c.ranked[0].date && c.ranked[0].date !== 'sem data exibida' ? '<br><span class="meta">' + esc(c.ranked[0].date) + '</span>' : ''}<br><a href="${esc(c.ranked[0].url)}" target="_blank" rel="noopener noreferrer">fonte</a></td></tr>`).join('')}</tbody></table></div>`;
 }
 
-export function recBody({esc, rec, step, models}) {
+export function recBody({esc, rec, step, models, actions = true}) {
+  ACTIONS = actions;
   const sel = `<label class="rec-type">Tipo de trabalho<select name="rec-cat"><option value="">Autom\u00e1tico (${esc(rec.detected.map(d => d.name).join(' e '))})</option>${CATEGORY_NAMES.map(n => `<option value="${esc(n)}" ${rec.chosen && rec.categories[0].name === n ? 'selected' : ''}>${esc(n)}</option>`).join('')}</select></label>`;
   const cx = `<label class="rec-type">Dificuldade da etapa<select name="rec-cx"><option value="">Autom\u00e1tica (${esc(COMPLEXITY[rec.complexity.level].toLowerCase())}: ${esc(rec.complexity.why)})</option>${Object.entries(COMPLEXITY).map(([k, v]) => `<option value="${k}" ${step?.complexity === k || (rec.complexity.chosen && rec.complexity.level === k) ? 'selected' : ''}>${esc(v)}</option>`).join('')}</select></label>`;
   const why = rec.chosen ? 'Escolhido por voc\u00ea.' : `Detectado por: ${esc(rec.categories.map(c => `${c.name} (${c.why})`).join('; '))}.`;
@@ -29,7 +31,7 @@ export function recBody({esc, rec, step, models}) {
   const only = rec.status === 'unica-opcao' ? `<section><h3>\u00danica op\u00e7\u00e3o eleg\u00edvel</h3><ul class="rec-list">${candidate(rec.leader, step.id, cur, esc)}</ul></section>` : '';
   const alt = rec.alternatives.length ? `<section><h3>${rec.status === 'divergente' ? 'Candidatas' : 'Alternativas'}</h3><ul class="rec-list">${rec.alternatives.map(a => candidate(a, step.id, cur, esc, ` <span class="meta">\u00e0 frente em ${pct(a.wins, a.cells)} resultados em que aparece</span>`)).join('')}</ul></section>` : '';
   const ref = rec.reference ? `<section><h3>Refer\u00eancia geral (n\u00e3o mede este tipo de trabalho)</h3><ul class="rec-list">${rec.reference.leader ? candidate(rec.reference.leader, step.id, cur, esc, ` <span class="meta">\u00e0 frente em ${pct(rec.reference.leader.wins, rec.reference.leader.cells)} resultados gerais</span>`) : ''}${rec.reference.alternatives.filter(a => !rec.reference.leader || a.key !== rec.reference.leader.key).slice(0, 3).map(a => candidate(a, step.id, cur, esc, ` <span class="meta">${pct(a.wins, a.cells)} resultados gerais</span>`)).join('')}</ul></section>` : '';
-  const unm = rec.unmeasured.length ? `<p><strong>Sem medi\u00e7\u00e3o para este tipo de trabalho:</strong> ${esc(rec.unmeasured.join(', '))}. Falta de medi\u00e7\u00e3o n\u00e3o significa desempenho ruim.</p>` : '';
+  const unm = rec.unmeasured.length ? `<p><strong>Sem medi\u00e7\u00e3o para este tipo de trabalho:</strong> ${esc(rec.unmeasured.slice(0, 8).join(', '))}${rec.unmeasured.length > 8 ? ` e mais ${rec.unmeasured.length - 8}` : ''}. Falta de medi\u00e7\u00e3o n\u00e3o significa desempenho ruim.</p>` : '';
   const ex = [...rec.excluded.map(e => `${e.label}: ${e.reason}`), ...rec.noVariant.map(e => `${e.label}: ${e.reason}`)];
   const exl = ex.length ? `<details><summary>IAs fora da an\u00e1lise (${ex.length})</summary><ul>${ex.map(x => `<li>${esc(x)}</li>`).join('')}</ul></details>` : '';
   const how = rec.cells.length ? `<details><summary>De onde vem (${rec.cells.length} resultado${rec.cells.length > 1 ? 's' : ''})</summary><p class="meta">Cada linha compara s\u00f3 notas do mesmo benchmark, da mesma vers\u00e3o e do mesmo esfor\u00e7o de racioc\u00ednio. Notas de benchmarks diferentes nunca s\u00e3o somadas.</p>${cellsTable(rec.cells, esc)}</details>` : '';

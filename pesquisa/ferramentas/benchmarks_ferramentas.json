@@ -1,0 +1,404 @@
+{
+  "consultadoEm": "2026-12-26",
+  "benchmarksFerramentas": [
+    {
+      "benchmark": "Artificial Analysis Coding Agent Index",
+      "versao": "v2.1",
+      "escala": "0-100 (media de peso igual de 3 benchmarks; maior e melhor; exibido como inteiro nas paginas oficiais)",
+      "metodologia": "Indice composto de peso igual por 3 benchmarks: FrontierCode-AA 2.0 (132 tarefas de engenharia de software da Cognition, implementadas pela Artificial Analysis), Terminal-Bench 4.1 (66 tarefas de uso agentico de terminal do Laude Institute) e SWE-Atlas-QnA-AA (124 tarefas de Q&A tecnico da Scale AI, avaliacao ajustada pela Artificial Analysis). Tambem mede custo medio de API por tarefa (USD), tempo ativo medio (wall time), turnos, tokens e taxa de acerto de cache; sem API publica. Nao inclui Cline, Kiro, Zed ou JetBrains Air nos trechos oficiais retornados. Tambem avalia outras ferramentas fora da Tarefa 1 (ex.: Muse Code, DSH, Kimi Code CLI, Mistral Vibe, Perplexity CLI, Mirror, mini-swe-agent, Qwen Code). Nota de verificacao: para Antigravity CLI - Gemini 4 Neon (xhigh), a pagina antigravity-cli-vs-grok-build exibe TB 66 (13.9M tokens), enquanto antigravity-cli-vs-mirror exibe TB 65 (13.8M tokens), ambas com Indice 59.",
+      "urlPlacar": "https://artificialanalysis.ai/agents/coding-agents",
+      "ferramentasMedidas": [
+        {
+          "ferramenta": "Claude Code — Claude Opus 5.6 (max) [FC 53, TB 69, QnA 58; $10.92/tarefa, 1.1h; URL: /comparisons/claude-code-vs-copilot-cli]",
+          "nota": 60
+        },
+        {
+          "ferramenta": "GitHub Copilot — Copilot Fusion (max) [FC 46, TB 71, QnA 63; $4.13/tarefa, 29.8m; URL: /comparisons/claude-code-vs-copilot-cli]",
+          "nota": 60
+        },
+        {
+          "ferramenta": "Google Antigravity (Antigravity CLI) — Gemini 4 Neon (xhigh) [FC 43, TB 66, QnA 68; $6.86/tarefa, 30.5m; URL: /comparisons/antigravity-cli-vs-grok-build]",
+          "nota": 59
+        },
+        {
+          "ferramenta": "Devin Fusion CLI (familia Devin; modo multi-modelo, distinto de Devin Desktop) — Claude Opus 5.5 Max + GPT-6 Luna High [FC 44, TB 63, QnA 68; $8.75/tarefa, 54.9m; URL: /comparisons/claude-code-vs-devin-fusion-cli]",
+          "nota": 58
+        },
+        {
+          "ferramenta": "OpenAI Codex (Codex) — GPT-6.3 Astra (max) [FC 45, TB 66, QnA 55; $6.20/tarefa, 22.7m; URL: /comparisons/codex-vs-copilot-cli]",
+          "nota": 55
+        },
+        {
+          "ferramenta": "Google Antigravity (Antigravity CLI) — Gemini 4 Carbon (high) [FC 38, TB 65, QnA 64; $9.75/tarefa, 33.6m; URL: /comparisons/antigravity-cli-vs-grok-build]",
+          "nota": 55
+        },
+        {
+          "ferramenta": "Google Antigravity (Antigravity CLI) — Gemini 4 Neon (high) [FC 41, TB 65, QnA 60; $4.10/tarefa, 23.3m; URL: /comparisons/antigravity-cli-vs-grok-build]",
+          "nota": 55
+        },
+        {
+          "ferramenta": "GitHub Copilot — MAI Code 2.1 (max) [37.2m/tarefa; URL: /agents/coding-agents]",
+          "nota": 53
+        },
+        {
+          "ferramenta": "Google Antigravity (Antigravity CLI) — Gemini 4 Hydrogen (xhigh) [FC 37, TB 60, QnA 60; $4.42/tarefa, 32.0m; URL: /comparisons/antigravity-cli-vs-grok-build]",
+          "nota": 52
+        },
+        {
+          "ferramenta": "Google Antigravity (Antigravity CLI) — Gemini 4 Hydrogen (high) [FC 38, TB 59, QnA 55; $2.25/tarefa, 19.0m; URL: /comparisons/antigravity-cli-vs-grok-build]",
+          "nota": 50
+        },
+        {
+          "ferramenta": "Google Antigravity (Antigravity CLI) — Gemini Helium (xhigh) [FC 40, TB 60, QnA 51; $1.72/tarefa, 15.7m; URL: /comparisons/antigravity-cli-vs-grok-build]",
+          "nota": 50
+        },
+        {
+          "ferramenta": "Google Antigravity (Antigravity CLI) — Gemini Helium (high) [FC 35, TB 60, QnA 46; $1.27/tarefa, 13.8m; URL: /comparisons/antigravity-cli-vs-grok-build]",
+          "nota": 47
+        },
+        {
+          "ferramenta": "Google Antigravity (Antigravity CLI) — Gemini 4 Argon (high) [FC 25, TB 57, QnA 55; $9.47/tarefa, 37.8m; URL: /comparisons/antigravity-cli-vs-grok-build]",
+          "nota": 45
+        },
+        {
+          "ferramenta": "Grok Build — Grok 4.7 (xhigh) [FC 30, TB 32, QnA 63; $15.35/tarefa, 36.6m; URL: /comparisons/antigravity-cli-vs-grok-build]",
+          "nota": 42
+        },
+        {
+          "ferramenta": "OpenCode — GLM-5.3 (max) [FC 21, TB 40, QnA 59; $5.41/tarefa, 52.8m; URL: /comparisons/grok-build-vs-opencode]",
+          "nota": 40
+        },
+        {
+          "ferramenta": "Devin CLI (familia Devin; CLI distinto de Devin Desktop) — GLM-5.3-Flash [TB 36, QnA 55; $0.91/tarefa, 44.8m; URL: /comparisons/devin-cli-vs-mini-swe-agent]",
+          "nota": 36
+        },
+        {
+          "ferramenta": "Google Antigravity (Antigravity CLI) — Gemini Helium (medium) [FC 24, TB 47, QnA 31; $0.63/tarefa, 8.3m; URL: /comparisons/antigravity-cli-vs-grok-build]",
+          "nota": 34
+        },
+        {
+          "ferramenta": "Google Antigravity (Antigravity CLI) — Gemini Helium (low) [FC 9, TB 14, QnA 19; $0.22/tarefa, 3.9m; URL: /comparisons/antigravity-cli-vs-grok-build]",
+          "nota": 14
+        }
+      ],
+      "dataDaFonte": ""
+    },
+    {
+      "benchmark": "Android Bench",
+      "versao": "2.0",
+      "escala": "0-100% (Pass rate % com intervalo de confianca; tambem exibe Completion rate %, latencia media em horas e custo medio em USD; maior e melhor)",
+      "metodologia": "Mantido pelo Google (Android Developers), que tambem desenvolve Gemini e Antigravity (potencial conflito de interesse do mantenedor). Avalia pares Modelo-Agente em 30 tarefas de engenharia Android (conversao de apps Flutter/React Native para Android, criacao de apps completos e novas features), validadas com testes/build e emulador. Cada linha confunde o efeito do modelo com o do agente/esforco. Nao inclui GitHub Copilot, Grok Build, Devin Desktop, Cline, Kiro, Zed ou JetBrains Air na tabela oficial retornada.",
+      "urlPlacar": "https://developer.android.com/bench",
+      "ferramentasMedidas": [
+        {
+          "ferramenta": "Claude Code (claude-code) — Claude Fable 5.2 (max) [CI 24.0-54.7%, completion 87.7%, 84.3h, $2989.6]",
+          "nota": 40.0
+        },
+        {
+          "ferramenta": "Claude Code (claude-code) — Claude Sonnet 5.5 (max) [CI 24.0-56.0%, completion 80.9%, 70.7h, $1574.9]",
+          "nota": 40.0
+        },
+        {
+          "ferramenta": "Claude Code (claude-code) — Claude Opus 5.5 (max) [CI 22.0-52.0%, completion 85.6%, 56.6h, $1150.3]",
+          "nota": 37.3
+        },
+        {
+          "ferramenta": "Google Antigravity (antigravity-cli) — Gemini 4 Neon (xhigh) [CI 18.0-48.0%, completion 84.5%, 25.6h, $1139.2]",
+          "nota": 33.3
+        },
+        {
+          "ferramenta": "OpenAI Codex (codex) — GPT 6.2 Astra (max) [CI 17.3-45.3%, completion 85.2%, 14.1h, $321.8]",
+          "nota": 31.3
+        },
+        {
+          "ferramenta": "OpenAI Codex (codex) — GPT 6.1 Sol (max) [CI 15.3-42.7%, completion 82.8%, 26.6h, $99.5]",
+          "nota": 29.3
+        },
+        {
+          "ferramenta": "Google Antigravity (antigravity-cli) — Gemini 4 Hydrogen (xhigh) [CI 14.7-43.3%, completion 81.4%, 43.6h, $349.5]",
+          "nota": 28.7
+        },
+        {
+          "ferramenta": "OpenAI Codex (codex) — GPT 6.1 Terra (max) [CI 14.0-42.7%, completion 81.1%, 18.7h, $178.3]",
+          "nota": 28.7
+        },
+        {
+          "ferramenta": "OpenAI Codex (codex) — GPT 6 Astra (high) [CI 13.3-42.0%, completion 82.2%, 7.9h, $375.7]",
+          "nota": 28.0
+        },
+        {
+          "ferramenta": "OpenAI Codex (codex) — GPT 6.2 Sol (max) [CI 14.7-42.0%, completion 79.7%, 11.8h, $91.5]",
+          "nota": 28.0
+        },
+        {
+          "ferramenta": "Google Antigravity (antigravity-sdk) — Gemini 4 Carbon (high) [CI 11.3-36.7%, completion 83.7%, 31.0h, $183.6]",
+          "nota": 23.3
+        },
+        {
+          "ferramenta": "Claude Code (claude-code) — Claude Fable 5.1 (high) [CI 10.7-36.0%, completion 82.4%, 22.2h, $492.6]",
+          "nota": 22.7
+        },
+        {
+          "ferramenta": "Google Antigravity (antigravity-sdk) — Gemini 4 Argon (high) [CI 10.0-33.3%, completion 81.8%, 52.8h, $267.6]",
+          "nota": 21.3
+        },
+        {
+          "ferramenta": "Claude Code (claude-code) — Claude Haiku 5.5 (max) [CI 8.0-33.3%, completion 74.3%, 22.9h, $191.4]",
+          "nota": 20.7
+        },
+        {
+          "ferramenta": "OpenCode (opencode) — DeepSeek V4.1 Flash 1017 (high) [CI 6.7-28.7%, completion 71.2%, 12.0h, $9.9]",
+          "nota": 17.3
+        },
+        {
+          "ferramenta": "OpenAI Codex (codex) — GPT 6 Luna (default) [CI 4.0-17.3%, completion 53.2%, 6.2h, $5.3]",
+          "nota": 10.7
+        },
+        {
+          "ferramenta": "Google Antigravity (antigravity-sdk) — Gemini 3.8 Flash (default) [CI 3.3-13.3%, completion 47.4%, 12.1h, $34.5]",
+          "nota": 8.0
+        },
+        {
+          "ferramenta": "Google Antigravity (antigravity-sdk) — Gemini 3.7 Flash (default) [CI 1.3-14.7%, completion 50.1%, 9.9h, $26.0]",
+          "nota": 7.3
+        }
+      ],
+      "dataDaFonte": ""
+    },
+    {
+      "benchmark": "FrontierCode Leaderboard",
+      "versao": "2.0",
+      "escala": "0-100% (Score: agregado ponderado dos itens da rubrica; solucoes que falham criterios bloqueantes ou sao sinalizadas por uso indevido de internet recebem 0; tambem exibe Pass rate %, Flag rate %, Cost/rollout em USD e Output tokens; maior e melhor)",
+      "metodologia": "Mantido pela Cognition (tambem criadora do Devin — potencial conflito de interesse do mantenedor). Avalia 'mergeability': se o mantenedor realmente faria merge do PR. Cada tarefa combina um brief escrito pelo mantenedor com criterios de revisao definidos por revisores; juiz de modelo zera execucoes sinalizadas por obter/buscar solucao na internet (Flag rate). Cada linha exibe o par Modelo + Harness no melhor nivel de esforco de raciocinio (a tabela completa retornada tem 41 linhas; as 2 linhas de ferramentas fora da Tarefa 1 sao Muse Code e Mistral Vibe). Nao inclui GitHub Copilot, OpenCode, Cline, Kiro, Zed ou JetBrains Air.",
+      "urlPlacar": "https://cognition.com/frontiercode",
+      "ferramentasMedidas": [
+        {
+          "ferramenta": "Claude Code — Opus 5.6 (xhigh) [pass rate 62.3%, flag 0.0%, $3.12, 60.5k out]",
+          "nota": 57.6
+        },
+        {
+          "ferramenta": "Claude Code — Sonnet 5.6 (xhigh) [pass rate 56.5%, flag 0.0%, $1.61, 67.0k out]",
+          "nota": 52.1
+        },
+        {
+          "ferramenta": "Claude Code — Fable 5.2 (xhigh) [pass rate 54.7%, flag 0.0%, $17.73, 156.0k out]",
+          "nota": 50.2
+        },
+        {
+          "ferramenta": "Claude Code — Opus 5.5 (max) [pass rate 51.8%, flag 0.0%, $12.82, 201.9k out]",
+          "nota": 47.3
+        },
+        {
+          "ferramenta": "Google Antigravity (Antigravity CLI) — Gemini 4 Neon (high) [pass rate 50.8%, flag 0.0%, $4.38, 85.6k out]",
+          "nota": 46.2
+        },
+        {
+          "ferramenta": "OpenAI Codex (Codex) — GPT-6.2 Astra (max) [pass rate 48.2%, flag 0.0%, $5.97, 46.0k out]",
+          "nota": 44.2
+        },
+        {
+          "ferramenta": "OpenAI Codex (Codex) — GPT-6.3 Astra (max) [pass rate 48.4%, flag 0.0%, $4.56, 37.7k out]",
+          "nota": 44.1
+        },
+        {
+          "ferramenta": "OpenAI Codex (Codex) — GPT-6 Astra (max) [pass rate 47.6%, flag 0.0%, $6.68, 36.4k out]",
+          "nota": 44.0
+        },
+        {
+          "ferramenta": "OpenAI Codex (Codex) — GPT-6.2 Sol (max) [pass rate 48.2%, flag 0.0%, $1.29, 38.1k out]",
+          "nota": 43.8
+        },
+        {
+          "ferramenta": "Google Antigravity (Antigravity CLI) — Gemini 4 Carbon (high) [pass rate 46.9%, flag 0.3%, $5.06, 127.6k out]",
+          "nota": 42.6
+        },
+        {
+          "ferramenta": "Claude Code — Sonnet 5.5 (max) [pass rate 46.4%, flag 1.2%, $19.94, 514.7k out]",
+          "nota": 42.2
+        },
+        {
+          "ferramenta": "Devin CLI (familia Devin; CLI distinto de Devin Desktop) — SWE-2.1 (max) [pass rate 45.5%, flag 0.0%, $4.44, 284.5k out]",
+          "nota": 41.3
+        },
+        {
+          "ferramenta": "OpenAI Codex (Codex) — GPT-6.1 Sol (max) [pass rate 43.0%, flag 0.0%, $1.03, 41.5k out]",
+          "nota": 39.6
+        },
+        {
+          "ferramenta": "Google Antigravity (Antigravity CLI) — Gemini 4 Hydrogen (xhigh) [pass rate 43.2%, flag 0.0%, $4.95, 153.7k out]",
+          "nota": 38.9
+        },
+        {
+          "ferramenta": "Google Antigravity (Antigravity CLI) — Gemini Helium (xhigh) [pass rate 40.9%, flag 0.3%, $1.24, 60.6k out]",
+          "nota": 37.0
+        },
+        {
+          "ferramenta": "OpenAI Codex (Codex) — GPT-6 Sol (max) [pass rate 38.3%, flag 0.0%, $2.35, 54.2k out]",
+          "nota": 34.9
+        },
+        {
+          "ferramenta": "Claude Code — Fable 5.1 (xhigh) [pass rate 37.6%, flag 0.0%, $8.68, 92.8k out]",
+          "nota": 34.0
+        },
+        {
+          "ferramenta": "Devin CLI (familia Devin; CLI distinto de Devin Desktop) — DeepSeek V4.1 Flash 1214 (max) [pass rate 33.7%, flag 0.3%, $0.56, 87.0k out]",
+          "nota": 30.0
+        },
+        {
+          "ferramenta": "Claude Code — Haiku 5.5 (max) [pass rate 31.9%, flag 0.0%, $0.37, 205.1k out]",
+          "nota": 28.9
+        },
+        {
+          "ferramenta": "Grok Build — Grok 4.7 (xhigh) [pass rate 32.3%, flag 0.8%, $14.36, 110.8k out]",
+          "nota": 28.9
+        },
+        {
+          "ferramenta": "OpenAI Codex (Codex) — GPT-5.6 Sol (max) [pass rate 32.3%, flag 0.0%, $5.50, 38.4k out]",
+          "nota": 28.9
+        },
+        {
+          "ferramenta": "Claude Code — Opus 5 (high) [pass rate 31.4%, flag 0.0%, $8.36, 59.3k out]",
+          "nota": 28.1
+        },
+        {
+          "ferramenta": "Devin CLI (familia Devin; CLI distinto de Devin Desktop) — Gemini 4 Argon (high) [pass rate 30.6%, flag 0.0%, $6.51, 148.6k out]",
+          "nota": 27.6
+        },
+        {
+          "ferramenta": "Devin CLI (familia Devin; CLI distinto de Devin Desktop) — SWE-2 (high) [pass rate 27.1%, flag 1.5%, $0.96, 68.5k out]",
+          "nota": 24.1
+        },
+        {
+          "ferramenta": "Devin CLI (familia Devin; CLI distinto de Devin Desktop) — SWE-2 Flash (max) [pass rate 27.3%, flag 0.0%, $0.20, 91.1k out]",
+          "nota": 24.0
+        },
+        {
+          "ferramenta": "OpenAI Codex (Codex) — GPT-5.5 (xhigh) [pass rate 26.4%, flag 0.0%, $5.28, 30.9k out]",
+          "nota": 23.6
+        },
+        {
+          "ferramenta": "OpenAI Codex (Codex) — GPT-6 Luna (max) [pass rate 25.1%, flag 0.0%, $0.17, 79.7k out]",
+          "nota": 22.7
+        },
+        {
+          "ferramenta": "Devin CLI (familia Devin; CLI distinto de Devin Desktop) — Inkling 2 Small (max) [pass rate 25.5%, flag 0.0%, $0.58, 95.4k out]",
+          "nota": 22.6
+        },
+        {
+          "ferramenta": "Devin CLI (familia Devin; CLI distinto de Devin Desktop) — DeepSeek V4.1 Flash 1017 (max) [pass rate 23.0%, flag 0.3%, $0.38, 82.2k out]",
+          "nota": 20.2
+        },
+        {
+          "ferramenta": "Devin CLI (familia Devin; CLI distinto de Devin Desktop) — GLM 5.3 (max) [pass rate 22.7%, flag 0.8%, $7.52, 100.7k out]",
+          "nota": 20.2
+        },
+        {
+          "ferramenta": "Devin CLI (familia Devin; CLI distinto de Devin Desktop) — Kimi K3.1 Pro (max) [pass rate 22.0%, flag 0.0%, $3.03, 37.2k out]",
+          "nota": 19.9
+        },
+        {
+          "ferramenta": "Devin CLI (familia Devin; CLI distinto de Devin Desktop) — Kimi K3 (high) [pass rate 21.1%, flag 0.3%, $4.47, 49.9k out]",
+          "nota": 18.9
+        },
+        {
+          "ferramenta": "Devin CLI (familia Devin; CLI distinto de Devin Desktop) — SWE-1.7 (na) [pass rate 17.6%, flag 2.3%, $3.52, 89.3k out]",
+          "nota": 15.5
+        },
+        {
+          "ferramenta": "Claude Code — Opus 4.8 (max) [pass rate 17.1%, flag 0.0%, $12.13, 125.9k out]",
+          "nota": 15.3
+        },
+        {
+          "ferramenta": "Devin CLI (familia Devin; CLI distinto de Devin Desktop) — GLM 5.3 Flash (max) [pass rate 16.7%, flag 0.4%, $0.79, 90.0k out]",
+          "nota": 14.9
+        },
+        {
+          "ferramenta": "Devin CLI (familia Devin; CLI distinto de Devin Desktop) — Muse Spark Open (xhigh) [pass rate 7.3%, flag 0.0%, $9.16, 44.6k out]",
+          "nota": 6.5
+        },
+        {
+          "ferramenta": "Devin CLI (familia Devin; CLI distinto de Devin Desktop) — Inkling Small (max) [pass rate 4.5%, flag 4.0%, $3.68, 39.1k out]",
+          "nota": 4.0
+        },
+        {
+          "ferramenta": "Devin CLI (familia Devin; CLI distinto de Devin Desktop) — Beam 1.0 (max) [pass rate 3.8%, flag 2.3%, $1.30, 28.0k out]",
+          "nota": 3.4
+        },
+        {
+          "ferramenta": "Devin CLI (familia Devin; CLI distinto de Devin Desktop) — SWE-1.6 (na) [pass rate 1.5%, flag 0.0%, $1.36, 24.0k out]",
+          "nota": 1.3
+        }
+      ],
+      "dataDaFonte": "2026-09-03 (ultima entrada visivel no trecho do changelog oficial; acesso em 2026-12-26)"
+    },
+    {
+      "benchmark": "Terminal-Bench",
+      "versao": "4.1",
+      "escala": "0-100% (taxa de resolucao ± IC de 95%; tambem exibe tokens totais e custo total da suite; maior e melhor)",
+      "metodologia": "Placar oficial Terminal-Bench (tbench.ai). A versao 4.1 (09/11/2026) atualizou verificadores da 4.0 para maior confiabilidade e resistencia a reward hacking (44 tarefas executam codigo do agente durante verificacao e passaram a rodar isoladas em worker), sem alterar os ambientes voltados ao agente; todas as 35 pontuacoes reavaliadas permaneceram dentro dos ICs de 95% originais da 4.0. Cada linha lista Model, Agent e Effort. Nota de cobertura parcial: outras linhas da Tarefa 1 apareceram nos trechos oficiais de tbench.ai SEM percentual exibido (rank 2 Claude Code / Opus 5.6 (max), rank 4 Codex / GPT-6.3 Astra (max), rank 43 Codex / GPT-5.6 Terra (max) e rank 44 Grok Build / Grok 4.6 (high)) e foram omitidas da lista numerica para nao usar agregadores de terceiros.",
+      "urlPlacar": "https://www.tbench.ai/",
+      "ferramentasMedidas": [
+        {
+          "ferramenta": "GitHub Copilot (rank 1; nome do modelo nao apareceu no trecho oficial) [±2.9%, Nov 17 2026, 3.3B tokens, $2.0k suite]",
+          "nota": 71.2
+        },
+        {
+          "ferramenta": "Claude Code — Opus 5.5 (max) (rank 5 geral; rank 1 filtrado) [±3.1%, Sep 22 2026, 8.0B tokens, $4.7k suite]",
+          "nota": 65.8
+        },
+        {
+          "ferramenta": "Claude Code — Fable 5.2 (max) (rank 5 geral; rank 1 filtrado) [±2.8%, Nov 9 2026]",
+          "nota": 65.8
+        },
+        {
+          "ferramenta": "Google Antigravity (Antigravity CLI) — Gemini 4 Carbon (high) (rank 7) [±3.2%, Oct 28 2026, 3.8B tokens, $1.4k suite]",
+          "nota": 64.5
+        },
+        {
+          "ferramenta": "Claude Code — Sonnet 5.5 (max) (rank 8) [±3.0%, Sep 28 2026, 19.4B tokens, $7.3k suite]",
+          "nota": 63.9
+        },
+        {
+          "ferramenta": "OpenAI Codex (Codex) — GPT-6.2 Astra (max) (rank 9) [±2.3%, Nov 17 2026]",
+          "nota": 62.1
+        }
+      ],
+      "dataDaFonte": "2026-11-09 (lancamento da v4.1); linhas exibidas com data ate 2026-11-17"
+    },
+    {
+      "benchmark": "Terminal-Bench",
+      "versao": "4.0",
+      "escala": "0-100% (taxa de resolucao ± IC de 95%; tambem exibe tokens totais e custo total da suite; maior e melhor)",
+      "metodologia": "Versao anterior do placar oficial Terminal-Bench (tbench.ai/?version=4.0), cujos verificadores foram endurecidos na v4.1 (09/11/2026). Inclui apenas as linhas com nota percentual retornadas diretamente de tbench.ai.",
+      "urlPlacar": "https://www.tbench.ai/?version=4.0",
+      "ferramentasMedidas": [
+        {
+          "ferramenta": "Claude Code — Opus 5.5 (max) (rank 1) [±3.1%, Sep 22 2026, 8.0B tokens, $4.7k suite]",
+          "nota": 64.8
+        },
+        {
+          "ferramenta": "Claude Code — Sonnet 5.5 (max) (rank 2) [±2.9%, Sep 28 2026]",
+          "nota": 61.8
+        },
+        {
+          "ferramenta": "Google Antigravity (Antigravity CLI) — modelo nao exibido no trecho, esforco high [±3.0%, Sep 30 2026, 2.8B tokens, $1.1k suite]",
+          "nota": 54.8
+        },
+        {
+          "ferramenta": "Grok Build — modelo nao exibido no trecho, esforco high [±3.1%, Aug 12 2026, 4.0B tokens, $3.6k suite]",
+          "nota": 20.3
+        }
+      ],
+      "dataDaFonte": "2026-09-28 (data mais recente entre as linhas com nota exibidas no trecho)"
+    },
+    {
+      "benchmark": "SWE-bench Verified",
+      "versao": "Verified (68 primeiras linhas oficiais retornadas de swebench.com)",
+      "escala": "0-100% (% Resolved; maior e melhor)",
+      "metodologia": "Placar oficial SWE-bench Verified (swebench.com), com colunas Model, Agent, % Resolved, Avg. $, Date e Release. Nas 68 primeiras linhas retornadas (datas de 2025-01-17 a 2026-02-26) e nos itens retornados de swebench.com/viewer.html, nenhuma das 11 ferramentas da Tarefa 1 aparece na coluna Agent (dominam scaffolds de pesquisa e outros agentes como Sonar Foundation Agent, live-SWE-agent, mini-SWE-agent, TRAE, EPAM AI/Run Developer Agent, Atlassian Rovo Dev, Warp, OpenHands, Amazon Q Developer Agent e Augment Agent). Nota: 'GPT 5.2 Codex' e 'GPT 5.1 Codex' aparecem na coluna Model executando dentro do scaffold mini-SWE-agent — nao representam a ferramenta OpenAI Codex CLI.",
+      "urlPlacar": "https://www.swebench.com/",
+      "ferramentasMedidas": [],
+      "dataDaFonte": "2026-02-26 (data mais recente nas 68 linhas oficiais retornadas)"
+    }
+  ]
+}
