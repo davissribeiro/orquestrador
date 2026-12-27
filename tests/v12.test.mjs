@@ -59,6 +59,8 @@ r = recommend({step: st({complexity: 'simple'}), models: [mk('1', 'A'), mk('2', 
 assert.match(r.headline, /cota mais folgada/);
 r = recommend({step: st({complexity: 'complex'}), models: [mk('1', 'A', {quota: 'Escassa'}), mk('2', 'B'), mk('3', 'C')], ev}); assert.equal(r.leader.variant, 'A', 'etapa complexa usa a cota escassa');
 r = recommend({step: st({complexity: 'simple'}), models: ABC, ev, previous: {modelId: '2'}}); assert.equal(r.leader.variant, 'B', 'continuidade'); assert.match(r.headline, /etapa anterior/);
+// v1.3: once the previous step has a final summary, continuity no longer weighs
+r = recommend({step: st({complexity: 'simple'}), models: ABC, ev, previous: {modelId: '2', result: 'RESUMO'}}); assert.equal(r.leader.variant, 'C', 'com resumo salvo, volta ao crit\u00e9rio normal'); assert(r.notes.some(n => /j\u00e1 tem resumo final/.test(n)));
 const exps = [{model: 'A / P / x', delivery: 'Sim'}, {model: 'A / P / x', delivery: 'Sim'}, {model: 'C / P', delivery: 'N\u00e3o'}];
 assert.equal(experienceScore(exps, 'A'), 2); assert.equal(experienceScore(exps, 'C'), 0);
 r = recommend({step: st({complexity: 'simple'}), models: ABC, ev, experiences: exps}); assert.equal(r.leader.variant, 'A', 'entregas registradas pesam antes do pre\u00e7o'); assert.match(r.headline, /2 entrega/);

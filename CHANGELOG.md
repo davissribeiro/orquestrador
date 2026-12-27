@@ -1,3 +1,6 @@
+## 1.2.1
+**Continuidade mais estreita.** A regra "manter a IA da etapa anterior" só pesa enquanto a etapa anterior (uma dependência direta) ainda não tem resumo final, porque o contexto está só naquela conversa. Depois que o resumo é salvo, ele vai no prompt e no kit, e a escolha volta ao critério normal (cota, experiência, preço). Etapas da mesma fase nunca puxam umas às outras. A tela explica quando a continuidade foi ignorada.
+
 ## 1.2
 **Plano específico do projeto, feito na etapa de escopo.**
 - A etapa de escopo do plano automático passa a ser a etapa de planejamento e é âncora. Na tela Executar, a caixa "Pedir o plano do projeto no fechamento desta etapa" (marcada nessa etapa, disponível em qualquer outra) acrescenta ao fechamento a seção PLANO DO PROJETO: a IA devolve as etapas do projeto com objetivo, entradas, entrega, dependências, tipo de trabalho, dificuldade, onde roda, se é âncora e qual das suas IAs ela usaria.

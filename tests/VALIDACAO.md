@@ -74,3 +74,6 @@ Novo em Node: `tools.test.mjs` (nota só para a ferramenta declarada, motivo qua
 
 ## Validação da v1.2
 Node 24: 12 arquivos de teste aprovados (core 30/30, evidence, file-match, fit, kit-update, phases, plan-md, prompts, recommend, tools, v12, workplan). Chromium 1228 headless (Playwright), em 1200, 390 e 320 px conforme cada teste: plan-summary (novo), rec, fit-ui, tools-ui, planner, run, safety, evidence-ui, access, intake, reset, fichas e upgrade (v1.1 para v1.2 na mesma origem, dados preservados e uso offline). Testes ajustados às regras novas: recommend (esforços na mesma célula), fit (o Helium deixa de ser suficiente sem confronto direto com o Astra), prompts (âncora), rec e tools-ui (texto do tipo de trabalho), fit-ui (manchete), planner (espera o fim da rolagem antes de medir as colunas). Brave e GitHub Pages não testados.
+
+## Validação da v1.2.1
+Node: 12 arquivos aprovados (v12.test.mjs cobre a continuidade com e sem resumo). Chromium: rec, fit-ui, plan-summary e upgrade (v1.2 para v1.2.1) aprovados. Brave e GitHub Pages não testados.

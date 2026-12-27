@@ -226,7 +226,9 @@ export function recommend({step, project, models, ev, previous = null, category 
   out.status = status; out.headline = headlines[status] || headlines.limitada;
   out.leader = status === 'divergente' ? null : top; out.alternatives = order.filter(o => o.key !== top.key || status === 'divergente').slice(0, 4);
   if (out.leader) {
-    const prevKey = (() => { const pm = previous?.modelId ? (models || []).find(m => m.id === previous.modelId) : null; return pm?.name ? variantKey(pm.name) : ''; })();
+    // v1.3: continuity only weighs while the previous step (a direct dependency) has no final summary yet: its context lives only in
+    // that conversation. Once the summary is saved, the prompt and the kit carry it and any AI can continue.
+    const prevKey = (() => { if (!previous?.modelId || String(previous.result || '').trim()) return ''; const pm = (models || []).find(m => m.id === previous.modelId); return pm?.name ? variantKey(pm.name) : ''; })();
     const fit = chooseFit({cells, candidates: inCat.filter(c => measured.has(c.key)), strongest: out.leader, level: out.complexity.level, previousKey: prevKey, experiences});
     if (fit) {
       out.fit = fit; out.strongest = out.leader;
@@ -246,7 +248,8 @@ export function recommend({step, project, models, ev, previous = null, category 
   if (previous?.modelId) {
     const pm = (models || []).find(m => m.id === previous.modelId);
     if (pm?.name) { const pk = variantKey(pm.name), rank = stat.get(pk);
-      if (out.leader && pk === out.leader.key) out.notes.push(`\u00c9 a mesma IA da etapa anterior (${pm.name}): n\u00e3o precisa levar o contexto para outra conversa.`);
+      if (String(previous.result || '').trim()) out.notes.push(`A etapa anterior (${pm.name}) j\u00e1 tem resumo final: ele vai no prompt, ent\u00e3o a continuidade n\u00e3o pesa na escolha.`);
+      else if (out.leader && pk === out.leader.key) out.notes.push(`\u00c9 a mesma IA da etapa anterior (${pm.name}): n\u00e3o precisa levar o contexto para outra conversa.`);
       else if (rank) out.notes.push(`A etapa anterior usa ${pm.name}, que aparece com ${rank.wins} vit\u00f3ria(s) em ${rank.cells} resultado(s) aqui. Trocar de IA exige levar o contexto; o kit da etapa faz isso.`); }
   }
   return finish(out);
@@ -286,7 +289,7 @@ export function chooseFit({cells, candidates, strongest, level, previousKey = ''
   let reason = pool.length === 1 ? '\u00e9 a \u00fanica que chega perto da mais forte' : 'a de menor custo entre as suficientes';
   if (cheapest.key !== pick.key) {
     if (quota(pick) < quota(cheapest)) reason = 'tem a cota mais folgada entre as suficientes';
-    else if (cont(pick) < cont(cheapest)) reason = 'mesma IA da etapa anterior, sem levar o contexto';
+    else if (cont(pick) < cont(cheapest)) reason = 'mesma IA da etapa anterior, que ainda n\u00e3o tem resumo: o contexto est\u00e1 s\u00f3 naquela conversa';
     else if (exp(pick) > exp(cheapest)) reason = `voc\u00ea registrou ${exp(pick)} entrega(s) com ela`;
   }
   const thin = rows.filter(r => !r.enough && r.h2h === 1).map(r => r.variant);

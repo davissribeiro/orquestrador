@@ -76,3 +76,6 @@ Sem quebras de linha, um item novo em ARQUIVOS FINAIS só começa em um espaço 
 **Opinião da IA planejadora.** É uma fonte a mais, com rótulo próprio; nunca entra na contagem de vitórias nem muda a sugestão. A tela diz se a evidência confirma, contradiz ou não tem como avaliar.
 **Âncora.** O prompt continua levando só as dependências diretas, mais o resumo das etapas âncora entre os ancestrais. Isso mantém o prompt curto e garante que escopo e arquitetura cheguem à implementação e ao teste.
 **Substituídas.** v1.0 (2) e (9); v1.0.1 "Suficiente"; v1.0 "(5) a experiência desempata" passa a valer, antes do preço. A cor do Não iniciado é azul e a de Em andamento é amarela desde a v1.0 (a nota da v0.10.3 sobre "Pendente amarelo" ficou antiga).
+
+## v1.2.1
+**Continuidade.** Substitui a v1.2: a continuidade só pesa quando a etapa anterior é dependência direta, tem IA escolhida e ainda não tem resumo final. Com o resumo salvo, trocar de IA não custa contexto, e manter a mesma IA só por hábito prenderia o plano à primeira escolha.

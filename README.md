@@ -90,3 +90,6 @@ Use o ZIP de atualização sobre a v1.0.1. Feche todas as janelas e abas do apli
 
 ## 1.2
 Use o ZIP de atualização sobre a v1.1. Feche todas as janelas e abas do aplicativo antes de abrir a nova versão. Para ter um plano específico do projeto: abra o planejamento, Executar na etapa de escopo, use a sua IA mais forte e, ao fechar a etapa, cole o resumo e salve. O aplicativo abre a comparação; confira e use Substituir plano. Em planos criados antes da v1.2, marque na tela Executar a caixa "Pedir o plano do projeto no fechamento desta etapa". Em Meus modelos, informe a Cota de cada acesso (Folgada, Normal ou Escassa) e o Modo de raciocínio que você usa.
+
+## 1.2.1
+Use o ZIP de atualização sobre a v1.2. Feche todas as janelas e abas do aplicativo antes de abrir a nova versão.

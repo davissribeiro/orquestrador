@@ -36,3 +36,5 @@ Próximas, sem data:
 **v1.1 entregue** (26/12/2026): ferramentas de código (pesquisa do Helium) e análise da demanda na base nova. Próximos: banco de dados (decisão necessária antes) e ajuste fino de visual.
 
 **v1.2 entregue** (26/12/2026): correções da auditoria na sugestão (confronto direto, uma célula por benchmark, tipo só pela própria etapa, ordem por vitórias), plano específico no fechamento da etapa de escopo, cota ordinal, onde roda, âncora, experiência e opinião da IA planejadora. Próximos: teste no Brave com resumos reais, itens de segurança de dados da auditoria, banco de dados e ajuste fino de visual.
+
+**v1.2.1 entregue** (26/12/2026): continuidade só enquanto a etapa anterior não tem resumo final.
