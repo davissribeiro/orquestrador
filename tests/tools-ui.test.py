@@ -1,5 +1,6 @@
 """v1.1 acceptance: tool field on accesses, tool-aware suggestion, the tool in the prompt, and the Analysis page on the new evidence base."""
 import os, sys, json, re
+from legacy_plan import legacy_plan
 from playwright.sync_api import sync_playwright, expect
 
 LOAD = "import('./js/storage.js').then(m=>m.load())"
@@ -46,7 +47,7 @@ with sync_playwright() as p:
         page.locator('#backup').set_input_files({'name': 'b.json', 'mimeType': 'application/json', 'buffer': json.dumps(before).encode()}); page.once('dialog', lambda dlg: dlg.accept()); page.locator('[data-action="import"]').click(); expect(page.locator('#status')).to_have_text('Dados atualizados.'); assert db() == before
         # ---- 2. project and plan; the suggestion uses the declared tools
         nav('home'); click('Novo pedido'); page.locator('[name="text"]').fill('Criar um aplicativo Android para organizar os projetos do time e mostrar os links de cada um.'); click('Continuar'); click('Continuar')
-        page.locator('[name="name"]').fill('Hub Projetos'); click('Criar projeto', page.locator('form.panel')); nav('home'); click('Planejar', page.locator('article').filter(has_text='Hub Projetos'))
+        page.locator('[name="name"]').fill('Hub Projetos'); click('Criar projeto', page.locator('form.panel')); nav('home'); click('Planejar', page.locator('article').filter(has_text='Hub Projetos')); legacy_plan(page, 'Hub Projetos')
         expect(page.locator('.mini').first).to_be_visible()
         click('Sugest\u00e3o de IA', card('Implementar a funcionalidade principal')); dlg = page.locator('dialog[open]'); expect(dlg.locator('.rec-head')).to_be_visible()
         txt = dlg.inner_text(); assert 'dentro da ferramenta que voc\u00ea informou' in txt, txt[:600]
@@ -83,7 +84,7 @@ with sync_playwright() as p:
         page.locator('#analysis-scope').select_option('catalog'); expect(page.locator('#analysis-suggestion')).to_contain_text('todas as variantes do cat\u00e1logo')
         page.locator('#analysis-scope').select_option('mine')
         page.locator('#analysis-text').fill('Criar um aplicativo Android completo para organizar os projetos do time, com tela de lista, detalhe, busca e integra\u00e7\u00e3o com o GitHub; depois testar, corrigir os erros e publicar.'); click('Analisar')
-        expect(page.locator('#analysis-preview')).to_be_visible(timeout=8000); assert page.locator('#analysis-preview tbody tr').count() >= 5 and 'nada foi guardado' in page.locator('#analysis-preview').inner_text()
+        expect(page.locator('#analysis-preview')).to_be_visible(timeout=8000); assert page.locator('#analysis-preview tbody tr').count() == 0 and 'Nada foi guardado' in page.locator('#analysis-preview').inner_text() and 'definir escopo' in page.locator('#analysis-preview').inner_text()
         assert not any(d['text'].startswith('Criar um aplicativo Android completo') for d in db()['demands']), 'a an\u00e1lise n\u00e3o grava nada'
         page.locator('#analysis-text').fill('Preciso melhorar meu projeto.'); click('Analisar'); expect(page.locator('#analysis-clarify')).to_be_visible(); expect(page.locator('#analysis-suggestion')).to_have_count(0)
         # with no accesses the page falls back to the whole catalog

@@ -54,6 +54,41 @@ export function mergeProgress(current, proposal, opts = {}) {
   return {plan: result, notices, keptIds};
 }
 
+// v1.3: the plan written in the closing summary of a scope or review step. Its "Etapa 1" is that step itself.
+// What is kept: the step, everything it builds on, and every step with real work (started, with a summary or with files).
+// What is replaced: the steps not started yet. A new step without dependencies starts after the scope or review step.
+const realWork = s => s.state !== 'Pendente' || !!String(s.result || '').trim() || !!String(s.outputFiles || '').trim();
+export function applyScopePlan(current, stepId, proposal) {
+  const steps0 = current?.steps || [], byId = new Map(steps0.map(s => [s.id, s])), self = byId.get(stepId);
+  if (!self || !proposal?.steps?.length) return {error: 'Plano vazio.'};
+  const ancestors = new Set(), stack = [...self.deps];
+  while (stack.length) { const d = stack.pop(); if (ancestors.has(d)) continue; ancestors.add(d); stack.push(...(byId.get(d)?.deps || [])); }
+  const kept = steps0.filter(s => s.id === stepId || ancestors.has(s.id) || realWork(s));
+  const keptByTitle = new Map(kept.map(s => [normTitle(s.title), s.id]));
+  const dropped = steps0.filter(s => !kept.includes(s)), droppedByTitle = new Map(dropped.map(s => [normTitle(s.title), s]));
+  const idMap = new Map([[proposal.steps[0].id, stepId]]), notices = new Map(), fresh = [];
+  for (const g of proposal.steps.slice(1)) {
+    const same = keptByTitle.get(normTitle(g.title));
+    if (same) { idMap.set(g.id, same); continue; }  // the AI repeated a step that is already done: keep the real one
+    fresh.push(g);
+  }
+  const keptIds = new Set(kept.map(s => s.id));
+  const out = [...kept.map(s => s.id === stepId ? {...s} : {...s})];
+  for (const g of fresh) {
+    let deps = [...new Set((g.deps || []).map(d => idMap.get(d) || d).filter(d => d !== g.id))];
+    if (!deps.length) deps = [stepId];
+    // a step of the old plan with the same title hands over what the person had already written for it
+    const old = droppedByTitle.get(normTitle(g.title)), carry = old ? {notes: g.notes || old.notes || '', inputFiles: old.inputFiles || '', modelId: old.modelId || '', aiOther: old.aiOther || ''} : {};
+    out.push({...g, ...carry, deps, state: 'Pendente', result: '', outputFiles: ''});
+  }
+  const ids = new Set(out.map(s => s.id));
+  const fixed = out.map(s => ({...s, deps: s.deps.filter(d => ids.has(d) && d !== s.id)}));
+  for (const s of kept) if (s.id !== stepId) notices.set(s.id, {kind: 'done', text: `Etapa j\u00e1 feita: fica no plano como est\u00e1 (${describeProgress(s)}).`});
+  const plan = {...current, steps: fixed};
+  if (!schedule(fixed).ok) return {error: 'O plano do resumo cria uma depend\u00eancia circular com as etapas j\u00e1 feitas.'};
+  return {plan, notices, keptIds, dropped: dropped.map(s => s.title)};
+}
+
 // What a candidate plan would do to the saved plan's progress: steps removed and steps whose recorded data changes.
 export function progressLoss(current, candidate) {
   const now = new Map((candidate?.steps || []).map(s => [s.id, s])), removed = [], changed = [];

@@ -70,3 +70,6 @@ build_evidence_092.py aplica a pesquisa sobre a base da v0.9.1. Os testes de evi
 
 ## v1.2
 `node tests/v12.test.mjs` e `python tests/plan-summary.test.py URL`. Os testes de navegador aceitam `CHROMIUM_PATH`. Rode-os em grupos de até três.
+
+## v1.3
+Execute `node tests/v13.test.mjs` além dos demais. `tests/legacy_plan.py` não é um teste: semeia um plano de várias etapas para os testes de interface antigos. `upgrade.test.py` usa a v1.2.2 como base.

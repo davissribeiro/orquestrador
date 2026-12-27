@@ -144,3 +144,9 @@ Ideias da auditoria para as próximas versões, em ordem de retorno:
 - **Cota esgotada até uma data.** Ao marcar Cota esgotada, informar quando volta; o acesso volta a Disponível sozinho e o botão de aplicar em lote deixa de trocar à toa.
 - **Modelos que os placares medem e o catálogo não tem** (GPT-6.1 Sol e outros): se a sua IA é uma delas, o app só a sugere pelo plano ou no desempate. Vale uma pesquisa própria.
 - **Itens de segurança de dados da auditoria** continuam (cópias automáticas, isSecret, versão no service worker).
+
+## Após v1.3
+- **Teste real do fluxo novo** com o Budgex: escopo, aplicar o plano, fazer uma ou duas etapas e usar Reavaliação do plano. Conferir se a IA devolve só as etapas que faltam e se os títulos repetidos casam.
+- **Dependência de etapa em andamento na reavaliação.** O plano devolvido só referencia etapas por número da própria lista; uma etapa nova não consegue depender de uma etapa em andamento fora dela. Hoje ela começa depois da reavaliação.
+- **Importar plano (.md)** ainda usa as duas colunas e a regra antiga de mesclagem. Decidir se continua necessário agora que o plano vem do resumo.
+- As ideias da auditoria de 1.2.2 continuam (experiência no fechamento, cota esgotada até uma data, modelos fora do catálogo).

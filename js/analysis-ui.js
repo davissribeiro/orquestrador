@@ -2,7 +2,6 @@
 // the text is read locally (keywords), then the AI suggestion is computed for it. A project of several steps also gets a per-step preview.
 // Nothing here is stored and nothing is sent anywhere. The old ranking.js engine is no longer used by this page.
 import {classify, labels} from './analyzer.js';
-import {buildWorkPlan, schedule} from './planner.js';
 import {getEvidence} from './evidence.js';
 import {recommend, recommendPlan, CATEGORY_NAMES, COMPLEXITY, STATUS_LABEL} from './recommend.js';
 import {recBody} from './rec-ui.js';
@@ -36,11 +35,8 @@ export function mountAnalysis(view, data, esc, initial = '') {
     const note = scope === 'catalog' ? '<p class="meta">Comparando todas as variantes do cat\u00e1logo, como se todas estivessem dispon\u00edveis. Isso mostra o que existe, n\u00e3o o que voc\u00ea tem.</p>' : '';
     let out = `<div class="card" id="analysis-suggestion"><h2>Sugest\u00e3o de IA</h2>${note}${recBody({esc, rec, step: {...step, complexity: over.complexity, taskCategory: over.category}, models: models(), actions: false})}</div>`;
     if (a.multiStep) {
-      const r = buildWorkPlan(text);
-      if (r.ok) {
-        const order = schedule(r.plan.steps).order, rows = recommendPlan({plan: r.plan, project: null, models: models(), ev, order, experiences: data.experiences});
-        out += `<div class="card" id="analysis-preview"><h2>Pr\u00e9via por etapa</h2><p>Como o pedido \u00e9 um projeto de v\u00e1rias etapas, a sugest\u00e1o certa \u00e9 por etapa. Esta \u00e9 uma pr\u00e9via do plano que seria criado; nada foi guardado.</p>${previewTable(rows, esc)}</div>`;
-      }
+      // v1.3: no generic per-step preview. The steps of a project come from the scope step, with the AI.
+      out += `<div class="card" id="analysis-preview"><h2>Projeto de v\u00e1rias etapas</h2><p>Este pedido parece um projeto com v\u00e1rias etapas. Ao planejar, a primeira etapa \u00e9 definir escopo, requisitos, crit\u00e9rios de aceite e etapas com a IA; as etapas espec\u00edficas e a sugest\u00e3o de IA de cada uma aparecem depois dela. Nada foi guardado.</p></div>`;
     }
     return out;
   }

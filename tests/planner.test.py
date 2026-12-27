@@ -1,5 +1,6 @@
 """Browser acceptance for the plan screen (v0.10.2): overview, colors, full-screen edit, phases, replanning that keeps filled steps, import."""
 import os, sys, json, re
+from legacy_plan import legacy_plan
 from playwright.sync_api import sync_playwright, expect
 
 LOAD = "import('./js/storage.js').then(m=>m.load())"
@@ -20,12 +21,12 @@ with sync_playwright() as p:
         def full(title): return page.locator('#phase-row .step').filter(has=page.locator('h3', has_text=title))
         click('Novo pedido'); page.locator('[name="text"]').fill('Criar uma p\u00e1gina para analisar partidas de xadrez em arquivo PGN com Stockfish.')
         click('Continuar'); click('Continuar'); page.locator('[name="name"]').fill('Xadrez PGN'); click('Criar projeto', page.locator('form.panel'))
-        page.locator('[data-action="plan-project"]').click(); expect(page.locator('.mini')).to_have_count(5)
+        page.locator('[data-action="plan-project"]').click(); legacy_plan(page, 'Xadrez PGN'); expect(page.locator('.mini')).to_have_count(5)
         # 1. lean overview: one column per phase, side by side, one mini card each, no full cards yet
         cols = page.locator('.phase-col'); expect(cols).to_have_count(5); expect(page.locator('#phase-row .step')).to_have_count(0)
         page.wait_for_timeout(700)  # v1.2: the planning tip makes the page taller; let the scroll to the board settle before measuring
         xs = [cols.nth(i).bounding_box() for i in range(5)]; assert all(xs[i]['x'] < xs[i + 1]['x'] for i in range(4)) and len({round(b['y']) for b in xs}) == 1, 'fases lado a lado'
-        for t in ('Visão simplificada', 'Visão completa', 'Subir', 'Descer'): expect(page.get_by_role('button', name=t, exact=True)).to_have_count(0)
+        for t in ('Visão simplificada', 'Visão completa', 'Subir', 'Descer', 'Adicionar etapa', 'Propor replanejamento', 'Sugerir etapas'): expect(page.get_by_role('button', name=t, exact=True)).to_have_count(0)
         assert len(ranking) == base_req, 'o planejador n\u00e3o carrega ranking'
         # 2. clicking a mini card opens its phase in a single row below, with the full card
         mini('Importar e interpretar o PGN').click(); row = page.locator('#phase-row'); expect(row).to_be_visible(); expect(full('Importar e interpretar o PGN')).to_be_visible()
@@ -78,12 +79,15 @@ with sync_playwright() as p:
         c = full('Definir crit\u00e9rios'); click('Executar', c)
         # (run screen is covered by run.test.py) back to the overview
         click('Fechar', page.locator('form[data-pl-run]')); expect(page.locator('.phase-board')).to_be_visible()
-        # 6. replanning keeps filled steps: fill one step, propose, and see the red notice instead of a loss
+        # 6. replanning keeps filled steps: fill one step, import a plan (v1.3: generic replanning is gone), and see the red notice instead of a loss
+        with page.expect_download() as d0: click('Exportar plano (.md)')
+        pre_md = re.sub(r'(?m)^- Situa\u00e7\u00e3o:.*\n', '', open(d0.value.path(), encoding='utf-8').read()).encode('utf-8')  # a plan with no progress of its own
+        def propose(): page.locator('#pl-import-file').set_input_files({'name': 'antes.md', 'mimeType': 'text/markdown', 'buffer': pre_md})
         mini('Importar e interpretar o PGN').click(); click('Executar', full('Importar e interpretar o PGN'))
         panel = page.locator('form[data-pl-run]'); panel.locator('[name=result]').fill('RESUMO FINAL\nARQUIVOS FINAIS\n- partidas.json'); click('Salvar', panel); expect(page.locator('#status')).to_have_text('Etapa salva.'); expect(page.locator('.phase-board')).to_be_visible()
         before = db(); filled = step('Importar')
         assert filled['result'].startswith('RESUMO FINAL') and filled['outputFiles'] == 'partidas.json'
-        click('Propor replanejamento'); expect(page.get_by_role('heading', name='Proposta de replanejamento')).to_be_visible(); assert db() == before, 'propor n\u00e3o grava'
+        propose(); expect(page.get_by_role('heading', name='Proposta de replanejamento')).to_be_visible(); assert db() == before, 'propor n\u00e3o grava'
         right = page.locator('[data-pl-column=draft]'); right.locator('[data-pl-compare-phase] summary').first.click(); click('Expandir tudo', right)
         notice = page.locator(f'[data-pl-proposed="{filled["id"]}"] [data-pl-notice=kept]'); expect(notice).to_be_visible(); assert 'j\u00e1 preenchida' in notice.inner_text() and 'perdidos' in notice.inner_text()
         assert 'rgb' in notice.evaluate('e=>getComputedStyle(e).color'); red = notice.evaluate('e=>getComputedStyle(e).color'); assert red.startswith('rgb(') and int(red[4:].split(',')[0]) > 150, red
@@ -94,7 +98,7 @@ with sync_playwright() as p:
         kept = step('Importar'); assert kept['id'] == filled['id'] and kept['result'] == filled['result'] and kept['outputFiles'] == 'partidas.json' and kept['state'] == 'Conclu\u00edda'
         assert any(s['counts']['projects'] == 1 for s in page.evaluate("import('./js/storage.js').then(m=>m.listSnapshots())")), 'c\u00f3pia antes de substituir'
         # removing the filled step from the proposal asks first, and then says what is lost
-        click('Propor replanejamento'); right = page.locator('[data-pl-column=draft]'); right.locator('[data-pl-compare-phase] summary').first.click(); click('Expandir tudo', right)
+        propose(); right = page.locator('[data-pl-column=draft]'); right.locator('[data-pl-compare-phase] summary').first.click(); click('Expandir tudo', right)
         seen.clear(); page.once('dialog', lambda d: (seen.append(d.message), d.dismiss())); click('Remover da proposta', right.locator(f'[data-pl-proposed="{filled["id"]}"]')); assert 'perdidos' in seen[0]; assert page.locator('[data-pl-proposed]').count() == 5
         page.once('dialog', lambda d: (seen.append(d.message), d.accept())); click('Remover da proposta', right.locator(f'[data-pl-proposed="{filled["id"]}"]')); assert page.locator('[data-pl-proposed]').count() == 4
         seen.clear(); page.once('dialog', lambda d: (seen.append(d.message), d.dismiss())); click('Substituir plano'); assert 'Etapas preenchidas que ser\u00e3o perdidas' in seen[0] and 'Importar e interpretar o PGN' in seen[0], seen[0]

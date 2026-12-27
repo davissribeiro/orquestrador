@@ -1,5 +1,6 @@
 """v0.10.2 acceptance: full-screen run, collapsed and editable prompt, closing summary with final files, kit dialog and kit update."""
 import os, sys, json, re, zipfile, io
+from legacy_plan import legacy_plan
 from playwright.sync_api import sync_playwright, expect
 
 LOAD = "import('./js/storage.js').then(m=>m.load())"
@@ -31,11 +32,11 @@ with sync_playwright() as p:
         click('Novo pedido'); page.locator('[name="text"]').fill('Criar uma p\u00e1gina para analisar partidas de xadrez em arquivo PGN com Stockfish.')
         click('Continuar'); click('Continuar'); page.locator('[name="name"]').fill('Xadrez PGN'); click('Criar projeto', page.locator('form.panel'))
         nav('models'); click('Novo acesso'); f = page.locator('[data-form=model]'); f.locator('[name=name]').fill('Claude Opus 5.5'); f.locator('[name=platform]').fill('Microsoft Copilot'); f.locator('[name=tools]').fill('Leitura de arquivos'); click('Cadastrar acesso', f); expect(f).to_have_count(0)
-        nav('projects'); page.locator('[data-action="plan-project"]').click(); expect(page.locator('.mini')).to_have_count(5)
+        nav('projects'); page.locator('[data-action="plan-project"]').click(); legacy_plan(page, 'Xadrez PGN'); expect(page.locator('.mini')).to_have_count(5)
         # 1. the run screen is full screen, and the prompt is collapsed until asked for
         run('Importar e interpretar o PGN'); expect(page.locator('.phase-board')).to_have_count(0); assert 'Etapa 2 de 5' in panel.locator('h2').inner_text()
         details = panel.locator('details[data-run-prompt]'); assert details.get_attribute('open') is None; expect(panel.locator('[name=prompt]')).to_be_hidden()
-        click('Copiar prompt', panel); expect(page.locator('#status')).to_have_text('Prompt copiado.'); t = clip()
+        click('Copiar prompt', panel); expect(page.locator('#status')).to_contain_text('Prompt copiado.'); t = clip()
         for x in ('# Etapa 2 de 5', 'FECHAR ETAPA', 'RESUMO FINAL DA ETAPA 2', 'ARQUIVOS FINAIS', 'nome exato', 'v\u00e1rias mensagens'): assert x in t, x
         click('Copiar pedido de fechamento', panel); assert clip().startswith('FECHAR ETAPA.') and 'ETAPA 2' in clip() and 'ARQUIVOS FINAIS' in clip()
         # 2. the prompt is edited by hand only on request, and the edit follows through copy, saving and reopening
@@ -65,7 +66,7 @@ with sync_playwright() as p:
         seen = []; page.once('dialog', lambda d: (seen.append(d.message), d.dismiss())); nav('models'); assert seen and 'n\u00e3o salvos' in seen[0]; expect(panel).to_be_visible(); assert res.input_value() == SUMMARY
         # 5. saving returns to the plan; the summary keeps its line breaks; the edited prompt is stored
         expect(panel.get_by_role('button', name='Salvar e marcar como conclu\u00edda', exact=True)).to_have_count(0)  # removed: the state is chosen in the selector
-        state = panel.locator('[name=state]'); assert state.input_value() == 'Pendente' and state.bounding_box()['y'] < panel.get_by_role('button', name='Salvar', exact=True).bounding_box()['y'], 'seletor acima dos bot\u00f5es de baixo'
+        state = panel.locator('[name=state]'); assert state.input_value() == 'Conclu\u00edda' and state.bounding_box()['y'] < panel.get_by_role('button', name='Salvar', exact=True).bounding_box()['y'], 'seletor acima dos bot\u00f5es de baixo'
         assert [o for o in state.locator('option').all_text_contents()] == ['N\u00e3o iniciado', 'Em andamento', 'Conclu\u00edda', 'Bloqueada']
         state.select_option('Conclu\u00edda'); click('Salvar', panel); expect(page.locator('#status')).to_have_text('Etapa salva.'); expect(panel).to_have_count(0); expect(page.locator('.phase-board')).to_be_visible()
         s2 = step('Importar'); assert s2['result'] == SUMMARY and '\n' in s2['result'] and s2['outputFiles'] == 'partidas.json\nlog final.txt' and s2['state'] == 'Conclu\u00edda' and 'LINHA EXTRA MANUAL' in s2['promptCustom'] and s2['modelId']

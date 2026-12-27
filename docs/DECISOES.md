@@ -86,3 +86,9 @@ Sem quebras de linha, um item novo em ARQUIVOS FINAIS só começa em um espaço 
 **Exigência de confronto proporcional.** Mínimo de 2 confrontos com a mais forte, mas nunca mais do que os resultados em que ela própria aparece.
 **Etapa de planejamento = complexa**, salvo dificuldade escolhida.
 **Aplicar em lote** só preenche etapas abertas sem IA ou com IA sem cota/sem acesso; nunca troca uma escolha sua que está disponível.
+
+## v1.3
+**O app não inventa etapas.** O plano genérico por palavras-chave saiu do fluxo: o primeiro plano é só a etapa de escopo, e as etapas vêm da IA que conversou com você. Motivo: o plano genérico era pior que o do chat e servia só para ser descartado.
+**Replanejar = repetir o escopo no ponto atual.** Adicionar etapa à mão e o replanejamento genérico saíram; Editar etapa e Excluir etapa continuam para ajustes pontuais.
+**O que já foi feito nunca é tocado pelo plano do resumo.** A IA devolve só as etapas que faltam; as não iniciadas do plano anterior são substituídas, e a tela lista quais saem antes de aplicar.
+**Etapa de escopo é sempre complexa**, inclusive sobre a dificuldade escrita no plano, porque decide a qualidade de todas as outras.

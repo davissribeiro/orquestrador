@@ -1,6 +1,6 @@
 import {mountAnalysis} from './analysis-ui.js';
 import {mountPlanner} from './planner-ui.js';
-import {buildWorkPlan,validPlan} from './planner.js';
+import {scopePlan,validPlan} from './planner.js';
 import {mountKits} from './kits.js';
 import {getKnowledge,catalogMarkup,filterCatalog,toggleCatalog} from './knowledge.js';
 import {getEvidence,updateCompare} from './evidence.js';
@@ -9,7 +9,7 @@ import {suggestIntake,kinds} from './intake.js';
 import {loadWithRev,save,listSnapshots,readSnapshot,ensureSnapshot,StaleError,counts,isEmpty} from './storage.js';
 
 // Must match VERSION in sw.js and the version shown in the sidebar.
-const APP_VERSION='1.2.2';
+const APP_VERSION='1.3';
 function workerVersion(){const c=navigator.serviceWorker.controller;if(!c)return Promise.resolve(null);return new Promise(res=>{const ch=new MessageChannel();ch.port1.onmessage=e=>res(e.data&&e.data.version||null);c.postMessage({type:'version'},[ch.port2]);setTimeout(()=>res(null),1500)})}
 const $=s=>document.querySelector(s),view=$('#view'),status=$('#status');
 const uid=()=>crypto.randomUUID();
@@ -109,7 +109,8 @@ function openProjectDraft(text,sourceId,kind='project'){
   const projectFields=draft?.projectFields||{};
   go('projects');creating='project';prefill={state:'Planejado',...projectFields,originalRequest:text,sourceId,returnTo,kind};focusPanel=true;render();
 }
-const planFor=buildWorkPlan;
+// v1.3: the first plan is only the scope step; the AI writes the specific steps when it closes.
+const planFor=text=>({ok:true,plan:scopePlan(text)});
 function plannerContext(){
   return {data,esc,projectId:planProject,projectText,setStatus:say,
     savePlan:(id,plan,msg,opts)=>{const n=clone(),p=n.projects.find(x=>x.id===id);if(!p)return;p.plan=plan;return commit(n,msg,opts)},

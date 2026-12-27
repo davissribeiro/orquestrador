@@ -1,7 +1,7 @@
 // Planning UI (v0.10.2). Overview: phases side by side with one mini card per step, colored by state. Clicking a mini card opens
 // its phase in one row below, with full cards. Run, edit and kit open on their own (full screen or dialog); the plan is only
 // visible again after saving or closing. Replanning keeps every step that already has progress. No ranking, no recommendation.
-import {stateLabel, addStep, buildWorkPlan, emptyWorkPlan, removeStep, schedule, STATES, updateStep, validPlan, phaseMoveInfo, moveToPreviousPhase, moveToNextPhase, phaseState, hasProgress, planCategories} from './planner.js';
+import {stateLabel, addStep, addReview, textHash, emptyWorkPlan, removeStep, schedule, STATES, updateStep, validPlan, phaseMoveInfo, moveToPreviousPhase, moveToNextPhase, phaseState, hasProgress, planCategories} from './planner.js';
 import {runMarkup, attachRun, download} from './step-run.js';
 import {kitDialogMarkup, attachKit} from './kit-ui.js';
 import {accessLabel, splitNames, extractPlan} from './prompts.js';
@@ -9,7 +9,7 @@ import {getEvidence, cachedEvidence} from './evidence.js';
 import {recommend, recommendPlan, scarceUse, CATEGORY_NAMES, COMPLEXITY, SURFACES} from './recommend.js';
 import {recLine, recDialogMarkup, recBody, planRecMarkup, runRecMarkup, bulkTargets} from './rec-ui.js';
 import {planMarkdown, planFromMarkdown} from './plan-md.js';
-import {mergeProgress, progressLoss, describeProgress, renameFiles} from './plan-merge.js';
+import {mergeProgress, applyScopePlan, progressLoss, describeProgress, renameFiles} from './plan-merge.js';
 
 const CLS = {'Pendente': 'st-pendente', 'Em andamento': 'st-andamento', 'Conclu\u00edda': 'st-concluida', 'Bloqueada': 'st-bloqueada'};
 const slug = s => String(s || 'projeto').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || 'projeto';
@@ -70,8 +70,11 @@ export function mountPlanner(view, ctx){
     return `<section id="phase-row" class="phase-open ${CLS[phaseState(group.map(id=>byId.get(id)))]}" aria-label="Fase ${phaseOpen} aberta"><div class="row phase-open-head"><h2>Fase ${phaseOpen}</h2>${button('close-phase','Fechar fase')}</div><div class="cards plan-phase-grid">${group.map(fullCard).join('')}</div></section>`;
   };
   // v1.2: while the planning step is not done, the overview says how to get a plan specific to this project.
-  const planTip=()=>{const p=plan.steps.find(x=>x.planStep==='sim'&&!String(x.result||'').trim());return p?`<p class="rec-opinion"><strong>Plano espec\u00edfico do projeto:</strong> execute a etapa \u201c${esc(p.title)}\u201d com a sua IA mais forte. No fechamento, ela devolve o plano completo; ao salvar o resumo, o aplicativo abre a compara\u00e7\u00e3o para voc\u00ea aplicar. As etapas abaixo s\u00e3o um rascunho gen\u00e9rico at\u00e9 l\u00e1.</p>`:''};
-  const overview=()=>`<div class="card"><h2>Etapas do projeto</h2><p>As etapas s\u00e3o edit\u00e1veis. O aplicativo sugere uma IA por etapa; quem escolhe \u00e9 voc\u00ea.</p>${planTip()}${plan.steps.length?`<p>${done} de ${plan.steps.length} etapas conclu\u00eddas</p><progress max="${plan.steps.length}" value="${done}" aria-label="Progresso das etapas"></progress>${legend()}<p class="meta">Clique em uma etapa para abrir a fase. A cor da fase mostra o andamento das etapas dela.</p>`:'<p>Sem etapas. Adicione uma manualmente, gere uma proposta ou importe um plano; se faltar contexto, complete a ficha em Projetos.</p>'}<div class="row">${button('add','Adicionar etapa')}${button('propose',base?'Propor replanejamento':'Sugerir etapas')}${plan.steps.length?button('rec-plan','Sugest\u00f5es de IA do plano'):''}${plan.steps.length?button('export','Exportar plano (.md)'):''}${button('import','Importar plano (.md)')}<input type="file" id="pl-import-file" accept=".md,text/markdown,text/plain" hidden></div><p id="pl-import-msg" role="status"></p></div>${plan.steps.length?board()+phaseRow():''}`;
+  const unappliedPlan=()=>plan.steps.find(x=>x.planStep==='sim'&&extractPlan(x.result)&&textHash(extractPlan(x.result))!==x.planApplied);
+  const planTip=()=>{const p=plan.steps.find(x=>x.planStep==='sim'&&!String(x.result||'').trim()), u=unappliedPlan();
+    return (p?`<p class="rec-opinion"><strong>Pr\u00f3ximo passo:</strong> execute a etapa \u201c${esc(p.title)}\u201d com a sua IA mais forte. No fechamento, ela devolve as etapas do projeto; ao salvar o resumo, o aplicativo abre o plano para voc\u00ea conferir e aplicar.</p>`:'')
+      +(u?`<p class="notice-bad">O resumo da etapa \u201c${esc(u.title)}\u201d traz um plano que ainda n\u00e3o foi aplicado. ${button('open-summary-plan','Abrir o plano do resumo',u.id)}</p>`:'');};
+  const overview=()=>`<div class="card"><h2>Etapas do projeto</h2><p>As etapas s\u00e3o edit\u00e1veis. O aplicativo sugere uma IA por etapa; quem escolhe \u00e9 voc\u00ea.</p>${planTip()}${plan.steps.length?`<p>${done} de ${plan.steps.length} etapas conclu\u00eddas</p><progress max="${plan.steps.length}" value="${done}" aria-label="Progresso das etapas"></progress>${legend()}<p class="meta">Clique em uma etapa para abrir a fase. A cor da fase mostra o andamento das etapas dela.</p>`:'<p>Sem etapas. Use Reavalia\u00e7\u00e3o do plano para criar a etapa de escopo, ou importe um plano.</p>'}<div class="row">${button('review','Reavalia\u00e7\u00e3o do plano')}${plan.steps.length?button('rec-plan','Sugest\u00f5es de IA do plano'):''}${plan.steps.length?button('export','Exportar plano (.md)'):''}${button('import','Importar plano (.md)')}<input type="file" id="pl-import-file" accept=".md,text/markdown,text/plain" hidden></div><p id="pl-import-msg" role="status"></p></div>${plan.steps.length?board()+phaseRow():''}`;
 
   /* ---------- editor ---------- */
   function editorMarkup(){
@@ -98,7 +101,7 @@ export function mountPlanner(view, ctx){
     const newCard=id=>{
       const step=draftSteps.get(id), note=notices.get(id);
       return `<article class="card plan-compare-step ${CLS[step.state]}" data-pl-proposed="${esc(id)}"><h4 data-pl-draft-heading>${esc(step.title)}</h4><p class="meta" data-pl-phase></p>
-        ${note?`<p class="notice-bad" role="note" data-pl-notice="${esc(note.kind)}">${esc(note.text)}</p>${note.kind==='kept'?button('drop-kept','Remover da proposta',id):''}`:''}
+        ${note?`<p class="${note.kind==='done'?'meta':'notice-bad'}" role="note" data-pl-notice="${esc(note.kind)}">${esc(note.text)}</p>${note.kind==='kept'?button('drop-kept','Remover da proposta',id):''}`:''}
         ${fields.map(([key,label])=>`<label data-pl-field="${key}">${label} ${key==='title'?`<input data-pl-value="${key}" maxlength="200" value="${esc(step[key]??'')}" required>`:`<textarea data-pl-value="${key}" maxlength="2000">${esc(step[key]??'')}</textarea>`}<small data-pl-mark hidden>Novo na proposta</small></label>`).join('')}
         ${sourceNotes.length?`<div class="plan-note-copy"><label>Trazer anota\u00e7\u00e3o do plano atual<select data-pl-note-source><option value="">Selecione a etapa de origem</option>${sourceNotes.map(x=>`<option value="${esc(x.id)}">${esc(x.title)}</option>`).join('')}</select></label>${button('copy-note','Adicionar anota\u00e7\u00e3o \u00e0 proposta',id,true)}</div>`:''}
         <label>Situa\u00e7\u00e3o<select data-pl-value="state">${select(step.state)}</select></label>
@@ -107,7 +110,13 @@ export function mountPlanner(view, ctx){
     const phase=(n,titles,cards,st)=>`<details class="plan-compare-phase ${st?CLS[st]:''}" data-pl-compare-phase="${n}"><summary><strong>Fase ${n}</strong><ul>${titles.map(t=>`<li>${esc(t)}</li>`).join('')}</ul></summary><div data-pl-phase-body>${cards}</div></details>`;
     const column=(key,label,groups,title,card,stateOf)=>`<section aria-label="${label}" data-pl-column="${key}"><div class="row plan-compare-head"><h3>${label}</h3>${button('compare-toggle','Expandir tudo','',!groups.length)}</div><div data-pl-phase-list>${groups.map((ids,i)=>phase(i+1,ids.map(title),ids.map(card).join(''),stateOf(ids))).join('')||'<p>N\u00e3o h\u00e1 etapas salvas.</p>'}</div></section>`;
     const warns=importInfo?.warnings?.length?`<div class="notice-bad" role="alert"><strong>Avisos da importa\u00e7\u00e3o</strong><ul>${importInfo.warnings.map(w=>`<li>${esc(w)}</li>`).join('')}</ul></div>`:'';
-    const what=importInfo?.fromSummary?`Plano lido do resumo final da etapa \u201c${esc(importInfo.file)}\u201d. Ele aparece como o plano replanejado: confira, ajuste e use Substituir plano. A etapa de planejamento e as etapas j\u00e1 preenchidas ficam com os dados atuais.`:importInfo?`Plano importado de \u201c${esc(importInfo.file)}\u201d. Ele aparece como o plano replanejado.`:'Edite a proposta sem alterar o plano salvo.';
+    if(importInfo?.fromSummary){
+      const dropped=importInfo.dropped?.length?`<p class="meta">Etapas n\u00e3o iniciadas do plano anterior que saem: ${esc(importInfo.dropped.join('; '))}.</p>`:'';
+      return `<section class="card" data-pl-preview data-pl-single data-pl-dirty="${editedProposal}" aria-label="Plano proposto"><h2>Plano proposto</h2><p>Plano lido do resumo final da etapa \u201c${esc(importInfo.file)}\u201d. Confira, ajuste se quiser e use Aplicar plano. As etapas j\u00e1 feitas ficam como est\u00e3o; as n\u00e3o iniciadas s\u00e3o substitu\u00eddas por estas.</p>${warns}${dropped}
+      <div class="plan-compare plan-single">${column('draft','Etapas do plano',draftGraph.phases,id=>draftSteps.get(id).title,newCard,ids=>phaseState(ids.map(i=>draftSteps.get(i))))}</div>
+      <p data-pl-preview-error role="alert"></p><div class="row">${button('apply','Aplicar plano')}${button('cancel-proposal','Agora n\u00e3o')}</div></section>`;
+    }
+    const what=importInfo?`Plano importado de \u201c${esc(importInfo.file)}\u201d. Ele aparece como o plano replanejado.`:'Edite a proposta sem alterar o plano salvo.';
     return `<section class="card" data-pl-preview data-pl-dirty="${editedProposal}" aria-label="Proposta de replanejamento"><h2>Proposta de replanejamento</h2><p>${what} A compara\u00e7\u00e3o \u00e9 por campo de texto: vermelho suave indica conte\u00fado que n\u00e3o est\u00e1 na proposta; verde suave, conte\u00fado novo ou alterado. Etapas j\u00e1 preenchidas n\u00e3o s\u00e3o perdidas: elas ficam na proposta, com um aviso em vermelho.</p>${warns}
       <div class="plan-compare">${column('current','Plano atual',sc.phases,id=>byId.get(id).title,oldCard,ids=>phaseState(ids.map(i=>byId.get(i))))}${column('draft','Plano replanejado',draftGraph.phases,id=>draftSteps.get(id).title,newCard,ids=>phaseState(ids.map(i=>draftSteps.get(i))))}</div>
       <p data-pl-preview-error role="alert"></p><div class="row">${button('apply',base?'Substituir plano':'Salvar proposta')}${button('cancel-proposal','Descartar proposta')}</div></section>`;
@@ -159,7 +168,7 @@ export function mountPlanner(view, ctx){
       row.querySelector('[data-pl-draft-heading]').textContent=step.title.trim()||'Etapa sem t\u00edtulo';
       row.querySelector('[data-pl-phase]').textContent=graph.ok?'Fase '+graph.phase[step.id]:'Fase a definir';
       for(const field of row.querySelectorAll('[data-pl-field]')){
-        const key=field.dataset.plField,value=normalize(step[key]),added=!!value&&!currentTexts[key].has(value);
+        const key=field.dataset.plField,value=normalize(step[key]),added=!box.hasAttribute('data-pl-single')&&!!value&&!currentTexts[key].has(value);
         field.classList.toggle('plan-added',added);field.querySelector('[data-pl-mark]').hidden=!added;
       }
       for(const dep of row.querySelectorAll('[data-pl-dependency]'))dep.nextElementSibling.textContent=draftById.get(dep.value).title.trim()||'Etapa sem t\u00edtulo';
@@ -206,10 +215,15 @@ export function mountPlanner(view, ctx){
     saving=true;
     return Promise.resolve(ctx.savePlan(projectId,r.plan,msg,opts)).finally(()=>{saving=false});
   }
+  function openSummaryPlan(id){
+    const src=byId.get(id), r=planFromMarkdown(extractPlan(src?.result),data.models);
+    if(r.error){setStatus('O plano do resumo n\u00e3o p\u00f4de ser lido: '+r.error);return false}
+    const m=applyScopePlan(plan,id,r.plan);
+    if(m.error){setStatus(m.error);return false}
+    proposal=m.plan;notices=m.notices;importInfo={file:src.title,fromSummary:true,stepId:id,dropped:m.dropped,warnings:r.warnings};editedProposal=false;return true;
+  }
   if(pendingPlan&&!runId){
-    const src=byId.get(pendingPlan), r=planFromMarkdown(extractPlan(src.result),data.models);
-    if(r.error)setStatus('O plano do resumo n\u00e3o p\u00f4de ser lido: '+r.error);
-    else{const m=mergeProgress(plan,r.plan);proposal=m.plan;notices=m.notices;importInfo={file:src.title,fromSummary:true,warnings:r.warnings};editedProposal=false;}
+    openSummaryPlan(pendingPlan);
   }
   redraw();
   const focusEditor=()=>{root.querySelector('[data-pl-editor] [name=title]')?.focus();};
@@ -291,9 +305,10 @@ export function mountPlanner(view, ctx){
     apply(current?updateStep(plan,current.id,patch):addStep(plan,patch),'Etapa salva.');
   });
   attachRun(root,{esc,say:setStatus,state:()=>({project,plan,models:data.models}),save:(id,patch,msg,opts={})=>{runId=null;root.dataset.plRunId='';
-    const before=byId.get(id), now=patch.planStep==='sim'?extractPlan(patch.result):'';
-    if(now&&(opts.comparePlan||now!==extractPlan(before?.result||'')))root.dataset.plPendingPlan=id;
-    if(opts.comparePlan&&!now){setStatus('O resumo n\u00e3o traz a se\u00e7\u00e3o PLANO DO PROJETO com etapas.');}
+    const before=byId.get(id), isPlan=before?.planStep==='sim', now=isPlan?extractPlan(patch.result):'';
+    // v1.3: a scope or review step always opens its plan after saving, until that plan is applied.
+    if(now&&textHash(now)!==before.planApplied)root.dataset.plPendingPlan=id;
+    if(isPlan&&String(patch.result||'').trim()&&!now)msg='Etapa salva. O resumo n\u00e3o traz a se\u00e7\u00e3o PLANO DO PROJETO com etapas: pe\u00e7a o fechamento de novo.';
     return Promise.resolve(apply(updateStep(plan,id,patch),msg)).finally(()=>{if(root.isConnected)delete root.dataset.plPendingPlan;});}});
   root.addEventListener('toggle',e=>{if(e.target.matches('[data-pl-compare-phase]'))refreshComparisonToggle(e.target.closest('[data-pl-column]'));},true);
   root.addEventListener('change',async e=>{
@@ -363,22 +378,27 @@ export function mountPlanner(view, ctx){
     if(!discardEditor())return;
     if(a==='run'){proposal=null;editor=null;runId=id;redraw();window.scrollTo(0,0);root.querySelector('[data-pl-run] select')?.focus({preventScroll:true});return;}
     if(a==='run-close'){runId=null;redraw();return;}
-    if(a==='add'||a==='edit'){proposal=null;runId=null;editor=a==='add'?'new':id;redraw();window.scrollTo(0,0);focusEditor();return;}
+    if(a==='edit'){proposal=null;runId=null;editor=id;redraw();window.scrollTo(0,0);focusEditor();return;}
     if(a==='cancel-edit'){editor=null;redraw();return;}
-    if(a==='propose'){
-      runId=null;
-      const r=buildWorkPlan(projectText(project));
-      if(!r.ok){setStatus('Faltam informa\u00e7\u00f5es para sugerir etapas. Complete o objetivo e a entrega na ficha do projeto ou adicione etapas manualmente.');return;}
-      const m=base?.steps?.length?mergeProgress(plan,r.plan):{plan:r.plan,notices:new Map()};
-      editor=null;proposal=m.plan;notices=m.notices;importInfo=null;editedProposal=false;redraw();root.querySelector('[data-pl-compare-phase] summary')?.focus();return;
+    if(a==='review'){
+      const r=addReview(plan);
+      if(r.error){setStatus(r.error);return}
+      editor=null;proposal=null;runId=r.id;
+      if(r.existing){redraw();window.scrollTo(0,0);setStatus('A etapa de escopo ainda n\u00e3o tem resumo: ela \u00e9 a reavalia\u00e7\u00e3o em aberto.');return}
+      const pend=plan.steps.filter(x=>x.state==='Pendente'&&!String(x.result||'').trim()).length;
+      if(plan.steps.length&&!confirm(`Criar uma etapa de reavalia\u00e7\u00e3o agora?\n\nEla entra depois do que j\u00e1 foi feito e antes das ${pend} etapa(s) n\u00e3o iniciada(s). No fechamento, a IA devolve as etapas que faltam e voc\u00ea confere antes de aplicar.`)){runId=null;return}
+      root.dataset.plRunId=r.id;
+      return apply(r,'Etapa de reavalia\u00e7\u00e3o criada.');
     }
+    if(a==='open-summary-plan'){if(openSummaryPlan(id)){editor=null;runId=null;redraw();window.scrollTo(0,0)}return;}
     if(a==='cancel-proposal'){if(editedProposal&&!confirm('Descartar as edi\u00e7\u00f5es desta proposta? O plano salvo ser\u00e1 mantido.'))return;proposal=null;notices=new Map();importInfo=null;editedProposal=false;redraw();return;}
     if(a==='apply'&&proposal){
       const candidate={...proposal,updatedAt:new Date().toISOString(),steps:proposal.steps.map(s=>({...s,title:s.title.trim()}))};
       if(!validPlan(candidate)){updateComparison();return;}
       const loss=base?progressLoss(plan,candidate):{removed:[],changed:[]};
       const lines=[loss.removed.length&&`Etapas preenchidas que ser\u00e3o perdidas: ${loss.removed.join('; ')}.`,loss.changed.length&&`Etapas preenchidas cujos dados mudam: ${loss.changed.join('; ')}.`].filter(Boolean);
-      if(base&&!confirm('Substituir o plano salvo pela proposta editada?'+(lines.length?`\n\n${lines.join('\n')}\nUma c\u00f3pia do estado atual fica guardada em Configura\u00e7\u00f5es > C\u00f3pias autom\u00e1ticas.`:'')))return;
+      if(importInfo?.fromSummary){const src=candidate.steps.find(x=>x.id===importInfo.stepId);if(src)src.planApplied=textHash(extractPlan(src.result));}
+      if(base&&!confirm((importInfo?.fromSummary?'Aplicar este plano ao projeto?':'Substituir o plano salvo pela proposta editada?')+(lines.length?`\n\n${lines.join('\n')}\nUma c\u00f3pia do estado atual fica guardada em Configura\u00e7\u00f5es > C\u00f3pias autom\u00e1ticas.`:'')))return;
       return apply({plan:candidate},'Proposta aplicada ao projeto.',{snapshot:!!base});
     }
     if(a==='delete'){

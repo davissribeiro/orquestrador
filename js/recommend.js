@@ -53,9 +53,10 @@ export const COMPLEXITY = {simple: 'Simples', medium: 'Intermedi\u00e1ria', comp
 const SIMPLE_RE = /\b(documentar|documentacao|readme|preparar a entrega|publicar|formatar|organizar|listar|resumir|resumo|revisar|ortograf\w*|gramatic\w*|traduz\w*|renomear|checklist|configurar|preparar o projeto|ambiente de desenvolvimento|instalar|copiar|converter|pesquisar requisitos|levantar)\b/g;
 const COMPLEX_RE = /\b(arquitetura|arquitetar|funcionalidade principal|integrar|integracao|depurar|depuracao|algoritmo|seguranca|vulnerabilidade\w*|refator\w*|otimiz\w*|desempenho|concorrenc\w*|criptograf\w*|motor|modelagem de dados|validar o fluxo completo)\b/g;
 export function detectComplexity(step) {
-  if (COMPLEXITY[step?.complexity]) return {level: step.complexity, chosen: true, why: 'definida na etapa (por voc\u00ea ou pelo plano)'};
   // v1.2.2: the step that writes the plan decides the quality of every other step; it gets the strongest AI.
+  // v1.3: this wins over a difficulty filled by the plan itself (the Budgex test showed the scope step read as intermediate).
   if (step?.planStep === 'sim') return {level: 'complex', chosen: false, why: 'etapa que gera o plano do projeto: a qualidade de todas as outras depende dela'};
+  if (COMPLEXITY[step?.complexity]) return {level: step.complexity, chosen: true, why: 'definida na etapa (por voc\u00ea ou pelo plano)'};
   // Only the title and the objective: a deliverable such as "draft for review" says nothing about how hard the step is.
   const text = fold([step?.title, step?.description].filter(Boolean).join(' '));
   const cx = [...new Set(text.match(COMPLEX_RE) || [])], sm = [...new Set(text.match(SIMPLE_RE) || [])];
@@ -283,7 +284,7 @@ function decide(out, {previous, models, experiences}) {
   const op = out.plannerOpinion;
   if (op?.key && byKey.has(op.key)) {
     pick = pool.find(c => c.key === op.key) || byKey.get(op.key); by = 'plano';
-    why = contenders.length && !contenders.some(c => c.key === op.key) ? 'indicada no plano; os placares n\u00e3o a mediram aqui' : contenders.length && copeland(pick) < Math.max(...contenders.map(copeland)) ? 'indicada no plano; nos placares ela n\u00e3o fica \u00e0 frente das outras, confira' : 'indicada no plano';
+    why = contenders.length && !contenders.some(c => c.key === op.key) ? 'indicada no plano; os placares n\u00e3o a mediram aqui' : contenders.length && copeland(pick) < Math.max(...contenders.map(copeland)) ? (out.status === 'sem-evidencia' ? 'indicada no plano; sem medi\u00e7\u00e3o desta etapa, e na refer\u00eancia geral ela n\u00e3o fica \u00e0 frente das outras' : 'indicada no plano; nos placares ela n\u00e3o fica \u00e0 frente das outras, confira') : 'indicada no plano';
   } else if (contenders.length >= 2) {
     const best = Math.max(...contenders.map(copeland)), top = contenders.filter(c => copeland(c) === best).sort(tie);
     pick = top[0]; by = top.length === 1 && best > 0 ? 'confronto' : 'desempate';

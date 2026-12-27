@@ -1,5 +1,6 @@
 """v1.0 acceptance: AI suggestion per step, the Inicio notes, the Nao iniciado label, and the kit with names that do not match."""
 import os, sys, json, re, zipfile, io
+from legacy_plan import legacy_plan
 from playwright.sync_api import sync_playwright, expect
 
 LOAD = "import('./js/storage.js').then(m=>m.load())"
@@ -44,7 +45,7 @@ with sync_playwright() as p:
         assert len(db()['demands']) == 1 and len(db()['projects']) == 1
         nav('home'); card_p = page.locator('article').filter(has_text='Xadrez PGN'); expect(card_p.get_by_role('button', name='Planejar', exact=True)).to_be_visible(); expect(card_p.get_by_role('button', name='An\u00e1lise', exact=True)).to_have_count(0)
         # ---- suggestion with no accesses
-        card_p.get_by_role('button', name='Planejar', exact=True).click(); expect(page.locator('.mini')).to_have_count(5)
+        card_p.get_by_role('button', name='Planejar', exact=True).click(); legacy_plan(page, 'Xadrez PGN'); expect(page.locator('.mini')).to_have_count(5)
         expect(page.get_by_text('N\u00e3o iniciado', exact=True).first).to_be_visible(); expect(page.get_by_text('Pendente', exact=True)).to_have_count(0)
         mini('Analisar as partidas').click(); click('Sugest\u00e3o de IA', card('Analisar as partidas')); dlg = page.locator('dialog[open]')
         expect(dlg.locator('.rec-head')).to_contain_text('Nenhuma IA eleg\u00edvel'); click('Fechar', dlg)

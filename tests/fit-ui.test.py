@@ -1,5 +1,6 @@
 """v1.0.1 acceptance: analysis only from demands, no Analise on projects, suggestion repeated on the run screen, back button, difficulty and cost-aware choice."""
 import re, os, sys, json, re
+from legacy_plan import legacy_plan
 from playwright.sync_api import sync_playwright, expect
 
 LOAD = "import('./js/storage.js').then(m=>m.load())"
@@ -32,7 +33,7 @@ with sync_playwright() as p:
         nav('home'); click('Novo pedido'); page.locator('[name="text"]').fill('Criar um aplicativo Android para organizar os projetos do time e mostrar os links de cada um.'); click('Continuar'); click('Continuar')
         page.locator('[name="name"]').fill('Hub Projetos'); click('Criar projeto', page.locator('form.panel'))
         nav('projects'); expect(page.get_by_role('button', name='An\u00e1lise', exact=True)).to_have_count(0)
-        nav('home'); pc = page.locator('article').filter(has_text='Hub Projetos'); expect(pc.get_by_role('button', name='An\u00e1lise', exact=True)).to_have_count(0); click('Planejar', pc)
+        nav('home'); pc = page.locator('article').filter(has_text='Hub Projetos'); expect(pc.get_by_role('button', name='An\u00e1lise', exact=True)).to_have_count(0); click('Planejar', pc); legacy_plan(page, 'Hub Projetos')
         expect(page.locator('.mini').first).to_be_visible(); n = page.locator('.mini').count(); assert n >= 5, n
         # ---- the plan overview shows suggested and strongest, with the difficulty
         click('Sugest\u00f5es de IA do plano'); dlg = page.locator('dialog[open]'); expect(dlg.locator('tbody tr').first).to_be_visible()
@@ -66,7 +67,7 @@ with sync_playwright() as p:
         panel.locator('[name=modelId]').select_option(''); expect(box.locator('[data-pl-action=run-use-ai]')).not_to_have_attribute('aria-pressed', 'true')
         click('Ver an\u00e1lise', box); dlg = page.locator('dialog[open]'); expect(dlg.get_by_role('heading', name=re.compile('^Sugest\u00e3o de IA:'))).to_be_visible(); assert dlg.get_by_role('button', name=re.compile('^Usar ')).count() >= 1
         dlg.get_by_role('button', name=re.compile('^Usar ')).first.click(); expect(page.locator('#status')).to_contain_text('Use Salvar para guardar'); assert panel.locator('[name=modelId]').input_value() != '' and step('Projetar interface')['modelId'] == ''
-        click('Salvar', panel); expect(page.locator('#status')).to_have_text('Etapa salva.'); assert step('Projetar interface')['modelId'] != ''
+        asked = []; page.once('dialog', lambda d: (asked.append(d.message), d.accept())); click('Salvar', panel); expect(page.locator('#status')).to_have_text('Etapa salva.'); assert step('Projetar interface')['modelId'] != '' and asked and 'N\u00e3o iniciado' in asked[0], asked  # v1.3: saving as Não iniciado asks first
         # ---- quota: an access with low quota is not given the light steps
         nav('models'); sel_av = page.locator('article', has_text='Gemini Helium').locator('select').first; sel_av.select_option('Cota baixa'); page.wait_for_timeout(300)
         nav('projects'); click('Abrir planejamento'); click('Sugest\u00f5es de IA do plano'); dlg = page.locator('dialog[open]'); expect(dlg.locator('tbody tr').first).to_be_visible()

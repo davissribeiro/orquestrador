@@ -164,6 +164,33 @@ export function buildWorkPlan(text){
   r.plan.steps=r.plan.steps.map((s,i)=>({...s,...(FLAGS[B[i].k]||{}),inputs:B[i].inputs || (s.deps.length?s.deps.map(id=>deliver(byId.get(id))).join(' ').slice(0,2000):'Pedido original, objetivos, restrições e materiais de referência disponíveis.'),deliverable:deliver(B[i])}));
   return r;
 }
+// v1.3: the first plan has one fixed step. The specific steps come from the AI at the end of it, never from a generic template.
+export const SCOPE_TITLE='Definir escopo, requisitos, crit\u00e9rios de aceite e etapas';
+const scopeStep=(over={})=>({id:uid(),title:SCOPE_TITLE,description:'Conversar com a IA at\u00e9 fechar o escopo, os requisitos, os crit\u00e9rios de aceite e as etapas do projeto.',category:'planning',deps:[],state:'Pendente',notes:'',modelId:'',origin:'auto',edited:false,anchor:'sim',planStep:'sim',inputs:'Pedido original, objetivos, restri\u00e7\u00f5es e materiais de refer\u00eancia dispon\u00edveis.',deliverable:'Escopo, requisitos e crit\u00e9rios de aceite aprovados e o plano de etapas do projeto.',...over});
+export function scopePlan(text=''){
+  const t=nowIso();
+  return {schema:1,createdAt:t,updatedAt:t,origin:'auto',basis:{text:String(text).slice(0,4000)},steps:[scopeStep()],overrides:{unavailable:[]},snapshot:null,lastReplan:null};
+}
+// v1.3: "Reavalia\u00e7\u00e3o do plano" inserts a new scope step at the current point: after everything already started, before every step not started.
+// Returns {plan, id}; when a planning step is still waiting for its summary, returns {id} of that one instead of creating another.
+export function addReview(plan){
+  const open=plan.steps.find(s=>s.planStep==='sim'&&!String(s.result||'').trim());
+  if(open)return {id:open.id,existing:true};
+  if(!plan.steps.length){const st=scopeStep();const out=commitSteps(plan,[st]);return out.error?out:{...out,id:st.id};}
+  const byId=new Map(plan.steps.map(s=>[s.id,s])), started=plan.steps.filter(s=>s.state!=='Pendente'||String(s.result||'').trim());
+  const startedIds=new Set(started.map(s=>s.id));
+  // leaves of what was started: started steps that no other started step depends on
+  const deps=started.filter(s=>!started.some(o=>o.deps.includes(s.id))).map(s=>s.id);
+  const ancestors=new Set(),stack=[...deps];
+  while(stack.length){const d=stack.pop();if(ancestors.has(d))continue;ancestors.add(d);stack.push(...(byId.get(d)?.deps||[]));}
+  const n=plan.steps.filter(s=>s.planStep==='sim').length;
+  const st=scopeStep({title:'Reavaliar escopo, requisitos, crit\u00e9rios de aceite e etapas'+(n>1?` (${n})`:''),description:'Com base no que j\u00e1 foi feito, reavaliar com a IA o escopo, os requisitos, os crit\u00e9rios de aceite e as etapas que faltam.',inputs:'Resumos finais e arquivos das etapas j\u00e1 feitas, e as etapas ainda n\u00e3o iniciadas do plano atual.',deliverable:'Escopo, requisitos e crit\u00e9rios de aceite revisados e o plano das etapas que faltam.',deps,origin:'review'});
+  const steps=plan.steps.map(s=>s.state==='Pendente'&&!startedIds.has(s.id)&&!ancestors.has(s.id)?{...s,deps:[...new Set([...s.deps,st.id])]}:s);
+  const out=commitSteps(plan,[...steps,st]);
+  return out.error?out:{...out,id:st.id};
+}
+// Small stable hash of a text (marks which plan from a summary was already applied).
+export const textHash=t=>{let h=5381;for(const c of String(t??''))h=((h*33)^c.codePointAt(0))>>>0;return h.toString(36);};
 export function emptyWorkPlan(){
   const t=nowIso();return {schema:1,createdAt:t,updatedAt:t,origin:'manual',steps:[],overrides:{unavailable:[]},snapshot:null,lastReplan:null};
 }
@@ -177,7 +204,7 @@ function sanitize(step) {
   const description = String(step.description ?? '').slice(0, 2000), notes = String(step.notes ?? '').slice(0, 2000);
   if (!planCategories.includes(step.category)) return { error: 'Categoria inválida.' };
   if (!STATES.includes(step.state)) return { error: 'Situação inválida.' };
-  return { step: { ...step, title, description, notes, inputs: String(step.inputs ?? '').slice(0,2000), deliverable: String(step.deliverable ?? '').slice(0,2000), deps: [...new Set(step.deps || [])], modelId: String(step.modelId || ''), aiOther: String(step.aiOther ?? '').slice(0,200), result: String(step.result ?? '').slice(0,50000), inputFiles: String(step.inputFiles ?? '').slice(0,2000), outputFiles: String(step.outputFiles ?? '').slice(0,2000), promptCustom: String(step.promptCustom ?? '').slice(0,60000), taskCategory: String(step.taskCategory ?? '').slice(0,120), complexity: ['simple','medium','complex'].includes(step.complexity) ? step.complexity : '', surface: SURFACE_KEYS.includes(step.surface) ? step.surface : '', anchor: step.anchor === 'sim' ? 'sim' : '', planStep: step.planStep === 'sim' ? 'sim' : '', plannerAi: String(step.plannerAi ?? '').slice(0,200) } };
+  return { step: { ...step, title, description, notes, inputs: String(step.inputs ?? '').slice(0,2000), deliverable: String(step.deliverable ?? '').slice(0,2000), deps: [...new Set(step.deps || [])], modelId: String(step.modelId || ''), aiOther: String(step.aiOther ?? '').slice(0,200), result: String(step.result ?? '').slice(0,50000), inputFiles: String(step.inputFiles ?? '').slice(0,2000), outputFiles: String(step.outputFiles ?? '').slice(0,2000), promptCustom: String(step.promptCustom ?? '').slice(0,60000), taskCategory: String(step.taskCategory ?? '').slice(0,120), complexity: ['simple','medium','complex'].includes(step.complexity) ? step.complexity : '', surface: SURFACE_KEYS.includes(step.surface) ? step.surface : '', anchor: step.anchor === 'sim' ? 'sim' : '', planStep: step.planStep === 'sim' ? 'sim' : '', plannerAi: String(step.plannerAi ?? '').slice(0,200), closeCustom: String(step.closeCustom ?? '').slice(0,5000), planApplied: String(step.planApplied ?? '').slice(0,40) } };
 }
 
 function commitSteps(plan, steps) {
@@ -369,7 +396,7 @@ export function validPlan(p) {
   if (!p || typeof p !== 'object' || p.schema !== 1 || !Array.isArray(p.steps) || p.steps.length > PLAN_LIMIT) return false;
   const ids = new Set(p.steps.map(s => s?.id));
   if (ids.size !== p.steps.length) return false;
-  const ok = p.steps.every(s => s && typeof s.id === 'string' && typeof s.title === 'string' && s.title && typeof s.category === 'string' && STATES.includes(s.state) && Array.isArray(s.deps) && s.deps.every(d => typeof d === 'string' && ids.has(d) && d !== s.id) && ['description', 'notes', 'modelId', 'inputs', 'deliverable', 'aiOther', 'result', 'inputFiles', 'outputFiles', 'promptCustom', 'taskCategory', 'complexity', 'surface', 'anchor', 'planStep', 'plannerAi'].every(f => s[f] === undefined || typeof s[f] === 'string'));
+  const ok = p.steps.every(s => s && typeof s.id === 'string' && typeof s.title === 'string' && s.title && typeof s.category === 'string' && STATES.includes(s.state) && Array.isArray(s.deps) && s.deps.every(d => typeof d === 'string' && ids.has(d) && d !== s.id) && ['description', 'notes', 'modelId', 'inputs', 'deliverable', 'aiOther', 'result', 'inputFiles', 'outputFiles', 'promptCustom', 'taskCategory', 'complexity', 'surface', 'anchor', 'planStep', 'plannerAi', 'closeCustom', 'planApplied'].every(f => s[f] === undefined || typeof s[f] === 'string'));
   if (!ok) return false;
   if (p.overrides !== undefined && !(p.overrides && Array.isArray(p.overrides.unavailable) && p.overrides.unavailable.every(x => typeof x === 'string'))) return false;
   if (p.snapshot !== undefined && p.snapshot !== null && (typeof p.snapshot !== 'object' || Array.isArray(p.snapshot))) return false;

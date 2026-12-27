@@ -47,8 +47,9 @@ const section = (title, body) => clean(body) ? `## ${title}\n${clean(body)}\n\n`
 // The AI fills the type of work, difficulty, where each step runs and, as an opinion, which of the person's AIs it would use.
 function planSection(plan, s, n, models) {
   const ais = (models || []).filter(m => String(m.name || '').trim() && !['Cota esgotada', 'Sem acesso'].includes(m.availability)).map(m => accessLabel(models, {modelId: m.id}));
+  const review = s.origin === 'review' || plan.steps.some(x => x.id !== s.id && (x.state !== 'Pendente' || clean(x.result)));
   return `5. ${PLAN_HEADING}
-(o plano completo do projeto, decidido nesta conversa, no formato abaixo; a etapa 1 \u00e9 esta etapa, com o mesmo t\u00edtulo)
+(${review ? 'as etapas que faltam, decididas nesta conversa, no formato abaixo; a etapa 1 \u00e9 esta etapa, com o mesmo t\u00edtulo. N\u00e3o repita as etapas j\u00e1 feitas nem as em andamento: elas ficam no aplicativo como est\u00e3o. As etapas ainda n\u00e3o iniciadas do plano atual s\u00e3o substitu\u00eddas por estas; repita, com o mesmo t\u00edtulo, as que continuam valendo' : 'o plano completo do projeto, decidido nesta conversa, no formato abaixo; a etapa 1 \u00e9 esta etapa, com o mesmo t\u00edtulo'})
 ## Etapa 1: ${s.title}
 - Objetivo: (uma ou duas frases)
 - Entradas: (o que a etapa recebe)
@@ -65,7 +66,7 @@ function planSection(plan, s, n, models) {
 Regras do ${PLAN_HEADING}: etapas espec\u00edficas deste projeto, com t\u00edtulos curtos e entregas verific\u00e1veis; nada gen\u00e9rico. Cada campo numa linha, come\u00e7ando com "- Nome do campo:". Etapas que podem ser feitas ao mesmo tempo dependem das mesmas etapas anteriores.
 Tipo de trabalho, escolha exatamente um: ${CATEGORY_NAMES.join('; ')}.
 Onde roda, escolha exatamente um: ${Object.values(SURFACES).join('; ')}. Use "Agente no reposit\u00f3rio" quando a etapa cria ou altera arquivos de c\u00f3digo de um projeto.
-IA sugerida, escolha entre: ${ais.length ? ais.join('; ') : 'nenhuma IA cadastrada; escreva "nenhuma"'}. \u00c9 a sua opini\u00e3o; o aplicativo a confere com as medi\u00e7\u00f5es p\u00fablicas.
+IA sugerida, escolha entre: ${ais.length ? ais.join('; ') : 'nenhuma IA cadastrada; escreva "nenhuma"'}. \u00c9 a sua opini\u00e3o; o aplicativo a confere com as medi\u00e7\u00f5es p\u00fablicas. N\u00e3o se indique por padr\u00e3o: para cada etapa, indique a IA mais leve ou com mais cota da lista que fa\u00e7a bem aquele trabalho, e reserve as mais fortes para as etapas realmente complexas.
 
 `;
 }
@@ -105,6 +106,16 @@ export function buildStepPrompt(project, plan, id, models = []) {
   const ancestors = new Set(), stack = [...s.deps];
   while (stack.length) { const d = stack.pop(); if (ancestors.has(d)) continue; ancestors.add(d); stack.push(...(byId.get(d)?.deps || [])); }
   const anchors = order.filter(d => ancestors.has(d) && !s.deps.includes(d) && byId.get(d)?.anchor === 'sim').map(d => byId.get(d)).map(d => `### Etapa ${order.indexOf(d.id) + 1}: ${d.title}\n${clean(d.result) || '(resumo final ainda n\u00e3o registrado)'}`).join('\n\n');
+  // v1.3: a scope or review step sees the whole project so far: every other summary and the steps not started yet.
+  let progress = '', pending = '';
+  if (s.planStep === 'sim') {
+    const shown = new Set([...s.deps, ...ancestors].filter(d => s.deps.includes(d) || byId.get(d)?.anchor === 'sim'));
+    progress = order.map(d => byId.get(d)).filter(d => d && d.id !== s.id && !shown.has(d.id) && (clean(d.result) || d.state !== 'Pendente')).map(d => {
+      const out = splitNames(d.outputFiles);
+      return `### Etapa ${order.indexOf(d.id) + 1}: ${d.title} (${d.state === 'Conclu\u00edda' ? 'conclu\u00edda' : d.state === 'Pendente' ? 'n\u00e3o iniciada' : d.state.toLowerCase()})\n${clean(d.result) || '(sem resumo final registrado)'}${out.length ? `\nArquivos desta etapa: ${out.join(', ')}.` : ''}`;
+    }).join('\n\n');
+    pending = order.map(d => byId.get(d)).filter(d => d && d.id !== s.id && d.state === 'Pendente' && !clean(d.result)).map(d => `- ${d.title}${clean(d.description) ? ': ' + clean(d.description) : ''}`).join('\n');
+  }
   // A removed access has no name to give: the prompt then says nothing about the environment instead of printing a placeholder.
   const model = (models || []).find(x => x.id === s.modelId), label = model ? accessLabel(models, s) : clean(s.aiOther);
   const env = label ? [`Voc\u00ea est\u00e1 sendo usado em: ${label}.`, model && clean(model.tools) && `Ferramentas dispon\u00edveis para mim: ${clean(model.tools)}.`, model && clean(model.constraints) && `Limites que conhe\u00e7o: ${clean(model.constraints)}.`].filter(Boolean).join('\n') : '';
@@ -116,6 +127,8 @@ export function buildStepPrompt(project, plan, id, models = []) {
     + section('Entradas', inputs)
     + section('Decis\u00f5es de base do projeto (etapas \u00e2ncora)', anchors)
     + section('Resumo final das etapas anteriores', previous)
+    + section('Outras etapas j\u00e1 feitas ou em andamento', progress)
+    + section('Etapas ainda n\u00e3o iniciadas do plano atual (reavalie: podem mudar, sair ou ganhar outras)', pending)
     + section('O que deve ser entregue', s.deliverable)
     + section('Anota\u00e7\u00f5es', s.notes)
     + section('Ambiente', env)
@@ -123,7 +136,9 @@ export function buildStepPrompt(project, plan, id, models = []) {
 }
 
 // Short message to send when the person decides the step is done (or when the AI forgot the format).
-export const closingRequest = (plan, id) => { const {n} = stepNumber(plan, id); return `${CLOSE_WORD}. Responda agora somente com o RESUMO FINAL DA ETAPA ${n} no formato combinado, tudo dentro de um \u00fanico bloco de c\u00f3digo. Na se\u00e7\u00e3o ${FINAL_HEADING}, um arquivo por linha, somente o nome exato com a extens\u00e3o.`; };
+export const closingRequest = (plan, id) => { const {n} = stepNumber(plan, id), s = plan.steps.find(x => x.id === id); return `${CLOSE_WORD}. Responda agora somente com o RESUMO FINAL DA ETAPA ${n} no formato combinado, tudo dentro de um \u00fanico bloco de c\u00f3digo.${s?.planStep === 'sim' ? ` Inclua a se\u00e7\u00e3o ${PLAN_HEADING} com as etapas no formato combinado.` : ''} Na se\u00e7\u00e3o ${FINAL_HEADING}, um arquivo por linha, somente o nome exato com a extens\u00e3o.`; };
+// v1.3: the closing request can be edited by hand, like the prompt.
+export const effectiveClose = (plan, id) => { const s = plan.steps.find(x => x.id === id); return s && clean(s.closeCustom) ? s.closeCustom : closingRequest(plan, id); };
 
 // The prompt the person sees and copies: the hand-edited one when there is one, otherwise the generated one.
 export const effectivePrompt = (project, plan, id, models = []) => { const s = plan.steps.find(x => x.id === id); return s && clean(s.promptCustom) ? s.promptCustom : buildStepPrompt(project, plan, id, models); };

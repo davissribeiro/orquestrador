@@ -1,4 +1,4 @@
-# Inventário do Orquestrador v1.2.2
+# Inventário do Orquestrador v1.3
 
 - `CHANGELOG.md`
 - `LISTA_ARQUIVOS.md`
@@ -96,6 +96,7 @@
 - `tests/fit.test.mjs`
 - `tests/intake.test.py`
 - `tests/kit-update.test.mjs`
+- `tests/legacy_plan.py`
 - `tests/phases.test.mjs`
 - `tests/plan-md.test.mjs`
 - `tests/plan-summary.test.py`
@@ -110,6 +111,7 @@
 - `tests/tools.test.mjs`
 - `tests/upgrade.test.py`
 - `tests/v12.test.mjs`
+- `tests/v13.test.mjs`
 - `tests/workplan.test.mjs`
 - `vendor/JSZIP-LICENSE.md`
 - `vendor/jszip.min.js`

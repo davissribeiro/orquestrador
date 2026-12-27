@@ -40,3 +40,5 @@ Próximas, sem data:
 **v1.2.1 entregue** (26/12/2026): continuidade só enquanto a etapa anterior não tem resumo final.
 
 **v1.2.2 entregue** (26/12/2026): toda etapa recebe uma IA (líder por confronto direto e desempate explicado), aplicação em lote e aviso de IA fora do catálogo.
+
+**v1.3 entregue** (26/12/2026): primeiro plano só com a etapa de escopo, Reavaliação do plano no ponto atual, plano do resumo em uma coluna preservando o que foi feito, pedido de fechamento editável, confirmação de Não iniciado e situação automática.

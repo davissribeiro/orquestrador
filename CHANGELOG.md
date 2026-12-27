@@ -1,3 +1,16 @@
+## 1.3
+**Sem plano genérico.** Planejar cria só a etapa fixa "Definir escopo, requisitos, critérios de aceite e etapas". As etapas específicas vêm da IA no fechamento dela. A Análise também deixou de mostrar a prévia genérica por etapa.
+**Reavaliação do plano** substitui Adicionar etapa e Propor replanejamento. Cria uma etapa de reavaliação depois do que já foi feito e antes de todas as etapas não iniciadas, e abre a tela Executar dela. O prompt leva os resumos de todas as etapas feitas ou em andamento e a lista das não iniciadas. No fechamento, a IA devolve só as etapas que faltam. Se já existe uma etapa de escopo sem resumo, o botão abre essa em vez de criar outra.
+**Aplicar o plano do resumo.** Ao salvar uma etapa de escopo ou reavaliação, o plano abre sempre, numa coluna só: as etapas feitas ficam como estão, as não iniciadas são substituídas pelas novas (a tela lista as que saem), e uma etapa nova sem dependência começa depois da etapa de escopo. Uma etapa nova com o mesmo título de uma que saiu herda as anotações, os arquivos de entrada e a IA escolhida. Se a IA repetir uma etapa já feita, ela não é duplicada. "Agora não" deixa o plano guardado: a visão do plano mostra "Abrir o plano do resumo" até ele ser aplicado.
+**Tela Executar.**
+- A etapa de escopo e a de reavaliação sempre pedem o plano; a caixa para desmarcar saiu. O botão "Salvar e comparar com o plano do resumo" saiu.
+- "Copiar pedido de fechamento" fica logo acima do resumo final, com a caixa "Ver ou editar o pedido de fechamento" (Editar pedido, Restaurar pedido automático). O pedido editado é guardado na etapa. Nas etapas de escopo, o pedido automático lembra a IA de incluir o PLANO DO PROJETO.
+- Salvar com a situação "Não iniciado" depois de mexer na etapa pede confirmação.
+- A situação acompanha o que você faz, até você escolhê-la: copiar o prompt passa para Em andamento, colar um resumo final passa para Concluída. Nada é gravado antes de Salvar.
+**Sugestão de IA.**
+- A etapa de escopo é sempre tratada como complexa, mesmo que o plano devolvido marque outra dificuldade (no teste Budgex ela aparecia como intermediária e recebia o Sonnet).
+- O pedido do plano diz à IA para não se indicar por padrão e reservar as IAs mais fortes para as etapas complexas.
+- Em Sugestões de IA do plano, etapas concluídas mostram a IA usada, sem sugestão. A linha "plano sugeriu" não se repete quando a própria sugestão veio do plano.
 ## 1.2.2
 **Toda etapa tem uma IA sugerida.**
 - Causa real das "divergências": cada placar mede um conjunto diferente de IAs, então uma IA podia vencer cada uma das outras no confronto direto e ainda assim liderar menos da metade dos resultados. Agora quem vence todas no confronto direto é a líder. Num plano de 9 etapas com Opus, Sonnet, Helium e GPT-6.2 Sol, as etapas sem IA caíram de 5 para 0; em 4 pedidos de teste (34 etapas), de 25 para 0.
