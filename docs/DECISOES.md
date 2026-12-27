@@ -79,3 +79,10 @@ Sem quebras de linha, um item novo em ARQUIVOS FINAIS só começa em um espaço 
 
 ## v1.2.1
 **Continuidade.** Substitui a v1.2: a continuidade só pesa quando a etapa anterior é dependência direta, tem IA escolhida e ainda não tem resumo final. Com o resumo salvo, trocar de IA não custa contexto, e manter a mesma IA só por hábito prenderia o plano à primeira escolha.
+
+## v1.2.2
+**Líder por confronto direto.** Substitui "lidera mais da metade dos resultados": quem vence cada uma das outras no confronto direto (maioria dos resultados em que as duas aparecem) é a líder, com evidência moderada (forte se lidera todos). Divergência só existe quando ninguém vence todas.
+**O app sempre sugere.** Substitui "evidência divergente ou geral nunca vira sugestão". Sem líder, a ordem é: IA indicada pelo plano; mais vitórias em confronto direto entre as que disputam (ou na evidência geral, quando não há placar do tipo); cota, continuidade e experiência; ordem de Meus modelos. O rótulo da evidência não muda, e a tela diz de onde veio a sugestão. Motivo: um aplicativo de escolher IA que responde "não sei" na maioria das etapas não cumpre a função; a incerteza vai no rótulo, não na ausência de resposta.
+**Exigência de confronto proporcional.** Mínimo de 2 confrontos com a mais forte, mas nunca mais do que os resultados em que ela própria aparece.
+**Etapa de planejamento = complexa**, salvo dificuldade escolhida.
+**Aplicar em lote** só preenche etapas abertas sem IA ou com IA sem cota/sem acesso; nunca troca uma escolha sua que está disponível.

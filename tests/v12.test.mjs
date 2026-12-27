@@ -21,7 +21,7 @@ let ev = EV([M('A', 'b1', 95), M('B', 'b1', 60), M('A', 'b2', 95), M('B', 'b2', 
 let r = recommend({step: st({complexity: 'simple'}), models: ABC, ev});
 assert.equal(r.leader.variant, 'A', 'C fica 25 pontos atr\u00e1s de A no \u00fanico confronto direto: n\u00e3o basta');
 assert.equal(r.fit.rows.find(x => x.variant === 'C').h2h, 1);
-assert(r.notes.some(n => /s\u00f3 um confronto direto/.test(n)));
+assert(!r.fit.rows.find(x => x.variant === 'C').enough);
 // two close head-to-head results do make it enough
 ev = EV([M('A', 'b1', 90), M('C', 'b1', 85), M('A', 'b2', 90), M('C', 'b2', 84), M('B', 'b1', 70), M('B', 'b2', 70)], price, ['b1', 'b2']);
 r = recommend({step: st({complexity: 'simple'}), models: ABC, ev}); assert.equal(r.leader.variant, 'C'); assert.equal(r.strongest.variant, 'A');
@@ -125,11 +125,12 @@ assert(buildStepPrompt({name: 'Fin'}, p3, 'x3', models).includes('escopo fechado
 const back = planFromMarkdown(planMarkdown({name: 'Fin'}, merged, models), models).plan.steps[1];
 assert.deepEqual([back.taskCategory, back.complexity, back.surface], [cat, 'complex', 'repo']);
 
-// 9. real data, four common accesses: no AI is called "enough" with fewer than two head-to-head results against the strongest
+// 9. real data, four common accesses: "enough" needs as many head-to-head results as the strongest has (up to two), and every step gets an AI
 const mine = [mk('1', 'Claude Opus 5.5'), mk('2', 'Claude Sonnet 5.5'), mk('3', 'Gemini Helium'), mk('4', 'GPT-6.3 Astra')];
 for (const s of buildWorkPlan('Criar um site PWA para controlar minhas finan\u00e7as pessoais com gr\u00e1ficos e backup local.').plan.steps) {
   const x = recommend({step: s, models: mine, ev: real});
-  if (x.leaderIsFit) { const row = x.fit.rows.find(y => y.key === x.leader.key); assert(row.h2h >= 2 && row.ok / row.h2h >= 2 / 3, s.title); }
+  if (x.leaderIsFit) { const row = x.fit.rows.find(y => y.key === x.leader.key), need = Math.min(2, x.cells.filter(c => c.ranked.some(y => y.key === x.strongest.key)).length); assert(row.h2h >= need && row.ok / row.h2h >= 2 / 3, s.title); }
+  assert(x.leader, 'v1.2.2: sempre h\u00e1 uma IA sugerida: ' + s.title);
   for (const c of x.cells) assert.equal(new Set(c.ranked.map(y => y.key)).size, c.ranked.length);
   assert.equal(new Set(x.cells.map(c => c.benchmarkId)).size, x.cells.length, 'uma c\u00e9lula por benchmark');
 }

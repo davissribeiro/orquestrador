@@ -7,7 +7,7 @@ import {kitDialogMarkup, attachKit} from './kit-ui.js';
 import {accessLabel, splitNames, extractPlan} from './prompts.js';
 import {getEvidence, cachedEvidence} from './evidence.js';
 import {recommend, recommendPlan, scarceUse, CATEGORY_NAMES, COMPLEXITY, SURFACES} from './recommend.js';
-import {recLine, recDialogMarkup, recBody, planRecMarkup, runRecMarkup} from './rec-ui.js';
+import {recLine, recDialogMarkup, recBody, planRecMarkup, runRecMarkup, bulkTargets} from './rec-ui.js';
 import {planMarkdown, planFromMarkdown} from './plan-md.js';
 import {mergeProgress, progressLoss, describeProgress, renameFiles} from './plan-merge.js';
 
@@ -265,7 +265,12 @@ export function mountPlanner(view, ctx){
   function planRecDialog(){
     withEvidence(ev=>{
       const rows=recommendPlan({plan,project,models:data.models,ev,order:sc.order,experiences:data.experiences});
-      openDialog(planRecMarkup({esc,rows,models:data.models,warnings:scarceUse(rows)}),dlg=>dlg.addEventListener('click',e=>{const b=e.target.closest('[data-pl-action=rec-open]');if(!b)return;dlg.close();phaseOpen=sc.phase[b.dataset.id];focusId=b.dataset.id;redraw();recDialog(b.dataset.id,'plan')}));
+      openDialog(planRecMarkup({esc,rows,models:data.models,warnings:scarceUse(rows)}),dlg=>dlg.addEventListener('click',e=>{
+        if(e.target.closest('[data-pl-action=rec-apply-all]')){const t=bulkTargets(rows,data.models);if(!t.length)return;
+          if(!confirm(`Usar a IA sugerida em ${t.length} etapa(s)?\n\n${t.map(x=>`${x.title}: ${x.access.label}${x.replacing?' (troca a IA sem cota)':''}`).join('\n')}`))return;
+          let p2=plan;for(const x of t){const r=updateStep(p2,x.id,{modelId:x.access.id,aiOther:''});if(r.error){setStatus(r.error);return}p2=r.plan}
+          dlg.close();apply({plan:p2},`IA sugerida aplicada em ${t.length} etapa(s).`);return}
+        const b=e.target.closest('[data-pl-action=rec-open]');if(!b)return;dlg.close();phaseOpen=sc.phase[b.dataset.id];focusId=b.dataset.id;redraw();recDialog(b.dataset.id,'plan')}));
     });
   }
 

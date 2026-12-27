@@ -94,6 +94,12 @@ escopo.md"""
         click('Editar etapa', card('Gr\u00e1ficos do painel'))
         ed = page.locator('form[data-pl-editor]'); assert ed.locator('[name=surface]').input_value() == 'repo'; ed.locator('[name=anchor]').check(); ed.locator('[name=surface]').select_option('chat'); click('Guardar etapa', ed)
         expect(page.locator('#status')).to_have_text('Etapa salva.'); g = [x for x in steps() if x['title'].startswith('Gr\u00e1ficos')][0]; assert (g['anchor'], g['surface'], g['plannerAi']) == ('sim', 'chat', 'Claude Opus 5.5'), g
+        # ---- v1.2.2: every step gets an AI, and one click fills the steps without one
+        click('Sugest\u00f5es de IA do plano'); dlg = page.locator('dialog[open]'); expect(dlg.locator('tbody tr')).to_have_count(3)
+        assert all(r.locator('td').nth(3).inner_text().strip() not in ('', '\u2014') for r in dlg.locator('tbody tr').all()), 'toda etapa tem uma IA sugerida'
+        dlg.get_by_role('button', name=re.compile('^Usar as sugest\u00f5es em')).click(); expect(page.locator('#status')).to_contain_text('IA sugerida aplicada em')
+        assert all(x['modelId'] for x in steps() if x['state'] != 'Conclu\u00edda'), [x['modelId'] for x in steps()]
+        click('Sugest\u00f5es de IA do plano'); dlg = page.locator('dialog[open]'); expect(dlg.get_by_role('button', name=re.compile('^Usar as sugest'))).to_have_count(0); click('Fechar', dlg)
         assert page.evaluate('document.documentElement.scrollWidth <= innerWidth') and not errors, errors
         print(f'OK {width}px: plano no resumo da etapa de escopo, compara\u00e7\u00e3o, aplicar, cota no acesso, onde roda, opini\u00e3o da IA planejadora e \u00e2ncora')
         ctx.close()

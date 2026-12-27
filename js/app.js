@@ -9,7 +9,7 @@ import {suggestIntake,kinds} from './intake.js';
 import {loadWithRev,save,listSnapshots,readSnapshot,ensureSnapshot,StaleError,counts,isEmpty} from './storage.js';
 
 // Must match VERSION in sw.js and the version shown in the sidebar.
-const APP_VERSION='1.2.1';
+const APP_VERSION='1.2.2';
 function workerVersion(){const c=navigator.serviceWorker.controller;if(!c)return Promise.resolve(null);return new Promise(res=>{const ch=new MessageChannel();ch.port1.onmessage=e=>res(e.data&&e.data.version||null);c.postMessage({type:'version'},[ch.port2]);setTimeout(()=>res(null),1500)})}
 const $=s=>document.querySelector(s),view=$('#view'),status=$('#status');
 const uid=()=>crypto.randomUUID();

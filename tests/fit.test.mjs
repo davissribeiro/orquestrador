@@ -51,7 +51,7 @@ ev=EV([M('Forte','b1',90),M('Medio','b1',80),M('Barato','b1',85),M('Forte','b2',
 r=recommend({step:st({complexity:'simple'}),models:three,ev});assert.equal(r.leader.variant,'Barato','mesmo pre\u00e7o: o mais perto da mais forte');
 // ---- 9. divergent evidence and a single AI are never turned into a "fit"
 ev=EV([M('Forte','b1',90),M('Medio','b1',80),M('Forte','b2',50),M('Medio','b2',60)],price);
-r=recommend({step:st({complexity:'simple'}),models:[mk('1','Forte'),mk('2','Medio')],ev});assert.equal(r.status,'divergente');assert.equal(r.leader,null);assert.equal(r.fit,undefined);
+r=recommend({step:st({complexity:'simple'}),models:[mk('1','Forte'),mk('2','Medio')],ev});assert.equal(r.status,'divergente');assert.equal(r.fit,undefined,'diverg\u00eancia n\u00e3o vira "suficiente"');assert.equal(r.decidedBy,'desempate','v1.2.2: sempre h\u00e1 uma sugest\u00e3o, com o motivo');assert(r.leader);
 r=recommend({step:st(),models:[mk('1','Forte')],ev});assert.equal(r.status,'unica-opcao');assert.equal(r.fit,undefined);
 // ---- 10. complexity reading
 const lv=o=>detectComplexity(st(o)).level;

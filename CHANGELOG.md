@@ -1,3 +1,12 @@
+## 1.2.2
+**Toda etapa tem uma IA sugerida.**
+- Causa real das "divergências": cada placar mede um conjunto diferente de IAs, então uma IA podia vencer cada uma das outras no confronto direto e ainda assim liderar menos da metade dos resultados. Agora quem vence todas no confronto direto é a líder. Num plano de 9 etapas com Opus, Sonnet, Helium e GPT-6.2 Sol, as etapas sem IA caíram de 5 para 0; em 4 pedidos de teste (34 etapas), de 25 para 0.
+- Quando ainda não há líder (placares realmente divididos, ou nenhum placar para o tipo de trabalho), a sugestão vem, nesta ordem: da IA indicada pelo plano para a etapa; de quem vence mais confrontos diretos; da cota, da continuidade e da sua experiência; da ordem de Meus modelos. O rótulo da evidência continua ("Placares divididos", "Sem medição específica") e a tela diz de onde veio a sugestão.
+- "Suficiente" não exige mais confrontos diretos do que a própria mais forte tem: se ela aparece em um resultado só, um confronto basta. Antes, a mais forte podia ser escolhida com um resultado e as outras precisavam de dois.
+- A etapa que gera o plano é tratada como complexa: a qualidade das outras depende dela.
+**Menos cliques.** Em Sugestões de IA do plano, o botão "Usar as sugestões em N etapa(s)" preenche a IA das etapas abertas que não têm uma e troca a das etapas cuja IA ficou sem cota ou sem acesso. Confirmação lista cada troca. Etapas concluídas e escolhas suas com cota não mudam.
+**Aviso de IA fora do catálogo** no topo da tabela do plano (por exemplo, GPT-6.1 Sol, que os placares medem e o catálogo ainda não tem).
+
 ## 1.2.1
 **Continuidade mais estreita.** A regra "manter a IA da etapa anterior" só pesa enquanto a etapa anterior (uma dependência direta) ainda não tem resumo final, porque o contexto está só naquela conversa. Depois que o resumo é salvo, ele vai no prompt e no kit, e a escolha volta ao critério normal (cota, experiência, preço). Etapas da mesma fase nunca puxam umas às outras. A tela explica quando a continuidade foi ignorada.
 

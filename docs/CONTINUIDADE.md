@@ -72,3 +72,6 @@ Base: kit v1.1 com os 111 hashes conferidos. Campos novos opcionais (schema 1 in
 
 ## Base atual: v1.2.1
 Base: kit v1.2 com os 113 hashes conferidos. Só `js/recommend.js` mudou na lógica (`prevKey` ignora etapa anterior com `result`). Versão em `js/app.js`, `sw.js` e `index.html`.
+
+## Base atual: v1.2.2
+Base: kit v1.2.1 com os 113 hashes conferidos. `js/recommend.js`: líder por Condorcet (`h2h`, `winner`), `decide` dá a sugestão quando não há líder (`decidedBy`: plano, confronto ou desempate; `decidedWhy`), `prevKeyOf`, `need` proporcional em `chooseFit`, planStep complexa em `detectComplexity`. `js/rec-ui.js`: `bulkTargets` e botão `rec-apply-all`; aviso de fora do catálogo. `js/planner-ui.js`: aplicação em lote numa gravação só.

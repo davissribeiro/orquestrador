@@ -54,6 +54,8 @@ const SIMPLE_RE = /\b(documentar|documentacao|readme|preparar a entrega|publicar
 const COMPLEX_RE = /\b(arquitetura|arquitetar|funcionalidade principal|integrar|integracao|depurar|depuracao|algoritmo|seguranca|vulnerabilidade\w*|refator\w*|otimiz\w*|desempenho|concorrenc\w*|criptograf\w*|motor|modelagem de dados|validar o fluxo completo)\b/g;
 export function detectComplexity(step) {
   if (COMPLEXITY[step?.complexity]) return {level: step.complexity, chosen: true, why: 'definida na etapa (por voc\u00ea ou pelo plano)'};
+  // v1.2.2: the step that writes the plan decides the quality of every other step; it gets the strongest AI.
+  if (step?.planStep === 'sim') return {level: 'complex', chosen: false, why: 'etapa que gera o plano do projeto: a qualidade de todas as outras depende dela'};
   // Only the title and the objective: a deliverable such as "draft for review" says nothing about how hard the step is.
   const text = fold([step?.title, step?.description].filter(Boolean).join(' '));
   const cx = [...new Set(text.match(COMPLEX_RE) || [])], sm = [...new Set(text.match(SIMPLE_RE) || [])];
@@ -166,7 +168,7 @@ export function recommend({step, project, models, ev, previous = null, category 
   const categories = chosen ? [{name: chosen, why: category ? 'escolhido por voc\u00ea' : 'definido na etapa (por voc\u00ea ou pelo plano)'}] : detected;
   const {candidates, excluded, noVariant, notes: accNotes} = candidatesOf(models, ev, step);
   const base = {complexity: detectComplexity(step), categories, detected, chosen: !!chosen, excluded, noVariant, candidates, cells: [], skipped: [], notes: [...accNotes], warnings: [], leader: null, alternatives: [], unmeasured: [], surface: step?.surface || ''};
-  const finish = out => ({...out, plannerOpinion: plannerOpinion(step, out)});
+  const finish = out => decide({...out, plannerOpinion: plannerOpinion(step, out)}, {previous, models, experiences});
   if (!candidates.length) return finish({...base, status: 'sem-candidatos', headline: step?.surface === 'repo' && accNotes.length ? 'Nenhuma IA eleg\u00edvel para trabalhar no reposit\u00f3rio. Informe a ferramenta de c\u00f3digo dos seus acessos em Meus modelos.' : 'Nenhuma IA eleg\u00edvel. Cadastre acessos dispon\u00edveis, com a variante, em Meus modelos.'});
   const inCat = candidates.filter(c => c.inCatalog), outCat = candidates.filter(c => !c.inCatalog);
   if (outCat.length) base.notes.push(`Fora do cat\u00e1logo, sem como avaliar: ${outCat.map(c => c.variant).join(', ')}.`);
@@ -189,16 +191,20 @@ export function recommend({step, project, models, ev, previous = null, category 
   const stat = new Map(inCat.filter(c => measured.has(c.key)).map(c => [c.key, {...c, wins: 0, cells: 0, rankSum: 0}]));
   for (const cell of cells) cell.ranked.forEach((r, i) => { const s = stat.get(r.key); s.cells++; s.rankSum += i + 1; if (i === 0) s.wins++; });
   // v1.2: more wins first. A rate alone put an AI that won 1 of 1 ahead of one that won 3 of 5.
-  const order = [...stat.values()].sort((a, b) => b.wins - a.wins || b.wins / b.cells - a.wins / a.cells || a.rankSum / a.cells - b.rankSum / b.cells || a.variant.localeCompare(b.variant, 'pt-BR'));
+  const ranked0 = [...stat.values()].sort((a, b) => b.wins - a.wins || b.wins / b.cells - a.wins / a.cells || a.rankSum / a.cells - b.rankSum / b.cells || a.variant.localeCompare(b.variant, 'pt-BR'));
+  // v1.2.2: head to head first. Each benchmark measures a different set of AIs, so an AI can beat every other one directly and still
+  // win fewer than half of all results. That AI is the leader (Condorcet winner); a split only exists when nobody beats everybody.
+  const h2h = (a, b) => { const both = cells.filter(c => c.ranked.some(r => r.key === a.key) && c.ranked.some(r => r.key === b.key)); const w = both.filter(c => c.ranked.findIndex(r => r.key === a.key) < c.ranked.findIndex(r => r.key === b.key)).length; return both.length ? Math.sign(w * 2 - both.length) : 0; };
+  const winner = ranked0.find(a => ranked0.every(b => b.key === a.key || h2h(a, b) > 0));
+  const order = winner ? [winner, ...ranked0.filter(o => o.key !== winner.key)] : ranked0;
   const bench = new Set(cells.map(c => c.family || c.benchmarkId)).size, top = order[0];
   const topWins = cells.filter(c => c.ranked[0].key === top.key), smallGaps = topWins.length > 0 && topWins.every(c => (c.ranked[0].score - c.ranked[1].score) / Math.max(Math.abs(c.ranked[0].score), 1) < SMALL_GAP);
-  const tie = order.length > 1 && order[1].wins === top.wins && order[1].rankSum / order[1].cells === top.rankSum / top.cells;
-  // Head to head: of the cells where the top AI and another AI both appear, how many the top AI wins.
-  const beaten = order.slice(1).filter(o => { const both = cells.filter(c => c.ranked.some(r => r.key === top.key) && c.ranked.some(r => r.key === o.key)); return both.length && both.filter(c => c.ranked.findIndex(r => r.key === top.key) < c.ranked.findIndex(r => r.key === o.key)).length > both.length / 2; });
+  const tie = !winner && order.length > 1 && order[1].wins === top.wins && order[1].rankSum / order[1].cells === top.rankSum / top.cells;
+  const beaten = order.slice(1).filter(o => h2h(top, o) > 0);
   let status;
   if (bench === 1) status = 'limitada';
   else if (top.wins === cells.length && !tie) status = 'forte';
-  else if (top.wins > cells.length / 2 && !tie) status = 'moderada';
+  else if ((winner || top.wins > cells.length / 2) && !tie) status = 'moderada';
   else status = 'divergente';
   if (status === 'forte' && smallGaps) status = 'moderada';
   if (smallGaps && status !== 'divergente') out.notes.push('As diferen\u00e7as para o segundo colocado s\u00e3o pequenas (menos de 2%). N\u00e3o h\u00e1 margem de erro publicada, ent\u00e3o trate como pr\u00f3ximo de empate.');
@@ -219,16 +225,16 @@ export function recommend({step, project, models, ev, previous = null, category 
   }
   if (usedGeneral) {
     out.indirect = true; out.status = 'sem-evidencia'; out.leader = null; out.alternatives = [];
-    out.reference = {status, leader: status === 'divergente' ? null : top, alternatives: order.slice(0, 4), cells: cells.length, wins: top.wins};
+    out.reference = {status, leader: status === 'divergente' ? null : top, alternatives: order.slice(0, 4), cells: cells.length, wins: top.wins}; out.contenders = order;
     out.headline = `Sem evid\u00eancia suficiente para este tipo de trabalho: nenhum benchmark mede \u201c${categories[0].name}\u201d com duas das suas IAs. Isso n\u00e3o significa que alguma seja ruim.${status === 'divergente' ? '' : ` Como refer\u00eancia geral, que n\u00e3o mede este tipo de tarefa, ${top.variant} est\u00e1 \u00e0 frente em ${top.wins} de ${cells.length} resultados de benchmarks gerais.`}`;
     return finish(out);
   }
-  out.status = status; out.headline = headlines[status] || headlines.limitada;
+  out.status = status; out.headline = headlines[status] || headlines.limitada; out.contenders = order;
   out.leader = status === 'divergente' ? null : top; out.alternatives = order.filter(o => o.key !== top.key || status === 'divergente').slice(0, 4);
   if (out.leader) {
     // v1.3: continuity only weighs while the previous step (a direct dependency) has no final summary yet: its context lives only in
     // that conversation. Once the summary is saved, the prompt and the kit carry it and any AI can continue.
-    const prevKey = (() => { if (!previous?.modelId || String(previous.result || '').trim()) return ''; const pm = (models || []).find(m => m.id === previous.modelId); return pm?.name ? variantKey(pm.name) : ''; })();
+    const prevKey = prevKeyOf(previous, models);
     const fit = chooseFit({cells, candidates: inCat.filter(c => measured.has(c.key)), strongest: out.leader, level: out.complexity.level, previousKey: prevKey, experiences});
     if (fit) {
       out.fit = fit; out.strongest = out.leader;
@@ -255,6 +261,48 @@ export function recommend({step, project, models, ev, previous = null, category 
   return finish(out);
 }
 
+export function prevKeyOf(previous, models) {
+  if (!previous?.modelId || String(previous.result || '').trim()) return '';
+  const pm = (models || []).find(m => m.id === previous.modelId); return pm?.name ? variantKey(pm.name) : '';
+}
+
+// v1.2.2: the app always names one AI when there is more than one to choose from. When the benchmarks do not point to a clear leader
+// (split results, or no benchmark for this kind of work), the suggestion comes, in this order, from: the AI the planning AI named for
+// the step; the AI that beats each of the others head to head; your quota, continuity and experience; the order of your own list.
+// The evidence label stays as it is and the screen says where the suggestion came from.
+function decide(out, {previous, models, experiences}) {
+  if (out.leader || (out.candidates || []).length < 2) return out;
+  const all = out.candidates, byKey = new Map(all.map(c => [c.key, c])), order = (models || []).map(m => variantKey(m.name || ''));
+  const cells = out.cells || [], contenders = (out.contenders || []).filter(c => byKey.has(c.key));
+  const prevKey = prevKeyOf(previous, models), complex = out.complexity?.level === 'complex';
+  const beats = (a, b) => { const both = cells.filter(c => c.ranked.some(r => r.key === a.key) && c.ranked.some(r => r.key === b.key)); const w = both.filter(c => c.ranked.findIndex(r => r.key === a.key) < c.ranked.findIndex(r => r.key === b.key)).length; return both.length ? Math.sign(w * 2 - both.length) : 0; };
+  const copeland = c => contenders.reduce((n, o) => n + (o.key !== c.key && beats(c, o) > 0 ? 1 : 0), 0);
+  const pool = contenders.length >= 2 ? contenders : all;
+  const tie = (a, b) => (complex ? 0 : (a.pressure ?? 1) - (b.pressure ?? 1)) || (prevKey ? (a.key === prevKey ? -1 : b.key === prevKey ? 1 : 0) : 0) || experienceScore(experiences, b.variant) - experienceScore(experiences, a.variant) || (b.wins || 0) - (a.wins || 0) || order.indexOf(a.key) - order.indexOf(b.key);
+  let pick, by, why;
+  const op = out.plannerOpinion;
+  if (op?.key && byKey.has(op.key)) {
+    pick = pool.find(c => c.key === op.key) || byKey.get(op.key); by = 'plano';
+    why = contenders.length && !contenders.some(c => c.key === op.key) ? 'indicada no plano; os placares n\u00e3o a mediram aqui' : contenders.length && copeland(pick) < Math.max(...contenders.map(copeland)) ? 'indicada no plano; nos placares ela n\u00e3o fica \u00e0 frente das outras, confira' : 'indicada no plano';
+  } else if (contenders.length >= 2) {
+    const best = Math.max(...contenders.map(copeland)), top = contenders.filter(c => copeland(c) === best).sort(tie);
+    pick = top[0]; by = top.length === 1 && best > 0 ? 'confronto' : 'desempate';
+    why = by === 'confronto' ? `vence ${best === contenders.length - 1 ? 'cada uma das outras' : `${best} das outras ${contenders.length - 1}`} nos confrontos diretos` : tieWhy(top, prevKey, experiences, complex);
+  } else {
+    const sorted = [...all].sort(tie); pick = sorted[0]; by = 'desempate'; why = tieWhy(sorted, prevKey, experiences, complex);
+  }
+  const evid = out.status === 'divergente' ? `Os placares se dividem: ${contenders.slice(0, 3).map(o => `${o.variant} \u00e0 frente em ${o.wins} de ${o.cells}`).join(', ')}.` : out.headline;
+  return {...out, leader: pick, decidedBy: by, decidedWhy: why, evidenceHeadline: evid, headline: `Sugest\u00e3o: ${pick.variant} (${why}). ${evid}`, alternatives: pool.filter(c => c.key !== pick.key).slice(0, 4)};
+}
+function tieWhy(sorted, prevKey, experiences, complex) {
+  const [a, b] = sorted; if (!b) return 'a \u00fanica com medi\u00e7\u00e3o';
+  if (!complex && (a.pressure ?? 1) < (b.pressure ?? 1)) return 'empate nos placares; tem a cota mais folgada';
+  if (prevKey && a.key === prevKey) return 'empate nos placares; mesma IA da etapa anterior, que ainda n\u00e3o tem resumo';
+  const ea = experienceScore(experiences, a.variant); if (ea > experienceScore(experiences, b.variant)) return `empate nos placares; voc\u00ea registrou ${ea} entrega(s) com ela`;
+  if ((a.wins || 0) > (b.wins || 0)) return 'empate nos confrontos diretos; lidera mais resultados';
+  return 'empate em tudo; a primeira na ordem de Meus modelos';
+}
+
 // Successful deliveries the person registered with this variant (Meus modelos > Experiências). It only orders AIs that are already enough.
 export function experienceScore(experiences, variant) {
   const k = norm(variant);
@@ -274,7 +322,9 @@ export function chooseFit({cells, candidates, strongest, level, previousKey = ''
     if (!both.length) { rows.push({...c, enough: false, h2h: 0, ok: 0, avgGap: Infinity, access: c.accesses[0]}); continue; }
     const gaps = both.map(cell => ({cell, gap: cell.ranked.find(r => r.key === strongest.key).score - cell.ranked.find(r => r.key === c.key).score}));
     const ok = gaps.filter(g => g.gap <= margin(g.cell) + 1e-9).length;
-    rows.push({...c, enough: both.length >= MIN_H2H && ok / both.length >= 2 / 3, h2h: both.length, ok, avgGap: gaps.reduce((a, g) => a + g.gap / (scaleOfCell(g.cell) === 'rating' ? 100 : 1), 0) / gaps.length, access: c.accesses[0]});
+    // The bar is never higher than the evidence for the strongest itself: if it appears in one result only, one head-to-head result is enough.
+    const need = Math.min(MIN_H2H, cells.filter(cell => cell.ranked.some(r => r.key === strongest.key)).length);
+    rows.push({...c, enough: both.length >= need && ok / both.length >= 2 / 3, h2h: both.length, ok, avgGap: gaps.reduce((a, g) => a + g.gap / (scaleOfCell(g.cell) === 'rating' ? 100 : 1), 0) / gaps.length, access: c.accesses[0]});
   }
   const pool = rows.filter(r => r.enough);
   if (!pool.length) return null;
@@ -292,7 +342,7 @@ export function chooseFit({cells, candidates, strongest, level, previousKey = ''
     else if (cont(pick) < cont(cheapest)) reason = 'mesma IA da etapa anterior, que ainda n\u00e3o tem resumo: o contexto est\u00e1 s\u00f3 naquela conversa';
     else if (exp(pick) > exp(cheapest)) reason = `voc\u00ea registrou ${exp(pick)} entrega(s) com ela`;
   }
-  const thin = rows.filter(r => !r.enough && r.h2h === 1).map(r => r.variant);
+  const thin = rows.filter(r => !r.enough && r.h2h === 1 && r.ok === 1).map(r => r.variant);
   if (thin.length) notes.push(`Com s\u00f3 um confronto direto com a mais forte, n\u00e3o d\u00e1 para dizer que basta: ${thin.join(', ')}.`);
   const never = rows.filter(r => r.h2h === 0).map(r => r.variant);
   if (never.length) notes.push(`Nunca foram medidas junto com a mais forte nestes benchmarks: ${never.join(', ')}.`);
@@ -331,4 +381,4 @@ export function scarceUse(rows) {
   for (const {rec} of rows) { const a = rec.leader?.accesses?.[0]; if (a?.quota === 'Escassa') count.set(a.label, (count.get(a.label) || 0) + 1); }
   return [...count].filter(([, n]) => n > 3).map(([label, n]) => `${label} tem cota escassa e foi sugerida em ${n} etapas.`);
 }
-export const STATUS_LABEL = {forte: 'Evid\u00eancia forte', moderada: 'Evid\u00eancia moderada', limitada: 'Evid\u00eancia limitada', divergente: 'Benchmarks divergentes', 'sem-evidencia': 'Sem evid\u00eancia suficiente', 'unica-opcao': '\u00danica op\u00e7\u00e3o eleg\u00edvel', 'sem-candidatos': 'Sem IA eleg\u00edvel'};
+export const STATUS_LABEL = {forte: 'Evid\u00eancia forte', moderada: 'Evid\u00eancia moderada', limitada: 'Evid\u00eancia limitada', divergente: 'Placares divididos', 'sem-evidencia': 'Sem medi\u00e7\u00e3o espec\u00edfica', 'unica-opcao': '\u00danica op\u00e7\u00e3o eleg\u00edvel', 'sem-candidatos': 'Sem IA eleg\u00edvel'};

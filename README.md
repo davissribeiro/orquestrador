@@ -93,3 +93,6 @@ Use o ZIP de atualização sobre a v1.1. Feche todas as janelas e abas do aplica
 
 ## 1.2.1
 Use o ZIP de atualização sobre a v1.2. Feche todas as janelas e abas do aplicativo antes de abrir a nova versão.
+
+## 1.2.2
+Use o ZIP de atualização sobre a v1.2.1. Feche todas as janelas e abas do aplicativo antes de abrir a nova versão. Em Sugestões de IA do plano, use "Usar as sugestões em N etapa(s)" para preencher as etapas de uma vez.

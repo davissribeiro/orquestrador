@@ -19,7 +19,7 @@ let r=recommend({step:step({category:'backend'}),models:all,ev});
 assert.equal(r.status,'forte');assert.equal(r.leader.variant,'Mod A');assert.equal(r.cells.length,2);assert.deepEqual(r.cells[0].ranked.map(x=>x.variant),['Mod A','Mod B','Mod C']);assert.match(r.headline,/lidera em todos os 2/);
 // ---- 2. divergence: no majority and no leader
 ev=E([M('Mod A','b1',90),M('Mod B','b1',80),M('Mod A','b2',50),M('Mod B','b2',60)],[B('b1'),B('b2')],[TT(cat,['b1','b2'])]);
-r=recommend({step:step({category:'backend'}),models:all,ev});assert.equal(r.status,'divergente');assert.equal(r.leader,null);assert.match(r.headline,/divergem/);
+r=recommend({step:step({category:'backend'}),models:all,ev});assert.equal(r.status,'divergente');assert(r.leader&&r.decidedBy);assert.match(r.headline,/^Sugest\u00e3o: /);assert.match(r.headline,/placares se dividem/);
 // ---- 3. majority but not all: moderada
 ev=E([M('Mod A','b1',90),M('Mod B','b1',80),M('Mod A','b2',90),M('Mod B','b2',80),M('Mod A','b3',50),M('Mod B','b3',60)],[B('b1'),B('b2'),B('b3')],[TT(cat,['b1','b2','b3'])]);
 r=recommend({step:step({category:'backend'}),models:all,ev});assert.equal(r.status,'moderada');assert.equal(r.leader.variant,'Mod A');assert.equal(r.leader.wins,2);
@@ -60,7 +60,7 @@ ev=E([M('Mod A','g1',90),M('Mod B','g1',80),M('Mod A','g2',90),M('Mod B','g2',80
 r=recommend({step:step({title:'Revisar o documento gramaticalmente',category:'writing'}),models:all,ev});assert.equal(r.indirect,true);assert.equal(r.status,'moderada','forte vira moderada');assert(r.notes[0].includes('indireta'));assert.match(r.headline,/n\u00e3o \u00e9 forte/);
 // ---- 13. fallback to general evidence when the type has none, and it says so
 ev=E([M('Mod A','gen',90),M('Mod B','gen',80),M('Mod A','gen2',90),M('Mod B','gen2',80)],[B('gen'),B('gen2')],[TT(gen,['gen','gen2']),TT(cat,['b1'])]);
-r=recommend({step:step({category:'backend'}),models:all,ev});assert(r.notes.some(n=>/evid\u00eancia geral/.test(n)));assert.equal(r.status,'sem-evidencia','a evid\u00eancia geral nunca \u00e9 sugest\u00e3o');assert.equal(r.indirect,true);assert.equal(r.leader,null);assert.equal(r.reference.leader.variant,'Mod A');assert.match(r.headline,/Como refer\u00eancia geral/);assert.match(r.headline,/n\u00e3o mede este tipo de tarefa/);
+r=recommend({step:step({category:'backend'}),models:all,ev});assert(r.notes.some(n=>/evid\u00eancia geral/.test(n)));assert.equal(r.status,'sem-evidencia','a evid\u00eancia geral nunca \u00e9 sugest\u00e3o');assert.equal(r.indirect,true);assert.equal(r.leader.variant,'Mod A','v1.2.2: a refer\u00eancia geral decide, com o r\u00f3tulo de sem medi\u00e7\u00e3o espec\u00edfica');assert.equal(r.decidedBy,'confronto');assert.equal(r.reference.leader.variant,'Mod A');assert.match(r.headline,/Como refer\u00eancia geral/);assert.match(r.headline,/n\u00e3o mede este tipo de tarefa/);
 // ---- 14. a tiny gap is not a strong lead
 ev=E([M('Mod A','b1',90.5),M('Mod B','b1',90),M('Mod A','b2',70.2),M('Mod B','b2',70)],[B('b1'),B('b2')],[TT(cat,['b1','b2'])]);r=recommend({step:step({category:'backend'}),models:all,ev});assert.equal(r.status,'moderada');assert(r.notes.some(n=>/pequenas/.test(n)));
 // ---- 15. partial effort is declared

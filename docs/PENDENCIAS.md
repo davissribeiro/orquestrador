@@ -137,3 +137,10 @@ Observações do teste do usuário: os dois arquivos marcados como gerados estav
 - **Cobertura dos benchmarks:** com o confronto direto, a mais forte aparece em mais etapas, e várias etapas ficam sem outra IA suficiente. Isso é falta de medições em que as suas IAs aparecem juntas, não defeito da regra.
 - **Banco de dados:** opinião registrada na auditoria (começar por exportação automática para uma pasta sincronizada; Supabase quando precisar de PC e celular juntos). Decisão pendente.
 - Pedido do usuário ainda não feito: ajuste fino de visual com o agente de frontend.
+
+## Após v1.2.2
+Ideias da auditoria para as próximas versões, em ordem de retorno:
+- **Registrar a experiência no fechamento da etapa.** Ao marcar uma etapa como concluída, perguntar "a IA entregou? sim, parcial, não" e gravar em Experiências. Hoje o critério de experiência quase não tem dados porque registrar é um passo à parte.
+- **Cota esgotada até uma data.** Ao marcar Cota esgotada, informar quando volta; o acesso volta a Disponível sozinho e o botão de aplicar em lote deixa de trocar à toa.
+- **Modelos que os placares medem e o catálogo não tem** (GPT-6.1 Sol e outros): se a sua IA é uma delas, o app só a sugere pelo plano ou no desempate. Vale uma pesquisa própria.
+- **Itens de segurança de dados da auditoria** continuam (cópias automáticas, isSecret, versão no service worker).

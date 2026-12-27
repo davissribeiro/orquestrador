@@ -77,3 +77,6 @@ Node 24: 12 arquivos de teste aprovados (core 30/30, evidence, file-match, fit, 
 
 ## Validação da v1.2.1
 Node: 12 arquivos aprovados (v12.test.mjs cobre a continuidade com e sem resumo). Chromium: rec, fit-ui, plan-summary e upgrade (v1.2 para v1.2.1) aprovados. Brave e GitHub Pages não testados.
+
+## Validação da v1.2.2
+Node: 12 arquivos aprovados; recommend, fit e v12 ajustados (divergência agora traz sugestão com motivo; toda etapa real tem IA). Chromium: plan-summary (com aplicação em lote), rec, fit-ui, tools-ui, planner, run e upgrade (v1.2.1 para v1.2.2) aprovados. Brave e GitHub Pages não testados.
